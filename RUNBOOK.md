@@ -114,6 +114,7 @@ meanwhile.
 | `error` says | What it means | What to do |
 |---|---|---|
 | What was read does not look right | A Wikipedia page the forecast reads changed shape or was vandalized, and the run's checks stopped it | Usually passes when the page is put right. If it lasts, the reader in `senate/` needs to learn the new layout |
+| What was computed does not look right | The forecast's own numbers failed a check before anything was written (`output_checks.py`): a chance outside 0 to 1, a margin past 100 points, a forecast outside its 80% interval, a total out of range or a distribution that does not add up. The error names the numbers | Not a source problem: something in the model or an input it accepted went wrong. The run's log on GitHub shows the inputs; the last good forecast stays meanwhile |
 | Wikipedia could not be read; a page could not be read | Wikipedia did not answer, or a page moved | Nothing if it passes. If it lasts, check that the page named still exists |
 | The FEC could not be reached; stopped answering; failed N of M calls | The FEC's API was down, or refused the key | Nothing if it passes. If it lasts, check the key at api.data.gov and save a new one as `FEC_API_KEY` |
 | FEC_API_KEY is not set | The secret is missing | Save it under Settings, Secrets and variables, Actions |
@@ -134,6 +135,7 @@ meanwhile.
 | `error` says | What it means | What to do |
 |---|---|---|
 | What was read does not look right | The overview page changed shape, lost districts or was vandalized, and the run's checks stopped it | Usually passes when the page is put right. If it lasts, the reader in `house/wiki_house.py` needs to learn the new layout |
+| What was computed does not look right | The forecast's own numbers failed a check before anything was written (`output_checks.py`), as for the Senate | As for the Senate |
 | The Senate forecast's national mood is from ... days old | The Senate forecast has not worked for more than three days | Fix the Senate job first (its health file says why); the House recovers with it |
 | not added yet | Seven weeks after an election, Wikipedia still lacks some results (shares, a runoff, the final seat count) | The message lists what is missing; each week's run tries again. Wikipedia's overview usually fills in within a few weeks |
 
@@ -207,6 +209,7 @@ A failed run means "somebody should look", not "the site is down". The page alwa
 | The page left in pipeline/inbox was not used (Tipping Point) | A Civiqs page uploaded by hand failed a check: not the tracker, older than the copy held, or figures too far from it | `pipeline/inbox/LAST.md` in `tipping-point` gives the reason. The copy held is unchanged. Save the page again and upload it again |
 | Prediction markets: a provider was not read | One of Polymarket, Kalshi or Manifold did not answer | Nothing: the others are used, the last reading stays, and the forecast does not depend on any of them |
 | The repository changed while this run was working | Two runs overlapped. The later one's result was dropped | Nothing: the next run starts from the new state |
+| What was computed does not look right (The Margin) | The presidential forecast's own numbers failed a check before it was kept or published (`output_checks.py`): a chance outside 0 to 1, a state outside its 80% interval, electoral votes not adding to 538, a distribution that does not add up. The run is marked failed at once | The forecast in place is the last good one. The log names the numbers; it means a fault in the model or an input it accepted, not a source that stopped answering |
 
 To run any site again by hand: its repository, Actions, the workflow, Run workflow. Ticking `check` makes the run behave as
 the hourly one does (stop if nothing is new); leaving it unticked runs everything.
@@ -267,7 +270,8 @@ authors' published methods and are not adjusted.
     the-margin        python -m pytest tests && node tests/test_page.js && node tests/browser_hover.js && node tests/browser_page.js
                       (the Senate, each on its own: python tests/test_senate_live.py, test_after_election.py,
                       test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
-                      python tests/test_governor.py)
+                      python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
+                      published: python tests/test_output_checks.py)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
     fifty-two-keys    python -m pytest tests
     tipping-point     python pipeline/tests/test_runs.py && python pipeline/tests/test_civiqs.py

@@ -252,6 +252,8 @@ def main(saved=None):
            'simulation': {'sims': int(len(total)), 'race_sd': model['race_sd'], 'pres_link': model['simulation']['pres_link']},
            'summary': summ, 'distribution': {str(i): round(float(p), 5) for i, p in enumerate(dist) if p > 0}, 'races': rows,
            'licence': 'Read from Wikipedia (CC BY-SA 4.0); the page versions read are in sources.json'}
+    import output_checks as OC
+    OC.governor(json.loads(json.dumps(out, default=lambda v: v.item() if hasattr(v, 'item') else str(v))))   # its own numbers, before anything is written
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, 'forecast.json'), 'w'), indent=1, allow_nan=False, default=lambda v: v.item() if hasattr(v, 'item') else str(v))
     json.dump({'read': str(pd.Timestamp.now(tz='UTC')), 'pages': {t: p['timestamp'] for t, p in sorted(pages.items())}}, open(os.path.join(OUT, 'sources.json'), 'w'), indent=1)

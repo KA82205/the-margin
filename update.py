@@ -291,6 +291,19 @@ def say(key, value):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'{key}={value}\n')
 
 
+def checked_run():
+    """run_2028.py, then its numbers checked (output_checks.py) before anything is kept or published. A forecast that
+    fails is put back to the last one, and the run stops, marked as failed at once."""
+    import run_2028, output_checks as OC
+    path = 'data/forecast_2028.json'; last = open(path).read() if os.path.exists(path) else None
+    run_2028.main()
+    try:
+        OC.presidential(json.load(open(path)))
+    except RuntimeError:
+        if last is not None: open(path, 'w').write(last)
+        say('alert', 'true'); raise
+
+
 def main(argv):
     offline, force = '--offline' in argv, '--force' in argv
     wait = int(argv[argv.index('--wait') + 1]) if '--wait' in argv else 0
@@ -316,15 +329,15 @@ def main(argv):
         # Only the markets moved. The official forecast is not made again: the same inputs give the same simulated elections,
         # so its figures, its archive and its record stand. The comparison beside it, and the record of prices, are brought up
         # to date.
-        import markets as MK, run_2028, make_page
+        import markets as MK, make_page
         print('New: prediction markets only. The official forecast is unchanged; the comparison and the price record are updated.')
-        json.dump(inp, open('data/inputs.json', 'w'), indent=1); run_2028.main(); print('Price lines added:', MK.keep(MARKETS['reading'])); make_page.main(); export(json.load(open('data/forecast_2028.json')))
+        json.dump(inp, open('data/inputs.json', 'w'), indent=1); checked_run(); print('Price lines added:', MK.keep(MARKETS['reading'])); make_page.main(); export(json.load(open('data/forecast_2028.json')))
         say('changed', 'true'); say('what', 'prediction markets (comparison only)')
         return 0
     print('New:', ', '.join(what) if what else 'nothing (forced)')
     json.dump(inp, open('data/inputs.json', 'w'), indent=1)
-    import run_2028, make_page
-    run_2028.main()
+    import make_page
+    checked_run()
     if MARKETS.get('reading'):
         import markets as MK; print('Price lines added:', MK.keep(MARKETS['reading']))
     if not offline:                                  # a run on the copies in hand is not a new published forecast

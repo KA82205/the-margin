@@ -391,6 +391,8 @@ def main(saved=None):
            'simulation': {'sims': int(len(seats)), 'shared_sd': round(sn, 4), 'shared_sd_beside_president': round(parts['shared_rest'], 4), 'district_sd': model['district_sd'], 'pres_link': model['simulation']['pres_link']},
            'summary': summ, 'seat_distribution': {str(i): round(float(p), 5) for i, p in enumerate(dist) if p > 0}, 'districts': rows,
            'licence': 'Read from Wikipedia (CC BY-SA 4.0); the page version read is in sources.json'}
+    import output_checks as OC
+    OC.house(json.loads(json.dumps(out, default=lambda v: v.item() if hasattr(v, 'item') else str(v))))   # its own numbers, before anything is written
     os.makedirs(OUT, exist_ok=True)
     dump = lambda o, p: json.dump(o, open(p, 'w'), indent=1, allow_nan=False, default=lambda v: v.item() if hasattr(v, 'item') else str(v))
     dump(out, os.path.join(OUT, 'forecast.json'))

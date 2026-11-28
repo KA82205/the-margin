@@ -491,6 +491,8 @@ def main(saved=None):
     # the page versions read, kept apart so that an edit that changes no number does not change the forecast file
     sources = {'read': str(pd.Timestamp.now(tz='UTC')), 'overview': pages[OVERVIEW]['timestamp'], 'approval': (appr or {}).get('revision'), 'generic': (gen or {}).get('revision'),
                'races': {r.state + (' special' if r.special else ''): r.revision for r in R.itertuples() if isinstance(r.revision, str)}}
+    import output_checks as OC
+    OC.senate(json.loads(json.dumps(out, default=lambda o: o.item() if hasattr(o, 'item') else str(o))))   # its own numbers, before anything is written
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'forecast.json'), 'w') as f: json.dump(out, f, indent=1, allow_nan=False, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
     with open(os.path.join(OUT, 'sources.json'), 'w') as f: json.dump(sources, f, indent=1)
