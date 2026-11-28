@@ -98,9 +98,17 @@ def holdovers(pages, cycle):
     return out, up
 
 
+def chance_of_running(model, years_in_office):
+    """The chance a governor who has not said is on the November ballot: by years in office when the split by years did
+    better than one chance for all in its test (gov_fit.run_chance), otherwise, or with no first year known, one chance."""
+    rc = model.get('run_chance') or {}
+    if rc.get('adopted') and years_in_office is not None:
+        return rc['below'] if years_in_office < rc['years'] else rc['from']
+    return model['governors_ran']
+
+
 def race_rows(races, pages, model, today, lean):
     out = []
-    pr = model['governors_ran']
     for y, R in races.items():
         days = int((election_day(y) - today).days)
         for r in R:
@@ -108,10 +116,13 @@ def race_rows(races, pages, model, today, lean):
             if nm and r['governor']:
                 p = 'nominee' if WG.same_person(r['governor'], nm[0 if r['party'] == 'D' else 1]) and r['party'] in ('D', 'R') else 'lost'
             if not r['governor']: p = 'open'
-            runs = {'term': 0.0, 'out': 0.0, 'lost': 0.0, 'open': 0.0, 'nominee': 1.0, 'running': 1.0, 'unknown': pr}[p]
+            yrs = y - r['first_elected'] if r['governor'] and r.get('first_elected') else None
+            runs = {'term': 0.0, 'out': 0.0, 'lost': 0.0, 'open': 0.0, 'nominee': 1.0, 'running': 1.0, 'unknown': None}[p]
+            if runs is None: runs = chance_of_running(model, yrs)
             title = WG.race_title(y, r['state'])
             pg = pages.get(title, {})
             out.append({'year': y, 'state': r['state'], 'special': r['special'], 'days': days, 'governor': r['governor'], 'party': r['party'], 'status': r['status'],
+                        'first_elected': r.get('first_elected') if r['governor'] else None, 'years_in_office': yrs,
                         'plan': p, 'p_runs': runs, 'nominees': nm, 'lean': lean(y, r['state']), 'page': title if pg else None, 'revision': pg.get('timestamp'),
                         'declared': [{'name': c['name'], 'party': c['party']} for c in r['candidates'] if c['round'] == 'general'],
                         'titles': [title] + GP.poll_links(pg.get('text', ''), y)})
@@ -224,6 +235,8 @@ def main(saved=None):
         x = X[:, j]; l80, h80 = np.percentile(x, [10, 90])
         row = {'year': int(r.year), 'election': str(election_day(r.year).date()), 'state': r.state, 'name': WG.WH.NAMES[r.state], 'special': bool(r.special),
                'governor': txt(r.governor), 'party': txt(r.party), 'status': txt(r.status), 'plan': PLAN[r.plan], 'p_runs': round(float(r.p_runs), 3),
+               'first_elected': int(r.first_elected) if r.first_elected == r.first_elected and r.first_elected is not None else None,
+               'years_in_office': int(r.years_in_office) if r.years_in_office == r.years_in_office and r.years_in_office is not None else None,
                'nominees': list(r.nominees) if isinstance(r.nominees, tuple) else None, 'declared': r.declared, 'lean': round(float(r.lean), 2),
                'p_dem': round(float(wins[:, j].mean()), 4), 'margin': round(2 * float(x.mean()) - 100, 2), 'low80': round(2 * float(l80) - 100, 2), 'high80': round(2 * float(h80) - 100, 2),
                'poll_margin': round(2 * float(r.poll) - 100, 2) if r.poll == r.poll else None, 'polls': int(r.polls), 'poll_share': round(float(r.poll_share), 3),
@@ -256,7 +269,7 @@ def page_data(out, H, model):
     """The site's governor data (docs/api/governor.json): the Governors tab, its model and its back-tests."""
     bp = os.path.join(D, 'backtest.json'); B = json.load(open(bp)) if os.path.exists(bp) else None
     keep = [k for k in ('365', '120', '60', '14', '1') if k in model['distances']]
-    mdl = {k: model.get(k) for k in ('years', 'coef', 'race_sd', 'alpha', 'beta', 'level_sd', 'governors_ran', 'governors_free', 'poll_years')}
+    mdl = {k: model.get(k) for k in ('years', 'coef', 'race_sd', 'alpha', 'beta', 'level_sd', 'governors_ran', 'governors_free', 'run_chance', 'poll_years')}
     mdl.update({'t_df': model['simulation']['t_df'], 'pres_link': model['simulation']['pres_link'],
                 'distances': {k: model['distances'][k] for k in keep}, 'polls': {k: model['polls'][k] for k in keep}})
     P = {k: out[k] for k in ('as_of', 'year', 'cycle', 'governors_now', 'not_up', 'national', 'presidential_forecast', 'summary', 'distribution', 'races')}

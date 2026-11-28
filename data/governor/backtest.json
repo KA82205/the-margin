@@ -7184,6 +7184,11 @@
    "idea": "Race polls, blended in as the Senate's are: more of the weight the more polling there is, up to a cap, fitted at each distance",
    "result": "On the last day, 88 of 94 races called against 84 without them, a typical miss of 7.6 points against 11.4, and a Brier score of 0.045 against 0.094",
    "adopted": true
+  },
+  {
+   "idea": "A governor's chance of running again by years in office, one chance below a fitted number of years and another from it, in place of one chance for every governor",
+   "result": "Scored on who was on the November ballot, 192 governors free to run in 2006 to 2024, each year with the split fitted on the other years: a log loss of 0.489 against 0.555 with one chance for all, and a Brier score of 0.154 against 0.183. Below 8 years in office, 140 of 167 ran; from 8, 7 of 25",
+   "adopted": true
   }
  ]
 }

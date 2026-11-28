@@ -63,7 +63,8 @@ def rows(year, R):
                     'dem2': round(100 * ds / (ds + rs), 3) if has_d and has_r and ds is not None and rs is not None and ds + rs > 0 else np.nan,
                     'contested': has_d and has_r, 'winner': won[0] if won else None, 'lean': lean(year, r['state']),
                     'inc_d': int(on and r['party'] == 'D'), 'inc_r': int(on and r['party'] == 'R'), 'vote': nf.get(year, np.nan),
-                    'governor': r['governor'], 'governor_party': r['party'], 'status': r['status'], 'dem_candidate': dn, 'rep_candidate': rn})
+                    'governor': r['governor'], 'governor_party': r['party'], 'status': r['status'],
+                    'first_elected': r.get('first_elected') if r['governor'] else None, 'dem_candidate': dn, 'rep_candidate': rn})
     return pd.DataFrame(out)
 
 

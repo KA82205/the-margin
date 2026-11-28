@@ -74,8 +74,13 @@ def races(text, year):
             r = {'state': st, 'special': special, 'governor': None, 'party': None, 'status': '', 'candidates_raw': '', 'last_race': None, 'first_elected': None}
             for c in cells:
                 p = WH.plain(c)
+                yrs = re.findall(r'\b(?:19|20)\d\d\b', p)
                 if re.search(r'[Pp]lainlist|[Pp]arty stripe|^\s*\*|\bTBD\b', c):
                     r['candidates_raw'] = (r['candidates_raw'] + '\n' + c).strip()
+                elif yrs and r['first_elected'] is None and re.fullmatch(r'[\d\s,;–\-]*', re.sub(r'\([^)]*\)', '', p)):
+                    # the "first elected" cell; a governor back for a second stint has it as "1974 1982 (retired) 2010",
+                    # and the last year is when the stint now ending began
+                    r['first_elected'] = int(yrs[-1])
                 elif re.search(r'Incumbent|New governor|term-limited|term limited|retir|resign|died|renominat|re-elected|elected to|intent|running|vacan', p, re.I):
                     r['status'] = (r['status'] + ' ' + p).strip(' |')
                 elif re.search(r'(?:^|\|\s*)\d+(?:\.\d+)?%\s*[A-Z]', p):

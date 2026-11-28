@@ -198,8 +198,46 @@
    "races": 84
   }
  },
- "governors_ran": 0.7598,
- "governors_free": 179,
+ "governors_ran": 0.7611,
+ "governors_free": 180,
+ "run_chance": {
+  "years": 8,
+  "below": 0.8383,
+  "from": 0.28,
+  "governors_below": 167,
+  "governors_from": 25,
+  "ran_below": 140,
+  "ran_from": 7,
+  "since": 2006,
+  "until": 2024,
+  "adopted": true,
+  "test": {
+   "log_loss": 0.4889,
+   "log_loss_one_chance": 0.5551,
+   "brier": 0.1544,
+   "brier_one_chance": 0.1832,
+   "governors": 192,
+   "years_split_each_test": {
+    "2006": 8,
+    "2007": 8,
+    "2008": 8,
+    "2009": 8,
+    "2010": 8,
+    "2011": 8,
+    "2012": 8,
+    "2013": 8,
+    "2014": 8,
+    "2015": 8,
+    "2016": 7,
+    "2018": 8,
+    "2019": 8,
+    "2020": 8,
+    "2021": 8,
+    "2022": 6,
+    "2024": 8
+   }
+  }
+ },
  "poll_years": [
   2018,
   2020,

@@ -14,6 +14,10 @@ by tools/fetch_governor_data.py and kept out of the repository) and Wikipedia's 
                         for the seat, matched by name to the candidates
     vote                the Democratic share of the national House vote that year (data/senate/national_fundamentals.csv;
                         none in odd years)
+    governor, governor_party, status, first_elected
+                        the governor who held the seat before the election, their party, what became of the seat, and
+                        the year Wikipedia gives in its "first elected" column (for a governor who took office between
+                        elections, the year they took office)
 
     python governor/gov_data.py <folder of governor_pages/<year>.json>     writes data/governor/training.csv
 """
@@ -74,7 +78,7 @@ def leans():
 
 
 def incumbents(pages_dir, years):
-    """{(year, state, special): (governor, party, status)} from Wikipedia's overview of each year."""
+    """{(year, state, special): (governor, party, status, first elected)} from Wikipedia's overview of each year."""
     out = {}
     for y in years:
         p = os.path.join(pages_dir, f'{y}.json')
@@ -82,7 +86,7 @@ def incumbents(pages_dir, years):
         P = json.load(open(p)); ov = P.get(WG.overview(y))
         if not ov: continue
         for r in WG.races(ov['text'], y):
-            out[(y, r['state'], r['special'])] = (r['governor'], r['party'], r['status'])
+            out[(y, r['state'], r['special'])] = (r['governor'], r['party'], r['status'], r.get('first_elected'))
     return out
 
 
@@ -92,16 +96,18 @@ def main(pages_dir):
     nf = pd.read_csv(os.path.join(ROOT, 'data', 'senate', 'national_fundamentals.csv')).set_index('year').house_vote_dem
     R['vote'] = R.year.map(nf)
     inc = incumbents(pages_dir, sorted(R.year.unique()))
-    inc_d, inc_r, gov, gp, status = [], [], [], [], []
+    inc_d, inc_r, gov, gp, status, first = [], [], [], [], [], []
     for r in R.itertuples():
         g = inc.get((r.year, r.state, r.special)) or inc.get((r.year, r.state, not r.special))
-        name, party, st = g if g else (None, None, None)
+        name, party, st, fe = g if g else (None, None, None, None)
         on = bool(name) and any(p == party and WG.same_person(name, c) for c, p in r.candidates)
-        inc_d.append(int(on and party == 'D')); inc_r.append(int(on and party == 'R')); gov.append(name); gp.append(party); status.append(st)
+        inc_d.append(int(on and party == 'D')); inc_r.append(int(on and party == 'R')); gov.append(name); gp.append(party); status.append(st); first.append(fe)
     R['inc_d'], R['inc_r'], R['governor'], R['governor_party'], R['status'] = inc_d, inc_r, gov, gp, status
+    R['first_elected'] = pd.array(first, dtype='Int64')
     R['dem_candidate'] = [next((c for c, p in cs if p == 'D'), None) for cs in R.candidates]
     R['rep_candidate'] = [next((c for c, p in cs if p == 'R'), None) for cs in R.candidates]
-    keep = ['year', 'state', 'special', 'dem', 'rep', 'dem2', 'contested', 'winner', 'lean', 'inc_d', 'inc_r', 'vote', 'governor', 'governor_party', 'status', 'dem_candidate', 'rep_candidate']
+    keep = ['year', 'state', 'special', 'dem', 'rep', 'dem2', 'contested', 'winner', 'lean', 'inc_d', 'inc_r', 'vote', 'governor', 'governor_party', 'status',
+            'first_elected', 'dem_candidate', 'rep_candidate']
     R[keep].sort_values(['year', 'state', 'special']).to_csv(os.path.join(D, 'training.csv'), index=False)
     print(R.groupby('year').agg(races=('state', 'size'), contested=('contested', 'sum'), governor_known=('governor', lambda s: s.notna().sum()),
                                 inc_d=('inc_d', 'sum'), inc_r=('inc_r', 'sum'), d_won=('winner', lambda s: (s == 'D').sum())).to_string())
