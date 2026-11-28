@@ -10,7 +10,9 @@ an election is added to the training table (after_election.py), and by hand afte
                             it was read (the Senate model's mood, data/senate/training_rows.csv), with the gap's spread
     each district's error   the spread of the fit's misses
     members                 the share of seats whose member was on the November ballot, and the share of members who ran
-                            who lost their primary (data/house/members.csv), from 2018
+                            who lost their primary (data/house/members.csv), from 2018; and how the chance of being on the
+                            ballot differs with years in office, below a number of years and from it, the number fitted
+                            where the two fit who ran best (house/run_chance.py, from data/house/members_by_seat.csv)
     redrawn maps            the spread between the lean Cook published for a district before its map was redrawn and the
                             lean on the new lines (2024's redrawn states), added to a district's error while its lean
                             predates its map
@@ -31,6 +33,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import simulate as S
+import run_chance as RC
 
 D = os.path.join(ROOT, 'data', 'house')
 COLS = ['lean', 'inc_d', 'inc_r']
@@ -94,7 +97,8 @@ def model(T, years):
             'levels': {str(y): round(float(lev[y]), 4) for y in years}, 'votes': {str(y): float(nv[y]) for y in years},
             'gap': round(gap, 4), 'gap_sd': round(gap_sd, 4), 'distances': dist, 'polls': polls, 'tossup_gap': tossup,
             'members': {'run_share': round(float(M.on_ballot.sum() / M.seats_with_member.sum()), 4),
-                        'primary_loss': round(float(M.lost_primary.sum() / (M.on_ballot.sum() + M.lost_primary.sum())), 4), 'years': [int(y) for y in M.year]},
+                        'primary_loss': round(float(M.lost_primary.sum() / (M.on_ballot.sum() + M.lost_primary.sum())), 4), 'years': [int(y) for y in M.year],
+                        'run_chance': member_run_chance()},
             'redraw_sd': rs, 'redraw_districts': rn, 'redraw_move_sd': ms, 'redraw_move_districts': mn,
             'simulation': {'t_df': S.T_DF, 'pres_link': sim['pres_link'], 'shared_floor': sim['shared_floor'], 'own_floor': sim['own_floor']}}
 
@@ -114,6 +118,13 @@ TESTED = [
 ]
 
 
+def member_run_chance():
+    """The chance a member who has not said is on the November ballot, by years in office (house/run_chance.py): fitted
+    on every year of data/house/members_by_seat.csv, and tested on each year with the split fitted on the others."""
+    p = os.path.join(D, 'members_by_seat.csv')
+    return RC.fit(pd.read_csv(p)) if os.path.exists(p) else None
+
+
 def backtest(T, years, keep):
     """The back-test of the forecast as it is (district polls in), and of it without the polls, for the comparison."""
     r = S.run(COLS, T0=T, tests=years, train=years, polls=True)
@@ -126,8 +137,17 @@ def backtest(T, years, keep):
     polls = {'idea': 'District polls, blended in as the Senate\'s race polls are: more of the weight the more polling there is, up to a cap, fitted at each distance',
              'result': f'On the last day, Brier score {last.brier:.3f} against {first.brier:.3f} without them, the seat count\'s typical miss {last.seat_miss:.1f} seats against {first.seat_miss:.1f}, '
                        f'and {int(last.called):,} races called against {int(first.called):,} ({years[0]}-{years[-1]})', 'adopted': bool(last.brier <= first.brier)}
+    ran = []
+    rc = member_run_chance()
+    if rc:
+        t = rc['test']
+        ran = [{'idea': 'A member\'s chance of being on the November ballot by years in office, one chance below a fitted number of years and another from it, in place of one chance for every member',
+                'result': f'Scored on who was on the ballot, {t["n"]:,} members in {rc["since"]} to {rc["until"]}, each year with the split fitted on the other years: a log loss of '
+                          f'{t["log_loss"]:.3f} against {t["log_loss_one_chance"]:.3f} with one chance for all (a difference of {t["log_loss_one_chance"] - t["log_loss"]:.4f}, standard error '
+                          f'{t["difference_se"]:.4f}). Below {rc["years"]} years in office, {rc["ran_below"]:,} of {rc["n_below"]:,} were on the ballot; from {rc["years"]}, {rc["ran_from"]:,} of {rc["n_from"]:,}',
+                'adopted': rc['adopted']}]
     return {'note': 'Each election forecast from the other elections at each distance from election day; seats are the Democrats\'.',
-            'years': years, 'rows': rows, 'summary': summ(s), 'summary_without_polls': summ(s0), 'tests': tests, 'tested': TESTED + [polls]}
+            'years': years, 'rows': rows, 'summary': summ(s), 'summary_without_polls': summ(s0), 'tests': tests, 'tested': TESTED + [polls] + ran}
 
 
 def main():

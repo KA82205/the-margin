@@ -45,7 +45,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
-import polls as PO, wiki_house as WH
+import polls as PO, run_chance as RC, wiki_house as WH
 
 SEED = 2028
 D = os.path.join(ROOT, 'data', 'house')
@@ -106,6 +106,19 @@ def same_person(a, b):
     return BD.fold(a).split()[0][:2] == BD.fold(b).split()[0][:2]
 
 
+def spread(base, target, lo=0.5, hi=0.97):
+    """Chances with the odds of each of `base`, moved together on the odds scale until they add up to `target`, each
+    kept between lo and hi."""
+    b = np.clip(np.asarray(base, dtype=float), 1e-6, 1 - 1e-6); b = np.log(b / (1 - b))
+    total = lambda d: float(np.clip(1 / (1 + np.exp(-(b + d))), lo, hi).sum())
+    a, z = -20.0, 20.0
+    for _ in range(100):
+        m = (a + z) / 2
+        if total(m) > target: z = m
+        else: a = m
+    return np.clip(1 / (1 + np.exp(-(b + (a + z) / 2))), lo, hi)
+
+
 def districts(text, model, latest):
     """One row a district, with each party's member and their chance of being on the November ballot."""
     W = pd.DataFrame(WH.rows(text, YEAR))
@@ -124,20 +137,36 @@ def districts(text, model, latest):
             W.at[i, 'plan'] = 'renominated' if won else 'lost'
             if len(W.at[i, 'members']) > 1: W.at[i, 'members'] = [m for m in W.at[i, 'members'] if m[1] in won] or W.at[i, 'members']
     changes = WH.map_changes(text)
-    # the members' chances of running: the past rate of members on the ballot, less those who have said they run
-    mem = [(i, n, p) for i, ms in enumerate(W.members) for n, p in ms]
-    pl, run_share = model['members']['primary_loss'], model['members']['run_share']
+    # the members' chances of running: the past rate of members on the ballot, less those who have said they run. Those
+    # who have not said get a chance by years in office (house/run_chance.py), all moved together on the odds scale until
+    # the members expected on the ballot are the past rate's, less those who have said
+    if 'first_elected' not in W: W['first_elected'] = [[] for _ in range(len(W))]
+    mem = [(i, j, n, p) for i, ms in enumerate(W.members) for j, (n, p) in enumerate(ms)]
+    pl, run_share, rc = model['members']['primary_loss'], model['members']['run_share'], model['members'].get('run_chance')
     seats_m = int((W.members.map(len) > 0).sum())
-    known = sum(1 - pl if W.plan[i] == 'running' else 1.0 if W.plan[i] == 'renominated' else 0.0 for i, _, _ in mem if W.plan[i] != 'unknown')
-    n_unknown = int(sum(1 for i, _, _ in mem if W.plan[i] == 'unknown'))
-    p_unknown = float(np.clip((run_share * seats_m - known) / n_unknown, 0.5, 0.97)) if n_unknown else None
-    pr = {'out': 0.0, 'lost': 0.0, 'renominated': 1.0, 'running': 1 - pl, 'unknown': p_unknown}
+    known = sum(1 - pl if W.plan[i] == 'running' else 1.0 if W.plan[i] == 'renominated' else 0.0 for i, _, _, _ in mem if W.plan[i] != 'unknown')
+    un = [(i, j) for i, j, _, _ in mem if W.plan[i] == 'unknown']; n_unknown = len(un)
+    first = lambda i, j: (list(W.first_elected[i]) + [None] * (j + 1))[j] if isinstance(W.first_elected[i], (list, tuple)) else None
+    years_in = {(i, j): (YEAR - first(i, j) if first(i, j) else None) for i, j, _, _ in mem}
+    pj = {}
+    if n_unknown:
+        target = float(np.clip(run_share * seats_m - known, 0.5 * n_unknown, 0.97 * n_unknown))
+        pj = dict(zip(un, spread(np.array([RC.chance(rc, years_in[k], run_share) for k in un]), target)))
+    p_unknown = float(np.mean(list(pj.values()))) if pj else None
+    split_at = rc['years'] if rc and rc.get('adopted') else None
+    W.attrs['unknown'] = {'below': [pj[k] for k in un if split_at and years_in[k] is not None and years_in[k] < split_at],
+                          'from': [pj[k] for k in un if split_at and years_in[k] is not None and years_in[k] >= split_at]}
+    pr = {'out': 0.0, 'lost': 0.0, 'renominated': 1.0, 'running': 1 - pl}
     pd_, pr_ = [], []
     for i, ms in enumerate(W.members):
-        p = pr[W.plan[i]] if ms else 0.0
-        dem = [p for _, q in ms if q == 'D']; rep = [p for _, q in ms if q == 'R']
+        dem, rep = [], []
+        for j, (_, q) in enumerate(ms):
+            p = pj.get((i, j), p_unknown) if W.plan[i] == 'unknown' else pr[W.plan[i]]
+            if q == 'D': dem.append(p)
+            elif q == 'R': rep.append(p)
         pd_.append(1 - math.prod(1 - x for x in dem) if dem else 0.0); pr_.append(1 - math.prod(1 - x for x in rep) if rep else 0.0)
     W['p_inc_d'], W['p_inc_r'] = pd_, pr_
+    W['member_years'] = [[years_in[(i, j)] for j in range(len(ms))] for i, ms in enumerate(W.members)]
     # the lean and how far it can be trusted
     W['lean'] = W.pvi
     W['state_mean'] = W.groupby('state').pvi.transform('mean')
@@ -308,6 +337,7 @@ def main(saved=None):
     latest = T[T.year == T.year.max()] if len(T) else None
     pages, get = gather(saved); page = pages[WH.overview(YEAR)]
     W, changes, p_unknown, n_unknown = districts(page['text'], model, latest)
+    unk = dict(W.attrs.get('unknown') or {'below': [], 'from': []})
     P, nm = read_polls(pages, get, W, today, days)
     nat = mood(today)
     d, sn = shared_sd(model, days)
@@ -331,7 +361,8 @@ def main(saved=None):
     for j, r in enumerate(W.itertuples()):
         x = X[:, j]; l80, h80 = np.percentile(x, [10, 90]); mem = list(r.members)
         row = {'state': r.state, 'district': int(r.district), 'lean': round(float(r.lean), 1), 'lean_note': txt(r.lean_note), 'map': r.map,
-               'members': [{'name': n, 'party': p} for n, p in mem], 'plan': SHORT['open'] if not mem else SHORT[r.plan], 'status': clean_status(r.status) or None,
+               'members': [{'name': n, 'party': p, 'years_in_office': (r.member_years[k] if k < len(r.member_years) else None)} for k, (n, p) in enumerate(mem)],
+               'plan': SHORT['open'] if not mem else SHORT[r.plan], 'status': clean_status(r.status) or None,
                'p_member_runs': round(float(max(r.p_inc_d, r.p_inc_r)), 3) if mem else None,
                'p_dem': round(float(wins[:, j].mean()), 4), 'margin': round(2 * float(x.mean()) - 100, 2), 'low80': round(2 * float(l80) - 100, 2), 'high80': round(2 * float(h80) - 100, 2),
                'nominees': list(nm.get((r.state, int(r.district)), ())) or None,
@@ -352,6 +383,8 @@ def main(saved=None):
            'polls': {'districts_with_nominees': len(nm), 'districts_with_polls': int(W.poll.notna().sum()), 'polls_read': int(len(P)),
                      'partisan_left_out': int((P.partisan.fillna('') != '').sum()) if len(P) else 0},
            'members': {'p_unknown_runs': round(p_unknown, 4) if p_unknown is not None else None, 'unknown': n_unknown,
+                       'unknown_below': len(unk['below']), 'p_unknown_below': round(float(np.mean(unk['below'])), 4) if unk['below'] else None,
+                       'unknown_from': len(unk['from']), 'p_unknown_from': round(float(np.mean(unk['from'])), 4) if unk['from'] else None,
                        'not_running': int(sum(1 for r in rows if r['plan'] in (SHORT['out'], SHORT['lost']))), 'running': int(sum(1 for r in rows if r['plan'] in (SHORT['running'], SHORT['renominated'])))},
            'maps': changes,
            'presidential_forecast': ({'as_of': pres['as_of'], 'p_dem': round(pres['p_dem'], 4)} if pres else {'note': pres_note}),

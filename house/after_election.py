@@ -13,8 +13,9 @@ For the election just held, from Wikipedia (CC BY-SA 4.0):
 
 Each district becomes a row of data/house/training.csv as house/build_data.py makes them: the member on the November
 ballot is read the same way, a runoff's winner wins, Louisiana's all-party first round counts each party's candidates
-together; the money columns are left empty, since money is not part of the forecast. Then the model is refitted
-(house/fit.py: data/house/model.json and the back-tests).
+together; the money columns are left empty, since money is not part of the forecast. Each seat one member held becomes a
+row of data/house/members_by_seat.csv: the member, the year Wikipedia gives as first elected and whether they were on the
+November ballot. Then the model is refitted (house/fit.py: data/house/model.json and the back-tests).
 
 It checks what it read before writing anything: 435 districts, a winner in each, each party's seats as the overview's box
 counts them (a box still giving a range means the count is not over), a share for all but a handful of the districts
@@ -26,6 +27,9 @@ both parties contested, shares in range; otherwise it writes nothing and tries a
                                                         reads saved pages (tools/fetch_house_pages.py) and forecasts that
                                                         election from the years before it, scored on the winners; writes
                                                         nothing
+    python house/after_election.py --members FOLDER     data/house/members_by_seat.csv for the training table's years, from
+                                                        the overviews saved in FOLDER (tools/fetch_house_pages.py
+                                                        samples <years> overview)
 """
 import json, os, re, sys
 import numpy as np
@@ -144,6 +148,7 @@ def read(year, pages, get):
         rows.append({'year': year, 'state': r.state, 'district': int(r.district), 'dem': dv if contested and dv else np.nan, 'rep': rv if contested and rv else np.nan,
                      'dem2': round(dem2, 3) if contested and dem2 is not None else np.nan, 'contested': contested, 'winner': won[0] if won else None, 'how': how,
                      'pvi': r.pvi, 'pvi_stale': bool(r.pvi_stale), 'members': list(r.members), 'status': st, 'new_seat': bool(r.new_seat),
+                     'first_elected': list(r.first_elected) if isinstance(r.first_elected, list) else [],
                      'moved_from': r.moved if isinstance(r.moved, list) else [], 'candidates': cand,
                      'redrawn': int(changes.get(r.state) == 'enacted' or (year % 10 == 2 and r.state not in one))})
     return pd.DataFrame(rows), ov
@@ -171,6 +176,43 @@ def members_on_ballot(R):
         mv = r.moved_from
         moved.append(int(any(i < len(mv) and mv[i] for _, _, i in on)))
     return inc_d, inc_r, moved
+
+
+def member_rows(year, R, inc):
+    """Each seat one member held, with the member, their party, the year Wikipedia gives as first elected, their years
+    in office and whether they were on the November ballot (inc: the year's training rows, by state and district). The
+    rows of data/house/members_by_seat.csv, which house/fit.py fits the chance of running from."""
+    inc = inc.drop_duplicates(['state', 'district']).set_index(['state', 'district'])
+    out = []
+    for r in R.itertuples():
+        fe = list(r.first_elected) if isinstance(r.first_elected, list) else []
+        ms = [(n, p, f) for (n, p), f in zip(r.members, fe + [None] * len(r.members)) if p in ('D', 'R')]
+        if len(r.members) != 1 or len(ms) != 1 or ms[0][2] is None or (r.state, int(r.district)) not in inc.index: continue
+        n, p, f = ms[0]; t = inc.loc[(r.state, int(r.district))]
+        out.append({'year': int(year), 'state': r.state, 'district': int(r.district), 'member': n, 'party': p, 'first_elected': int(f), 'years': int(year) - int(f),
+                    'ran': int(t.inc_d if p == 'D' else t.inc_r)})
+    return pd.DataFrame(out, columns=['year', 'state', 'district', 'member', 'party', 'first_elected', 'years', 'ran'])
+
+
+def save_members(year, X):
+    mp = os.path.join(D, 'members_by_seat.csv'); old = pd.read_csv(mp) if os.path.exists(mp) else X.iloc[:0]
+    pd.concat([old[old.year != year], X], ignore_index=True).sort_values(['year', 'state', 'district']).to_csv(mp, index=False)
+
+
+def members_from_pages(folder):
+    """data/house/members_by_seat.csv for every year in the training table whose overview is saved in the folder
+    (tools/fetch_house_pages.py <folder> <years> overview): the members from the overview, whether they ran from the
+    training table, as add() records each year after it."""
+    T = pd.read_csv(os.path.join(D, 'training.csv'))
+    for y in sorted(T.year.unique()):
+        p = os.path.join(folder, f'{y}.json')
+        if not os.path.exists(p): continue
+        P = json.load(open(p))
+        W = pd.DataFrame(WH.rows(P[WH.overview(y)]['text'], y)); W['C'] = W.candidates_raw.map(WH.candidates)
+        W['score'] = W.pvi.notna() * 2 + W.members.map(len) + W.C.map(bool)
+        W = W.sort_values('score', ascending=False).groupby(['state', 'district'], as_index=False).first()
+        X = member_rows(y, W, T[T.year == y]); save_members(int(y), X)
+        print(y, len(X), 'members,', int(X.ran.sum()), 'on the November ballot')
 
 
 def table(year, R, T):
@@ -296,6 +338,7 @@ def add(year, saved=None, strict=True):
     row = {'year': year, 'members': int(R.members.map(len).sum()), 'seats_with_member': int((R.members.map(len) > 0).sum()),
            'on_ballot': int((new.inc_d + new.inc_r).clip(upper=2).sum()), 'lost_primary': int(st.str.contains(r'lost (?:re-?)?nomination|lost (?:the )?primary', case=False).sum())}
     pd.concat([M[M.year != year], pd.DataFrame([row])], ignore_index=True).sort_values('year').to_csv(mp, index=False)
+    save_members(year, member_rows(year, R, new))
     print(f'{year}: {len(new)} districts added; seats', new.winner.value_counts().to_dict())
     import fit
     fit.main()
@@ -304,6 +347,7 @@ def add(year, saved=None, strict=True):
 
 def main(argv):
     a = argv[1:]
+    if '--members' in a: return members_from_pages(a[a.index('--members') + 1])
     year = int(a[a.index('--year') + 1]) if '--year' in a else None
     saved = a[a.index('--pages') + 1] if '--pages' in a else None
     if '--test' in a:

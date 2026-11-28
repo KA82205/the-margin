@@ -14,6 +14,7 @@ election 2012-2024:
 | The two parties' votes, the winner | FiveThirtyEight's results by candidate (CC BY 4.0). A candidate on several lines counts once; a ranked-choice race counts its last round; a runoff decides the winner |
 | The district's lean on the lines in use | Wikipedia's page of each election (CC BY-SA): Cook's PVI as published before the election. Where the page notes the PVI predates the map (2024's redrawn states), it is marked stale |
 | Members on the November ballot | The same pages: Wikipedia's account of each seat, and the members' names matched to the candidates |
+| Members' years in office | The same pages' "first elected" column, one row a seat one member held, with whether they were on the November ballot: `data/house/members_by_seat.csv` (`python house/after_election.py --members <folder of saved overviews>`; each election after is added by the weekly job) |
 | Money | The FEC's summary of each candidate's money (public domain), matched by name, state, district and party |
 
 Checks: every year's seats won by each party match the official results (Democrats 201, 188, 194, 235, 222, 213, 215);
@@ -88,6 +89,13 @@ redraw spreads) and `data/house/backtest.json`. `house/live.py`, run every hour 
 have not said whether they run, primaries, open and vacant seats, new maps and stale leans, and the link to the
 presidential simulations. `house/after_election.py`, run every week by `.github/workflows/house-after.yml`, adds each
 election to the training table once its results settle and Wikipedia has them all, then refits the model.
+
+Members who have not said whether they run: the chance left once the members who have said are counted is shared out by
+years in office (`house/run_chance.py`, which the governor model uses too). Of the 2,952 members in 2012-2024, 969 of the
+1,024 in office under five years were on the November ballot and 1,655 of the 1,928 in office longer; the five years is
+fitted, and scored on each year with the split fitted on the others it predicted who ran better than one chance for all (a
+log loss of 0.339 against 0.349, a difference of four standard errors). In the 2028 forecast that moves no district by
+more than a point and a half.
 
 ## District polls (step 7)
 

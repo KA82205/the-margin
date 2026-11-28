@@ -25,6 +25,8 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import gov_simulate as S
+from house_mod import load
+RC = load('run_chance')                # house/run_chance.py: the chance of running by years in office
 
 D = os.path.join(ROOT, 'data', 'governor')
 
@@ -58,39 +60,12 @@ def free_to_run(T):
     return pd.DataFrame({'year': t.year.values, 'years': (t.year - t.first_elected).astype(float).values, 'ran': ((t.inc_d + t.inc_r) > 0).astype(int).values})
 
 
-def split(F, least=10):
-    """The whole number of years in office that best divides who ran into two chances, below it and from it, with at
-    least `least` governors on each side, by the likelihood of who ran: (years, chance below, chance from it)."""
-    best = None
-    for c in range(1, int(F.years.max()) + 1 if len(F) else 1):
-        lo, hi = F[F.years < c], F[F.years >= c]
-        if len(lo) < least or len(hi) < least: continue
-        ll = sum(len(g) * sum(q * np.log(q) for q in (g.ran.mean(), 1 - g.ran.mean()) if q > 0) for g in (lo, hi))
-        if best is None or ll > best[0] + 1e-12: best = (ll, c, float(lo.ran.mean()), float(hi.ran.mean()))
-    return best[1:] if best else None
-
-
 def run_chance(T):
     """The chance that a governor free to run, who has not said, is on the November ballot: one chance below a number of
-    years in office and another from it, the number fitted (split above). Tested on each year's governors with the
-    number and the two chances fitted on the other years, against one chance for every governor; used only if it does
-    better on that test."""
-    F = free_to_run(T); s = split(F)
-    if not s: return None
-    c, lo, hi = s
-    r = F.ran.values; p, flat, cuts = np.zeros(len(F)), np.zeros(len(F)), {}
-    for y in sorted(F.year.unique()):
-        tr, te = (F.year != y).values, (F.year == y).values
-        flat[te] = F[tr].ran.mean(); sy = split(F[tr])
-        if sy: cuts[str(int(y))] = sy[0]; p[te] = np.where(F[te].years < sy[0], sy[1], sy[2])
-        else: p[te] = flat[te]
-    q = lambda x: np.clip(x, 1e-4, 1 - 1e-4)
-    ll = lambda x: float(-np.mean(r * np.log(q(x)) + (1 - r) * np.log(1 - q(x))))
-    test = {'log_loss': round(ll(p), 4), 'log_loss_one_chance': round(ll(flat), 4), 'brier': round(float(np.mean((p - r) ** 2)), 4),
-            'brier_one_chance': round(float(np.mean((flat - r) ** 2)), 4), 'governors': int(len(F)), 'years_split_each_test': cuts}
-    return {'years': int(c), 'below': round(lo, 4), 'from': round(hi, 4), 'governors_below': int((F.years < c).sum()), 'governors_from': int((F.years >= c).sum()),
-            'ran_below': int(F.ran[F.years < c].sum()), 'ran_from': int(F.ran[F.years >= c].sum()), 'since': int(F.year.min()), 'until': int(F.year.max()),
-            'adopted': bool(test['log_loss'] < test['log_loss_one_chance']), 'test': test}
+    years in office and another from it, the number fitted where the two fit who ran best (house/run_chance.py). Tested
+    on each year's governors with the number and the two chances fitted on the other years, against one chance for every
+    governor; used only if it does better on that test."""
+    return RC.fit(free_to_run(T))
 
 
 def poll_years(years):
@@ -139,10 +114,10 @@ def backtest(T, years, keep):
     if rc:
         t = rc['test']
         tested.append({'idea': 'A governor\'s chance of running again by years in office, one chance below a fitted number of years and another from it, in place of one chance for every governor',
-                       'result': f'Scored on who was on the November ballot, {t["governors"]} governors free to run in {rc["since"]} to {rc["until"]}, each year with the split fitted on the '
+                       'result': f'Scored on who was on the November ballot, {t["n"]} governors free to run in {rc["since"]} to {rc["until"]}, each year with the split fitted on the '
                                  f'other years: a log loss of {t["log_loss"]:.3f} against {t["log_loss_one_chance"]:.3f} with one chance for all, and a Brier score of {t["brier"]:.3f} '
-                                 f'against {t["brier_one_chance"]:.3f}. Below {rc["years"]} years in office, {rc["ran_below"]} of {rc["governors_below"]} ran; from {rc["years"]}, '
-                                 f'{rc["ran_from"]} of {rc["governors_from"]}', 'adopted': rc['adopted']})
+                                 f'against {t["brier_one_chance"]:.3f}. Below {rc["years"]} years in office, {rc["ran_below"]} of {rc["n_below"]} ran; from {rc["years"]}, '
+                                 f'{rc["ran_from"]} of {rc["n_from"]}', 'adopted': rc['adopted']})
     tests = {k: v for k, v in (keep or {}).items() if int(k) not in set(R.year)}
     return {'note': 'Each election forecast from the other elections at each distance from election day; governorships are the Democrats\' among the year\'s races.',
             'years': sorted(int(y) for y in R.year.unique()), 'fit_years': years,

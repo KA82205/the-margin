@@ -258,7 +258,36 @@
    2022,
    2024,
    2026
-  ]
+  ],
+  "run_chance": {
+   "years": 5,
+   "below": 0.9463,
+   "from": 0.8584,
+   "n_below": 1024,
+   "n_from": 1928,
+   "ran_below": 969,
+   "ran_from": 1655,
+   "since": 2012,
+   "until": 2024,
+   "adopted": true,
+   "test": {
+    "log_loss": 0.3394,
+    "log_loss_one_chance": 0.3491,
+    "difference_se": 0.0024,
+    "brier": 0.0971,
+    "brier_one_chance": 0.0988,
+    "n": 2952,
+    "years_split_each_test": {
+     "2012": 5,
+     "2014": 5,
+     "2016": 5,
+     "2018": 5,
+     "2020": 5,
+     "2022": 5,
+     "2024": 5
+    }
+   }
+  }
  },
  "redraw_sd": 0.777,
  "redraw_districts": 67,

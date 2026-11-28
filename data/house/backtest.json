@@ -734,6 +734,11 @@
    "idea": "District polls, blended in as the Senate's race polls are: more of the weight the more polling there is, up to a cap, fitted at each distance",
    "result": "On the last day, Brier score 0.029 against 0.032 without them, the seat count's typical miss 9.8 seats against 10.8, and 1,530 races called against 1,531 (2018-2024)",
    "adopted": true
+  },
+  {
+   "idea": "A member's chance of being on the November ballot by years in office, one chance below a fitted number of years and another from it, in place of one chance for every member",
+   "result": "Scored on who was on the ballot, 2,952 members in 2012 to 2024, each year with the split fitted on the other years: a log loss of 0.339 against 0.349 with one chance for all (a difference of 0.0097, standard error 0.0024). Below 5 years in office, 969 of 1,024 were on the ballot; from 5, 1,655 of 1,928",
+   "adopted": true
   }
  ]
 }

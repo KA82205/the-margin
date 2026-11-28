@@ -93,6 +93,9 @@ def main():
     bad = []; check = lambda ok, msg: ok or bad.append(msg)
     R = WH.rows(PAGE, 2026)
     check([(r['state'], r['district'], r['pvi']) for r in R] == [('AL', 1, -17.0), ('AL', 2, -7.0)], f'the districts and their leans: {[(r["state"], r["district"], r["pvi"]) for r in R]}')
+    check([r['first_elected'] for r in R] == [[2020], [2024]], f'the year each member was first elected: {[r["first_elected"] for r in R]}')
+    two = WH.rows(PAGE.replace('[[2020 United States House of Representatives elections in Alabama|2020]]', '2016<br />2018 (lost renomination)<br />2022', 1), 2026)[0]
+    check(two['first_elected'] == [2022] and two['status'] == R[0]['status'], f'a second stint: {two["first_elected"]}, "{two["status"]}"')
     c = WH.candidates(R[0]['candidates_raw'])
     check([(x['name'], x['party'], x['share'], x['won']) for x in c] == [('Jerry Carl', 'R', 58.9, True), ('Clyde Jones Jr.', 'D', 41.0, False)], f'candidates and shares: {c}')
     c2 = WH.candidates(R[1]['candidates_raw'])
@@ -123,6 +126,21 @@ def main():
     W, ch, pu, nu = LV.districts(text, model, None)
     check(nu == 1 and abs(pu - min(0.97, max(0.5, (0.87 * 2 - 0.98) / 1))) < 1e-9 and W.p_inc_d[1] == 0.98 and W.p_inc_r[1] == 0 and W.p_inc_r[0] == pu,
           f'members\' chances of running: {pu}, {W[["p_inc_d", "p_inc_r"]].values.tolist()}')
+    # by years in office: two members who have not said share the chance left by the odds of their years in office
+    s = LV.spread(np.array([0.95, 0.86, 0.86]), 2.6)
+    check(abs(s.sum() - 2.6) < 1e-6 and s[0] > s[1] == s[2], f'chances moved together to a total: {s}')
+    rcm = {'members': dict(model['members'], run_chance={'adopted': True, 'years': 5, 'below': 0.95, 'from': 0.86}), 'redraw_sd': 0.8, 'redraw_move_sd': 9.7}
+    both = text.replace('Incumbent running for re-election.', "Incumbent's intent unknown")
+    W5, _, pu5, nu5 = LV.districts(both, rcm, None)
+    check(nu5 == 2 and abs(W5.p_inc_r[0] + W5.p_inc_d[1] - 0.87 * 2) < 1e-6 and W5.p_inc_d[1] > W5.p_inc_r[0] and list(W5.member_years) == [[8], [4]],
+          f'by years in office: Moore (8 years) {W5.p_inc_r[0]:.3f}, Figures (4 years) {W5.p_inc_d[1]:.3f}')
+    W6, _, _, _ = LV.districts(both, {'members': dict(rcm['members'], run_chance=dict(rcm['members']['run_chance'], adopted=False)), 'redraw_sd': 0.8, 'redraw_move_sd': 9.7}, None)
+    check(abs(W6.p_inc_r[0] - W6.p_inc_d[1]) < 1e-9, 'a split that did not do better is not used: one chance for both')
+    # the members' file: one row a seat one member held, whether they were on the November ballot from the training rows
+    Rm = pd.DataFrame({'state': ['AL', 'AL', 'AL'], 'district': [1, 2, 3], 'members': [[('Barry Moore', 'R')], [('Shomari Figures', 'D')], [('A B', 'R'), ('C D', 'R')]],
+                       'first_elected': [[2020], [2024], [2010, 2012]]})
+    X = AE.member_rows(2026, Rm, pd.DataFrame({'state': ['AL'] * 3, 'district': [1, 2, 3], 'inc_d': [0, 1, 0], 'inc_r': [0, 0, 1]}))
+    check(list(X.member) == ['Barry Moore', 'Shomari Figures'] and list(X.years) == [6, 2] and list(X.ran) == [0, 1], f'the members\' file: {X.to_dict("records")}')
     # Alabama enacted a new map; while its leans equal the last election's, the redraw's spread is added
     latest = pd.DataFrame({'state': ['AL', 'AL'], 'district': [1, 2], 'pvi': [-17.0, -7.0]})
     W2, _, _, _ = LV.districts(text, model, latest)

@@ -204,8 +204,8 @@
   "years": 8,
   "below": 0.8383,
   "from": 0.28,
-  "governors_below": 167,
-  "governors_from": 25,
+  "n_below": 167,
+  "n_from": 25,
   "ran_below": 140,
   "ran_from": 7,
   "since": 2006,
@@ -214,9 +214,10 @@
   "test": {
    "log_loss": 0.4889,
    "log_loss_one_chance": 0.5551,
+   "difference_se": 0.0319,
    "brier": 0.1544,
    "brier_one_chance": 0.1832,
-   "governors": 192,
+   "n": 192,
    "years_split_each_test": {
     "2006": 8,
     "2007": 8,

@@ -103,7 +103,7 @@ def main():
                      [{'year': 2006 + 2 * (i // 2), 'governor': f'L{i}', 'status': '', 'first_elected': 2006 + 2 * (i // 2) - 8 - (i % 3) * 2, 'inc_d': int(i % 5 == 0), 'inc_r': 0} for i in range(20)] +
                      [{'year': 2010, 'governor': 'X', 'status': 'Incumbent term-limited', 'first_elected': 2002, 'inc_d': 0, 'inc_r': 0}])
     rc = GF.run_chance(T)
-    check(rc and 5 <= rc['years'] <= 8 and rc['below'] == 0.9 and rc['from'] == 0.2 and rc['governors_below'] + rc['governors_from'] == 60 and rc['adopted'], f'the split: {rc}')
+    check(rc and 5 <= rc['years'] <= 8 and rc['below'] == 0.9 and rc['from'] == 0.2 and rc['n_below'] + rc['n_from'] == 60 and rc['adopted'], f'the split: {rc}')
     M = {'governors_ran': 0.76, 'run_chance': {'adopted': True, 'years': 8, 'below': 0.84, 'from': 0.28}}
     check([GL.chance_of_running(M, y) for y in (4, 7, 8, 12, None)] == [0.84, 0.84, 0.28, 0.28, 0.76], 'the chance of running by years in office')
     check(GL.chance_of_running({'governors_ran': 0.76, 'run_chance': dict(M['run_chance'], adopted=False)}, 12) == 0.76, 'a split that did not do better is not used')

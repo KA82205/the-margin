@@ -51,7 +51,7 @@ jobs:
           git config user.email "forecast-bot@users.noreply.github.com"
           msg="House after-election job: health $(TZ=America/New_York date '+%Y-%m-%d')"
           if [ "${{ steps.run.outcome }}" = "success" ]; then
-            git add data/house/training.csv data/house/model.json data/house/backtest.json data/house/members.csv
+            git add data/house/training.csv data/house/model.json data/house/backtest.json data/house/members.csv data/house/members_by_seat.csv data/house/polls_by_date.csv
             git diff --cached --quiet || msg="House: the last election added to the training data, and the model refitted"
           fi
           git add docs/api/health/house-after.json || true

@@ -3,7 +3,8 @@ section holds a table of its districts: the lean as Cook published it before the
 Democrats: R+7 is -7), the member who held the seat, their party, the year they were first elected, what became of
 the seat, and the candidates. One row a district:
 
-    rows(text, year) -> [{'state', 'district', 'pvi', 'pvi_stale', 'members': [(name, party)], 'status', 'new_seat', 'candidates'}]
+    rows(text, year) -> [{'state', 'district', 'pvi', 'pvi_stale', 'members': [(name, party)], 'first_elected': [year, one a member],
+                          'status', 'new_seat', 'candidates'}]
 
 district is the number, or 0 for a state's single at-large seat. pvi_stale marks a lean the page notes was published
 before the map in use was drawn (2024's redrawn states), so it describes other lines. members lists the members who
@@ -72,6 +73,9 @@ def kind(c):
     p = plain(c)
     if re.search(r'Plainlist|plainlist|Party stripe|party stripe|^\s*\*|\bTBD\b|TBA', c): return 'candidates'
     if pvi(c) is not None and re.search(r'PVI|[DR]\s*\+\s*\d|EVEN', c): return 'pvi'
+    # the year first elected: years alone, with notes in brackets ("2018 (special)"; "1994 2002 (retired) 2010" for a
+    # member back for a second stint), read before the status so a note like "(retired)" is not taken for one
+    if re.search(r'\b(?:17|18|19|20)\d\d\b', p) and re.fullmatch(r'[\d\s,;–\-]*', re.sub(r'\([^)]*\)', '', p)): return 'year'
     if re.search(r'Incumbent|New seat|New member|seat (?:was|eliminated)|Vacant|died|resigned|retired|renominat|re-elected|special election|intent', p, re.I) and len(p) > 6: return 'status'
     if party_of(c) or re.search(r'Party shading', c, re.I) and len(p) < 25: return 'party'
     if re.match(r'^\d{4}\b', p) or re.match(r'^\(?\d{4}', p): return 'year'
@@ -109,6 +113,9 @@ def rows(text, year):
                     cur['members'].append([plain(re.sub(r'<br\s*/?>.*', '', c, flags=re.S)), None]); cur.setdefault('moved', []).append(moved.group(2).strip() if moved else None)
                 elif k == 'party' and cur['members'] and cur['members'][-1][1] is None:
                     cur['members'][-1][1] = party_of(c) or party_of(re.sub(r'.*Party shading/(?:Text/)?([A-Za-z]+).*', r'\1', c, flags=re.S | re.I))
+                elif k == 'year' and cur['members'] and len(cur.setdefault('first', [])) < len(cur['members']):
+                    # the year the stint now ending began: the last year in the cell
+                    cur['first'] += [None] * (len(cur['members']) - 1 - len(cur['first'])) + [int(re.findall(r'\b(?:17|18|19|20)\d\d\b', plain(c))[-1])]
                 elif k == 'status':
                     cur['status'] = (cur['status'] + ' ' + plain(c)).strip()
                 elif k == 'none':
@@ -119,6 +126,7 @@ def rows(text, year):
     for r in out:
         r.setdefault('candidates_raw', '')
         r['members'] = [tuple(m) for m in r['members']]
+        f = r.pop('first', []); r['first_elected'] = (f + [None] * len(r['members']))[:len(r['members'])]
         if re.search(r'New seat|new district', r['status'], re.I) and not r['members']: r['new_seat'] = True
     return out
 

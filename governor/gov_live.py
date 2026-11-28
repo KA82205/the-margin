@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 import gov_data as GD, gov_polls as GP, wiki_governor as WG
 from house_mod import load
 HL = load('live')                      # house/live.py: the presidential draws and the shared error past a year
+GF_RC = load('run_chance')             # house/run_chance.py: the chance of running by years in office
 
 D = os.path.join(ROOT, 'data', 'governor')
 SEED = 2028
@@ -101,10 +102,7 @@ def holdovers(pages, cycle):
 def chance_of_running(model, years_in_office):
     """The chance a governor who has not said is on the November ballot: by years in office when the split by years did
     better than one chance for all in its test (gov_fit.run_chance), otherwise, or with no first year known, one chance."""
-    rc = model.get('run_chance') or {}
-    if rc.get('adopted') and years_in_office is not None:
-        return rc['below'] if years_in_office < rc['years'] else rc['from']
-    return model['governors_ran']
+    return GF_RC.chance(model.get('run_chance'), years_in_office, model['governors_ran'])
 
 
 def race_rows(races, pages, model, today, lean):
