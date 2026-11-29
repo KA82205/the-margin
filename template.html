@@ -198,8 +198,9 @@ td.n,th.n{text-align:right}td:last-child,th:last-child{padding-right:0}
 .pel .dv em{font-style:normal;font-size:13px;color:var(--ink2)}.pel .dv .rt em:first-child{margin-left:6px}.pel .hd .dv::before{display:none}.pel .hd .dv .lf{padding-right:8px}.pel .hd .dv .rt{padding-left:8px}
 .pel .r{text-align:right}.pel .m{color:var(--ink2)}
 .pel.tgc .rw{grid-template-columns:56px minmax(0,1fr) 150px}
+.pel.tlc .rw{grid-template-columns:64px minmax(0,1fr) 270px}.pel.tlc .st b{font-weight:400;color:var(--ink)}
 .tg-split{display:flex;gap:2px;height:28px;margin-top:4px}.tg-split i{display:block;height:100%;border-radius:4px}
-@media (max-width:640px){.pel.tgc .rw{grid-template-columns:40px minmax(0,1fr) 44px}}
+@media (max-width:640px){.pel.tgc .rw{grid-template-columns:40px minmax(0,1fr) 44px}.pel.tlc .rw{grid-template-columns:48px minmax(0,1fr) 36px}}
 @media (max-width:640px){.pel .rw{grid-template-columns:40px minmax(0,1fr);gap:0 8px}.pel .px{display:none}}
 .rtl .r{text-align:right}.rtl .m{color:var(--ink2)}.rtl .rw.on .lb{font-weight:500}
 @media (max-width:640px){.rtl .rw,.rtl.rt-w3 .rw{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:8px 0}.rtl.rt-w3 .rw{grid-template-columns:minmax(0,1fr) auto}.rtl .rw .rs-bar,.rtl .rw .bw{grid-column:1/-1;grid-row:2}.rtl .rw.hd .gap{display:none}}
@@ -611,7 +612,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <figure class="mid"><b>How the misses split</b><div class="sub" id="tg-sub"></div><div class="tg-split" id="tg-split" aria-hidden="true"></div><div class="legend" id="tg-lg"></div></figure>
 <figure class="mid"><b>The average miss of the state polls, election by election</b><div class="sub">Points on the margin, and the share of states that missed the same way</div><div class="pel tgc" id="tg"></div><figcaption>Final polling averages in each state against the result (FiveThirtyEight's published averages), in the elections with averages for at least 40 states.</figcaption></figure></article>
 <article class="study" id="s-tilt" data-k="Electoral College"><div class="col"><h2>Does the Electoral College favor one party?</h2><p id="p-tilt"></p></div>
-<figure class="mid"><b>The deciding state against the nation</b><div class="sub">Margin in the state that carried the winner past 270, less the national margin, in points</div><div id="tilt"></div><figcaption>Two-party vote. Above the line the deciding state was more Democratic than the country, so the Electoral College favored the Democrats; below it, the Republicans. The letters name the deciding state.</figcaption></figure></article>
+<figure class="mid"><b>The deciding state against the nation</b><div class="sub">How much more Democratic or Republican the state that carried the winner past 270 voted than the country, in points</div><div class="pel tlc" id="tilt"></div><figcaption>Two-party vote. To the right of the line the deciding state was more Democratic than the country, so the Electoral College favored the Democrats; to the left, the Republicans. * The winner lost the national vote.</figcaption></figure></article>
 <article class="study" id="s-approval" data-k="Approval"><div class="col"><h2>How well does approval predict the vote?</h2><p id="p-ap"></p></div>
 <figure class="mid"><b>June approval and the November vote</b><div class="sub">Net approval of the president in June, and his party's share of the two-party vote, 1948 to 2024</div><div id="ap"></div><figcaption>Gallup's net approval in June of the election year, from Alan Abramowitz's data, extended to 2020 and 2024. Blue points are Democratic presidents, red Republican. The line is the straight-line fit.</figcaption></figure></article>
 <article class="study" id="s-movers" data-k="States"><div class="col"><h2>Which states are moving, and how many are still close?</h2><p id="p-mv"></p></div>
@@ -1729,12 +1730,6 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     $('pl-note').innerHTML = pollsNote(F); })();
   // ---- research: further studies
   (function () { const Rr = DATA.research; if (!Rr.tilt) return;
-    const ybars = (rows, val, lab, top, step, fmt, aria, title) => { const W = 800, H = 290, L = 52, R = 10, T = 24, Bm = 30, bw = (W - L - R) / rows.length, Y = v => T + (top - v) / (2 * top) * (H - T - Bm);
-      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + aria + '">';
-      for (let v = -top; v <= top + 1e-9; v += step) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text class="ax" x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + fmt(v) + '</text>';
-      rows.forEach((r, i) => { const v = val(r), cx = L + (i + 0.5) * bw, y1 = Y(v), y0 = Y(0);
-        s += '<rect x="' + (cx - bw * 0.3) + '" y="' + Math.min(y0, y1) + '" width="' + bw * 0.6 + '" height="' + Math.max(1, Math.abs(y1 - y0)) + '" rx="2" fill="' + (v >= 0 ? 'var(--d)' : 'var(--r)') + '"><title>' + title(r) + '</title></rect><text class="ax" x="' + cx + '" y="' + (v >= 0 ? y1 - 6 : y1 + 15) + '" text-anchor="middle">' + lab(r) + '</text><text class="ax" x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">’' + String(r.year).slice(2) + '</text>'; });
-      return s + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--ink)"/></svg>'; };
     // when the polls miss, do they miss everywhere
     const G = Rr.together, g16 = G.years[G.years.length - 1], big = G.years.filter(y => y.states >= 40);
     $('p-tg').innerHTML = 'In part, and that part matters. In ' + g16.year + ' the final polling averages overstated the Democrat in ' + pc(g16.same_side) + ' of the states, by ' + g16.mean.toFixed(1) + ' points on average. Across ' + G.years[0].year + ' to ' + g16.year + ', about ' + pc(G.shared) +
@@ -1755,7 +1750,27 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     $('p-tilt').innerHTML = 'Sometimes, and not always the same one. The presidency is won in the state that carries the winner past 270 electoral votes. When that state votes differently from the country, one party can win the White House with fewer votes. In ' + ty.length + ' elections since ' + ty[0].year +
       ' the deciding state has been more Republican than the nation ' + TL.toward_rep + ' times and more Democratic ' + TL.toward_dem + ', by ' + TL.typical.toFixed(1) + ' points in a typical year. The tilt moves. It favored the Democrats by ' + t12.tilt.toFixed(1) + ' points in 2012, swung to ' + Math.abs(t16.tilt).toFixed(1) + ' and ' +
       Math.abs(t20.tilt).toFixed(1) + ' points for the Republicans in 2016 and 2020, and was back to ' + Math.abs(t24.tilt).toFixed(1) + ' in 2024. Nothing in the record says which way it will lean next.';
-    $('tilt').innerHTML = ybars(ty, y => y.tilt, y => y.state, 5, 2.5, v => v === 0 ? 'Nation' : (v > 0 ? 'D+' : 'R+') + Math.abs(v).toFixed(1).replace('.0', ''), 'The deciding state against the nation at each election since 1972. It favored Republicans most in 2016 and 2020.', y => y.year + ': ' + y.state + ' was ' + pts(y.tilt) + ' against the nation');
+    // each election's tilt as a bar from the middle line (the nation): right where the deciding state was more Democratic than
+    // the country, left where it was more Republican; the state, its margin and the nation's beside it
+    const tlTop = Math.max.apply(null, ty.map(y => Math.abs(y.tilt))) * 1.3, tlW = y => (100 * Math.abs(y.tilt) / tlTop).toFixed(1) + '%', tlV = y => Math.abs(y.tilt).toFixed(1);
+    const tlSplit = y => (y.national > 0) !== (y.winner === 'D') && Math.abs(y.national) >= 0.05, tlName = c => esc((ST[c] || {}).name || c), tlSide = y => Math.abs(y.tilt) < 0.05 ? 0 : y.tilt > 0 ? 1 : -1;
+    const tlTip = y => { const side = tlSide(y); return '<b>' + y.year + ': ' + tlName(y.state) + '</b><br>' + tlName(y.state) + ' ' + pts(y.state_margin) + ', the nation ' + pts(y.national) + '<br>' +
+      (side ? 'Favored the ' + (side > 0 ? 'Democrats' : 'Republicans') + ' by ' + tlV(y) + ' points' : 'Favored neither party') + (tlSplit(y) ? '<br>The winner lost the national vote' : ''); };
+    $('tilt').innerHTML = '<div class="rw hd"><span>Election</span><span class="dv"><span class="lf"><span class="r-w">← Favored Republicans</span><span class="r-s">← Republicans</span></span><span class="rt"><span class="r-w">Favored Democrats →</span><span class="r-s">Democrats →</span></span></span><span class="r"><span class="r-w">Deciding state, against the nation</span><span class="r-s">State</span></span></div>' +
+      ty.map((y, i) => { const side = tlSide(y);
+        return '<div class="rw" data-tl="' + i + '"><span>' + y.year + (tlSplit(y) ? '*' : '') + '</span><span class="dv" aria-label="' + tlName(y.state) + ', ' + (side ? tlV(y) + ' points more ' + (side > 0 ? 'Democratic' : 'Republican') + ' than the nation' : 'the same as the nation') + '">' +
+          '<span class="lf">' + (side < 0 ? '<em>' + tlV(y) + '</em><i style="width:' + tlW(y) + '"></i>' : '') + '</span>' +
+          '<span class="rt">' + (side > 0 ? '<i style="width:' + tlW(y) + '"></i><em>' + tlV(y) + '</em>' : side === 0 ? '<em>' + tlV(y) + '</em>' : '') + '</span></span>' +
+          '<span class="r m st"><span class="r-w"><b>' + tlName(y.state) + '</b> ' + pts(y.state_margin) + ' · nation ' + pts(y.national) + '</span><span class="r-s">' + esc(y.state) + '</span></span></div>'; }).join('');
+    // the full figures for a row: on hover with a mouse, and on a tap with a finger, where the tip stays until the next tap or a scroll
+    // (a phone shows only the state's letters in the row)
+    let tlOn = false;
+    document.querySelectorAll('#tilt [data-tl]').forEach(el => { const html = () => tlTip(ty[+el.dataset.tl]);
+      el.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') tipShow(e, html()); });
+      el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') tipHide(); });
+      el.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { e.stopPropagation(); tipShow(e, html()); tlOn = true; } });  // kept from the forecast chart's tap-away listener
+      el.addEventListener('pointercancel', () => { if (tlOn) { tipHide(); tlOn = false; } }); });
+    document.addEventListener('pointerdown', e => { if (tlOn && !(e.target.closest && e.target.closest('#tilt [data-tl]'))) { tipHide(); tlOn = false; } }, true);
     // approval and the vote
     const A = Rr.approval, W = 800, H = 420, L = 52, R = 16, T = 16, Bm = 44, X = v => L + (v + 60) / 135 * (W - L - R), Y = v => T + (64 - v) / 24 * (H - T - Bm);
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Net approval in June against the party\'s share of the vote. The two rise together.">';
