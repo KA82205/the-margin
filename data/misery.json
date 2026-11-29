@@ -1184,10 +1184,16 @@
   },
   "date": "2028-11-07",
   "done": false,
-  "win": {
-   "p": 0.405,
+  "model": {
+   "p": 0.199,
    "party": "R",
-   "shrink": 2,
+   "terms": 1,
+   "approval": {
+    "now": -31.6,
+    "sd": 14.95,
+    "final": false
+   },
+   "ridge": 1.0,
    "record": {
     "both": {
      "won": 7,
@@ -1214,59 +1220,6 @@
     "won": 8,
     "n": 19
    },
-   "test": {
-    "right": 16,
-    "n": 19,
-    "brier": 0.184,
-    "brier_flat": 0.272
-   }
-  },
-  "added": {
-   "variants": {
-    "rules": {
-     "p": 0.405,
-     "test": {
-      "right": 16,
-      "n": 19,
-      "to_winner": 0.622,
-      "brier": 0.184
-     }
-    },
-    "time": {
-     "p": 0.526,
-     "test": {
-      "right": 15,
-      "n": 19,
-      "to_winner": 0.678,
-      "brier": 0.148
-     }
-    },
-    "approval": {
-     "p": 0.13,
-     "test": {
-      "right": 16,
-      "n": 19,
-      "to_winner": 0.723,
-      "brier": 0.125
-     }
-    },
-    "both": {
-     "p": 0.199,
-     "test": {
-      "right": 17,
-      "n": 19,
-      "to_winner": 0.777,
-      "brier": 0.081
-     }
-    }
-   },
-   "terms": 1,
-   "approval": {
-    "now": -31.6,
-    "sd": 14.95,
-    "final": false
-   },
-   "ridge": 1.0,
    "first_term": {
     "won": 7,
     "n": 10
@@ -1274,6 +1227,22 @@
    "longer": {
     "won": 1,
     "n": 9
+   },
+   "test": {
+    "right": 17,
+    "n": 19,
+    "to_winner": 0.777,
+    "brier": 0.081,
+    "missed": [
+     {
+      "year": 1960,
+      "p": 0.502
+     },
+     {
+      "year": 1976,
+      "p": 0.696
+     }
+    ]
    }
   }
  },
