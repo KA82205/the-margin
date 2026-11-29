@@ -7,9 +7,9 @@
  "forecast": {
   "as_of": "2026-11-29",
   "file": "api/forecast.json",
-  "hash": "7b486a070497f440",
-  "last_kept": "2026-11-29T0515Z.json",
-  "kept": 9
+  "hash": "6e09c8cbaa032c28",
+  "last_kept": "2026-11-29T1403Z.json",
+  "kept": 10
  },
  "units": {
   "shares": "Democratic share of the two-party vote, in percent (0 to 100)",
@@ -40,7 +40,7 @@
   },
   "tipping_point": {
    "as_of": "2026-11-29",
-   "generated_at": "2026-11-29T05:13:10Z",
+   "generated_at": "2026-11-29T14:01:17Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -55,7 +55,7 @@
     "desart": 49.846
    },
    "combined": 51.029,
-   "hash": "2695bfdb8fb7656a"
+   "hash": "103b700ad9528d04"
   },
   "tipping_point_live": {
    "as_of": "2026-11-29",
@@ -75,16 +75,17 @@
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-11-29T14:00Z",
- "commit": "6257108e6caf",
- "markets_read": "2026-11-29T13:59Z",
+ "made": "2026-11-29T14:03Z",
+ "commit": "cc81405357cc",
+ "markets_read": "2026-11-29T14:02Z",
  "markets": {
   "counts": {
    "Polymarket": 51,
-   "Kalshi": 62,
-   "Manifold": 61
+   "Kalshi": 62
   },
-  "failed": {}
+  "failed": {
+   "Manifold": "HTTPError: HTTP Error 503: Service Unavailable"
+  }
  },
  "sources": {
   "state polls": "PollResults.org and VoteHub, CC BY 4.0; not affiliated with this site"
