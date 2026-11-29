@@ -128,18 +128,30 @@ def race_rows(races, pages, model, today, lean):
 
 
 def read_polls(pages, R, today):
+    """Each race's polling average, once both nominees are chosen: their polls on the race's page and its polling pages,
+    partisan ones left out. Returns the list of every general-election poll on those pages, each marked counted or not
+    and why (house/polls.py listing), for the site."""
     R['poll'], R['poll_w'], R['polls'] = np.nan, 0.0, 0
+    read = {}
     for y in sorted(R.year.unique()):
         sub = R[(R.year == y) & R.nominees.notna()]
         if sub.empty: continue
         nm = {r.state: tuple(r.nominees) for r in sub.itertuples()}
         P = GP.from_pages(pages, y, nm, {r.state: r.titles for r in sub.itertuples()})
         if P.empty: continue
+        read[int(y)] = P
         Q = GP.HP.prepared(P)
         for st, g in Q.groupby('state'):
             i = R.index[(R.year == y) & (R.state == st)]
             a = GP.HP.average(g, today, max(int(R.loc[i[0], 'days']), 1))
             if a: R.loc[i, 'poll'] = a[0]; R.loc[i, 'poll_w'] = a[1]; R.loc[i, 'polls'] = a[2]
+    listed = []
+    for r in R.itertuples():
+        P = read.get(int(r.year)); g = P[P.state == r.state] if P is not None else None
+        nm = tuple(r.nominees) if isinstance(r.nominees, (list, tuple)) else None
+        parts = [GP.HP.general_part(pages[t]['text']) for t in r.titles if t in pages]
+        listed += GP.HP.listing(parts, {'state': r.state, 'year': int(r.year)}, int(r.year), nm, g, today)
+    return sorted(listed, key=lambda p: (p['end'], p['pollster']), reverse=True)
 
 
 def mood(today):
@@ -211,7 +223,7 @@ def main(saved=None):
     pages, races, cycle = gather(today, saved)
     hold, up = holdovers(pages, cycle)
     R = race_rows(races, pages, model, today, GD.leans())
-    read_polls(pages, R, today)
+    listed = read_polls(pages, R, today)
     nat = mood(today)
     validate(R, hold, up, nat)
     level = 50 + model['alpha'] + model['beta'] * (nat['blend'] - 50)
@@ -250,7 +262,7 @@ def main(saved=None):
            'national': {'mood': round(nat['blend'], 3), 'fundamentals': nat['fundamentals'], 'generic': nat['generic'], 'level': round(level, 3), 'senate_as_of': nat['as_of']},
            'presidential_forecast': ({'as_of': pres['as_of'], 'p_dem': round(pres['p_dem'], 4)} if pres else {'note': pres_note}),
            'simulation': {'sims': int(len(total)), 'race_sd': model['race_sd'], 'pres_link': model['simulation']['pres_link']},
-           'summary': summ, 'distribution': {str(i): round(float(p), 5) for i, p in enumerate(dist) if p > 0}, 'races': rows,
+           'summary': summ, 'distribution': {str(i): round(float(p), 5) for i, p in enumerate(dist) if p > 0}, 'races': rows, 'poll_list': listed,
            'licence': 'Read from Wikipedia (CC BY-SA 4.0); the page versions read are in sources.json'}
     import output_checks as OC
     OC.governor(json.loads(json.dumps(out, default=lambda v: v.item() if hasattr(v, 'item') else str(v))))   # its own numbers, before anything is written
@@ -272,7 +284,7 @@ def page_data(out, H, model):
     mdl = {k: model.get(k) for k in ('years', 'coef', 'race_sd', 'alpha', 'beta', 'level_sd', 'governors_ran', 'governors_free', 'run_chance', 'poll_years')}
     mdl.update({'t_df': model['simulation']['t_df'], 'pres_link': model['simulation']['pres_link'],
                 'distances': {k: model['distances'][k] for k in keep}, 'polls': {k: model['polls'][k] for k in keep}})
-    P = {k: out[k] for k in ('as_of', 'year', 'cycle', 'governors_now', 'not_up', 'national', 'presidential_forecast', 'summary', 'distribution', 'races')}
+    P = {k: out[k] for k in ('as_of', 'year', 'cycle', 'governors_now', 'not_up', 'national', 'presidential_forecast', 'summary', 'distribution', 'races', 'poll_list')}
     P.update({'sims': out['simulation']['sims'], 'model': mdl, 'backtests': B, 'history': [{'date': r.date, 'mean': r.dem_mean} for r in H.itertuples()]})
     os.makedirs(API_DIR, exist_ok=True)
     with open(os.path.join(API_DIR, 'governor.json'), 'w') as f: json.dump(P, f, separators=(',', ':'), allow_nan=False, default=lambda o: o.item() if hasattr(o, 'item') else str(o))

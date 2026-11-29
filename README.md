@@ -18,12 +18,14 @@ The election is 713 days away and neither party has a nominee. Read it as a lean
 
 ## The site
 
-One self-contained page, `docs/index.html`, with seven tabs: **Presidency** (the map, the forecast day by day, the
+One self-contained page, `docs/index.html`, with eight tabs: **Presidency** (the map, the forecast day by day, the
 national margin, the closest states, and a profile of every state and district; `#states/PA` opens one directly),
 **Senate** (every race and the chamber, from `docs/api/senate.json`), **House** (all 435 districts and the chamber, from
-`docs/api/house.json`), **Polls** (every poll the sources hold, counted or not and why), **Model** (each of the three
-models in full), **Back-tests** (each model against past results) and **Research** (a notebook of questions about
-elections that stands apart from the forecast). Section headings share one device: a dark band across the
+`docs/api/house.json`), **Governors** (every race through the next even year and the governorships, from
+`docs/api/governor.json`), **Polls** (every poll the sources hold for the president, the Senate, the House and the
+governors, counted or not and why; `#polls/senate`, `#polls/house` and `#polls/governor` open one), **Model** (each of
+the four models in full), **Back-tests** (each model against past results) and **Research** (a notebook of questions
+about elections that stands apart from the forecast). Section headings share one device: a dark band across the
 whole screen with a blue-to-red stripe under it, each color as wide as its share of the 538 electoral votes on the map. To add a contact link, set `CONTACT` at the top of `make_page.py`.
 
 ## Updates

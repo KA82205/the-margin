@@ -454,7 +454,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 </section>
 
 <section class="tab" id="t-polls" hidden>
-<div class="col lead"><h1>The polls</h1><div class="ctl"><div class="seg" role="group" aria-label="Which forecast" data-sw="polls"><button type="button" data-v="pres" aria-pressed="true">President</button><button type="button" data-v="senate" aria-pressed="false">Senate</button></div></div><p class="stand" id="pl-stand" data-panel="polls:pres"></p><p class="stand" id="spl-stand" data-panel="polls:senate" hidden></p></div>
+<div class="col lead"><h1>The polls</h1><div class="ctl"><div class="seg" role="group" aria-label="Which forecast" data-sw="polls"><button type="button" data-v="pres" aria-pressed="true">President</button><button type="button" data-v="senate" aria-pressed="false">Senate</button><button type="button" data-v="house" aria-pressed="false">House</button><button type="button" data-v="governor" aria-pressed="false">Governors</button></div></div><p class="stand" id="pl-stand" data-panel="polls:pres"></p><p class="stand" id="spl-stand" data-panel="polls:senate" hidden></p><p class="stand" id="hpl-stand" data-panel="polls:house" hidden></p><p class="stand" id="gpl-stand" data-panel="polls:governor" hidden></p></div>
 <div class="mid" data-panel="polls:pres">
   <div class="xp-ctl"><input id="pl-q" type="search" placeholder="Find a pollster or a name" aria-label="Find a pollster or a candidate"><select id="pl-where" aria-label="Which place"></select><select id="pl-kind" aria-label="Which polls"><option value="all">Counted or not</option><option value="yes">Meets the rules</option><option value="no">Set aside</option></select><span class="xp-n" id="pl-n"></span></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pl"></table></div>
@@ -464,6 +464,16 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
   <div class="xp-ctl"><input id="spl-q" type="search" placeholder="Find a pollster or a name" aria-label="Find a pollster or a candidate"><select id="spl-where" aria-label="Which race"></select><select id="spl-kind" aria-label="Which polls"><option value="all">Counted or not</option><option value="yes">Counted</option><option value="no">Not counted</option></select><span class="xp-n" id="spl-n"></span></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="spl"></table></div>
   <p class="fine" style="margin-top:12px" id="spl-note"></p>
+</div>
+<div class="mid" data-panel="polls:house" hidden>
+  <div class="xp-ctl"><input id="hpl-q" type="search" placeholder="Find a pollster or a name" aria-label="Find a pollster or a candidate"><select id="hpl-where" aria-label="Which district"></select><select id="hpl-kind" aria-label="Which polls"><option value="all">Counted or not</option><option value="yes">Counted</option><option value="no">Not counted</option></select><span class="xp-n" id="hpl-n"></span></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="hpl"></table></div>
+  <p class="fine" style="margin-top:12px" id="hpl-note"></p>
+</div>
+<div class="mid" data-panel="polls:governor" hidden>
+  <div class="xp-ctl"><input id="gpl-q" type="search" placeholder="Find a pollster or a name" aria-label="Find a pollster or a candidate"><select id="gpl-where" aria-label="Which race"></select><select id="gpl-kind" aria-label="Which polls"><option value="all">Counted or not</option><option value="yes">Counted</option><option value="no">Not counted</option></select><span class="xp-n" id="gpl-n"></span></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="gpl"></table></div>
+  <p class="fine" style="margin-top:12px" id="gpl-note"></p>
 </div>
 </section>
 <section class="tab" id="t-model" hidden>
@@ -1306,7 +1316,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
       const rows = all.filter(x => (w === 'all' || x.place === w) && (k === 'all' || (k === 'yes') === !!x.usable) && (!q || (String(x.pollster) + ' ' + String(x.pairing)).toLowerCase().indexOf(q) >= 0));
       $('pl').innerHTML = '<thead><tr><th>Finished</th><th>Place</th><th>Pollster</th><th>Pairing</th><th class="n">Margin</th><th>In the forecast</th></tr></thead><tbody>' + (rows.length ? rows.map(x => { const y = pollWhy(x, F);
         return '<tr class="pl-' + y.kind + '"><td>' + (x.end ? longDate(String(x.end).slice(0, 10)) : '') + '</td><td>' + (x.place === 'US' ? 'National' : ST[x.place] ? '<a href="#states/' + x.place + '">' + esc(x.where) + '</a>' : esc(x.where || '')) + '</td><td>' + (x.url ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.pollster) + '</a>' : esc(x.pollster)) +
-        '</td><td>' + esc(x.pairing || '') + '</td><td class="n ' + (x.dem != null ? cls(x.dem) : '') + '">' + (x.dem != null ? mg(x.dem) : '') + '</td><td>' + esc(y.text) + '</td></tr>'; }).join('') : '<tr><td colspan="6">No poll matches.</td></tr>') + '</tbody>';
+        '</td><td>' + esc(x.pairing || '') + '</td><td class="n ' + (x.dem != null ? cls(x.dem) : '') + '">' + (x.dem != null ? mg(x.dem) : '') + '</td><td>' + esc(y.text) + '</td></tr>'; }).join('') : '<tr><td colspan="6">No polls match.</td></tr>') + '</tbody>';
       $('pl-n').textContent = rows.length + ' of ' + all.length + ' shown'; };
     ['pl-q', 'pl-where', 'pl-kind'].forEach(id => $(id).addEventListener(id === 'pl-q' ? 'input' : 'change', draw)); draw();
     $('pl-note').innerHTML = pollsNote(F); })();
@@ -1488,24 +1498,29 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
       '<p>Run on 2026 without having seen that year, the same method called ' + c.called + ' of ' + c.races + ' races on the final day, missing ' + c.missed.join(' and ') + '. It expected about ' + Math.round(c.dem_caucus_expected) + ' Democratic seats; they won ' + c.dem_caucus_actual + '. Its typical miss on a race\'s margin was ' + c.avg_miss.toFixed(1) + ' points.</p>' +
       '<p><a href="#model/senate">How the Senate model works, in full</a> · <a href="#backtests/senate">How it has done, ' + snSpan(S.model.years) + '</a> · <a href="#polls/senate">Every Senate poll</a></p>';
   }
-  function drawSenatePolls(S) {
-    const all = (S.polls || []).slice(), n = all.filter(p => p.counted).length;
-    const label = p => p.name + (p.special ? ' (special)' : '');
-    $('spl-stand').textContent = all.length ? all.length + (all.length === 1 ? ' poll' : ' polls') + ' of ' + S.year + ' Senate races are on Wikipedia\'s race pages, and ' + n + (n === 1 ? ' counts' : ' count') + ' in the forecast. A race\'s polls count once both nominees are chosen, and then only polls of the two of them.'
-      : 'No poll of a ' + S.year + ' Senate general election is on Wikipedia\'s race pages yet. Polls are listed here as they appear, and a race\'s polls count once both nominees are chosen.';
-    const races = Array.from(new Set(all.map(p => p.state + '|' + (p.special ? 1 : 0)))).map(k => all.find(p => p.state + '|' + (p.special ? 1 : 0) === k)).sort((a, b) => label(a).localeCompare(label(b)));
-    $('spl-where').innerHTML = '<option value="all">Every race</option>' + races.map(p => '<option value="' + p.state + (p.special ? 's' : '') + '">' + esc(label(p)) + '</option>').join('');
+  // ---- a table of every poll, as the Senate, the House and the governor tabs list them: find a pollster or a name, pick
+  // a race, keep the polls counted or not; each poll's result, margin and whether it counts in the forecast, and why not
+  const POLL_RULES = 'A table counts as general-election polling when it pits a Democrat or an independent against a Republican; a pollster\'s several versions of one poll show once, the one with the most voters choosing. Margins are the Democratic (or independent) candidate\'s share less the Republican\'s, in points. ' +
+    'A poll Wikipedia marks as paid for by a party or a campaign is listed and not counted, as in the model\'s testing. In a race\'s average a newer or larger poll counts for more, in the presidential model\'s own weights.';
+  function pollTable(pre, all, label, key, every, head) {
+    const races = Array.from(new Set(all.map(key))).map(k => all.find(p => key(p) === k)).sort((a, b) => label(a).localeCompare(label(b)));
+    $(pre + '-where').innerHTML = '<option value="all">' + every + '</option>' + races.map(p => '<option value="' + esc(key(p)) + '">' + esc(label(p)) + '</option>').join('');
     const mgOf = p => { const d = p.cands.find(c => c.party === 'D' || c.party === 'I'), r = p.cands.find(c => c.party === 'R'); return d && r ? d.pct - r.pct : null; };
-    const draw = () => { const q = $('spl-q').value.trim().toLowerCase(), w = $('spl-where').value, k = $('spl-kind').value;
-      const rows = all.filter(p => (w === 'all' || p.state + (p.special ? 's' : '') === w) && (k === 'all' || (k === 'yes') === p.counted) && (!q || (p.pollster + ' ' + p.cands.map(c => c.name).join(' ')).toLowerCase().indexOf(q) >= 0));
-      $('spl').innerHTML = '<thead><tr><th>Finished</th><th>Race</th><th>Pollster</th><th>Result</th><th class="n">Margin</th><th>In the forecast</th></tr></thead><tbody>' + (rows.length ? rows.map(p => { const v = mgOf(p);
+    const draw = () => { const q = $(pre + '-q').value.trim().toLowerCase(), w = $(pre + '-where').value, k = $(pre + '-kind').value;
+      const rows = all.filter(p => (w === 'all' || key(p) === w) && (k === 'all' || (k === 'yes') === p.counted) && (!q || (p.pollster + ' ' + p.cands.map(c => c.name).join(' ')).toLowerCase().indexOf(q) >= 0));
+      $(pre).innerHTML = '<thead><tr><th>Finished</th><th>' + head + '</th><th>Pollster</th><th>Result</th><th class="n">Margin</th><th>In the forecast</th></tr></thead><tbody>' + (rows.length ? rows.map(p => { const v = mgOf(p);
         return '<tr class="pl-' + (p.counted ? 'in' : 'out') + '"><td>' + longDate(p.end) + '</td><td>' + esc(label(p)) + '</td><td>' + esc(p.pollster) + (p.n ? ' <small style="color:var(--muted)">' + p.n.toLocaleString('en-US') + ' ' + esc(p.pop.toUpperCase()) + '</small>' : '') + '</td><td>' +
           p.cands.map(c => esc(c.name) + ' (' + c.party + ') ' + c.pct).join(', ') + '</td><td class="n ' + (v == null ? '' : pcl(v)) + '">' + (v == null ? '' : pts(v)) + '</td><td>' + (p.counted ? 'Counted' : 'Not counted: ' + esc(p.why.charAt(0).toLowerCase() + p.why.slice(1))) + '</td></tr>'; }).join('')
-        : '<tr><td colspan="6">' + (all.length ? 'No poll matches.' : 'No poll yet.') + '</td></tr>') + '</tbody>';
-      $('spl-n').textContent = rows.length + ' of ' + all.length + ' shown'; };
-    ['spl-q', 'spl-where', 'spl-kind'].forEach(id => $(id).addEventListener(id === 'spl-q' ? 'input' : 'change', draw)); draw();
-    $('spl-note').innerHTML = 'Read from Wikipedia\'s race and polling pages (CC BY-SA 4.0) every hour. A table counts as general-election polling when it pits a Democrat or an independent against a Republican; a pollster\'s several versions of one poll show once, the one with the most voters choosing. Margins are the Democratic (or independent) candidate\'s share less the Republican\'s, in points. ' +
-      'A poll Wikipedia marks as paid for by a party or a campaign is listed and not counted, as in the model\'s testing. In a race\'s average a newer or larger poll counts for more, in the presidential model\'s own weights.';
+        : '<tr><td colspan="6">' + (all.length ? 'No polls match.' : 'No polls yet.') + '</td></tr>') + '</tbody>';
+      $(pre + '-n').textContent = rows.length + ' of ' + all.length + ' shown'; };
+    [pre + '-q', pre + '-where', pre + '-kind'].forEach(id => $(id).addEventListener(id === pre + '-q' ? 'input' : 'change', draw)); draw();
+  }
+  function drawSenatePolls(S) {
+    const all = (S.polls || []).slice(), n = all.filter(p => p.counted).length;
+    $('spl-stand').textContent = all.length ? all.length + (all.length === 1 ? ' poll' : ' polls') + ' of ' + S.year + ' Senate races are on Wikipedia\'s race pages, and ' + (n ? n + (n === 1 ? ' counts' : ' count') + ' in the forecast' : 'none counts in the forecast yet') + '. A race\'s polls count once both nominees are chosen, and then only polls of the two of them.'
+      : 'No polls of ' + S.year + ' Senate general elections are on Wikipedia\'s race pages yet. Polls are listed here as they appear, and a race\'s polls count once both nominees are chosen.';
+    pollTable('spl', all, p => p.name + (p.special ? ' (special)' : ''), p => p.state + (p.special ? 's' : ''), 'Every race', 'Race');
+    $('spl-note').innerHTML = 'Read from Wikipedia\'s race and polling pages (CC BY-SA 4.0) every hour. ' + POLL_RULES;
   }
   function drawSenateModel(S) {
     const Mo = S.model, D = Mo.distances, f2 = v => v.toFixed(2), f1 = v => v.toFixed(1), N = S.national, mt = S.year % 4 === 2;
@@ -1570,8 +1585,16 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
   const loadHouse = () => HSP || (HSP = fetch('api/house.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { HSP = null; throw e; }));
   function houseInto(part) {
     if (hsDone[part]) return; hsDone[part] = 'busy';
-    loadHouse().then(H => { hsDone[part] = true; ({house: drawHouse, model: drawHouseModel, backtests: drawHouseBack})[part](H); })
-      .catch(() => { hsDone[part] = false; const el = $({house: 'hs-head', model: 'hm-body', backtests: 'hb-stand'}[part]); if (el) el.textContent = 'The House forecast could not be loaded. Reload the page to try again.'; });
+    loadHouse().then(H => { hsDone[part] = true; ({house: drawHouse, polls: drawHousePolls, model: drawHouseModel, backtests: drawHouseBack})[part](H); })
+      .catch(() => { hsDone[part] = false; const el = $({house: 'hs-head', polls: 'hpl-stand', model: 'hm-body', backtests: 'hb-stand'}[part]); if (el) el.textContent = 'The House forecast could not be loaded. Reload the page to try again.'; });
+  }
+  function drawHousePolls(H) {
+    const all = (H.poll_list || []).slice(), n = all.filter(p => p.counted).length, nom = (H.polls || {}).districts_with_nominees || 0, dw = k => k + (k === 1 ? ' district' : ' districts');
+    $('hpl-stand').textContent = (all.length ? all.length + (all.length === 1 ? ' poll' : ' polls') + ' of ' + H.year + ' House races are on Wikipedia\'s pages for the ' + dw(nom) + ' whose nominees are chosen, and ' + (n ? n + (n === 1 ? ' counts' : ' count') + ' in the forecast' : 'none counts in the forecast yet') + '.'
+      : nom ? 'No polls yet for the ' + dw(nom) + ' whose nominees are chosen.' : 'No polls yet: no district has both of its nominees chosen.') +
+      ' A district\'s polls are read once both of its nominees are chosen, in the ' + H.year + ' primaries, and only polls of the two of them count.';
+    pollTable('hpl', all, dName, dCode, 'Every district', 'District');
+    $('hpl-note').innerHTML = 'Read every hour from Wikipedia\'s page on each state\'s House elections and the district pages it points to (CC BY-SA 4.0), for the districts whose nominees are chosen. ' + POLL_RULES;
   }
   const ordW = n => { const v = n % 100; return n + (v >= 11 && v <= 13 ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'})[n % 10] || 'th'); };
   const stName = st => (ST[st] || {}).name || st;
@@ -1677,7 +1700,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     const short = last ? t.given_vote.level - last.level : 0;
     $('hs-how').innerHTML = '<p>Each district starts from how it votes: its lean against the nation in the last two presidential elections, on the lines in use. To that the forecast adds the national mood the Senate forecast reads, from the president\'s approval and, once there are polls of it, the generic congressional ballot, and whether the district\'s member is running again. Once both nominees are chosen, the district\'s polls of the two of them are blended in, with more weight the more polls there are and the nearer the election. The weights were fitted on every House race from ' + yrs[0] + ' to ' + yrs[yrs.length - 1] + '. All ' + N435 + ' seats are then simulated together, with an error every district shares and one of its own.</p>' +
       (last ? '<p>Run on 2026 without having seen it, the method expected about ' + Math.round(last.seats_mid) + ' Democratic seats on the last day, with 80% of simulated elections between ' + Math.round(last.low80) + ' and ' + Math.round(last.high80) + '. Democrats won ' + t.dem_won + (t.undecided ? ', with ' + (NUMW[t.undecided] || t.undecided) + ' still to be decided' : '') + '. The districts were not where it missed: given the national House vote, ' + f1(t.given_vote.vote) + '% for the Democrats, the same equation gives them ' + t.given_vote.seats + ' seats. The miss came from the national mood, which pointed to about ' + f1(last.level - H.model.gap) + '% on the last day, ' + f1(Math.abs(short)) + ' points ' + (short > 0 ? 'short' : 'too high') + '. That miss is now part of the error the forecast allows the national mood, which is one reason its range is wide.</p>' : '') +
-      '<p><a href="#model/house">How the House model works, in full</a> · <a href="#backtests/house">How it has done, ' + yrs[0] + ' to ' + yrs[yrs.length - 1] + ', and on 2026</a></p>';
+      '<p><a href="#model/house">How the House model works, in full</a> · <a href="#backtests/house">How it has done, ' + yrs[0] + ' to ' + yrs[yrs.length - 1] + ', and on 2026</a> · <a href="#polls/house">Every House poll</a></p>';
   }
   function drawHouseModel(H) {
     const Mo = H.model, N = H.national, c = Mo.coef, f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), yrs = Mo.years, span = yrs[0] + ' to ' + yrs[yrs.length - 1], Dd = Mo.distances, mb = Mo.members;
@@ -1737,8 +1760,15 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
   const loadGov = () => GVP || (GVP = fetch('api/governor.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { GVP = null; throw e; }));
   function govInto(part) {
     if (gvDone[part]) return; gvDone[part] = 'busy';
-    loadGov().then(G => { gvDone[part] = true; ({governor: drawGov, model: drawGovModel, backtests: drawGovBack})[part](G); })
-      .catch(() => { gvDone[part] = false; const el = $({governor: 'gv-head', model: 'gm-body', backtests: 'gb-stand'}[part]); if (el) el.textContent = 'The governor forecast could not be loaded. Reload the page to try again.'; });
+    loadGov().then(G => { gvDone[part] = true; ({governor: drawGov, polls: drawGovPolls, model: drawGovModel, backtests: drawGovBack})[part](G); })
+      .catch(() => { gvDone[part] = false; const el = $({governor: 'gv-head', polls: 'gpl-stand', model: 'gm-body', backtests: 'gb-stand'}[part]); if (el) el.textContent = 'The governor forecast could not be loaded. Reload the page to try again.'; });
+  }
+  function drawGovPolls(G) {
+    const all = (G.poll_list || []).slice(), n = all.filter(p => p.counted).length, yrs = (G.cycle || []).map(c => c.year), two = yrs.length > 1, which = yrs.join(' and ');
+    $('gpl-stand').textContent = all.length ? all.length + (all.length === 1 ? ' poll' : ' polls') + ' of the ' + which + ' governor races are on Wikipedia\'s race and polling pages, and ' + (n ? n + (n === 1 ? ' counts' : ' count') + ' in the forecast' : 'none counts in the forecast yet') + '. A race\'s polls count once both nominees are chosen, and then only polls of the two of them.'
+      : 'No polls of the ' + which + ' governor races are on Wikipedia\'s race and polling pages yet. Polls are listed here as they appear, and a race\'s polls count once both nominees are chosen.';
+    pollTable('gpl', all, p => stName(p.state) + (two ? ' (' + p.year + ')' : ''), p => p.state + p.year, 'Every race', 'Race');
+    $('gpl-note').innerHTML = 'Read every hour from Wikipedia\'s page on each governor race and the polling pages it points to (CC BY-SA 4.0). ' + POLL_RULES;
   }
   const gvLean = v => Math.abs(v) < 0.05 ? 'Even' : (v > 0 ? 'D+' : 'R+') + Math.abs(v).toFixed(1);
   const gvYearTxt = r => r.year + (r.special ? ' special' : '');
@@ -1805,7 +1835,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     const B = G.backtests || {}, t = (B.tests || {})['2026'], Mo = G.model, yrs = Mo.years, l26 = t ? t.rows.find(r => r.days === 1) : null;
     $('gv-how').innerHTML = '<p>Each race starts from the national mood the Senate forecast reads (from the president\'s approval and, once there are polls of it, the generic congressional ballot), which sets the year\'s level, and from how the state votes against the nation. A governor running again counts for a great deal: a sitting governor on the ballot has been worth about ' + Math.round(2 * Mo.coef.inc_d) + ' points of margin to a Democrat and ' + Math.round(-2 * Mo.coef.inc_r) + ' to a Republican. Once both nominees are chosen, the race\'s polls are blended in, with more weight the more polls there are and the nearer the election; for governors they come to carry most of the forecast. The weights were fitted on every governor race from ' + yrs[0] + ' to ' + yrs[yrs.length - 1] + '.</p>' +
       (l26 ? '<p>Run on 2026 without having seen it, the method called ' + l26.called + ' of ' + l26.races + ' races on the last day and expected about ' + Math.round(l26.dem_won_mean) + ' Democratic wins, with 80% of simulated elections between ' + Math.round(l26.dem_won_low) + ' and ' + Math.round(l26.dem_won_high) + '. Democrats won ' + t.dem_won + '.</p>' : '') +
-      '<p><a href="#model/governor">How the governor model works, in full</a> · <a href="#backtests/governor">How it has done</a></p>';
+      '<p><a href="#model/governor">How the governor model works, in full</a> · <a href="#backtests/governor">How it has done</a> · <a href="#polls/governor">Every governor poll</a></p>';
   }
   function drawGovModel(G) {
     const Mo = G.model, N = G.national, c = Mo.coef, f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), yrs = Mo.years, span = yrs[0] + ' to ' + yrs[yrs.length - 1], Dd = Mo.distances, P = Mo.polls, RC = Mo.run_chance;
@@ -1855,8 +1885,8 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 
   // ---- tabs. #presidency (also #forecast, the old name), #senate, #house, #governors, #polls, #model, #backtests,
   // #research; #states/PA opens a state in the Presidency tab's State by state section; #polls/senate, #model/senate and
-  // #backtests/senate show the Senate side of those tabs, #model/house and #backtests/house the House side,
-  // #model/governor and #backtests/governor the governors'; #model/narrow and the like go to a section inside a tab.
+  // #backtests/senate show the Senate side of those tabs, #polls/house, #model/house and #backtests/house the House side,
+  // #polls/governor, #model/governor and #backtests/governor the governors'; #model/narrow and the like go to a section inside a tab.
   const SW = ['polls', 'model', 'backtests'];
   function showSide(tab, side) {
     document.querySelectorAll('[data-sw="' + tab + '"] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === side)));
@@ -1865,7 +1895,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     if (side === 'house') houseInto(tab);
     if (side === 'governor') govInto(tab);
   }
-  const SIDES = {polls: ['senate'], model: ['senate', 'house', 'governor'], backtests: ['senate', 'house', 'governor']};
+  const SIDES = {polls: ['senate', 'house', 'governor'], model: ['senate', 'house', 'governor'], backtests: ['senate', 'house', 'governor']};
   document.querySelectorAll('[data-sw]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) location.hash = '#' + g.dataset.sw + (b.dataset.v === 'pres' ? '' : '/' + b.dataset.v); }));
   let stQuiet = false;          // a state picked inside the State by state section: show it without jumping the page
   $('st-sel').addEventListener('change', () => { stQuiet = true; }, true); $('st-strip').addEventListener('click', () => { stQuiet = true; }, true);

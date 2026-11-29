@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT); sys.path.insert(0, HERE); sys.path.append(os.path.join(ROOT, 'senate'))
 import wiki_house as WH
 import wiki_polls as WP          # the Senate's reader of Wikipedia's poll tables (senate/wiki_polls.py)
+import poll_list as PL           # the Senate's lister of every matchup in a page's poll tables (senate/poll_list.py)
 
 D = os.path.join(ROOT, 'data', 'house')
 DAYS = [365, 250, 120, 60, 30, 14, 7, 1]
@@ -113,21 +114,61 @@ def main_links(text, year):
     return sorted(set(t.strip() for t in re.findall(r'\{\{\s*[Mm]ain\s*\|\s*([^}|]+)', text or '') if str(year) in t and 'congressional district' in t))
 
 
+def district_parts(pages, year, nominees):
+    """{(state, district): [the general-election stretches of its section of the state's page and of the district pages
+    that section points to]}, for each district in nominees ({(state, district): (dem, rep)}), from pages."""
+    out = {}
+    for st in sorted({s for s, _ in nominees}):
+        text = next((p['text'] for t, p in pages.items() if t.endswith(' in ' + WH.NAMES[st]) and ' House of Representatives election' in t), '')
+        secs = WH.district_sections(text, st, any(d == 0 for s, d in nominees if s == st)) if text else {}
+        for (s, d) in nominees:
+            if s != st: continue
+            sec = secs.get(d, '') if len(secs) > 1 or d == 0 else ''
+            out[(s, d)] = [general_part(sec)] + [general_part(pages[t]['text']) for t in main_links(sec, year) if t in pages]
+    return out
+
+
 def from_pages(pages, year, nominees):
     """Every district's polls of its two nominees in a year's pages: nominees is {(state, district): (dem, rep)}. pages
     holds the state pages and the district pages they point to ({title: {'text'}})."""
     out = []
-    for st in sorted({s for s, _ in nominees}):
-        text = next((p['text'] for t, p in pages.items() if t.endswith(' in ' + WH.NAMES[st]) and ' House of Representatives election' in t), '')
-        secs = WH.district_sections(text, st, any(d == 0 for s, d in nominees if s == st)) if text else {}
-        for (s, d), (dem, rep) in nominees.items():
-            if s != st or not dem or not rep: continue
-            sec = secs.get(d, '') if len(secs) > 1 or d == 0 else ''
-            parts = [general_part(sec)] + [general_part(pages[t]['text']) for t in main_links(sec, year) if t in pages]
-            for part in parts:
-                out += parse(part, dem, rep, st, d, year)
+    for (st, d), parts in district_parts(pages, year, nominees).items():
+        dem, rep = nominees[(st, d)]
+        if not dem or not rep: continue
+        for part in parts:
+            out += parse(part, dem, rep, st, d, year)
     P = pd.DataFrame(out, columns=['year', 'state', 'district', 'end', 'n', 'population', 'pollster', 'partisan', 'dem_pct', 'rep_pct'])
     return dedupe(P)
+
+
+def listing(texts, where, year, nominees, P, today):
+    """Every general-election matchup in these stretches of pages, as the Senate's polls tab lists them
+    (senate/poll_list.py), each with whether it counts in the forecast and why not. nominees is (dem, rep), None while
+    either is not chosen; P holds the nominees' polls as the forecast read them (parse above), so a matchup counts when
+    it is one of them, not partisan and finished. where: the fields that place it ({'state', 'district'} or {'state',
+    'year'})."""
+    dem, rep = nominees or (None, None)
+    read = {}
+    if P is not None and len(P):
+        for p in P.itertuples():
+            read[(p.pollster, p.end, round(float(p.dem_pct), 1), round(float(p.rep_pct), 1))] = p.partisan if isinstance(p.partisan, str) else ''
+    out, seen = [], set()
+    for text in texts:
+        for q in PL.matchups(text, where.get('state'), year):
+            k = (q['pollster'], q['end'], q['pop'], tuple(sorted(c['name'] for c in q['cands'])))
+            if k in seen: continue            # the same poll on the race's page and on its polling page
+            seen.add(k)
+            dq = next((c['pct'] for c in q['cands'] if dem and c['party'] in ('D', 'I') and WP.surname_in(f"{c['name']} ({c['party']})", dem, 'D')), None)
+            rq = next((c['pct'] for c in q['cands'] if rep and c['party'] == 'R' and WP.surname_in(f"{c['name']} (R)", rep, 'R')), None)
+            mark = read.get((q['pollster'], q['end'], round(dq, 1) if dq is not None else None, round(rq, 1) if rq is not None else None))
+            if q['partisan'] or mark or PARTY_POLLSTER.search(q['pollster']): why = 'Paid for by a party or a campaign'
+            elif not (dem and rep): why = 'The nominees are not chosen yet'
+            elif dq is None or rq is None: why = 'Not the nominees\' matchup'
+            elif pd.Timestamp(q['end']) > today: why = 'Not finished yet'
+            elif mark == '': why = None
+            else: why = 'Not read as the nominees\' matchup'
+            out.append({**where, 'pollster': q['pollster'], 'end': q['end'], 'n': q['n'], 'pop': q['pop'], 'cands': q['cands'], 'counted': why is None, 'why': why})
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- averages

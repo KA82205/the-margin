@@ -136,6 +136,20 @@ def main():
           f'by years in office: Moore (8 years) {W5.p_inc_r[0]:.3f}, Figures (4 years) {W5.p_inc_d[1]:.3f}')
     W6, _, _, _ = LV.districts(both, {'members': dict(rcm['members'], run_chance=dict(rcm['members']['run_chance'], adopted=False)), 'redraw_sd': 0.8, 'redraw_move_sd': 9.7}, None)
     check(abs(W6.p_inc_r[0] - W6.p_inc_d[1]) < 1e-9, 'a split that did not do better is not used: one chance for both')
+    # the polls tab's list: every general-election matchup on the pages read, counted or not and why
+    import polls as PO
+    TABLE = ('{| class="wikitable"\n! Poll source\n! Date(s) administered\n! Sample size\n! Jane Doe (D)\n! John Roe (R)\n'
+             '|-\n| Acme Polling\n| November 1–3, 2027\n| 600 (LV)\n| 48%\n| 44%\n'
+             '|-\n| DCCC (D)\n| October 1–3, 2027\n| 400 (LV)\n| 50%\n| 40%\n|}\n')
+    after, before = pd.Timestamp('2027-12-01'), pd.Timestamp('2027-11-02')
+    L0 = PO.listing([TABLE], {'state': 'AL', 'district': 1}, 2028, None, None, after)
+    check([(p['pollster'], p['counted'], p['why']) for p in L0] == [('Acme Polling', False, 'The nominees are not chosen yet'), ('DCCC', False, 'Paid for by a party or a campaign')]
+          and L0[0]['cands'] == [{'name': 'Jane Doe', 'party': 'D', 'pct': 48.0}, {'name': 'John Roe', 'party': 'R', 'pct': 44.0}] and L0[0]['district'] == 1 and L0[0]['n'] == 600, f'listed before the nominees: {L0}')
+    Pn = pd.DataFrame(PO.parse(TABLE, 'Jane Doe', 'John Roe', 'AL', 1, 2028))
+    L1 = PO.listing([TABLE, TABLE], {'state': 'AL', 'district': 1}, 2028, ('Jane Doe', 'John Roe'), Pn, after)
+    check([(p['pollster'], p['counted']) for p in L1] == [('Acme Polling', True), ('DCCC', False)], f'the nominees\' poll counts, once, and the party\'s does not: {[(p["pollster"], p["counted"], p["why"]) for p in L1]}')
+    check(PO.listing([TABLE], {'state': 'AL', 'district': 1}, 2028, ('Jane Doe', 'Bob Smith'), Pn, after)[0]['why'] == 'Not the nominees\' matchup', 'another matchup is listed, not counted')
+    check(PO.listing([TABLE], {'state': 'AL', 'district': 1}, 2028, ('Jane Doe', 'John Roe'), Pn, before)[0]['why'] == 'Not finished yet', 'a poll still in the field is not counted')
     # the members' file: one row a seat one member held, whether they were on the November ballot from the training rows
     Rm = pd.DataFrame({'state': ['AL', 'AL', 'AL'], 'district': [1, 2, 3], 'members': [[('Barry Moore', 'R')], [('Shomari Figures', 'D')], [('A B', 'R'), ('C D', 'R')]],
                        'first_elected': [[2020], [2024], [2010, 2012]]})

@@ -197,10 +197,11 @@ def nominees(W):
 
 def read_polls(pages, get, W, today, days):
     """Each district's polling average today, once its nominees are known: the polls of the two of them on its state's
-    page and on the district's own page, partisan ones left out, in the presidential model's weights."""
+    page and on the district's own page, partisan ones left out, in the presidential model's weights. With it, the list
+    of every general-election poll on those pages, each marked counted or not and why (polls.listing), for the site."""
     W['poll'], W['poll_w'], W['polls'] = np.nan, 0.0, 0
     nm = nominees(W)
-    if not nm: return pd.DataFrame(), nm
+    if not nm: return pd.DataFrame(), nm, []
     one = set(W.state[W.district == 0]); sts = sorted({s for s, _ in nm})
     want = [WH.state_title(YEAR, st, st in one) for st in sts]
     pages.update(get([t for t in want if t not in pages]))
@@ -214,7 +215,11 @@ def read_polls(pages, get, W, today, days):
             if a:
                 i = W.index[(W.state == st) & (W.district == d)]
                 W.loc[i, 'poll'] = a[0]; W.loc[i, 'poll_w'] = a[1]; W.loc[i, 'polls'] = a[2]
-    return P, nm
+    listed = []
+    for (st, d), parts in sorted(PO.district_parts(pages, YEAR, nm).items()):
+        g = P[(P.state == st) & (P.district == d)] if len(P) else None
+        listed += PO.listing(parts, {'state': st, 'district': int(d)}, YEAR, nm[(st, d)], g, today)
+    return P, nm, sorted(listed, key=lambda p: (p['end'], p['pollster']), reverse=True)
 
 
 def mood(today):
@@ -338,7 +343,7 @@ def main(saved=None):
     pages, get = gather(saved); page = pages[WH.overview(YEAR)]
     W, changes, p_unknown, n_unknown = districts(page['text'], model, latest)
     unk = dict(W.attrs.get('unknown') or {'below': [], 'from': []})
-    P, nm = read_polls(pages, get, W, today, days)
+    P, nm, listed = read_polls(pages, get, W, today, days)
     nat = mood(today)
     d, sn = shared_sd(model, days)
     level = nat['blend'] + model['gap']
@@ -389,7 +394,7 @@ def main(saved=None):
            'maps': changes,
            'presidential_forecast': ({'as_of': pres['as_of'], 'p_dem': round(pres['p_dem'], 4)} if pres else {'note': pres_note}),
            'simulation': {'sims': int(len(seats)), 'shared_sd': round(sn, 4), 'shared_sd_beside_president': round(parts['shared_rest'], 4), 'district_sd': model['district_sd'], 'pres_link': model['simulation']['pres_link']},
-           'summary': summ, 'seat_distribution': {str(i): round(float(p), 5) for i, p in enumerate(dist) if p > 0}, 'districts': rows,
+           'summary': summ, 'seat_distribution': {str(i): round(float(p), 5) for i, p in enumerate(dist) if p > 0}, 'districts': rows, 'poll_list': listed,
            'licence': 'Read from Wikipedia (CC BY-SA 4.0); the page version read is in sources.json'}
     import output_checks as OC
     OC.house(json.loads(json.dumps(out, default=lambda v: v.item() if hasattr(v, 'item') else str(v))))   # its own numbers, before anything is written
@@ -418,7 +423,7 @@ def page_data(out, H, model):
            'tossup_gap': model.get('tossup_gap'), 'polls': {k: model['polls'][k] for k in keep if k in model.get('polls', {})},
            'distances': {k: {'shared_sd': model['distances'][k]['shared_sd'], 'mood_rmse': model['distances'][k]['mood_rmse'], 'mood_bias': model['distances'][k]['mood_bias'],
                              'mood_years': model['distances'][k]['mood_years'], 'mood_miss': model['distances'][k].get('mood_miss')} for k in keep}}
-    P = {k: out[k] for k in ('as_of', 'year', 'election', 'days_out', 'distance_used', 'house_now', 'national', 'majority', 'polls', 'members', 'maps', 'presidential_forecast', 'summary', 'seat_distribution', 'districts')}
+    P = {k: out[k] for k in ('as_of', 'year', 'election', 'days_out', 'distance_used', 'house_now', 'national', 'majority', 'polls', 'members', 'maps', 'presidential_forecast', 'summary', 'seat_distribution', 'districts', 'poll_list')}
     P.update({'sims': out['simulation']['sims'], 'shared_sd': out['simulation']['shared_sd'], 'model': mdl, 'backtests': B,
               'history': [{'date': r.date, 'p': r.p_dem_majority, 'mean': r.dem_seats_mean} for r in H.itertuples()]})
     os.makedirs(API_DIR, exist_ok=True)
