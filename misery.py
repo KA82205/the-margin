@@ -94,6 +94,14 @@ LESSON = {'from': 1960, 'to': 2016, 'n': 15, 'misery': 13, 'growth': 12, 'positi
           'url': 'https://econedlink.org/resources/economic-misery-and-presidential-elections/'}
 PRE = (9, 3)                  # the months and quarters of the year published by Election Day: January to September, and
                               # the first three quarters (the third's first estimate comes out at the end of October)
+# The Primary Model with the two rules (together): Helmut Norpoth's Primary Model, primarymodel.com, read for the party in
+# power, True where it favored that party's candidate. From 1996 the forecasts he published before each election; before
+# that the model's fit to the elections it was built on, as he reports it, which misses only 1960 from 1952 on. The next
+# election's call is entered here by hand once he publishes it (RUNBOOK.md): True if it favors the party in power.
+PRIMARY_MODEL = {1996: True, 2000: True, 2004: True, 2008: False, 2012: True, 2016: False, 2020: True, 2024: True}
+PRIMARY_MODEL_PUBLISHED = 1996
+PRIMARY_MODEL_FITTED_MISSES = (1960,)
+PRIMARY_MODEL_NEXT = {2028: None}
 
 
 class Held(Exception):
@@ -586,6 +594,46 @@ def model(rows, combos, year, party, approval):
                      'brier': round(float(np.mean((P - y) ** 2)), 3), 'missed': [{'year': r['year'], 'p': round(float(q), 3)} for r, q in zip(rows, P) if (q > 0.5) != r['won']]}}
 
 
+def primary_model(row):
+    """The Primary Model's call for the party in power in an election (True: it favored that party's candidate), or None
+    where there is none: PRIMARY_MODEL, the next election's entry once it is made, and before 1996 the model's fit."""
+    y = row['year']
+    if y in PRIMARY_MODEL: return PRIMARY_MODEL[y]
+    if y in PRIMARY_MODEL_NEXT: return PRIMARY_MODEL_NEXT[y]
+    if y < PRIMARY_MODEL_PUBLISHED: return row['won'] != (y in PRIMARY_MODEL_FITTED_MISSES)
+    return None
+
+
+def together(rows, nxt):
+    """The Primary Model and the two rules together: the party in power is favored only where the Primary Model favors its
+    candidate and both rules do (the misery index has not risen, growth is faster); otherwise the challenger is. Each
+    election with each part's call, the record of each and of both together, the same with only the figures published by
+    Election Day (PRE), which elections each part caught for the other, and where the next election stands: the Primary
+    Model's call once entered, and the chance that both rules end up favoring the party in power."""
+    both = lambda c: bool(c['misery'] and c['growth'])
+    R = []
+    for r in rows:
+        pm = primary_model(r)
+        if pm is None: continue
+        R.append({'year': r['year'], 'party': r['party'], 'nominee': r['nominee'], 'other': r['other'], 'won': r['won'],
+                  'most_votes': r['most_votes'], 'published': r['year'] >= PRIMARY_MODEL_PUBLISHED, 'pm': bool(pm),
+                  'rules': both(r['calls']), 'call': bool(pm) and both(r['calls']), 'pre_call': bool(pm) and both(r['pre']['calls'])})
+    if not R: return None
+    right = lambda k, S=R: sum(x[k] == x['won'] for x in S)
+    miss = lambda k: [x['year'] for x in R if x[k] != x['won']]
+    pub = [x for x in R if x['published']]
+    rec = {'n': len(R), 'first': R[0]['year'], 'last': R[-1]['year'], **{k: right(k) for k in ('call', 'pm', 'rules', 'pre_call')},
+           'missed': {k: miss(k) for k in ('call', 'pm', 'rules', 'pre_call')},
+           'published': {'first': PRIMARY_MODEL_PUBLISHED, 'n': len(pub), 'call': right('call', pub), 'pm': right('pm', pub)},
+           'caught': {'by_rules': [x['year'] for x in R if x['pm'] != x['won'] and x['call'] == x['won']],
+                      'by_pm': [x['year'] for x in R if x['rules'] != x['won'] and x['call'] == x['won']]},
+           'split': [x['year'] for x in R if x['won'] != x['most_votes']]}
+    C = nxt.get('combos') or {}; year = nxt.get('year')
+    nx = {'year': year, 'party': nxt.get('party'), 'pm': PRIMARY_MODEL_NEXT.get(year), 'status': nxt.get('status'),
+          'rules': C.get('both'), 'lean': nxt.get('lean'), 'chance': nxt.get('chance'), 'done': bool(nxt.get('done'))}
+    return {'rows': R, 'record': rec, 'next': nx}
+
+
 def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json', history=HISTORY, today=None):
     """Every election the figures reach, each rule's call and its record, and where the next election stands. Written to
     data/misery.json for the Research tab, with a line in data/misery_estimates.csv each day the estimate of the next
@@ -628,6 +676,7 @@ def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json', history=HISTOR
     J = {'rows': rows, 'record': rec, 'next': nxt, 'lesson': LESSON, 'pre': {'months': PRE[0], 'quarters': PRE[1]},
          'through': {'prices': f'{S["CPIAUCNS"].index[-1]:%Y-%m}', 'unemployment': f'{S["UNRATE"].index[-1]:%Y-%m}', 'output': f'{S["A939RX0Q048SBEA"].index[-1]:%Y-%m}'},
          'never_published': sorted(set(gaps))}
+    J['together'] = together(rows, nxt)
     if out:
         tmp = out + '.tmp'; json.dump(J, open(tmp, 'w'), indent=1); os.replace(tmp, out)
         if history and nxt.get('years'): log(history, nxt, today or datetime.date.today().isoformat())

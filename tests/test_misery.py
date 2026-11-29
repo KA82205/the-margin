@@ -268,8 +268,50 @@ def test_the_record_built_from_the_figures_in_hand():
     assert json.loads(json.dumps(J)) == J, 'the record is plain JSON'
 
 
+def test_the_primary_model_and_the_rules_together():
+    """The party in power is favored only where the Primary Model and both rules favor it. Stand-in elections, one for
+    each way the parts can fall, then the Primary Model's own calls against the published record the primaries study
+    keeps."""
+    def row(y, won, pm_keeps, misery, growth, pre=None, most_votes=None):
+        c = {'misery': misery, 'growth': growth, 'positive': True, 'loss_rule': False}
+        pc = dict(c, **(pre or {}))
+        return {'year': y, 'party': 'D', 'nominee': f'N{y}', 'other': f'O{y}', 'won': won, 'most_votes': won if most_votes is None else most_votes,
+                'calls': c, 'pre': {'calls': pc, 'misery': [5.0, 5.0], 'growth': [2.0, 2.0]}, '_pm': pm_keeps}
+    rows = [row(1952, True, True, True, True),                                         # all favor: right
+            row(1956, True, True, False, True),                                        # a rule against, won anyway: missed
+            row(1960, False, True, True, False),                                       # the rules catch the model
+            row(1964, False, False, True, True, pre={'growth': False}),                # the model catches the rules
+            row(1996, False, True, True, True, pre={'growth': False}, most_votes=True)]  # all favor, lost; by Election Day the rules turn
+    saved = dict(MI.PRIMARY_MODEL), MI.PRIMARY_MODEL_FITTED_MISSES, dict(MI.PRIMARY_MODEL_NEXT)
+    try:
+        MI.PRIMARY_MODEL.clear(); MI.PRIMARY_MODEL.update({1996: True}); MI.PRIMARY_MODEL_FITTED_MISSES = (1960,)
+        MI.PRIMARY_MODEL_NEXT.clear(); MI.PRIMARY_MODEL_NEXT.update({2028: None})
+        for r in rows: assert MI.primary_model(r) == r['_pm'], r['year']
+        T = MI.together(rows, {'year': 2028, 'party': 'R', 'combos': {'both': 0.381, 'misery_only': 0.3, 'growth_only': 0.1, 'neither': 0.219},
+                               'status': 'estimate', 'lean': {'misery': True, 'growth': False}, 'chance': {}, 'done': False})
+        K = T['record']
+        assert [x['call'] for x in T['rows']] == [True, False, False, False, True]
+        assert K['call'] == 3 and K['missed']['call'] == [1956, 1996] and K['pm'] == 3 and K['rules'] == 2
+        assert K['caught'] == {'by_rules': [1960], 'by_pm': [1964]}
+        assert K['missed']['pre_call'] == [1956] and K['pre_call'] == 4, 'by Election Day the 1996 rules turned against, which was right'
+        assert K['published'] == {'first': 1996, 'n': 1, 'call': 0, 'pm': 0} and K['split'] == [1996]
+        assert T['next']['pm'] is None and T['next']['rules'] == 0.381 and T['next']['party'] == 'R'
+        MI.PRIMARY_MODEL_NEXT[2028] = False
+        T = MI.together(rows + [row(2028, False, None, True, True)], {'year': 2028, 'party': 'R', 'combos': {'both': 1.0}, 'status': 'final', 'done': True})
+        assert T['next']['pm'] is False and T['rows'][-1]['year'] == 2028 and T['rows'][-1]['call'] is False, 'once entered, the next election is a row'
+        assert MI.together([], {}) is None
+    finally:
+        MI.PRIMARY_MODEL.clear(); MI.PRIMARY_MODEL.update(saved[0]); MI.PRIMARY_MODEL_FITTED_MISSES = saved[1]
+        MI.PRIMARY_MODEL_NEXT.clear(); MI.PRIMARY_MODEL_NEXT.update(saved[2])
+    # the calls kept here are the published record the primaries study keeps (data/research.json), read for the party in power
+    R = json.load(open('data/research.json'))['primary']['published']
+    nominee = {r['year']: r['nominee'] for r in MI.elections() if r.get('nominee')}
+    for q in R: assert MI.PRIMARY_MODEL[q['year']] == (q['call'] == nominee[q['year']]), q
+    assert sorted(MI.PRIMARY_MODEL) == [q['year'] for q in R] and min(MI.PRIMARY_MODEL) == MI.PRIMARY_MODEL_PUBLISHED
+
+
 if __name__ == '__main__':
     test_a_download_is_read_and_checked(); test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read(); test_a_year_is_compared_on_the_months_both_have()
     test_the_rules_as_the_lesson_words_them(); test_the_survey_is_read_and_checked(); test_the_survey_fills_its_years(); test_the_estimate_puts_official_figures_first()
-    test_chances_and_the_final_call(); test_the_model_adds_time_for_change_and_approval_to_the_rules(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand()
-    print('ok (the misery index study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record)')
+    test_chances_and_the_final_call(); test_the_model_adds_time_for_change_and_approval_to_the_rules(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand(); test_the_primary_model_and_the_rules_together()
+    print('ok (the misery index study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record, the Primary Model and the rules together)')

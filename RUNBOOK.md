@@ -217,7 +217,8 @@ the hourly one does (stop if nothing is new); leaving it unticked runs everythin
 
 ## What is done by hand
 
-One thing, every few weeks, and it takes a minute. Nothing else is typed in on any of the three sites.
+One thing, every few weeks, and it takes a minute; and once, in early 2028, one line for a Research study. Nothing else is
+typed in on any of the three sites.
 
 ### Every few weeks: the Civiqs page
 
@@ -236,6 +237,14 @@ again, publishes Tipping Point and tells The Margin, which makes a new forecast 
 end to end. `pipeline/inbox/LAST.md` says what happened; a page that fails a check changes nothing and marks the run
 failed. Nothing breaks if the copy grows old: the date of the figures is shown on Tipping Point's page and on ops.html,
 which marks it once it is more than five weeks old.
+
+### Once, in early 2028: the Primary Model's call
+
+The Research tab's "Can the primaries and the economy call it together?" needs Helmut Norpoth's Primary Model forecast for
+2028, which he publishes after the early primaries (primarymodel.com). Nothing reads it automatically, and nothing
+announces it; until it is entered the study says the model has made no call. When it is out, set the line
+`PRIMARY_MODEL_NEXT = {2028: None}` in `the-margin/misery.py` to `True` if it favors the Republicans' nominee (the party
+in power) or `False` if it favors the Democrats', and commit. The next run shows it. Nothing in the forecast depends on it.
 
 ### Exceptions, each of which announces itself
 

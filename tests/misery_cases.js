@@ -8,6 +8,8 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'template.html'), 'utf8')
 const a = src.indexOf('  function miseryText('), b = src.indexOf('\n  }\n', a) + 4;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const miseryText = new Function('esc', src.slice(a, b) + '; return miseryText;')(esc);
+const a2 = src.indexOf('  function togetherText('), b2 = src.indexOf('\n  }\n', a2) + 4;
+const togetherText = new Function('esc', src.slice(a2, b2) + '; return togetherText;')(esc);
 const base = JSON.parse(fs.readFileSync(path.join(__dirname, 'misery_record.json'), 'utf8'));
 const copy = o => JSON.parse(JSON.stringify(o));
 const vary = f => { const M = copy(base); f(M); return M; };
@@ -89,8 +91,47 @@ for (const [name, M, must, no = []] of cases) {
   if (name === 'the forecasts not in yet' && T.estTable != null) { bad++; console.error('FAIL ' + name + ': no table without an estimate'); }
   if (process.argv.includes('-v')) console.log('[' + name + ']\n' + t + '\n');
 }
+// "Can the primaries and the economy call it together?" (togetherText), on the same record and records made to differ
+const tg = (M, y) => M.together.rows.find(x => x.year === y);
+const tcases = [
+  ['together today', base, [/Helmut Norpoth’s Primary Model reads the primaries\. William Bosshardt’s two rules read the economy/, /it is not Norpoth’s or Bosshardt’s own\./,
+    /Since 1952 the Primary Model alone favored the winner in 15 of the 19 elections, and the rules alone in 16\./,
+    /Together they called 18, missing only 1956, when Eisenhower won although the rules went against the Republicans\./,
+    /the rules caught the Primary Model’s in 1960, 2000, 2020 and 2024, and the Primary Model caught the rules’ in 1976 and 1992\./,
+    /Since 1996, when Norpoth began publishing his forecast before each election, together they called all 8, against 5 for the Primary Model alone\./,
+    /With only the figures published by Election Day, the record is 17 of 19: in 2024 growth read 2\.1% against 1\.9% the year before, so both rules favored Harris\./,
+    /counted by the national vote, 2000 and 2016 go the other way\./, /\* Won the Electoral College and lost the national vote\./, /^Where 2028 stands$/m,
+    /The Republicans hold the White House, so they need both\. The Primary Model makes no call until the 2028 primaries; its call is added here when Norpoth publishes his forecast\./,
+    /the chance that both rules end up favoring the Republicans is 38%: the misery index leans their way and growth against them\. Until both are in there is no call; for now the economy side leans against them\./,
+    /^None of this is part of the forecast\.$/m]],
+  ['together: the Primary Model in for the party in power', vary(M => { M.together.next.pm = true; }),
+   [/The Primary Model favors the Republicans\./, /Until the figures are final there is no call; for now the economy side leans against them\./], [/makes no call/]],
+  ['together: the Primary Model in against it', vary(M => { M.together.next.pm = false; M.together.next.rules = 0.7; M.together.next.lean = {misery: true, growth: true}; }),
+   [/The Primary Model favors the Democrats\./, /is 70%: the misery index leans their way and growth their way\. So the call goes to the Democrats\./], [/there is no call/]],
+  ['together: the figures final, both rules for it, the model too', vary(M => { Object.assign(M.together.next, {pm: true, rules: 1, status: 'final'}); }),
+   [/The official figures are in: both rules favor the Republicans\. So the call is the Republicans\./], [/estimates/, /leans/]],
+  ['together: the figures final, a rule against it, no model yet', vary(M => { Object.assign(M.together.next, {pm: null, rules: 0, status: 'final'}); }),
+   [/The official figures are in: the rules go against the Republicans\. So the call goes to the Democrats, whatever the Primary Model says\./]],
+  ['together: the figures final for it, no model yet', vary(M => { Object.assign(M.together.next, {pm: null, rules: 1, status: 'final'}); }), [/both rules favor the Republicans\. The call waits on the Primary Model\./]],
+  ['together: no estimate yet', vary(M => { Object.assign(M.together.next, {rules: null, lean: null, status: 'waiting'}); }), [/The economy’s figures for 2028 are not estimated yet\.$/m], [/leans/, /there is no call/]],
+  ['together: the Democrats in power', vary(M => { M.together.next.party = 'D'; }), [/The Democrats hold the White House, so they need both\./, /favoring the Democrats is 38%/], [/Republicans hold/]],
+  ['together: the result in', vary(M => { M.together.next.done = true; }), [/^None of this is part of the forecast\.$/m], [/Where 2028/, /hold the White House/]],
+  ['together: two misses', vary(M => { const x = tg(M, 1976); x.call = true; M.together.record.call = 17; M.together.record.missed.call = [1956, 1976]; }),
+   [/Together they called 17, missing 1956 and 1976: in 1956 Eisenhower won although the rules went against the Republicans and in 1976 both favored Ford, who lost\./]],
+  ['together: no misses', vary(M => { M.together.record.call = 19; M.together.record.missed.call = []; M.together.record.missed.pre_call = []; }), [/Together they called 19, every one\./, /With only the figures published by Election Day, every call is the same\./], [/missing/]],
+  ['together: the same by Election Day', vary(M => { M.together.record.missed.pre_call = [1956]; M.together.record.pre_call = 18; }), [/every call is the same\./], [/17 of 19/]],
+  ['together: no split elections', vary(M => { M.together.record.split = []; }), [/a call that missed is in bold\./], [/national vote/, /\*/]],
+];
+for (const [name, M, must, no = []] of tcases) {
+  let T; try { T = togetherText(M); } catch (e) { bad++; console.error('FAIL ' + name + ': threw ' + e.message); continue; }
+  const t = all(T);
+  must.forEach(r => { if (!r.test(t)) { bad++; console.error('FAIL ' + name + ': missing ' + r + '\n  ' + t); } });
+  no.forEach(r => { if (r.test(t)) { bad++; console.error('FAIL ' + name + ': should not say ' + r); } });
+  if (/undefined|NaN|null|\[object/.test(t)) { bad++; console.error('FAIL ' + name + ': ' + t); }
+  if (process.argv.includes('-v')) console.log('[' + name + ']\n' + t + '\n');
+}
 // the live record: whatever it holds, nothing is left blank
 const live = path.join(__dirname, '..', 'data', 'misery.json');
-if (fs.existsSync(live)) { const t = all(miseryText(JSON.parse(fs.readFileSync(live, 'utf8')))); if (/undefined|NaN|null|\[object/.test(t)) { bad++; console.error('FAIL the live record: ' + t); } }
+if (fs.existsSync(live)) { const L = JSON.parse(fs.readFileSync(live, 'utf8')), t = all(miseryText(L)) + (L.together ? '\n' + all(togetherText(L)) : ''); if (/undefined|NaN|null|\[object/.test(t)) { bad++; console.error('FAIL the live record: ' + t); } }
 if (bad) process.exit(1);
-console.log('ok ("Can the misery index call the election?" on ' + cases.length + ' records, and the live one)');
+console.log('ok ("Can the misery index call the election?" on ' + cases.length + ' records, "Can the primaries and the economy call it together?" on ' + tcases.length + ', and the live one)');
