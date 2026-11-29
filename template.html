@@ -604,7 +604,9 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <figure class="mid"><b>Each election by how the economy changed that year</b><div class="sub" id="ms-sub"></div><div id="ms"></div><figcaption id="ms-cap"></figcaption></figure>
 <div class="col"><p id="p-ms2"></p></div>
 <figure class="mid"><b>The rules, election by election</b><div class="sub">The year before the election → the election year</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="mst"></table></div><figcaption id="mst-cap"></figcaption></figure>
-<div class="col"><p id="p-ms3"></p><p id="p-ms4"></p><h3 id="ms-next-h"></h3><p id="p-ms5"></p></div></article>
+<div class="col"><p id="p-ms3"></p><p id="p-ms4"></p><h3 id="ms-next-h"></h3><p id="p-ms5"></p></div>
+<figure class="mid" id="ms-est-fig"><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="ms-est"></table></div><figcaption id="ms-est-cap"></figcaption></figure>
+<div class="col"><p id="p-ms6"></p></div></article>
 <article class="study" id="s-longrange" data-k="Long-range forecasts"><div class="col"><h2>Can the states be forecast a year out?</h2><p id="p-lr"></p></div>
 <figure class="mid"><b>The long-range model's forecasts</b><div class="sub">Electoral votes, and the Democratic share of the two-party vote</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="lrp"></table></div><figcaption id="lrp-cap"></figcaption></figure>
 <div class="col"><p id="p-lr2"></p></div>
@@ -1267,30 +1269,48 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     const preTxt = !cm.length && !cg.length ? 'every call stays the same' : !cm.length ? 'the misery index rule\'s calls stay the same, and the growth rule\'s change in ' + list(cg) + ', which leaves it at ' + K.pre.growth + ' of ' + K.n :
       !cg.length ? 'the growth rule\'s calls stay the same, and the misery index rule\'s change in ' + list(cm) + ', which leaves it at ' + K.pre.misery + ' of ' + K.n : 'the misery index rule\'s calls change in ' + list(cm) + ' and the growth rule\'s in ' + list(cg) + ', which leaves them at ' + K.pre.misery + ' and ' + K.pre.growth + ' of ' + K.n;
     out.cautions = 'Three cautions. Rules found by looking back over a few elections tend to fit those elections better than the next ones, and ' + K.n + ' elections are few. The figures are today\'s: real GDP in particular is revised for years, so a close call can change. And a calendar year runs past Election Day. Counting only January to ' + upTo + ' and the first ' + nWord(M.pre.quarters) + ' quarters, about the part of the year reported by the vote, ' + preTxt + '.';
-    // where the next election stands: the election year so far once its first figures are out; before that, the latest twelve months
-    const N = M.next, who = N.party ? 'the ' + PARTY[N.party] + ', the party in power' : 'the party in power', them = N.party ? 'them' : 'it';
-    const verdict = (m, gr, loss, would) => { const w = would ? 'would ' : '', fav = would ? 'would favor ' : 'favors ', cnt = would ? 'would count against ' : 'counts against ';
-      if (gr == null) return 'the misery index ' + (m ? fav : cnt) + who + '.';
-      if (m && gr) return 'both rules ' + (would ? 'would favor ' : 'favor ') + who + '.';
-      if (!m && !gr) return 'both rules ' + (would ? 'would count against ' : 'count against ') + who + (loss ? ', the lesson\'s “guaranteed loss”.' : '.');
-      return 'the misery index ' + (m ? fav : cnt) + who + ', and growth ' + w + (gr ? 'favor' + (would ? '' : 's') + ' ' + them : 'count' + (would ? '' : 's') + ' against ' + them) + '.'; };
-    const left = a => a.length ? ' (' + list(a.map(month)) + ', never published, ' + (a.length === 1 ? 'is' : 'are') + ' left out)' : '';
-    const above = v => Math.abs(v).toFixed(1) + '% ' + (v >= 0 ? 'higher' : 'lower');
+    // where the next election stands: each year estimated, official where its figures are out and the forecasters'
+    // median for the rest, each rule's lean with its chance, and the rule's call once the year's figures are all in
+    const N = M.next, P_ = N.party ? PARTY[N.party] : null, who = P_ ? 'the ' + P_ : 'the party in power', vb = (pl, sg) => P_ ? pl : sg;
+    const pct = p => Math.round(100 * p) + '%';
+    const surveyMonth = w => ['February', 'May', 'August', 'November'][+w.slice(-1) - 1] + ' ' + w.slice(0, 4);
     out.head = N.done ? null : 'Where ' + N.year + ' stands';
-    if (N.done) out.next = null;
-    else if (N.so_far) { const S = N.so_far, a = S.before, b = S.now, qn = S.quarters;
-      out.next = 'So far in ' + N.year + ', on figures through ' + month(S.through) + ', consumer prices have averaged ' + above(b.inflation) + ' than in the same months of ' + (N.year - 1) + ' and unemployment has averaged ' + pc1(b.unemployment) + ': a misery index of ' + f1(b.misery) + ', against ' + f1(a.misery) + ' for all of ' + (N.year - 1) + '. ' +
-        (qn ? 'Real GDP per person in the first ' + (qn === 1 ? 'quarter' : nWord(qn) + ' quarters') + ' is ' + above(b.growth) + ' than in the same ' + (qn === 1 ? 'quarter' : 'quarters') + ' of ' + (N.year - 1) + ', against growth of ' + pc1(a.growth) + ' in ' + (N.year - 1) + '. ' : 'The first figure for real GDP per person in ' + N.year + ', for its first quarter, comes out at the end of April. ') +
-        'On these figures, ' + verdict(S.misery_call, qn ? S.growth_call : null, S.loss_rule, false) + ' None of this is part of the forecast.'; }
-    else { const Tr = N.trailing;
-      out.next = 'The rules compare ' + N.year + ' with ' + (N.year - 1) + ', so they cannot be read until ' + N.year + '’s figures start to come in, in February ' + N.year + '. For now, over the twelve months to ' + month(Tr.through) + ', consumer prices averaged ' + above(Tr.now.inflation) + ' than a year earlier and unemployment averaged ' + pc1(Tr.now.unemployment) + ', a misery index of ' + f1(Tr.now.misery) + ', against ' + f1(Tr.before.misery) + ' over the twelve months before' + left(Tr.skipped) + '. ' +
-        'Real GDP per person ' + grew(Tr.now.growth, pc1) + ' over the four quarters to the ' + quarter(Tr.output_through) + ', against ' + pc1(Tr.before.growth) + ' over the four before. Read as an election year, ' + verdict(Tr.calls.misery, Tr.calls.growth, Tr.calls.loss_rule, true) + ' None of this is part of the forecast.'; }
+    out.next = out.estTable = out.estCap = out.after = null;
+    if (!N.done && N.status === 'waiting') out.next = 'The rules compare ' + N.year + ' with ' + (N.year - 1) + '. The figures and forecasts they would be estimated from are not in yet.';
+    else if (!N.done) {
+      const Y = N.year, Ys = [String(Y - 1), String(Y)], F = N.final, L = N.lean, C = N.chance, fin = N.status === 'final';
+      const state = y => { const f = N.years[y]; return f.months === 12 && f.quarters === 4 ? 'official' : !f.months && !f.quarters ? 'estimate' : 'partly official'; };
+      const part = Ys.find(y => state(y) === 'partly official');
+      out.next = fin ? 'The official figures for ' + Y + ' are all in, so the rules can be read as for every election above.' :
+        'The rules compare ' + Y + ' with ' + (Y - 1) + '. Until the official figures for both years are in, each year is estimated: its official figures as far as they go, and for the rest of the year the median forecast of the <a href="' + esc(N.survey_page) + '" rel="noopener">Survey of Professional Forecasters</a>, which the Federal Reserve Bank of Philadelphia takes every three months. ' +
+        'This estimate uses the survey of ' + surveyMonth(N.survey) + ', with official figures through ' + month(N.through.prices) + ' for prices and unemployment and through the ' + quarter(N.through.output) + ' for output. It is redone as new figures and surveys come out, and is final once the official figures for all of ' + Y + ' are in, at the end of January ' + (Y + 1) + '.';
+      // each rule's lean and the chance it holds, in one cell so the table fits a phone
+      const Who = P_ || 'The party in power';
+      const call = (k, keeps) => Who + ' ' + (keeps ? vb('keep', 'keeps') : vb('lose', 'loses')) + ' it' + (F[k] ? ' (final)' : ', ' + pct(C[k]) + ' chance');
+      const head = y => '<th class="n">' + y + '<br><small>' + state(y) + '</small></th>';
+      const a = N.years[Ys[0]], b = N.years[Ys[1]], pLoss = L.loss_rule ? C.loss_rule : 1 - C.loss_rule;
+      out.estTable = '<thead><tr><th></th>' + head(Ys[0]) + head(Ys[1]) + '<th>The rule says</th></tr></thead><tbody>' +
+        '<tr><td>Misery index<br><small>inflation + unemployment</small></td><td class="n">' + f1(a.misery) + '<br><small>' + pc1(a.inflation) + ' + ' + pc1(a.unemployment) + '</small></td><td class="n">' + f1(b.misery) + '<br><small>' + pc1(b.inflation) + ' + ' + pc1(b.unemployment) + '</small></td><td>' + call('misery', L.misery) + '</td></tr>' +
+        '<tr><td>Growth of real GDP per person</td><td class="n">' + pc1(a.growth) + '</td><td class="n">' + pc1(b.growth) + '</td><td>' + call('growth', L.growth) + '</td></tr>' +
+        '<tr><td>Both against ' + (P_ ? 'them' : 'it') + ', the “guaranteed loss”</td><td></td><td></td><td>' + (fin ? (L.loss_rule ? 'It happens (final)' : 'It does not happen (final)') : pct(pLoss) + ' chance it happens') + '</td></tr></tbody>';
+      out.estCap = (fin ? 'Official figures, as they stand today.' : 'Each rule’s lean, and the chance that it holds once the official figures are in.' + (part ? ' Partly official: official figures for the months and quarters out, the forecasters’ for the rest.' : '') +
+        (N.population != null ? ' Real GDP per person grows at the forecasters’ rate for the economy less the population’s growth over the latest four quarters (' + pc1(N.population).replace('%', ' percent') + ').' : ''));
+      const Mi = N.misses, Ca = N.calibration, both_ = !F.misery && !F.growth, only = F.misery ? 'growth' : 'misery';
+      const missTxt = both_ ? 'the change in the misery index by ' + Mi.misery.toFixed(1) + ' points in a typical year and the change in growth by ' + Mi.growth.toFixed(1) :
+        (only === 'growth' ? 'the change in growth by ' + Mi.growth.toFixed(1) : 'the change in the misery index by ' + Mi.misery.toFixed(1)) + ' points in a typical year';
+      const heldTxt = !Ca ? '' : both_ ? pct(Ca.misery.came_true) + ' of the time for the misery index, where they had said ' + pct(Ca.misery.said) + ' on average, and ' + pct(Ca.growth.came_true) + ' for growth, where they had said ' + pct(Ca.growth.said) :
+        pct(Ca[only].came_true) + ' of the time for ' + (only === 'growth' ? 'growth' : 'the misery index') + ', where they had said ' + pct(Ca[only].said);
+      out.after = fin ? 'Real GDP is revised for years after the fact; the call follows the figures as they stand, as it does for every election above. None of this is part of the forecast.' :
+        'The chances come from how far estimates made the same way have missed. From every survey since ' + Mi.from + ', estimates made about as far ahead as this one, ' + N.ahead[both_ ? 'misery' : only] + ' months before the end of the year, missed ' + missTxt + '. ' +
+        (Ca ? 'Made the same way for every past year, the leans held ' + heldTxt + '. ' : '') + 'None of this is part of the forecast.';
+    }
     return out;
   }
   (function () { const M = DATA.misery, el = $('s-misery'); if (!M || !M.rows || !M.rows.length) { if (el) el.remove(); return; }
     const R = M.rows, K = M.record, PARTY = {D: 'Democrats', R: 'Republicans'}, X_ = miseryText(M);
     const f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), pc1 = v => f1(v) + '%', yy = y => '’' + String(y).slice(2);
-    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
+    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next'], ['ms-est', 'estTable'], ['ms-est-cap', 'estCap'], ['p-ms6', 'after']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
+    if (X_.estTable == null) $('ms-est-fig').remove();
     if (X_.head == null) $('ms-next-h').remove(); else $('ms-next-h').textContent = X_.head;
     $('ms-sub').textContent = X_.sub;
     // the chart: each election placed by the change in growth (across) and in the misery index (up). It is drawn for the

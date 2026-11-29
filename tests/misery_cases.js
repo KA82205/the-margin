@@ -21,7 +21,10 @@ const cases = [
     /inflation fell from 4\.1% to 2\.9% while unemployment rose from 3\.6% to 4\.0%/, /prices in 2024 were still 21% higher than in 2020\./, /The growth rule pointed the other way, by a hair: real GDP per person grew 2\.0%, against 2\.1% in 2023\./,
     /growth was faster than in the same quarters of 2023 \(2\.1% against 1\.9%\), and the rule would have pointed to Harris too\./, /it called 11, no better than betting against the party in power every time\./,
     /January to September and the first three quarters/, /the growth rule's change in 2024, which leaves it at 14 of 19\./,
-    /twelve months to October 2026/, /\(October 2025, never published, is left out\)/, /Read as an election year, the misery index would count against the Republicans, the party in power, and growth would favor them\./],
+    /This estimate uses the survey of November 2026, with official figures through October 2026 for prices and unemployment and through the third quarter of 2026 for output\./,
+    /is final once the official figures for all of 2028 are in, at the end of January 2029\./, /2027<br><small>estimate<\/small>/, /Republicans keep it, 74% chance/, /Republicans lose it, 55% chance/, /20% chance it happens/,
+    /26 months before the end of the year, missed the change in the misery index by 1\.4 points in a typical year and the change in growth by 2\.4\./,
+    /the leans held 80% of the time for the misery index, where they had said 75% on average, and 76% for growth, where they had said 76%\./, /\(0\.2 percent\)/],
    [/Trump, who/, /held every time/]],
   ['the loss rule never broken', vary(M => { M.record.loss_rule.exceptions = []; M.record.loss_rule.lost = M.record.loss_rule.years.length; }),
    [/The “guaranteed loss” held every time it applied: in 1956, 1960, 1980, 2000, 2008, 2016 and 2020 growth slowed/], [/but not in/]],
@@ -33,18 +36,21 @@ const cases = [
   ['the last election called right', vary(M => { const r = row(M, 2024); r.won = true; r.most_votes = true; }), [/pointed to Harris, who won\./], [/still 21% higher/]],
   ['no nominee names', vary(M => { const r = row(M, 2024); r.nominee = null; r.other = null; }), [/pointed to the Democrats, who lost\./, /would have pointed to the Democrats too\./]],
   ['both full-year calls kept before the vote', vary(M => { const r = row(M, 2024); r.pre.calls.growth = r.calls.growth; M.record.pre.changed.growth = []; }), [/every call stays the same\./], [/Counting only the first three quarters/]],
-  ['2028 under way, no quarter out', vary(M => { M.next.so_far = {months: 2, quarters: 0, through: '2028-02', before: {inflation: 2.8, unemployment: 4.4, misery: 7.2, growth: 1.9}, now: {inflation: 3.1, unemployment: 4.6, misery: 7.7, growth: null}, misery_call: false}; }),
-   [/So far in 2028, on figures through February 2028, consumer prices have averaged 3\.1% higher than in the same months of 2027 and unemployment has averaged 4\.6%: a misery index of 7\.7, against 7\.2 for all of 2027\./,
-    /The first figure for real GDP per person in 2028, for its first quarter, comes out at the end of April\./, /On these figures, the misery index counts against the Republicans, the party in power\./], [/twelve months to/, /would (favor|count)/]],
-  ['2028 under way, both against', vary(M => { M.next.so_far = {months: 8, quarters: 2, through: '2028-08', before: {inflation: 2.8, unemployment: 4.4, misery: 7.2, growth: 1.9}, now: {inflation: 3.4, unemployment: 4.9, misery: 8.3, growth: -0.4}, misery_call: false, growth_call: false, loss_rule: true}; }),
-   [/Real GDP per person in the first two quarters is 0\.4% lower than in the same quarters of 2027, against growth of 1\.9% in 2027\./, /both rules count against the Republicans, the party in power, the lesson's “guaranteed loss”\./]],
-  ['2028 under way, both for', vary(M => { M.next.so_far = {months: 9, quarters: 3, through: '2028-09', before: {inflation: 2.8, unemployment: 4.4, misery: 7.2, growth: 1.9}, now: {inflation: 2.1, unemployment: 4.1, misery: 6.2, growth: 2.6}, misery_call: true, growth_call: true, loss_rule: false}; }),
-   [/consumer prices have averaged 2\.1% higher/, /first three quarters is 2\.6% higher/, /On these figures, both rules favor the Republicans, the party in power\./]],
-  ['the result is in', vary(M => { M.next.done = true; }), [], [/Where 2028 stands/, /twelve months/]],
-  ['the party in power not known', vary(M => { M.next.party = null; }), [/the misery index would count against the party in power, and growth would favor it\./], [/Republicans, the party/]],
-  ['output shrinking now', vary(M => { M.next.trailing.now.growth = -0.6; M.next.trailing.calls = {misery: false, growth: false, positive: false, loss_rule: true}; }),
-   [/Real GDP per person shrank 0\.6% over the four quarters/, /both rules would count against the Republicans, the party in power, the lesson's “guaranteed loss”\./]],
-  ['nothing left out of the twelve months', vary(M => { M.next.trailing.skipped = []; }), [/over the twelve months before\. Real GDP/], [/never published/]],
+  ['2028 partly official', vary(M => { const N = M.next; N.years['2027'].months = 12; N.years['2027'].quarters = 4; N.years['2028'].months = 6; N.years['2028'].quarters = 2; N.through = {prices: '2028-06', output: '2028-04'}; N.survey = '2028Q2'; N.ahead = {misery: 6, growth: 6}; }),
+   [/2027<br><small>official<\/small>/, /2028<br><small>partly official<\/small>/, /the survey of May 2028, with official figures through June 2028 for prices and unemployment and through the second quarter of 2028 for output\./, /Partly official: official figures for the months and quarters out, the forecasters’ for the rest\./,
+    /6 months before the end of the year/], [/estimate<\/small>/]],
+  ['the misery index final, growth still out', vary(M => { const N = M.next; N.final = {misery: true, growth: false}; N.ahead = {misery: 0, growth: 3}; N.years['2028'].months = 12; N.years['2028'].quarters = 3; }),
+   [/Republicans keep it \(final\)/, /Republicans lose it, 55% chance/, /20% chance it happens/, /3 months before the end of the year, missed the change in growth by 2\.4 points in a typical year\./,
+    /the leans held 76% of the time for growth, where they had said 76%\. None/], [/Republicans keep it, 74%/, /misery index by/, /0\.0 points/]],
+  ['final', vary(M => { const N = M.next; N.status = 'final'; N.final = {misery: true, growth: true}; N.ahead = {misery: 0, growth: 0}; ['2027', '2028'].forEach(y => { N.years[y].months = 12; N.years[y].quarters = 4; }); N.lean.loss_rule = false; }),
+   [/The official figures for 2028 are all in, so the rules can be read as for every election above\./, /2028<br><small>official<\/small>/, /Republicans keep it \(final\)/, /Republicans lose it \(final\)/, /It does not happen \(final\)/, /Official figures, as they stand today\./,
+    /Real GDP is revised for years after the fact; the call follows the figures as they stand, as it does for every election above\. None of this is part of the forecast\./], [/chance/, /Leans/, /Survey of Professional/]],
+  ['the loss rule leans to happen', vary(M => { M.next.lean.loss_rule = true; M.next.chance.loss_rule = 0.6; }), [/60% chance it happens/]],
+  ['the forecasts not in yet', vary(M => { M.next = {year: 2028, party: 'R', status: 'waiting', done: false}; }),
+   [/The rules compare 2028 with 2027\. The figures and forecasts they would be estimated from are not in yet\./], [/chance/, /Survey/]],
+  ['the result is in', vary(M => { M.next.done = true; }), [], [/Where 2028 stands/, /chance/]],
+  ['the party in power not known', vary(M => { M.next.party = null; }), [/The party in power keeps it, 74% chance/, /The party in power loses it, 55% chance/, /Both against it, the “guaranteed loss”/], [/Republicans/]],
+  ['no calibration yet', vary(M => { M.next.calibration = null; }), [/missed the change in the misery index by 1\.4 points in a typical year and the change in growth by 2\.4\. None of this/], [/leans held/]],
 ];
 let bad = 0;
 for (const [name, M, must, no = []] of cases) {
@@ -53,7 +59,8 @@ for (const [name, M, must, no = []] of cases) {
   must.forEach(r => { if (!r.test(t)) { bad++; console.error('FAIL ' + name + ': missing ' + r + '\n  ' + t); } });
   no.forEach(r => { if (r.test(t)) { bad++; console.error('FAIL ' + name + ': should not say ' + r); } });
   if (/undefined|NaN|null|\[object/.test(t)) { bad++; console.error('FAIL ' + name + ': ' + t); }
-  if (name === 'the result is in' && (T.next != null || T.head != null)) { bad++; console.error('FAIL ' + name + ': the 2028 paragraph should be gone'); }
+  if (name === 'the result is in' && (T.next != null || T.head != null || T.estTable != null)) { bad++; console.error('FAIL ' + name + ': the 2028 section should be gone'); }
+  if (name === 'the forecasts not in yet' && T.estTable != null) { bad++; console.error('FAIL ' + name + ': no table without an estimate'); }
   if (process.argv.includes('-v')) console.log('[' + name + ']\n' + t + '\n');
 }
 // the live record: whatever it holds, nothing is left blank

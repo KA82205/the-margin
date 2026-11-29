@@ -154,7 +154,7 @@ def test_a_kept_forecast_says_what_it_was_made_from():
     man = U.export(full, root=api); body = json.load(open(os.path.join(api, 'forecast.json')))
     assert 'candidate' not in body and body['states'][0]['state'] == 'PA' and man['upstream']['fifty_two_keys']['engine'] == '2026.11b'
     assert man['forecast']['hash'] == hashlib.sha256(open(os.path.join(api, 'forecast.json')).read().encode()).hexdigest()[:16] and not [f for f in os.listdir(api) if f.endswith('.tmp')]
-    eco = man['research']['economy']; assert eco['source'] == 'FRED' and 'not the forecast' in eco['used_by'] and set(eco) >= {'read', 'failed', 'through'}
+    eco = man['research']['economy']; assert eco['source'].startswith('FRED') and 'not the forecast' in eco['used_by'] and set(eco) >= {'read', 'failed', 'through', 'survey'}
 
 
 def test_the_economic_figures_for_research_never_touch_the_forecast():

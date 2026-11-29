@@ -66,19 +66,20 @@ def test_a_download_is_read_and_checked():
 
 
 def test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read():
-    S = series(); root = tempfile.mkdtemp(); asked = []
+    S = series() | extra(); root = tempfile.mkdtemp(); asked = []; wb = lambda: workbook([('2026Q4', survey_row())])
     def reader(broken=()):
         def read(sid, start):
             asked.append((sid, start)); s = S[sid]
             return download(sid, s[s.index >= '1950-01-01'] if sid in broken else s)
         return read
-    assert sorted(MI.refresh(root, reader(), TODAY)) == sorted(S), 'the first reading keeps every series'
+    got = MI.refresh(root, reader(), TODAY, read_spf=wb)
+    assert sorted(got) == sorted(list(S) + ['the survey of 2026Q4']), 'the first reading keeps every series and the survey'
     assert {sid for sid, _ in asked} == set(S) and all(start == MI.SERIES[sid][1] for sid, start in asked), 'each series is asked for from its first period'
     kept = {sid: open(os.path.join(root, sid + '.csv')).read() for sid in S}
-    assert MI.refresh(root, reader(), TODAY) == [], 'the same figures again change nothing'
+    assert MI.refresh(root, reader(), TODAY, read_spf=wb) == [], 'the same figures again change nothing'
     S['CPIAUCNS'] = pd.concat([S['CPIAUCNS'], pd.Series([S['CPIAUCNS'].iloc[-1] * 1.002], index=[pd.Timestamp('2026-11-01')])])
     S['UNRATE'] = pd.concat([S['UNRATE'], pd.Series([4.2], index=[pd.Timestamp('2026-11-01')])])
-    try: MI.refresh(root, reader(broken=('UNRATE',)), TODAY); raise AssertionError('a series that fails is reported')
+    try: MI.refresh(root, reader(broken=('UNRATE',)), TODAY, read_spf=wb); raise AssertionError('a series that fails is reported')
     except MI.Held as e: assert 'UNRATE' in str(e) and 'cut short' in str(e) and 'CPIAUCNS' in str(e), str(e)
     assert open(os.path.join(root, 'UNRATE.csv')).read() == kept['UNRATE'], 'the series that failed keeps what it had'
     assert open(os.path.join(root, 'CPIAUCNS.csv')).read() != kept['CPIAUCNS'] and MI.load('CPIAUCNS', root).index[-1] == pd.Timestamp('2026-11-01'), 'the others are kept'
@@ -106,17 +107,106 @@ def test_the_rules_as_the_lesson_words_them():
     assert not MI.calls(f(5.0, 1.0), f(5.0, -0.5))['positive']
 
 
-def test_the_election_year_is_read_as_it_comes_in():
-    S = series(end='2027-12-01', gdp_end='2027-10-01')
-    assert MI.so_far(S, 2028) is None, 'nothing of 2028 is out'
-    S = series(end='2028-02-01', gdp_end='2027-10-01'); r = MI.so_far(S, 2028)
-    assert r['months'] == 2 and r['quarters'] == 0 and r['through'] == '2028-02' and r['now']['growth'] is None and 'growth_call' not in r, r
-    assert r['before'] == MI.year_figures(S, 2027) and r['misery_call'] == (r['now']['misery'] <= r['before']['misery'])
-    S = series(end='2028-08-01', gdp_end='2028-04-01'); r = MI.so_far(S, 2028)
-    assert r['months'] == 8 and r['quarters'] == 2 and r['growth_call'] == (r['now']['growth'] > r['before']['growth']) and 'loss_rule' in r
-    t = MI.trailing(series())
-    assert t['through'] == '2026-10' and t['output_through'] == '2026-07' and t['skipped'] == ['2025-10'], t
-    assert abs(t['now']['growth'] - 100 * (1.005 ** 4 - 1)) < 0.06 and t['calls'] == MI.calls(t['before'], t['now'])
+def survey_row(when='2026Q4', u=(4.1, 4.2, 4.2, 4.3, 4.3, 4.3), ua=(4.2, 4.3, 4.4, 4.5), c=(3.0, 2.8, 2.6, 2.5, 2.4, 2.4), ca=(2.9, 2.5, 2.2),
+               g=(100.0, 100.5, 101.0, 101.5, 102.0, 102.5), ga=(100.3, 101.8, 104.0, 106.0)):
+    row = {f'UNEMP{k}': v for k, v in zip('123456', u)} | {f'UNEMP{k}': v for k, v in zip('ABCD', ua)}
+    row |= {f'CPI{k}': v for k, v in zip('123456', c)} | {f'CPI{k}': v for k, v in zip('ABC', ca)}
+    return row | {f'RGDP{k}': v for k, v in zip('123456', g)} | {f'RGDP{k}': v for k, v in zip('ABCD', ga)}
+
+
+def workbook(rows):
+    """A stand-in for the survey's workbook, laid out as the Philadelphia Fed lays it out."""
+    import io, openpyxl
+    wb = openpyxl.Workbook(); wb.remove(wb.active)
+    for sheet, cols in MI.SPF_SHEETS.items():
+        ws = wb.create_sheet(sheet); ws.append(['YEAR', 'QUARTER'] + [sheet + c for c in cols])
+        for when, row in rows:
+            ws.append([float(when[:4]), float(when[-1])] + [row.get(sheet + c, '#N/A') for c in cols])
+    b = io.BytesIO(); wb.save(b); return b.getvalue()
+
+
+def test_the_survey_is_read_and_checked():
+    rows = [('2026Q3', survey_row('2026Q3')), ('2026Q4', survey_row())]
+    d = MI.spf_parse(workbook(rows)); assert list(d.index) == ['2026Q3', '2026Q4'] and d.at['2026Q4', 'UNEMPB'] == 4.3 and d.at['2026Q4', 'CPIC'] == 2.2
+    old = MI.spf_check(d)
+    def refused(rows, why, held=old):
+        try: MI.spf_check(MI.spf_parse(workbook(rows)), held)
+        except MI.Held as e: assert why in str(e), (why, str(e)); return
+        raise AssertionError('should have been held: ' + why)
+    refused([('2026Q3', survey_row('2026Q3')), ('2026Q4', dict(survey_row(), CPI3='#N/A'))], 'lacks CPI3')
+    refused([('2026Q3', survey_row('2026Q3')), ('2026Q4', dict(survey_row(), UNEMP2=42.0))], 'outside')
+    refused([('2026Q3', survey_row('2026Q3'))], 'older than')
+    refused([('2026Q4', survey_row()), ('2027Q1', survey_row('2027Q1'))], 'are gone')
+    refused([('2026Q3', dict(survey_row('2026Q3'), RGDP4=120.0)), ('2026Q4', survey_row())], 'changed')
+    MI.spf_check(MI.spf_parse(workbook(rows + [('2027Q1', survey_row('2027Q1'))])), old)      # a new survey passes
+    root = tempfile.mkdtemp(); S = series(); fred = lambda sid, start: download(sid, S[sid] if sid in S else extra()[sid])
+    assert 'the survey of 2026Q4' in MI.refresh(root, fred, TODAY, read_spf=lambda: workbook(rows)) and MI.spf_load(root).equals(MI.spf_load(root))
+    try: MI.refresh(root, fred, TODAY, read_spf=lambda: b'not a workbook'); raise AssertionError('a broken workbook is reported')
+    except MI.Held as e: assert 'Survey of Professional Forecasters' in str(e)
+    assert list(MI.spf_load(root).index) == ['2026Q3', '2026Q4'], 'and the surveys held stay'
+
+
+def extra(end='2026-10-01', q_end='2026-07-01'):
+    """The two series the estimate needs besides the study's: prices seasonally adjusted, and the population."""
+    return {'CPIAUCSL': months('1947-01-01', end, lambda i: 20 * 1.0025 ** i), 'B230RC0Q173SBEA': quarters('1947-01-01', q_end, lambda i: 145000 * 1.003 ** i)}
+
+
+def test_the_survey_fills_its_years():
+    P = MI.survey_paths(survey_row(), '2026Q4'); q = MI.qi
+    assert P['last'] == 2028 and all(q(Y, k) in P[v] for v in 'UCG' for Y in (2027, 2028) for k in range(1, 5)), 'prices have no figure for a fourth year, so 2028 is the last year reached'
+    assert abs(sum(P['U'][q(2028, k)] for k in range(1, 5)) / 4 - 4.4) < 1e-9, "unemployment averages the year to the survey's figure for it"
+    f = 1.0
+    for k in range(1, 5): f *= (1 + P['C'][q(2028, k)] / 100) ** 0.25
+    assert abs(100 * (f - 1) - 2.2) < 1e-9, 'prices rise fourth quarter on fourth quarter as the survey has them'
+    assert abs(sum(P['G'][q(2028, k)] for k in range(1, 5)) / 4 - 104.0) < 1e-6, "output averages the year to the survey's level for it"
+    assert P['U'][q(2027, 3)] == 4.3 and P['C'][q(2026, 4)] == 2.8, "the survey's own quarters are kept as they are"
+    assert MI.survey_paths(dict(survey_row(), UNEMPC=float('nan')), '2026Q4')['last'] == 2027, 'a year it gives no figure for is not reached'
+
+
+def test_the_estimate_puts_official_figures_first():
+    S = series() | extra(); D = MI.as_dicts(S); P = MI.survey_paths(survey_row(), '2026Q4')
+    e = MI.estimate(D, P, 2028)
+    assert e[2027]['months'] == 0 and e[2028]['quarters'] == 0 and abs(e[2028]['unemployment'] - 4.4) < 1e-9, e
+    assert abs(e[2028]['inflation'] - 2.2) < 0.25 and abs(e[2028]['growth'] - (100 * (104.0 / 101.8 - 1) - 100 * (1.003 ** 4 - 1))) < 0.2, e
+    S2 = series(end='2028-03-01', gdp_end='2028-01-01') | extra(end='2028-03-01', q_end='2028-01-01'); D2 = MI.as_dicts(S2)
+    e2 = MI.estimate(D2, P, 2028); o = MI.estimate(D2, None, 2027)
+    assert e2[2027]['months'] == 12 and e2[2028]['months'] == 3 and e2[2028]['quarters'] == 1, e2
+    assert abs(e2[2027]['misery'] - o[2027]['misery']) < 1e-9, 'a year whose figures are out is official, whatever the survey says'
+    mar = [S2['UNRATE'][pd.Timestamp(2028, m, 1)] for m in (1, 2, 3)]
+    assert abs(e2[2028]['unemployment'] - (sum(mar) + 3 * 4.3 + 3 * 4.3 + 3 * (4 * 4.4 - 4.3 - 4.3 - (4.4 * 4 - 4.3 - 4.3) / 2)) / 12) < 1.0
+    assert MI.estimate(D, MI.survey_paths(survey_row(ca=(2.9, 2.5, float('nan'))), '2026Q4'), 2028) is None, 'a survey that does not reach the year gives no estimate'
+    assert MI.estimate(D, None, 2028) is None
+
+
+def test_chances_and_the_final_call():
+    pm, pg, pl = MI.chances(-0.9, -0.3, 1.4, 2.4, -0.47)
+    assert abs(pm - MI.phi(0.9 / 1.4)) < 1e-12 and abs(pg - MI.phi(-0.3 / 2.4)) < 1e-12 and 0.05 < pl < 0.4
+    assert MI.chances(0.0, 0.0, 1.0, 1.0, 0.0)[:2] == (0.5, 0.5)
+    assert MI.chances(0.2, -0.1, 0.0, 0.0, 0.0) == (0.0, 0.0, 1.0), 'final figures: no chance about it'
+    assert MI.chances(-0.2, 0.1, 0.0, 0.0, 0.0) == (1.0, 1.0, 0.0)
+    rows = [{'year': 2000 + i % 9, 'h': 24, 'em': (-1) ** i * 1.0, 'eg': (-1) ** (i // 2) * 2.0} for i in range(40)]
+    sp = MI.spread(rows, 26); assert abs(sp['misery'] - 1.0) < 1e-9 and abs(sp['growth'] - 2.0) < 1e-9 and sp['n'] == 40 and sp['years'] == 9
+    assert MI.spread(rows, 12) is None, 'nothing made that far ahead: no spread'
+    # the year's figures all out: the call is final and read as the rules read it, from the rounded figures
+    S = series(end='2028-12-01', gdp_end='2028-10-01') | extra(end='2028-12-01', q_end='2028-10-01')
+    spf = MI.spf_parse(workbook([('2026Q4', survey_row())]))
+    N = MI.standing(S, spf, 2028, 'R')
+    a, b = N['years']['2027'], N['years']['2028']
+    assert N['status'] == 'final' and N['final'] == {'misery': True, 'growth': True} and N['ahead'] == {'misery': 0, 'growth': 0}
+    assert N['lean']['misery'] == (b['misery'] <= a['misery']) and N['lean']['growth'] == (b['growth'] > a['growth'])
+    assert {N['years'][y]['months'] for y in N['years']} == {12} and {N['years'][y]['quarters'] for y in N['years']} == {4}
+
+
+def test_the_estimate_is_logged_when_it_moves():
+    path = os.path.join(tempfile.mkdtemp(), 'log.csv')
+    N = {'year': 2028, 'status': 'estimate', 'survey': '2026Q4', 'through': {'prices': '2026-10', 'output': '2026-07'},
+         'years': {'2027': {'misery': 7.4, 'growth': 2.2}, '2028': {'misery': 6.5, 'growth': 1.9}}, 'lean': {'misery': True, 'growth': False, 'loss_rule': False},
+         'chance': {'misery': 0.74, 'growth': 0.55, 'loss_rule': 0.8}}
+    MI.log(path, N, '2026-11-29'); MI.log(path, N, '2026-11-30')
+    assert len(pd.read_csv(path)) == 1, 'an estimate that did not move adds nothing'
+    N2 = json.loads(json.dumps(N)); N2['chance']['misery'] = 0.7; MI.log(path, N2, '2026-11-30')
+    N3 = json.loads(json.dumps(N2)); N3['through']['prices'] = '2026-11'; MI.log(path, N3, '2026-11-30')
+    L = pd.read_csv(path); assert list(L.date) == ['2026-11-29', '2026-11-30'] and L.prices_through.iloc[-1] == '2026-11', 'one line a day, the latest'
 
 
 def test_the_record_built_from_the_figures_in_hand():
@@ -129,11 +219,15 @@ def test_the_record_built_from_the_figures_in_hand():
     by = {r['year']: r for r in R}
     assert not by[2000]['won'] and by[2000]['most_votes'] and not by[2016]['won'] and by[2016]['most_votes'], 'the Electoral College decides who kept the White House'
     assert by[1956]['party'] == 'R' and by[1956]['nominee'] == 'Eisenhower' and by[2024]['other'] == 'Trump'
-    N = J['next']; assert N['year'] == 2028 and N['party'] in ('R', 'D', None) and N['trailing']['now']['misery'] is not None
+    N = J['next']; assert N['year'] == 2028 and N['party'] in ('R', 'D', None) and N['status'] in ('estimate', 'final', 'waiting')
+    if N['status'] == 'estimate':
+        assert set(N['years']) == {'2027', '2028'} and all(0.5 <= N['chance'][k] <= 1 for k in N['chance']) and N['misses']['n'] >= 8
+        assert N['calibration']['misery']['n'] > 300 and 0.5 < N['calibration']['growth']['said'] < 1
     assert json.loads(json.dumps(J)) == J, 'the record is plain JSON'
 
 
 if __name__ == '__main__':
     test_a_download_is_read_and_checked(); test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read(); test_a_year_is_compared_on_the_months_both_have()
-    test_the_rules_as_the_lesson_words_them(); test_the_election_year_is_read_as_it_comes_in(); test_the_record_built_from_the_figures_in_hand()
-    print('ok (the misery index study: FRED read and checked, the years compared, the rules, the election year, the record)')
+    test_the_rules_as_the_lesson_words_them(); test_the_survey_is_read_and_checked(); test_the_survey_fills_its_years(); test_the_estimate_puts_official_figures_first()
+    test_chances_and_the_final_call(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand()
+    print('ok (the misery index study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record)')

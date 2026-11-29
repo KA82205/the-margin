@@ -1063,34 +1063,76 @@
  },
  "next": {
   "year": 2028,
-  "date": "2028-11-07",
   "party": "R",
-  "trailing": {
-   "through": "2026-10",
-   "output_through": "2026-07",
-   "before": {
-    "inflation": 2.7,
-    "unemployment": 4.2,
-    "misery": 6.9,
-    "growth": 1.8
-   },
-   "now": {
+  "survey": "2026Q4",
+  "survey_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
+  "through": {
+   "prices": "2026-10",
+   "output": "2026-07"
+  },
+  "ahead": {
+   "misery": 26,
+   "growth": 27
+  },
+  "final_by": "2029-01",
+  "population": 0.24,
+  "status": "estimate",
+  "years": {
+   "2027": {
     "inflation": 3.2,
-    "unemployment": 4.3,
-    "misery": 7.5,
-    "growth": 2.0
+    "unemployment": 4.2,
+    "misery": 7.4,
+    "growth": 2.2,
+    "months": 0,
+    "quarters": 0
    },
-   "skipped": [
-    "2025-10"
-   ],
-   "calls": {
-    "misery": false,
-    "growth": true,
-    "positive": true,
-    "loss_rule": false
+   "2028": {
+    "inflation": 2.3,
+    "unemployment": 4.2,
+    "misery": 6.5,
+    "growth": 1.9,
+    "months": 0,
+    "quarters": 0
    }
   },
-  "so_far": null,
+  "final": {
+   "misery": false,
+   "growth": false
+  },
+  "lean": {
+   "misery": true,
+   "growth": false,
+   "loss_rule": false
+  },
+  "change": {
+   "misery": -0.91,
+   "growth": -0.3
+  },
+  "chance": {
+   "misery": 0.738,
+   "growth": 0.551,
+   "loss_rule": 0.804
+  },
+  "misses": {
+   "misery": 1.42,
+   "growth": 2.37,
+   "n": 73,
+   "years": 43,
+   "from": 1981
+  },
+  "calibration": {
+   "misery": {
+    "said": 0.749,
+    "came_true": 0.796,
+    "n": 411
+   },
+   "growth": {
+    "said": 0.762,
+    "came_true": 0.762,
+    "n": 411
+   }
+  },
+  "date": "2028-11-07",
   "done": false
  },
  "lesson": {

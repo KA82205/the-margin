@@ -79,7 +79,7 @@ def main():
     # the page is made, so the page and the code that reads the figures never disagree. If the build fails, the last
     # record written stays on the page and the run says so.
     try:
-        import misery; data['misery'] = misery.build()
+        import misery; data['misery'] = misery.build(today=f['as_of'])
     except Exception as e:                           # noqa: BLE001  research only: the forecast page is still made
         print(f'::warning::The misery index study was not rebuilt ({type(e).__name__}: {e}); the last record is shown.')
         data['misery'] = json.load(open('data/misery.json')) if os.path.exists('data/misery.json') else None

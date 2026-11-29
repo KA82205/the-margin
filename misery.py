@@ -27,12 +27,23 @@ The figures, from FRED (Federal Reserve Bank of St. Louis), kept in data/economy
     by quarter in 1947, and each rule needs the year before the election and, for growth or inflation, the year before
     that.
 
-    python misery.py             read FRED, check what it gives, keep it, and build data/misery.json
+Where the next election stands (build: next)
+    The rules compare the election year with the year before. Until the official figures for both are in, each is
+    estimated: official where published, and for the rest of the year the median forecasts of the Survey of Professional
+    Forecasters (Federal Reserve Bank of Philadelphia; data/economy/spf.csv): unemployment and real GDP by quarter for
+    five quarters and by year after that, consumer prices at a yearly rate by quarter and fourth quarter on fourth
+    quarter by year. Real GDP per person grows at the forecasters' rate less the population's latest pace over four
+    quarters (B230RC0Q173SBEA); consumer prices are carried on the seasonally adjusted index (CPIAUCSL) and turned into the
+    index the study uses a year at a time. Each estimate comes with the chance that its call holds, from how far the same
+    estimate, made from every survey since 1981 with the official figures up to the survey, missed the year's change by
+    how far ahead it was made (track). The estimate is final when the official figures for the whole year are in.
+
+    python misery.py             read FRED and the survey, check what they give, keep it, and build data/misery.json
     python misery.py --offline   build data/misery.json from the figures in data/economy/
-    python misery.py samples     read FRED into samples/economy/ (the "Source samples" workflow)
+    python misery.py samples     read FRED and the survey into samples/economy/ (the "Source samples" workflow)
 """
-import datetime, decimal, io, json, os, sys, time, urllib.error, urllib.request
-import pandas as pd
+import datetime, decimal, io, json, math, os, sys, time, urllib.error, urllib.request
+import numpy as np, pandas as pd
 
 ROOT = 'data/economy'
 OUT = 'data/misery.json'
@@ -48,7 +59,18 @@ SERIES = {
     'CPIAUCNS': ('M', '1913-01-01', (5, 1500), 0.06, 0.05),
     'UNRATE': ('M', '1948-01-01', (0.5, 30), 12.0, 0.5),
     'A939RX0Q048SBEA': ('Q', '1947-01-01', (10000, 250000), 0.15, 3.0),
+    'CPIAUCSL': ('M', '1947-01-01', (5, 1500), 0.06, 1.0),              # seasonally adjusted: its factors are revised each year
+    'B230RC0Q173SBEA': ('Q', '1947-01-01', (100000, 600000), 0.02, 3.0),   # the population (thousands), for growth per person
 }
+STUDY = ('CPIAUCNS', 'UNRATE', 'A939RX0Q048SBEA')      # what the rules themselves are read from
+SPF = 'https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/historical-data/medianLevel.xlsx'
+SPF_PAGE = 'https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters'
+# the survey's sheets and columns kept: 1 to 6 are the quarter before the survey, its own quarter and the next four; A to
+# D its year and the three after (prices have no D). What a median can be: outside this the workbook was misread.
+SPF_SHEETS = {'RGDP': '123456ABCD', 'UNEMP': '123456ABCD', 'CPI': '123456ABC'}
+SPF_LIMITS = {'RGDP': (100.0, 1e6), 'UNEMP': (1.0, 25.0), 'CPI': (-20.0, 30.0)}
+NEAR = 4.5                    # misses of estimates made within this many months of the same distance are pooled
+DRAWS = 200000                # draws for the chance of the loss rule, which needs both figures at once
 # what the lesson itself says: the elections it checks, how many each rule called there, and where it finds the loss rule
 LESSON = {'from': 1960, 'to': 2016, 'n': 15, 'misery': 13, 'growth': 12, 'positive': 9, 'loss_rule': [1960, 1980, 2000, 2008, 2016],
           'title': 'Economic Misery and Presidential Elections', 'author': 'William Bosshardt', 'publisher': 'Council for Economic Education',
@@ -62,11 +84,12 @@ class Held(Exception):
 
 
 # ------------------------------------------------------------------------------------------------- reading FRED
-def get(url, tries=3, wait=2.0, timeout=30):
+def get(url, tries=3, wait=2.0, timeout=30, binary=False):
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=timeout) as r:
-                return r.read().decode('utf-8-sig')
+                body = r.read()
+                return body if binary else body.decode('utf-8-sig')
         except urllib.error.HTTPError as err:
             if (err.code < 500 and err.code != 429) or attempt == tries - 1: raise
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
@@ -130,11 +153,12 @@ def load(sid, root=ROOT):
     return pd.Series(d['value'].astype(float).values, index=pd.DatetimeIndex(d['date']), name=sid)
 
 
-def refresh(root=ROOT, read=None, today=None):
-    """Read every series from FRED, check it, and keep it where it passes. Returns the series that changed. A series that
-    cannot be read or fails a check keeps the figures held, and the others are still read; the failures are then raised
-    together, so the run that called this can say so."""
+def refresh(root=ROOT, read=None, today=None, read_spf=None):
+    """Read every series from FRED and the forecasters' survey, check each, and keep what passes. Returns what changed. A
+    source that cannot be read or fails a check keeps what is held, and the others are still read; the failures are then
+    raised together, so the run that called this can say so."""
     read = read or (lambda sid, start: get(f'{FRED}?id={sid}&cosd={start}'))
+    read_spf = read_spf or (lambda: get(SPF, binary=True, timeout=60))
     os.makedirs(root, exist_ok=True); changed, failed = [], []
     for sid, (freq, start, *_) in SERIES.items():
         try:
@@ -144,8 +168,68 @@ def refresh(root=ROOT, read=None, today=None):
                 open(path, 'w').write(body); changed.append(sid)
         except Exception as e:                       # noqa: BLE001  the figures held stay
             failed.append(f'{sid} ({type(e).__name__}: {str(e)[:160]})')
+    try:
+        new = spf_check(spf_parse(read_spf()), spf_load(root))
+        body, path = spf_text(new), os.path.join(root, 'spf.csv')
+        if not os.path.exists(path) or open(path).read() != body:
+            open(path, 'w').write(body); changed.append('the survey of ' + new.index[-1])
+    except Exception as e:                           # noqa: BLE001  the surveys held stay
+        failed.append(f'the Survey of Professional Forecasters ({type(e).__name__}: {str(e)[:160]})')
     if failed: raise Held('; '.join(failed) + (f' (updated all the same: {", ".join(changed)})' if changed else ''))
     return changed
+
+
+# ------------------------------------------------------------------------------------- the forecasters' survey
+def spf_parse(xlsx):
+    """The survey's workbook of median forecasts, one row a survey ('2026Q4'), the columns of SPF_SHEETS. A cell with no
+    figure ('#N/A', or blank) is left empty, never read as zero."""
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(xlsx), read_only=True, data_only=True); out = {}
+    for sheet, cols in SPF_SHEETS.items():
+        if sheet not in wb.sheetnames: raise Held(f'the workbook has no sheet {sheet}')
+        rows = wb[sheet].iter_rows(values_only=True)
+        head = [str(c).strip().upper() if c is not None else '' for c in next(rows)]
+        if 'YEAR' not in head or 'QUARTER' not in head: raise Held(f'sheet {sheet} has no YEAR and QUARTER columns')
+        for r in rows:
+            d = dict(zip(head, r))
+            try: y, q = int(float(d['YEAR'])), int(float(d['QUARTER']))
+            except (TypeError, ValueError): continue
+            rec = out.setdefault(f'{y}Q{q}', {})
+            for c in cols:
+                try: v = float(d.get(sheet + c))
+                except (TypeError, ValueError): v = float('nan')
+                rec[sheet + c] = v if v == v and abs(v) < 1e12 else float('nan')
+    if not out: raise Held('the workbook has no surveys')
+    return pd.DataFrame.from_dict(out, orient='index').sort_index()
+
+
+def spf_check(new, old=None):
+    """Raise Held if the surveys read cannot be right; otherwise return them. The latest must give every figure the
+    estimate needs, nothing held may be gone or later than the latest, and a median once published does not change."""
+    last = new.index[-1]
+    need = [f'{v}{c}' for v in SPF_SHEETS for c in '23456AB']
+    if new.loc[last, need].isna().any(): raise Held(f'the survey of {last} lacks {", ".join(c for c in need if new.loc[last, c] != new.loc[last, c])}')
+    for v, (lo, hi) in SPF_LIMITS.items():
+        cols = [c for c in new.columns if c.startswith(v) and len(c) == len(v) + 1]
+        out_ = ((new[cols] < lo) | (new[cols] > hi)).stack(); out_ = out_[out_]
+        if len(out_): w, c = out_.index[0]; raise Held(f'{c} for {w} is {new.at[w, c]:g}, outside {lo:g} to {hi:g}')
+    if old is not None and len(old):
+        if last < old.index[-1]: raise Held(f'the latest survey read is {last}, older than the {old.index[-1]} held')
+        gone = old.index.difference(new.index)
+        if len(gone): raise Held(f'{len(gone)} surveys held are gone, from {gone[0]}')
+        a, b = old.reindex(columns=new.columns), new.loc[old.index]
+        moved = ((a - b).abs() > 0.01 * a.abs().clip(lower=1)) & a.notna()
+        if moved.any().any(): s_, c_ = moved.stack()[moved.stack()].index[0]; raise Held(f'the median {c_} of the survey of {s_} changed from {a.at[s_, c_]:g} to {b.at[s_, c_]:g}')
+    return new
+
+
+def spf_text(d):
+    return d.to_csv(index_label='survey', float_format='%.6g')
+
+
+def spf_load(root=ROOT):
+    path = os.path.join(root, 'spf.csv')
+    return pd.read_csv(path, index_col='survey') if os.path.exists(path) else None
 
 
 # ------------------------------------------------------------------------------------------------------ the figures
@@ -213,54 +297,212 @@ def elections():
     return out
 
 
-def trailing(S, until=None):
-    """The latest twelve months against the twelve before (the misery index), and the latest four quarters against the
-    four before (growth), on the months both windows have. Before an election year, this is where things stand."""
-    cpi, un, gdp = (S[k].dropna() for k in ('CPIAUCNS', 'UNRATE', 'A939RX0Q048SBEA'))
-    end = min(cpi.index[-1], un.index[-1]) if until is None else pd.Timestamp(until)
-    win = lambda back: [end - pd.DateOffset(months=back + k) for k in range(11, -1, -1)]
-    def infl(back):
-        pairs = [(d, d - pd.DateOffset(months=12)) for d in win(back)]
-        pairs = [(d, e) for d, e in pairs if d in cpi.index and e in cpi.index]
-        return 100 * (sum(cpi[d] for d, _ in pairs) / sum(cpi[e] for _, e in pairs) - 1)
-    def unemp(back):
-        v = [un[d] for d in win(back) if d in un.index]; return sum(v) / len(v)
-    q = gdp.index[-1]; qs = lambda back: [q - pd.DateOffset(months=3 * (back + k)) for k in range(3, -1, -1)]
-    def grow(back):                                  # the four quarters ending `back` quarters ago, against the four before
-        pairs = [(d, d - pd.DateOffset(months=12)) for d in qs(back)]
-        pairs = [(d, e) for d, e in pairs if d in gdp.index and e in gdp.index]
-        return 100 * (sum(gdp[d] for d, _ in pairs) / sum(gdp[e] for _, e in pairs) - 1)
-    figs = []
-    for back in (12, 0):
-        i, u = r1(infl(back)), r1(unemp(back))
-        figs.append({'inflation': i, 'unemployment': u, 'misery': r1(i + u), 'growth': r1(grow(4 if back else 0))})
-    gap = [f'{d:%Y-%m}' for d in win(12) + win(0) if d not in un.index or d not in cpi.index]
-    return {'through': f'{end:%Y-%m}', 'output_through': f'{q:%Y-%m}', 'before': figs[0], 'now': figs[1], 'skipped': sorted(set(gap)),
-            'calls': calls(figs[0], figs[1])}
+# ------------------------------------------------------------------------------------------------- the estimate
+def qi(y, q): return y * 4 + q - 1                      # a quarter as one number
+def mi(y, m): return y * 12 + m - 1                     # a month as one number
+def ok(v): return v is not None and v == v
+def phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
-def so_far(S, year):
-    """The election year so far against the whole year before, as the rules would read it on the figures out: None until
-    the year's first month is out. Growth is None until the year's first quarter is out."""
-    cpi, un, gdp = (S[k].dropna() for k in ('CPIAUCNS', 'UNRATE', 'A939RX0Q048SBEA'))
-    months = sum(1 for k in range(1, 13) if day(year, k, 'M') <= min(cpi.index[-1], un.index[-1]))
-    quarters = sum(1 for k in range(1, 5) if day(year, k, 'Q') <= gdp.index[-1])
-    if not months: return None
-    a = year_figures(S, year - 1)
-    if a['misery'] is None: return None
-    b = year_figures(S, year, months, max(quarters, 1)); b['growth'] = b['growth'] if quarters else None
-    out = {'months': months, 'quarters': quarters, 'through': f'{day(year, months, "M"):%Y-%m}', 'before': a, 'now': b,
-           'misery_call': b['misery'] <= a['misery']}
-    if quarters and a['growth'] is not None:
-        out.update(growth_call=b['growth'] > a['growth'], loss_rule=b['growth'] < a['growth'] and b['misery'] > a['misery'])
+def survey_paths(row, when):
+    """One survey's own paths by quarter number: unemployment, consumer prices (inflation at a yearly rate) and real GDP (in
+    the survey's units), from the quarter before the survey to the end of the last year it gives yearly figures for. A
+    quarter past its five is set so that its year comes out at the survey's figure for the year: the yearly average for
+    unemployment and GDP, fourth quarter on fourth quarter for prices. None if the survey lacks its quarterly figures."""
+    y, q = int(when[:4]), int(when[-1]); s = qi(y, q)
+    U, C, G = {}, {}, {}
+    for k in range(1, 7):
+        for var, D in (('UNEMP', U), ('CPI', C), ('RGDP', G)):
+            v = row.get(f'{var}{k}')
+            if ok(v): D[s + k - 2] = float(v)
+    if not all(s + k in D for D in (U, C, G) for k in range(0, 4)): return None
+    year = lambda var, cols: {y + i: float(row[f'{var}{a}']) for i, a in enumerate(cols) if ok(row.get(f'{var}{a}'))}
+    UA, GA, CA = year('UNEMP', 'ABCD'), year('RGDP', 'ABCD'), year('CPI', 'ABC')
+    last = y
+    for Y in range(y + 1, y + 4):
+        qs = [qi(Y, k) for k in range(1, 5)]; todo = [x for x in qs if x not in U or x not in C or x not in G]
+        if todo and not (Y in UA and Y in GA and Y in CA): break
+        if todo:
+            known = [U[x] for x in qs if x not in todo]
+            v = (4 * UA[Y] - sum(known)) / len(todo)
+            for x in todo: U[x] = min(25.0, max(1.0, v))
+            f = math.prod((1 + C[x] / 100) ** 0.25 for x in qs if x not in todo)
+            r = ((1 + CA[Y] / 100) / f) ** (1 / len(todo))
+            for x in todo: C[x] = 100 * (r ** 4 - 1)
+            start, fixed = G[todo[0] - 1], [G[x] for x in qs if x not in todo]
+            mean_at = lambda g: (sum(fixed) + sum(start * (1 + g) ** (i + 1) for i in range(len(todo)))) / 4
+            lo, hi = -0.2, 0.2
+            for _ in range(60):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if mean_at(mid) < GA[Y] else (lo, mid)
+            for i, x in enumerate(todo): G[x] = start * (1 + (lo + hi) / 2) ** (i + 1)
+        last = Y
+    return {'U': U, 'C': C, 'G': G, 'last': last, 'when': when}
+
+
+def as_dicts(S):
+    """The series by month or quarter number, for the estimate's arithmetic."""
+    out = {}
+    for sid, s in S.items():
+        key = (lambda t: mi(t.year, t.month)) if SERIES[sid][0] == 'M' else (lambda t: qi(t.year, (t.month - 1) // 3 + 1))
+        out[sid] = {key(t): float(v) for t, v in s.dropna().items()}
     return out
 
 
-def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json'):
+def estimate(D, P, T, cut_m=None, cut_q=None):
+    """The figures for T - 1 and T, unrounded: official where published by the cut-off (a month and a quarter number), and
+    the survey's paths P for the rest. With no survey, the official figures alone. None if the survey does not reach T.
+    Prices: the seasonally adjusted index is carried on at the survey's rates, and each month of the study's index is set
+    at its value a year before times the adjusted index's change over that year. Real GDP per person: the survey's growth
+    less the population's latest pace over four quarters."""
+    cut_m = min(max(D['UNRATE']), max(D['CPIAUCNS']), max(D['CPIAUCSL'])) if cut_m is None else cut_m
+    cut_q = min(max(D['A939RX0Q048SBEA']), max(D['B230RC0Q173SBEA'])) if cut_q is None else cut_q
+    end = mi(T, 12)
+    if P is not None and (P['last'] < T): return None
+    un = {}
+    for m in range(mi(T - 1, 1), end + 1):
+        v = D['UNRATE'].get(m) if m <= cut_m else (P['U'].get(m // 3) if P else None)
+        if m > cut_m and v is None: return None
+        if v is not None: un[m] = v
+    sa = {m: v for m, v in D['CPIAUCSL'].items() if m <= cut_m}
+    for m in range(max(sa) + 1, end + 1):
+        if not P or m // 3 not in P['C']: return None
+        sa[m] = sa[m - 1] * (1 + P['C'][m // 3] / 100) ** (1 / 12)
+    nsa = {m: v for m, v in D['CPIAUCNS'].items() if m <= cut_m}
+    for m in range(max(nsa) + 1, end + 1):
+        back = next((b for b in (12, 24) if m - b in nsa and m - b in sa), None)
+        if back is None: return None
+        nsa[m] = nsa[m - back] * sa[m] / sa[m - back]
+    gl = {k: v for k, v in D['A939RX0Q048SBEA'].items() if k <= cut_q}
+    pops = {k: v for k, v in D['B230RC0Q173SBEA'].items() if k <= cut_q}; pb = max(pops)
+    pace = (pops[pb] / pops[pb - 4]) ** 0.25 if pb - 4 in pops else 1.0
+    for x in range(max(gl) + 1, qi(T, 4) + 1):
+        G = P['G'] if P else {}
+        if x in G and x - 1 in G: g = G[x] / G[x - 1]
+        elif G and x <= min(G): g = G[min(G) + 1] / G[min(G)]          # official figures behind the survey's own: its first quarter's pace
+        else: return None
+        gl[x] = gl[x - 1] * g / pace
+    out = {}
+    for Y in (T - 1, T):
+        both = [k for k in range(1, 13) if mi(Y, k) in nsa and mi(Y - 1, k) in nsa]
+        u = [un[mi(Y, k)] for k in range(1, 13) if mi(Y, k) in un]
+        if not both or not u or any(qi(Z, k) not in gl for Z in (Y - 1, Y) for k in range(1, 5)): return None
+        inf = 100 * (sum(nsa[mi(Y, k)] for k in both) / sum(nsa[mi(Y - 1, k)] for k in both) - 1)
+        out[Y] = {'inflation': inf, 'unemployment': sum(u) / len(u), 'misery': inf + sum(u) / len(u),
+                  'growth': 100 * (sum(gl[qi(Y, k)] for k in range(1, 5)) / sum(gl[qi(Y - 1, k)] for k in range(1, 5)) - 1),
+                  'months': sum(1 for k in range(1, 13) if mi(Y, k) <= cut_m), 'quarters': sum(1 for k in range(1, 5) if qi(Y, k) <= cut_q)}
+    return out
+
+
+def track(D, spf):
+    """How far the estimate has missed: from every survey that forecast prices (since 1981), for each year it reaches
+    that is over, the estimate made with the official figures to the end of the quarter before the survey (as they stand
+    today), against the official figures. Each miss is in the change from the year before, the thing the rules read,
+    with how many months before the end of the year the estimate was made."""
+    full_m = min(max(D['UNRATE']), max(D['CPIAUCNS']), max(D['CPIAUCSL'])); full_q = min(max(D['A939RX0Q048SBEA']), max(D['B230RC0Q173SBEA']))
+    last = min(full_m // 12 if full_m % 12 == 11 else full_m // 12 - 1, full_q // 4 if full_q % 4 == 3 else full_q // 4 - 1)
+    official = {}; rows = []
+    for when, row in spf.iterrows():
+        y, q = int(when[:4]), int(when[-1])
+        P = survey_paths(row.to_dict(), when)
+        if P is None: continue
+        cut_m, cut_q = (mi(y, 3 * (q - 1)), qi(y, q - 1)) if q > 1 else (mi(y - 1, 12), qi(y - 1, 4))
+        for T in range(y, min(P['last'], last) + 1):
+            e = estimate(D, P, T, cut_m, cut_q)
+            if e is None: continue
+            a = official.get(T) or official.setdefault(T, estimate(D, None, T))
+            rows.append({'survey': when, 'year': T, 'h': mi(T, 12) - cut_m,
+                         'em': (a[T]['misery'] - a[T - 1]['misery']) - (e[T]['misery'] - e[T - 1]['misery']),
+                         'eg': (a[T]['growth'] - a[T - 1]['growth']) - (e[T]['growth'] - e[T - 1]['growth']),
+                         'dm': a[T]['misery'] - a[T - 1]['misery'], 'dg': a[T]['growth'] - a[T - 1]['growth'],
+                         'dm_est': e[T]['misery'] - e[T - 1]['misery'], 'dg_est': e[T]['growth'] - e[T - 1]['growth']})
+    return rows
+
+
+def spread(rows, h, skip=None):
+    """The typical miss (root mean square) of estimates made within NEAR months of h before the end of their year, for
+    the misery index's change and for growth's, how many there were, and how the two misses went together."""
+    near = [r for r in rows if abs(r['h'] - h) <= NEAR and r['year'] != skip]
+    if len(near) < 8: return None
+    em, eg = np.array([r['em'] for r in near]), np.array([r['eg'] for r in near])
+    return {'misery': float(np.sqrt((em ** 2).mean())), 'growth': float(np.sqrt((eg ** 2).mean())), 'n': len(near),
+            'years': len({r['year'] for r in near}), 'rho': float(np.corrcoef(em, eg)[0, 1])}
+
+
+def chances(dm, dg, sm, sg, rho):
+    """The chance that the misery index has not risen (dm, its estimated change, with a typical miss sm), that growth is
+    faster (dg, sg), and that both go against the party in power (the loss rule). A miss of 0 means the figure is final."""
+    pm = (1.0 if dm <= 0 else 0.0) if sm == 0 else phi(-dm / sm)
+    pg = (1.0 if dg > 0 else 0.0) if sg == 0 else phi(dg / sg)
+    z = np.random.default_rng(538).standard_normal((2, DRAWS))
+    m = dm + sm * z[0]; g = dg + sg * (rho * z[0] + math.sqrt(max(0.0, 1 - rho ** 2)) * z[1])
+    return pm, pg, float(((m > 0) & (g < 0)).mean())
+
+
+def calibration(rows):
+    """Chances made the same way for each past estimate, with the misses of its own year left out: the average chance of
+    the side each leaned to, and how often that side came true. A lean of exactly even is left out."""
+    out = {}
+    for key, est, act, keeps in (('misery', 'dm_est', 'dm', lambda d: d <= 0), ('growth', 'dg_est', 'dg', lambda d: d > 0)):
+        said, came = [], []
+        for r in rows:
+            sp = spread(rows, r['h'], skip=r['year'])
+            if not sp: continue
+            p = phi(-r[est] / sp[key]) if key == 'misery' else phi(r[est] / sp[key])
+            if p == 0.5: continue
+            said.append(max(p, 1 - p)); came.append(keeps(r[act]) == (p > 0.5))
+        if not said: return None                     # too few past estimates to say
+        out[key] = {'said': round(float(np.mean(said)), 3), 'came_true': round(float(np.mean(came)), 3), 'n': len(said)}
+    return out
+
+
+def standing(S, spf, year, party):
+    """Where the election of `year` stands: each year's figures as estimated today, each rule's lean and its chance, or
+    the rule's call once the official figures are in."""
+    D = as_dicts(S); cut_m = min(max(D['UNRATE']), max(D['CPIAUCNS']), max(D['CPIAUCSL'])); cut_q = min(max(D['A939RX0Q048SBEA']), max(D['B230RC0Q173SBEA']))
+    h_m, h_g = mi(year, 12) - cut_m, mi(year, 12) - (cut_q // 4 * 12 + cut_q % 4 * 3 + 2)
+    last = spf.index[-1] if spf is not None and len(spf) else None
+    P = survey_paths(spf.loc[last].to_dict(), last) if last else None
+    est = estimate(D, None if (h_m <= 0 and h_g <= 0) else P, year, cut_m, cut_q)
+    pops = D['B230RC0Q173SBEA']; pb = max(k for k in pops if k <= cut_q)
+    out = {'year': year, 'party': party, 'survey': last, 'survey_page': SPF_PAGE, 'through': {'prices': f'{cut_m // 12}-{cut_m % 12 + 1:02d}', 'output': f'{cut_q // 4}-{cut_q % 4 * 3 + 1:02d}'},
+           'ahead': {'misery': max(h_m, 0), 'growth': max(h_g, 0)}, 'final_by': f'{year + 1}-01',
+           'population': round(100 * (pops[pb] / pops[pb - 4] - 1), 2) if pb - 4 in pops else None}
+    if est is None: return dict(out, status='waiting')
+    shown = {}
+    for Y in (year - 1, year):
+        f = est[Y]; i, u, g = r1(f['inflation']), r1(f['unemployment']), r1(f['growth'])
+        shown[str(Y)] = {'inflation': i, 'unemployment': u, 'misery': r1(i + u), 'growth': g, 'months': f['months'], 'quarters': f['quarters']}
+    a, b = shown[str(year - 1)], shown[str(year)]
+    dm, dg = est[year]['misery'] - est[year - 1]['misery'], est[year]['growth'] - est[year - 1]['growth']
+    final = {'misery': h_m <= 0, 'growth': h_g <= 0}
+    rows = track(D, spf) if spf is not None else []
+    sp_m, sp_g = spread(rows, h_m), spread(rows, h_g)
+    if (not final['misery'] and not sp_m) or (not final['growth'] and not sp_g): return dict(out, status='waiting', years=shown)
+    sm = 0.0 if final['misery'] else sp_m['misery']; sg = 0.0 if final['growth'] else sp_g['growth']
+    rho = (sp_m or sp_g or {'rho': 0.0})['rho']
+    if final['misery']: dm = b['misery'] - a['misery']                   # a final figure is read as the rule reads it: rounded
+    if final['growth']: dg = b['growth'] - a['growth']
+    pm, pg, pl = chances(dm, dg, sm, sg, rho)
+    lean = {'misery': pm >= 0.5, 'growth': pg > 0.5, 'loss_rule': pl > 0.5}
+    out.update(status='final' if all(final.values()) else 'estimate', years=shown, final=final, lean=lean,
+               change={'misery': round(dm, 2), 'growth': round(dg, 2)},
+               chance={'misery': round(max(pm, 1 - pm), 3), 'growth': round(max(pg, 1 - pg), 3), 'loss_rule': round(max(pl, 1 - pl), 3)},
+               misses={'misery': round(sm, 2), 'growth': round(sg, 2), 'n': (sp_m or sp_g)['n'], 'years': (sp_m or sp_g)['years'],
+                       'from': int(min(r['survey'] for r in rows)[:4])} if (sp_m or sp_g) else None,
+               calibration=calibration(rows) if rows else None)
+    return out
+
+
+HISTORY = 'data/misery_estimates.csv'
+
+
+def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json', history=HISTORY, today=None):
     """Every election the figures reach, each rule's call and its record, and where the next election stands. Written to
-    data/misery.json for the Research tab. None, and nothing written, if the figures are not in data/economy/."""
+    data/misery.json for the Research tab, with a line in data/misery_estimates.csv each day the estimate of the next
+    election moves. None, and nothing written, if the study's figures are not in data/economy/."""
     S = {sid: load(sid, root) for sid in SERIES}
-    if any(v is None or not len(v) for v in S.values()): return None
+    if any(S[sid] is None or not len(S[sid]) for sid in STUDY): return None
     cpi = S['CPIAUCNS']; avg_cpi = lambda y: average(cpi, y, range(1, 13))
     rows = []
     for e in elections():
@@ -289,15 +531,32 @@ def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json'):
                    'changed': {k: [r['year'] for r in rows if r['pre']['calls'][k] != r['calls'][k]] for k in ('misery', 'growth')}}}
     import model as MO
     year = max(MO.ELECTION); party = (json.load(open(forecast)).get('inputs') or {}).get('incumbent_party') if os.path.exists(forecast) else None
-    nxt = {'year': year, 'date': MO.ELECTION[year], 'party': party, 'trailing': trailing(S), 'so_far': so_far(S, year),
-           'done': any(r['year'] == year for r in rows)}
+    have = all(S[sid] is not None and len(S[sid]) for sid in SERIES)
+    nxt = dict(standing(S, spf_load(root), year, party) if have else {'year': year, 'party': party, 'status': 'waiting'},
+               date=MO.ELECTION[year], done=any(r['year'] == year for r in rows))
     gaps = [f'{d:%Y-%m}' for sid in ('CPIAUCNS', 'UNRATE') for d in pd.date_range(S[sid].index[0], S[sid].index[-1], freq='MS').difference(S[sid].index)]
     J = {'rows': rows, 'record': rec, 'next': nxt, 'lesson': LESSON, 'pre': {'months': PRE[0], 'quarters': PRE[1]},
          'through': {'prices': f'{S["CPIAUCNS"].index[-1]:%Y-%m}', 'unemployment': f'{S["UNRATE"].index[-1]:%Y-%m}', 'output': f'{S["A939RX0Q048SBEA"].index[-1]:%Y-%m}'},
          'never_published': sorted(set(gaps))}
     if out:
         tmp = out + '.tmp'; json.dump(J, open(tmp, 'w'), indent=1); os.replace(tmp, out)
+        if history and nxt.get('years'): log(history, nxt, today or datetime.date.today().isoformat())
     return J
+
+
+def log(path, nxt, day):
+    """One line for each day the estimate of the next election moved: what it was read from and what it said. The day's
+    line is replaced if it moves again the same day; earlier lines are never changed."""
+    y = nxt['year']; a, b = nxt['years'][str(y - 1)], nxt['years'][str(y)]; ch, ln = nxt.get('chance') or {}, nxt.get('lean') or {}
+    row = {'date': day, 'year': y, 'status': nxt['status'], 'survey': nxt['survey'], 'prices_through': nxt['through']['prices'], 'output_through': nxt['through']['output'],
+           'misery_before': a['misery'], 'misery': b['misery'], 'growth_before': a['growth'], 'growth': b['growth'],
+           'misery_keeps': ln.get('misery'), 'misery_chance': ch.get('misery'), 'growth_keeps': ln.get('growth'), 'growth_chance': ch.get('growth'),
+           'loss_rule': ln.get('loss_rule'), 'loss_rule_chance': ch.get('loss_rule')}
+    old = pd.read_csv(path, dtype=str).to_dict('records') if os.path.exists(path) else []
+    same = lambda r: all(str(r.get(k)) == str(v) for k, v in row.items() if k != 'date')
+    if old and same(old[-1]): return
+    if old and old[-1]['date'] == day: old = old[:-1]
+    pd.DataFrame(old + [row]).to_csv(path, index=False)
 
 
 # ------------------------------------------------------------------------------------------------------------- run
@@ -306,7 +565,9 @@ def main(argv):
         os.makedirs('samples/economy/raw', exist_ok=True)
         def read(sid, start):
             t = get(f'{FRED}?id={sid}&cosd={start}'); open(f'samples/economy/raw/{sid}.csv', 'w').write(t); return t
-        print('samples/economy:', refresh('samples/economy', read)); return 0
+        def read_spf():
+            b = get(SPF, binary=True, timeout=60); open('samples/economy/raw/medianLevel.xlsx', 'wb').write(b); return b
+        print('samples/economy:', refresh('samples/economy', read, read_spf=read_spf)); return 0
     if '--offline' not in argv:
         try: print('Changed:', ', '.join(refresh()) or 'nothing')
         except Held as e: print(f'::warning::Economic figures not read: {e}')

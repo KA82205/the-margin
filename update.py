@@ -8,9 +8,10 @@ Each run reads four things:
     electionbettingodds.com       the party odds
     PollResults.org               polls of single states (polls.py)
 and, on the first run of each day and on a run started by hand, one thing the forecast never reads:
-    FRED                          consumer prices, unemployment and real GDP per capita, for the Research tab's study of
-                                  the misery index (misery.py). A failure keeps the figures held, is a warning in the log,
-                                  and is recorded in the manifest (research.economy); it never stops or changes a forecast.
+    FRED and the Philadelphia Fed consumer prices, unemployment, real GDP per capita and the population, and the Survey
+                                  of Professional Forecasters, for the Research tab's study of the misery index (misery.py).
+                                  A failure keeps what is held, is a warning in the log, and is recorded in the manifest
+                                  (research.economy); it never stops or changes a forecast.
 
 What it read is then compared with what the last forecast was made from (data/fingerprint.json). The forecast is run again
 when any of these is true, and otherwise the run ends with nothing saved:
@@ -298,9 +299,9 @@ def research():
     not use them."""
     try: held = json.load(open('data/inputs.json'))
     except (OSError, ValueError): held = {}
-    try: through = json.load(open('data/misery.json')).get('through')
-    except (OSError, ValueError): through = None
-    return {'economy': {'source': 'FRED', 'read': (held.get('read') or {}).get('economy'), 'failed': held.get('economy_failed'), 'through': through,
+    try: ms = json.load(open('data/misery.json')); through, survey = ms.get('through'), (ms.get('next') or {}).get('survey')
+    except (OSError, ValueError): through = survey = None
+    return {'economy': {'source': 'FRED and the Survey of Professional Forecasters', 'read': (held.get('read') or {}).get('economy'), 'failed': held.get('economy_failed'), 'through': through, 'survey': survey,
                         'used_by': 'the Research tab only (misery.py); not the forecast'}}
 
 
