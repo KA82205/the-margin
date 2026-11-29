@@ -192,6 +192,14 @@ td.n,th.n{text-align:right}td:last-child,th:last-child{padding-right:0}
 .rtl .rw.hd{min-height:0;padding-bottom:8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
 .rtl .rs-bar{display:flex;gap:2px;height:14px}.rtl .rs-bar i{display:block;height:100%;border-radius:3px;min-width:3px}
 .rtl .bw{display:flex;align-items:center;gap:8px}.rtl .bw i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--muted);opacity:.55}.rtl .bw i.on{background:var(--ink);opacity:1}.rtl .bw span{color:var(--ink2);font-size:13px}
+.pel .rw{display:grid;grid-template-columns:56px minmax(0,1fr) 150px;gap:0 16px;align-items:center;min-height:36px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.pel .rw.hd{min-height:0;padding-bottom:8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
+.pel .dv{display:grid;grid-template-columns:1fr 1fr;align-self:stretch;position:relative}.pel .dv::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line2)}
+.pel .dv > span{display:flex;align-items:center;gap:6px;min-width:0}.pel .dv .lf{justify-content:flex-end;padding-right:1px}.pel .dv .rt{padding-left:1px}
+.pel .dv i{display:block;height:14px;flex:none}.pel .dv .lf i{background:var(--r);border-radius:4px 0 0 4px}.pel .dv .rt i{background:var(--d);border-radius:0 4px 4px 0}
+.pel .dv em{font-style:normal;font-size:13px;color:var(--ink2)}.pel .dv .rt em:first-child{margin-left:6px}.pel .hd .dv::before{display:none}.pel .hd .dv .lf{padding-right:8px}.pel .hd .dv .rt{padding-left:8px}
+.pel .r{text-align:right}.pel .m{color:var(--ink2)}
+@media (max-width:640px){.pel .rw{grid-template-columns:40px minmax(0,1fr);gap:0 8px}.pel .px{display:none}}
 .rtl .r{text-align:right}.rtl .m{color:var(--ink2)}.rtl .rw.on .lb{font-weight:500}
 @media (max-width:640px){.rtl .rw,.rtl.rt-w3 .rw{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:8px 0}.rtl.rt-w3 .rw{grid-template-columns:minmax(0,1fr) auto}.rtl .rw .rs-bar,.rtl .rw .bw{grid-column:1/-1;grid-row:2}.rtl .rw.hd .gap{display:none}}
 .scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid var(--d);outline-offset:2px}
@@ -597,7 +605,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <article class="study" id="s-polls" data-k="Polling error"><div class="col"><h2>How far off are the polls, and when?</h2><p id="p-pe"></p></div>
 <figure class="mid"><b>How far polling averages stood from the result</b><div class="sub">Typical miss on the margin, in points, by days before the election</div><div id="pe"></div><figcaption>FiveThirtyEight's published polling averages for the presidential elections of 1972 to 2016, national and state. The miss is the gap between the two leading candidates in the average against the gap in the result.</figcaption></figure>
 <div class="col"><p id="p-pe2"></p></div>
-<figure class="mid"><b>The national polling average on the last day</b><div class="sub">Margin in the polls, margin in the result, and which way the polls missed</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pey"></table></div></figure></article>
+<figure class="mid"><b>The national polling average on the last day</b><div class="sub">How far it missed the result, in points on the margin, and toward which party</div><div class="pel" id="pey"></div><details class="more"><summary>Every election, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pey-t"></table></div></details></figure></article>
 <article class="study" id="s-together" data-k="Polling error"><div class="col"><h2>When the polls miss, do they miss everywhere?</h2><p id="p-tg"></p></div>
 <figure class="mid"><b>The average miss of the state polls, election by election</b><div class="sub">Points on the margin. Above the line the polls were too Democratic, below it too Republican</div><div id="tg"></div><figcaption>Final polling averages in each state against the result, 1972 to 2016 (FiveThirtyEight's published averages). The figure on each bar is the share of states where the polls missed in that direction.</figcaption></figure></article>
 <article class="study" id="s-tilt" data-k="Electoral College"><div class="col"><h2>Does the Electoral College favor one party?</h2><p id="p-tilt"></p></div>
@@ -1222,21 +1230,34 @@ const DATA = {"f":{"as_of":"2026-11-29","days_out":709,"p_dem":0.70595,"p_model"
       '<tr><td><b>The model as used</b></td><td></td><td></td><td class="n">' + base.favored + '</td><td class="n">' + base.called + '</td><td class="n">' + base.state_miss.toFixed(2) + '</td></tr>' +
       S.map(s => '<tr><td>' + NAME[s.setting] + '</td><td>' + show(s.setting, s.ours) + '</td><td>' + show(s.setting, s.value) + '</td><td class="n">' + s['1'].favored + '</td><td class="n">' + s['1'].called + '</td><td class="n">' + s['1'].state_miss.toFixed(2) + '</td></tr>').join(''); })();
   // ---- research: how far off the polls are
-  (function () { const P = DATA.research, D = P.by_day, W = 800, H = 250, L = 40, R = 86, T = 12, Bm = 28, X = d => L + (150 - d) / 149 * (W - L - R), Y = v => T + (12 - v) / 12 * (H - T - Bm);
+  (function () { const P = DATA.research, D = P.by_day;
     const eve = D[D.length - 1], far = D[0], worst = D.reduce((a, b) => b.national > a.national ? b : a);
     $('p-pe').innerHTML = 'On the day before a presidential election, the national polling average has been ' + eve.national.toFixed(1) + ' points off the final margin in a typical year, and the average for a single state ' + eve.states.toFixed(1) + '. Five months out the misses are roughly twice that (' + far.national.toFixed(1) + ' and ' + far.states.toFixed(1) +
       '). The national line is not smooth: the worst point is about ' + worst.days + ' days out, around the party conventions, when a candidate\'s bounce can push the average ' + worst.national.toFixed(0) + ' points from where the race ends up.';
+    // the chart is drawn for the screen's width, narrower on a phone so its labels stay legible, and again when the width crosses that line
+    const drawPe = narrow => { const W = narrow ? 400 : 800, H = narrow ? 240 : 250, L = narrow ? 28 : 40, R = narrow ? 78 : 86, T = 12, Bm = 28, X = d => L + (150 - d) / 149 * (W - L - R), Y = v => T + (12 - v) / 12 * (H - T - Bm);
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Typical miss of national and state polling averages by days before the election">';
     [0, 3, 6, 9, 12].forEach(v => { s += '<line class="' + (v ? 'gl' : 'zl') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>'; });
-    [150, 120, 90, 60, 30, 1].forEach(d => { s += '<text class="ax" x="' + X(d) + '" y="' + (H - 8) + '" text-anchor="middle">' + (d === 1 ? 'Last day' : d + ' days') + '</text>'; });
-    [['states', 'var(--muted)', 'States'], ['national', 'var(--ink)', 'National']].forEach(k => { s += '<path d="' + D.map((d, i) => (i ? 'L' : 'M') + X(d.days).toFixed(1) + ' ' + Y(d[k[0]]).toFixed(1)).join('') + '" fill="none" stroke="' + k[1] + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+    (narrow ? [150, 90, 30, 1] : [150, 120, 90, 60, 30, 1]).forEach(d => { s += '<text class="ax" x="' + X(d) + '" y="' + (H - 8) + '" text-anchor="middle">' + (d === 1 ? 'Last day' : d + ' days') + '</text>'; });
+    [['states', 'var(--muted)', 'States'], ['national', 'var(--ink)', 'National']].forEach(k => { s += '<path d="' + D.map((d, i) => (i ? 'L' : 'M') + X(d.days).toFixed(1) + ' ' + Y(d[k[0]]).toFixed(1)).join('') + '" fill="none" stroke="' + k[1] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
       D.map((d, i) => '<circle data-pe="' + i + '" cx="' + X(d.days) + '" cy="' + Y(d[k[0]]) + '" r="5" fill="' + k[1] + '" stroke="var(--bg)" stroke-width="2"/>').join('') + '<text class="axb" x="' + (X(1) + 12) + '" y="' + (Y(eve[k[0]]) + 4) + '" style="fill:' + k[1] + '">' + k[2] + ' ' + eve[k[0]].toFixed(1) + '</text>'; });
     $('pe').innerHTML = s + '</svg>';
-    document.querySelectorAll('[data-pe]').forEach(c => hover(c, () => { const d = D[+c.dataset.pe]; return '<b>' + (d.days === 1 ? 'Last day' : d.days + ' days out') + '</b><br>National average off by ' + d.national.toFixed(1) + '<br>State averages off by ' + d.states.toFixed(1) + '<br>' + d.elections + ' elections'; }));
+    document.querySelectorAll('[data-pe]').forEach(c => hover(c, () => { const d = D[+c.dataset.pe]; return '<b>' + (d.days === 1 ? 'Last day' : d.days + ' days out') + '</b><br>National average off by ' + d.national.toFixed(1) + '<br>State averages off by ' + d.states.toFixed(1) + '<br>' + d.elections + ' elections'; })); };
+    let peNarrow = innerWidth < 640; drawPe(peNarrow);
+    window.addEventListener('resize', () => { if ((innerWidth < 640) !== peNarrow) { peNarrow = !peNarrow; drawPe(peNarrow); } });
     const sd = pts, big = P.by_year.reduce((a, b) => Math.abs(b.miss) > Math.abs(a.miss) ? b : a);
     $('p-pe2').innerHTML = 'The polls do not lean one way. In these ' + P.years + ' elections the final national average was too favorable to the Democrat ' + P.by_year.filter(r => r.miss >= 0.05).length + ' times and to the Republican ' + P.by_year.filter(r => r.miss <= -0.05).length + ' times, and the misses average out to ' + sd(P.mean_signed).replace('D+', '').replace('R+', '') +
       ' points. The largest was ' + big.year + ', when the average was ' + Math.abs(big.miss).toFixed(1) + ' points too favorable to the ' + (big.miss > 0 ? 'Democrat' : 'Republican') + '. From one election to the next the miss has changed direction more often than it has repeated.';
-    $('pey').innerHTML = '<tr><th>Election</th><th class="n">Polls</th><th class="n">Result</th><th class="n">Miss</th><th>Polls were too favorable to</th></tr>' +
+    // the last day: each election's miss as a bar from the middle, to the right where the average was too favorable to the
+    // Democrat and to the left where it was too favorable to the Republican; the polls and the result beside it
+    const top = Math.max.apply(null, P.by_year.map(r => Math.abs(r.miss))) * 1.3, w = r => (100 * Math.abs(r.miss) / top).toFixed(1) + '%', v = r => Math.abs(r.miss).toFixed(1);
+    $('pey').innerHTML = '<div class="rw hd"><span>Election</span><span class="dv"><span class="lf"><span class="r-w">← Too favorable to the Republican</span><span class="r-s">← Too Republican</span></span><span class="rt"><span class="r-w">Too favorable to the Democrat →</span><span class="r-s">Too Democratic →</span></span></span><span class="r px">Polls → result</span></div>' +
+      P.by_year.map(r => { const side = Math.abs(r.miss) < 0.05 ? 0 : r.miss > 0 ? 1 : -1;
+        return '<div class="rw"><span>' + r.year + '</span><span class="dv" aria-label="' + (side ? v(r) + ' points too favorable to the ' + (side > 0 ? 'Democrat' : 'Republican') : 'No miss') + '">' +
+          '<span class="lf">' + (side < 0 ? '<em>' + v(r) + '</em><i style="width:' + w(r) + '"></i>' : '') + '</span>' +
+          '<span class="rt">' + (side > 0 ? '<i style="width:' + w(r) + '"></i><em>' + v(r) + '</em>' : side === 0 ? '<em>' + v(r) + '</em>' : '') + '</span></span>' +
+          '<span class="r m px">' + sd(r.polls) + ' → ' + sd(r.result) + '</span></div>'; }).join('');
+    $('pey-t').innerHTML = '<tr><th>Election</th><th class="n">Polls</th><th class="n">Result</th><th class="n">Miss</th><th>Polls were too favorable to</th></tr>' +
       P.by_year.map(r => '<tr><td>' + r.year + '</td><td class="n">' + sd(r.polls) + '</td><td class="n">' + sd(r.result) + '</td><td class="n">' + Math.abs(r.miss).toFixed(1) + '</td><td>' + (Math.abs(r.miss) < 0.05 ? 'Neither' : r.miss > 0 ? 'the Democrat' : 'the Republican') + '</td></tr>').join(''); })();
   // ---- research: the misery index and the economy (misery.py writes data/misery.json from FRED's figures). Every
   // sentence is chosen from the record by miseryText (tests/misery_cases.js): the years, the counts, the exceptions, the
