@@ -704,8 +704,24 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     if (C.other != null && Math.abs(C.other) >= 0.0005) bits.push('other inputs (' + pts(C.other) + ')');
     if (C.method != null && Math.abs(C.method) >= 0.0005) bits.push('a change to the method (' + pts(C.method) + ')');
     if (bits.length) s += 'What moved it: ' + (bits.length < 2 ? bits[0] : bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1]) + '. ';
-    if (has('approval') && has('models')) s += 'Both trace back to the same approval polls, which Tipping Point’s approval-and-economy model also reads. ';
-    if (!has('polls') && !has('state_polls')) s += 'There were no new polls. ';
+    if (has('approval') && has('models')) s += 'Both trace back to the approval average, which Tipping Point’s approval-and-economy model also reads. ';
+    // why the approval average moved: the polls that came into it and left it since the day before (run_2028.approval_polls)
+    const AP = C.approval_polls;
+    if (has('approval') && AP) {
+      const md = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
+      const one = q => q.pollster + '’s survey (' + Math.round(q.approve) + '% approve, ' + Math.round(q.disapprove) + '% disapprove, conducted to ' + md(q.end) + ')';
+      const both = (a, f) => a.length < 2 ? a.map(f).join('') : a.slice(0, -1).map(f).join(', ') + ' and ' + f(a[a.length - 1]);
+      const renewed = AP.added.filter(q => AP.dropped.some(o => o.pollster === q.pollster));
+      const fresh = AP.added.filter(q => !renewed.includes(q)), aged = AP.dropped.filter(q => !renewed.some(o => o.pollster === q.pollster));
+      const out = aged.filter(q => AP.window && q.end < AP.window[0]), gone = aged.filter(q => !out.includes(q));
+      const why = [];
+      if (fresh.length) why.push('new approval ' + (fresh.length === 1 ? 'poll' : 'polls') + ' came in: ' + both(fresh, one));
+      if (renewed.length) why.push(both(renewed, q => q.pollster) + (renewed.length === 1 ? ' published a newer poll' : ' published newer polls') + ', which replaced the older one');
+      if (out.length) why.push((fresh.length || renewed.length ? '' : 'no new approval poll came in, but ') + both(out, one) + (out.length === 1 ? ' aged' : ' aged') + ' out of the ' + AP.window_days + '-day average');
+      if (gone.length) why.push(both(gone, one) + ' left the average');
+      if (why.length) s += why.join('; ').replace(/^./, c => c.toUpperCase()) + '. ';
+    }
+    if (!has('polls') && !has('state_polls')) s += 'There were no new polls of the race itself. ';
     s += 'The national margin went from ' + mg(C.national[0]) + ' to ' + mg(C.national[1]) + '.';
     return s;
   }

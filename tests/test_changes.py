@@ -13,6 +13,10 @@ import pandas as pd                                                         # no
 import run_2028 as R                                                        # noqa: E402
 
 R.CHANGES = os.path.join(tempfile.mkdtemp(), 'changes.json')                # never the real file
+POLL = lambda who, day, a, d: {'pollster': who, 'date': day, 'approve': a, 'disapprove': d, 'added': day}
+YESTERDAY = {'approval': {'window': ['2026-10-29', '2026-11-28'], 'polls': [POLL('YouGov', '2026-11-16', 34, 62), POLL('Ipsos', '2026-11-16', 32, 66), POLL('The Honest Poll', '2026-10-29', 37, 62)]}}
+TODAY = {'approval': {'window': ['2026-10-30', '2026-11-29'], 'polls': [POLL('YouGov', '2026-11-23', 33, 63), POLL('Ipsos', '2026-11-16', 32, 66), POLL('Verasight', '2026-11-25', 31, 66)]}}
+R.nowcast = lambda prev=False: YESTERDAY if prev else TODAY                 # never the real Nowcast files
 
 
 def history(p_dem, p_rep, date='2026-11-28'):
@@ -65,6 +69,17 @@ def test_a_split_from_another_day_is_not_given_as_the_reason():
     R.record_change(forecast(0.7059, 0.2891, split_from='2026-11-26'), history(0.6979, 0.2971))
     (e,) = entries()
     assert e['parts'] is None and e['method'] is None and e['shown'] == [70, 71]
+
+
+def test_the_approval_polls_that_came_in_and_left_are_named():
+    a = R.approval_polls()
+    assert [q['pollster'] for q in a['added']] == ['YouGov', 'Verasight'] and [q['pollster'] for q in a['dropped']] == ['YouGov', 'The Honest Poll']
+    assert a['window'] == ['2026-10-30', '2026-11-29'] and a['window_days'] == 30, 'a pollster\'s newer poll shows as one in and one out; the old poll past the window as out'
+    if os.path.exists(R.CHANGES): os.remove(R.CHANGES)
+    R.record_change(forecast(0.7059, 0.2891), history(0.6979, 0.2971))
+    assert entries()[0]['approval_polls'] == a
+    R.record_change(forecast(0.7059, 0.2891, split_from='2026-11-26'), history(0.6979, 0.2971))
+    assert entries()[0]['approval_polls'] is None, 'the polls are compared only across the day the split is from'
 
 
 def test_no_history_writes_nothing():

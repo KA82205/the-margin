@@ -366,8 +366,24 @@ def record_change(J, h):
                       'parts': [x for x in c.get('parts', []) if abs(x['d']) >= 0.0005] if c.get('from') == p.date else None,
                       'other': c.get('other') if c.get('from') == p.date else None,
                       'method': round(float(c['p_prev']) - float(p.p_model), 5) if c.get('from') == p.date and c.get('p_prev') is not None else None,
-                      'approval': c.get('approval'), 'polls': c.get('polls'), 'state_polls': c.get('state_polls')})
+                      'approval': c.get('approval'), 'polls': c.get('polls'), 'state_polls': c.get('state_polls'),
+                      'approval_polls': approval_polls() if c.get('from') == p.date else None})
     json.dump(sorted(L, key=lambda e: e['date']), open(CHANGES, 'w'), indent=1)
+
+
+def approval_polls():
+    """Why the approval average moved, from the Nowcast's own list of the polls in it, yesterday's and today's: the polls
+    that came into its window and those that left it (a poll leaves when it is older than the window, or when its
+    pollster publishes a newer one). With neither, the average moved only by how the polls are weighted."""
+    try:
+        old, new = (nowcast(prev=True).get('approval') or {}), (nowcast().get('approval') or {})
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
+    key = lambda q: (q.get('pollster'), q.get('date'))
+    a, b = {key(q): q for q in old.get('polls') or []}, {key(q): q for q in new.get('polls') or []}
+    brief = lambda q: {'pollster': q.get('pollster'), 'end': q.get('date'), 'approve': q.get('approve'), 'disapprove': q.get('disapprove'), 'added': q.get('added')}
+    return {'added': [brief(b[k]) for k in b if k not in a], 'dropped': [brief(a[k]) for k in a if k not in b], 'window': new.get('window'),
+            'window_days': (pd.Timestamp(new['window'][1]) - pd.Timestamp(new['window'][0])).days if new.get('window') else None}
 
 
 def main():
