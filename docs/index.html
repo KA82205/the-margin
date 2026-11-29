@@ -293,6 +293,9 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 .hb .tr i{position:absolute;top:0;bottom:0;border-radius:2px}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
 .lg{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:13px;line-height:20px;color:var(--ink2)}
+#pmb [data-pmb]{cursor:default}#pmb [data-pmb]:hover .hl{fill:var(--raised)}
+.pmb-now{margin:8px 0 24px}.pmb-now td:first-child{width:34%;font-weight:500}.pmb-now tr:last-child td{border-bottom:0}
+#pmb-keys{margin-top:8px}#pmb-keys span{color:var(--ink2)}
 .lg .o{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);margin-right:8px;box-sizing:border-box;vertical-align:-1px}
 .lg .o.on{background:var(--ink)}
 @media (max-width:820px){
@@ -609,9 +612,10 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <div class="col"><p id="p-ms3"></p><p id="p-ms4"></p><h3 id="ms-next-h"></h3><p id="p-ms5"></p></div>
 <figure class="mid" id="ms-est-fig"><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="ms-est"></table></div><figcaption id="ms-est-cap"></figcaption></figure>
 <div class="col"><p id="p-ms6"></p><p id="p-ms7"></p><p id="p-ms8"></p></div></article>
-<article class="study" id="s-both" data-k="Primaries and economy"><div class="col"><h2>Can the primaries and the economy call it together?</h2><p id="p-bt"></p><p id="p-bt1"></p></div>
-<figure class="mid"><b>The Primary Model and the two rules, election by election</b><div class="sub">Whom each favored, and the call when the party in power needs both</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="btt"></table></div><figcaption id="btt-cap"></figcaption></figure>
-<div class="col"><p id="p-bt2"></p><h3 id="bt-next-h"></h3><p id="p-bt3"></p><p id="p-bt4"></p></div></article>
+<article class="study" id="s-both" data-k="Primaries and economy"><div class="col"><h2>Can the primaries and the economy call it together?</h2><p id="p-pmb"></p><div class="keys" id="pmb-keys"></div></div>
+<figure class="mid"><b>The call against the winner, election by election</b><div class="sub" id="pmb-sub"></div><div id="pmb"></div><div class="legend" id="pmb-lg"></div><figcaption id="pmb-cap"></figcaption></figure>
+<div class="col"><p id="p-pmb1"></p><p id="p-pmb2"></p><h3 id="pmb-next-h"></h3><p id="p-pmb3"></p><table class="pmb-now" id="pmb-now"></table><p id="p-pmb4"></p>
+<details class="more" id="pmb-more"><summary>The calls by name</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pmbt"></table></div></details></div></article>
 <article class="study" id="s-longrange" data-k="Long-range forecasts"><div class="col"><h2>Can the states be forecast a year out?</h2><p id="p-lr"></p></div>
 <figure class="mid"><b>The long-range model's forecasts</b><div class="sub">Electoral votes, and the Democratic share of the two-party vote</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="lrp"></table></div><figcaption id="lrp-cap"></figcaption></figure>
 <div class="col"><p id="p-lr2"></p></div>
@@ -1398,54 +1402,77 @@ const DATA = {"f":{"as_of":"2026-11-29","days_out":709,"p_dem":0.70595,"p_model"
     const pct = p => Math.round(100 * p) + '%', f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
     const team = p => p === 'D' ? 'the Democrats' : 'the Republicans';
     const out = {}, miss = K.missed.call, pub = K.published;
-    out.intro = 'Two of the studies above each call most elections on their own. Helmut Norpoth’s Primary Model reads the primaries. William Bosshardt’s two rules read the economy: the misery index must not rise in the election year, and growth in real GDP per person must be faster than the year before. They tend to miss different elections, so here they are put together: the party in power is favored only when the Primary Model favors its candidate and both rules do. If either says otherwise, the call goes to the challenger. The combination is tried out here; it is not Norpoth’s or Bosshardt’s own.';
+    out.intro = 'Helmut Norpoth’s Primary Model reads the primaries. William Bosshardt’s two rules read the economy: the misery index must not rise in the election year, and growth in real GDP per person must be faster than the year before. Put together, the party in power is favored only when the Primary Model and both rules favor it; otherwise the call goes to the challenger. The combination is tried out here; it is not Norpoth’s or Bosshardt’s own.';
+    out.keys = [[K.call + ' of ' + K.n, 'elections called since ' + K.first], [pub.call + ' of ' + pub.n, 'since ' + pub.first + ', when Norpoth began publishing his forecasts'],
+      [miss.length ? list(miss.map(String)) : 'None', miss.length === 1 ? 'the one miss' : miss.length ? 'the misses' : 'missed']];
+    out.sub = K.first + ' to ' + K.last + '. Each square is in the color of the party it favored; an open one is a call that missed.';
+    out.cap = 'Before ' + pub.first + ' the Primary Model’s calls are its fit to the elections it was built on, as Norpoth reports it; from ' + pub.first + ' they are the forecasts he published.' +
+      (K.split.length ? ' The calls count the winner of the Electoral College; in ' + list(K.split.map(String)) + ' the winner lost the national vote.' : '');
     // why a combined call missed: who won although a part went against them, or who lost with both in favor
     const why = y => { const x = R.find(r => r.year === y), no = [!x.pm && 'the Primary Model', !x.rules && 'the rules'].filter(Boolean);
       return x.call ? 'both favored ' + esc(x.nominee) + ', who lost' : esc(x.nominee) + ' won although ' + list(no) + ' went against ' + team(x.party); };
-    const caught = [K.caught.by_rules.length && 'the rules caught the Primary Model’s in ' + list(K.caught.by_rules), K.caught.by_pm.length && 'the Primary Model caught the rules’ in ' + list(K.caught.by_pm)].filter(Boolean);
-    out.record = 'Since ' + K.first + ' the Primary Model alone favored the winner in ' + K.pm + ' of the ' + K.n + ' elections, and the rules alone in ' + K.rules + '. Together they called ' + K.call +
-      (miss.length === 1 ? ', missing only ' + miss[0] + ', when ' + why(miss[0]) + '.' : miss.length ? ', missing ' + list(miss) + ': ' + list(miss.map(y => 'in ' + y + ' ' + why(y))) + '.' : ', every one.') +
-      (caught.length ? ' Each caught the other’s misses: ' + caught.join(', and ') + '.' : '') +
-      ' Since ' + pub.first + ', when Norpoth began publishing his forecast before each election, together they called ' + (pub.call === pub.n ? 'all ' + pub.n : pub.call + ' of ' + pub.n) + ', against ' + pub.pm + ' for the Primary Model alone.';
-    out.cap = 'Each column names the candidate it favored; a call that missed is in bold. Before ' + pub.first + ' the Primary Model’s calls are its fit to the elections it was built on, as Norpoth reports it; from ' + pub.first + ' they are the forecasts he published.' +
-      (K.split.length ? ' * Won the Electoral College and lost the national vote.' : '');
+    out.record = miss.length === 1 ? 'The one miss was ' + miss[0] + ', when ' + why(miss[0]) + '.' : miss.length ? 'It missed ' + list(miss) + ': ' + list(miss.map(y => 'in ' + y + ' ' + why(y))) + '.' : 'It has not missed.';
     // with only the figures published by Election Day: the elections whose combined call changes, and why
     const changed = R.filter(x => K.missed.pre_call.includes(x.year) !== miss.includes(x.year)).map(x => x.year);
     const preWhy = y => { const r = M.rows.find(q => q.year === y), x = R.find(q => q.year === y), bits = [];
       if (r.pre.calls.growth !== r.calls.growth) bits.push('growth read ' + f1(r.pre.growth[1]) + '% against ' + f1(r.pre.growth[0]) + '% the year before');
       if (r.pre.calls.misery !== r.calls.misery) bits.push('the misery index read ' + f1(r.pre.misery[1]) + ' against ' + f1(r.pre.misery[0]));
       return 'in ' + y + ' ' + list(bits) + ', so ' + (r.pre.calls.misery && r.pre.calls.growth ? 'both rules favored ' + esc(x.nominee) : 'the rules went against ' + esc(x.nominee)); };
-    out.cautions = 'Read it with care. The rules use the whole election year’s figures, which are not complete until after the vote and are revised for years. ' +
-      (changed.length ? 'With only the figures published by Election Day, the record is ' + K.pre_call + ' of ' + K.n + ': ' + list(changed.map(preWhy)) + '. ' : 'With only the figures published by Election Day, every call is the same. ') +
-      'Bosshardt drew up his rules after most of these elections, the Primary Model’s calls before ' + pub.first + ' were fitted to them, and the way the two are put together was chosen after seeing how each did, so expect more misses from here.' +
-      (K.split.length ? ' The calls count the winner of the Electoral College; counted by the national vote, ' + list(K.split.map(String)) + ' go the other way.' : '');
+    out.cautions = 'Read it with care. The rules use the whole year’s figures, which are complete only after the vote and are revised for years. ' +
+      (changed.length ? 'With only the figures published by Election Day the record is ' + K.pre_call + ' of ' + K.n + ': ' + list(changed.map(preWhy)) + '. ' : 'With only the figures published by Election Day, every call is the same. ') +
+      'The rules, the Primary Model’s calls before ' + pub.first + ' and the way the two are put together were all set after these elections, so expect more misses from here.';
     const who = PARTY[N.party], other = PARTY[N.party === 'D' ? 'R' : 'D'];
     if (N.year && who && !N.done) {
-      const fin = N.status === 'final';
+      const fin = N.status === 'final', way = v => v ? 'their way' : 'against them';
       out.head = 'Where ' + N.year + ' stands';
-      const pmTxt = N.pm == null ? 'The Primary Model makes no call until the ' + N.year + ' primaries; its call is added here when Norpoth publishes his forecast.' : 'The Primary Model favors the ' + (N.pm ? who : other) + '.';
-      const rulesTxt = N.rules == null ? 'The economy’s figures for ' + N.year + ' are not estimated yet.' :
-        fin ? 'The official figures are in: ' + (N.rules >= 0.5 ? 'both rules favor the ' + who : 'the rules go against the ' + who) + '.' :
-        'From today’s estimates of the economy, in the study above, the chance that both rules end up favoring the ' + who + ' is ' + pct(N.rules) +
-        (N.lean ? ': the misery index leans ' + (N.lean.misery ? 'their way' : 'against them') + ' and growth ' + (N.lean.growth ? 'their way' : 'against them') : '') + '.';
-      let call = '';
-      if (N.pm === false) call = 'So the call goes to the ' + other + '.';
-      else if (N.rules == null) call = '';
-      else if (fin && N.rules < 0.5) call = 'So the call goes to the ' + other + (N.pm == null ? ', whatever the Primary Model says.' : '.');
-      else if (fin && N.pm === true) call = 'So the call is the ' + who + '.';
-      else if (fin) call = 'The call waits on the Primary Model.';
-      else call = 'Until ' + (N.pm == null ? 'both are in' : 'the figures are final') + ' there is no call; for now the economy side leans ' + (N.rules >= 0.5 ? 'their way.' : 'against them.');
-      out.next = 'The ' + who + ' hold the White House, so they need both. ' + pmTxt + ' ' + rulesTxt + (call ? ' ' + call : '');
+      out.lead = 'The ' + who + ' hold the White House, so they need both.';
+      const pmTxt = N.pm == null ? 'No call until the ' + N.year + ' primaries; added here when Norpoth publishes his forecast.' : 'Favors the ' + (N.pm ? who : other) + '.';
+      const rulesTxt = N.rules == null ? 'Not estimated yet.' : fin ? (N.rules >= 0.5 ? 'Final: both favor the ' + who + '.' : 'Final: at least one goes against the ' + who + '.') :
+        pct(N.rules) + ' chance both end up favoring the ' + who + '.' + (N.lean ? ' The misery index leans ' + way(N.lean.misery) + '; growth leans ' + way(N.lean.growth) + '.' : '');
+      let call;
+      if (N.pm === false) call = 'Goes to the ' + other + '.';
+      else if (N.rules == null) call = 'No call yet.';
+      else if (fin && N.rules < 0.5) call = 'Goes to the ' + other + (N.pm == null ? ', whatever the Primary Model says.' : '.');
+      else if (fin && N.pm === true) call = 'Goes to the ' + who + '.';
+      else if (fin) call = 'Waits on the Primary Model.';
+      else call = 'No call yet. For now the economy side leans ' + (N.rules >= 0.5 ? 'toward' : 'against') + ' the ' + who + '.';
+      out.now = [['Primary Model', pmTxt], ['The two rules', rulesTxt], ['The call', call]];
     }
     out.closing = 'None of this is part of the forecast.';
     return out;
   }
   (function () { const M = DATA.misery, el = $('s-both'); if (!M || !M.together || !M.together.rows || !M.together.rows.length) { if (el) el.remove(); return; }
-    const T = M.together, X_ = togetherText(M);
-    [['p-bt', 'intro'], ['p-bt1', 'record'], ['btt-cap', 'cap'], ['p-bt2', 'cautions'], ['bt-next-h', 'head'], ['p-bt3', 'next'], ['p-bt4', 'closing']].forEach(([id, k]) => { const e = $(id); if (!e) return; if (X_[k]) e.innerHTML = X_[k]; else e.remove(); });
-    $('btt').innerHTML = '<thead><tr><th>Election</th><th>Primary Model</th><th>The two rules</th><th>Together</th><th>Winner</th></tr></thead><tbody>' +
-      T.rows.map(x => { const name = fav => esc(fav ? x.nominee : x.other), cell = fav => fav === x.won ? name(fav) : '<b>' + name(fav) + '</b>';
-        return '<tr><td>' + x.year + '</td><td>' + cell(x.pm) + '</td><td>' + cell(x.rules) + '</td><td>' + cell(x.call) + '</td><td>' + esc(x.won ? x.nominee : x.other) + (x.won !== x.most_votes ? '*' : '') + '</td></tr>'; }).join('') + '</tbody>';
+    const T = M.together, K = T.record, R = T.rows, X_ = togetherText(M), yy = y => '’' + String(y).slice(2);
+    [['p-pmb', 'intro'], ['pmb-sub', 'sub'], ['pmb-cap', 'cap'], ['p-pmb1', 'record'], ['p-pmb2', 'cautions'], ['pmb-next-h', 'head'], ['p-pmb3', 'lead'], ['p-pmb4', 'closing']].forEach(([id, k]) => { const e = $(id); if (!e) return; if (X_[k]) e.innerHTML = X_[k]; else e.remove(); });
+    $('pmb-keys').innerHTML = X_.keys.map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+    if (X_.now) $('pmb-now').innerHTML = '<tbody>' + X_.now.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</tbody>'; else $('pmb-now').remove();
+    $('pmb-lg').innerHTML = '<span><i style="background:var(--d)"></i>Favored the Democrat</span><span><i style="background:var(--r)"></i>Favored the Republican</span><span><i style="box-shadow:inset 0 0 0 2px var(--muted)"></i>Open: the call missed</span>';
+    // the grid: one column an election, a square for the call and one for the winner, in the colour of the party each
+    // favored, open where the call missed. Hovering an election names the candidates and what each part said.
+    const keeps = (x, k) => k === 'won' ? x.won : x[k], party = (x, k) => keeps(x, k) ? x.party : (x.party === 'D' ? 'R' : 'D');
+    const name = (x, k) => esc(keeps(x, k) ? x.nominee : x.other), col = p => p === 'D' ? 'var(--d)' : 'var(--r)';
+    const tip = x => { const r = M.rows.find(q => q.year === x.year), preFav = !!(r && r.pre.calls.misery && r.pre.calls.growth);
+      return '<b>' + x.year + '</b><br>The call: ' + name(x, 'call') + (x.call === x.won ? '' : ', missed') + '<br>Winner: ' + name(x, 'won') + (x.won !== x.most_votes ? ', who lost the national vote' : '') +
+        '<br>Primary Model: ' + name(x, 'pm') + '<br>The two rules: ' + name(x, 'rules') +
+        (r && preFav !== x.rules ? '<br>With the figures out by Election Day, the rules favored ' + esc(preFav ? x.nominee : x.other) : ''); };
+    const sq = (x, k, cx, cy, z) => { const p = col(party(x, k)), ok = k === 'won' || x.call === x.won;
+      return ok ? '<rect x="' + (cx - z / 2) + '" y="' + (cy - z / 2) + '" width="' + z + '" height="' + z + '" rx="4" fill="' + p + '"/>' :
+        '<rect x="' + (cx - z / 2 + 1) + '" y="' + (cy - z / 2 + 1) + '" width="' + (z - 2) + '" height="' + (z - 2) + '" rx="3.5" fill="var(--bg)" stroke="' + p + '" stroke-width="2"/>'; };
+    const drawBt = narrow => { const W = narrow ? 360 : 800, L = narrow ? 64 : 104, Rw = narrow ? 0 : 24, top = 26, rh = narrow ? 30 : 36, z = narrow ? 12 : 20, H = top + rh * 2 + 4, cw = (W - L - Rw) / R.length;
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="The call in each election from ' + K.first + ' to ' + K.last + ': right ' + K.call + ' times in ' + K.n + '.">';
+      s += '<text class="axb" x="0" y="' + (top + rh / 2 + 4) + '">The call</text><text class="ax" x="0" y="' + (top + rh * 1.5 + 4) + '">Winner</text>' +
+        '';
+      R.forEach((x, j) => { const cx = L + cw * j + cw / 2;
+        s += '<g data-pmb="' + j + '"><rect class="hl" x="' + (L + cw * j + 1) + '" y="2" width="' + (cw - 2) + '" height="' + (H - 4) + '" rx="6" fill="transparent"/>' +
+          (!narrow || j % 2 === 0 ? '<text class="ax" x="' + cx + '" y="14" text-anchor="middle">' + yy(x.year) + '</text>' : '') +
+          sq(x, 'call', cx, top + rh / 2, z) + sq(x, 'won', cx, top + rh * 1.5, z) + '</g>'; });
+      $('pmb').innerHTML = s + '</svg>';
+      document.querySelectorAll('#pmb [data-pmb]').forEach(g => { const html = () => tip(R[+g.dataset.pmb]); hover(g, html); g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tipShow(e, html()); }); }); };
+    let btNarrow = innerWidth < 640; drawBt(btNarrow);
+    window.addEventListener('resize', () => { if ((innerWidth < 640) !== btNarrow) { btNarrow = !btNarrow; drawBt(btNarrow); } });
+    $('pmbt').innerHTML = '<thead><tr><th>Election</th><th>Primary Model</th><th>The two rules</th><th>The call</th><th>Winner</th></tr></thead><tbody>' +
+      R.map(x => '<tr><td>' + x.year + '</td><td>' + name(x, 'pm') + '</td><td>' + name(x, 'rules') + '</td><td>' + (x.call === x.won ? name(x, 'call') : '<b>' + name(x, 'call') + '</b>') + '</td><td>' + name(x, 'won') + (x.won !== x.most_votes ? '*' : '') + '</td></tr>').join('') +
+      '</tbody><tfoot><tr><td colspan="5" style="border:0;color:var(--muted);font-size:13px">A call that missed is in bold. * Won the Electoral College and lost the national vote.</td></tr></tfoot>';
   })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];
