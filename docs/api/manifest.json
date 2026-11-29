@@ -7,7 +7,7 @@
  "forecast": {
   "as_of": "2026-11-29",
   "file": "api/forecast.json",
-  "hash": "c56f7733a0a1116b",
+  "hash": "c68ef60a2c467c15",
   "last_kept": "2026-11-29T1403Z.json",
   "kept": 10
  },
@@ -75,9 +75,9 @@
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-11-29T16:20Z",
- "commit": "9d6a40ee776b",
- "markets_read": "2026-11-29T16:19Z",
+ "made": "2026-11-29T16:51Z",
+ "commit": "5d768cb0d5b4",
+ "markets_read": "2026-11-29T16:51Z",
  "markets": {
   "counts": {
    "Polymarket": 51,
@@ -91,7 +91,7 @@
  },
  "research": {
   "economy": {
-   "source": "FRED",
+   "source": "FRED and the Survey of Professional Forecasters",
    "read": "2026-11-29",
    "failed": null,
    "through": {
@@ -99,6 +99,7 @@
     "unemployment": "2026-10",
     "output": "2026-07"
    },
+   "survey": "2026Q4",
    "used_by": "the Research tab only (misery.py); not the forecast"
   }
  }
