@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 os.chdir(HERE)
 import update as U                                                          # noqa: E402
 U.COLLECT = lambda cache=None, aggregate=None: {'read': '2026-11-26T00:00Z', 'counts': {}, 'failed': {}, 'combined': {}, 'contracts': []}      # no test reads a market provider
+U.ECONOMY = lambda: []                                                       # nor FRED
 
 
 def nowcast():
@@ -153,6 +154,28 @@ def test_a_kept_forecast_says_what_it_was_made_from():
     man = U.export(full, root=api); body = json.load(open(os.path.join(api, 'forecast.json')))
     assert 'candidate' not in body and body['states'][0]['state'] == 'PA' and man['upstream']['fifty_two_keys']['engine'] == '2026.11b'
     assert man['forecast']['hash'] == hashlib.sha256(open(os.path.join(api, 'forecast.json')).read().encode()).hexdigest()[:16] and not [f for f in os.listdir(api) if f.endswith('.tmp')]
+    eco = man['research']['economy']; assert eco['source'] == 'FRED' and 'not the forecast' in eco['used_by'] and set(eco) >= {'read', 'failed', 'through'}
+
+
+def test_the_economic_figures_for_research_never_touch_the_forecast():
+    held = inputs(); real = U.get; calls = []
+    import polls; real_polls = polls.main; polls.main = lambda argv: 0
+    U.get = lambda url, tries=3: (_ for _ in ()).throw(OSError('not in this test'))
+    try:
+        U.ECON.clear(); U.ECONOMY = lambda: calls.append(1) or ['UNRATE']
+        _, plain, _, _ = U.read(held, '2026-12-01', True, False)
+        assert not calls and (plain.get('read') or {}).get('economy') == (held.get('read') or {}).get('economy'), 'FRED is read only when asked'
+        _, inp, _, failed = U.read(held, '2026-12-01', True, False, economy=True)
+        _, again, _, _ = U.read(held, '2026-12-01', True, False, economy=True)
+        assert calls == [1] and inp['read']['economy'] == '2026-12-01' == again['read']['economy'] and inp['economy_failed'] is None, 'read once a run, and every look carries what was read'
+        drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed')}
+        assert drop(inp) == drop(plain) and not any('FRED' in f or 'econom' in f for f in failed), 'nothing the forecast reads changes, and FRED is not a source the forecast needs'
+        U.ECON.clear(); U.ECONOMY = lambda: (_ for _ in ()).throw(RuntimeError('FRED did not answer'))
+        _, inp, _, _ = U.read(held, '2026-12-02', True, False, economy=True)
+        assert 'FRED did not answer' in inp['economy_failed'] and inp['read'].get('economy') == (held.get('read') or {}).get('economy'), 'a failure is recorded, and the last good reading stands'
+        assert drop(inp) == drop(U.read(held, '2026-12-02', True, False)[1])
+    finally:
+        U.get = real; polls.main = real_polls; U.ECON.clear(); U.ECONOMY = lambda: []
 
 
 if __name__ == '__main__':

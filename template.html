@@ -600,6 +600,11 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <div class="col"><p id="p-pm2"></p></div>
 <figure class="mid"><b>Sitting presidents in the New Hampshire primary</b><div class="sub">The president's share of his own party's vote, and what his party did in November</div><div id="pm"></div><figcaption>Presidents who were on the ballot or written in. In 1952, 1968 and 2024 the president later left the race and another candidate was nominated.</figcaption></figure>
 <div class="col"><p id="p-pm3"></p></div></article>
+<article class="study" id="s-misery" data-k="Economy"><div class="col"><h2>Can the misery index call the election?</h2><p id="p-ms"></p><p id="p-ms1"></p></div>
+<figure class="mid"><b>Each election by how the economy changed that year</b><div class="sub" id="ms-sub"></div><div id="ms"></div><figcaption id="ms-cap"></figcaption></figure>
+<div class="col"><p id="p-ms2"></p></div>
+<figure class="mid"><b>The rules, election by election</b><div class="sub">The year before the election → the election year</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="mst"></table></div><figcaption id="mst-cap"></figcaption></figure>
+<div class="col"><p id="p-ms3"></p><p id="p-ms4"></p><h3 id="ms-next-h"></h3><p id="p-ms5"></p></div></article>
 <article class="study" id="s-longrange" data-k="Long-range forecasts"><div class="col"><h2>Can the states be forecast a year out?</h2><p id="p-lr"></p></div>
 <figure class="mid"><b>The long-range model's forecasts</b><div class="sub">Electoral votes, and the Democratic share of the two-party vote</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="lrp"></table></div><figcaption id="lrp-cap"></figcaption></figure>
 <div class="col"><p id="p-lr2"></p></div>
@@ -1205,6 +1210,125 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
       ' points. The largest was ' + big.year + ', when the average was ' + Math.abs(big.miss).toFixed(1) + ' points too favorable to the ' + (big.miss > 0 ? 'Democrat' : 'Republican') + '. From one election to the next the miss has changed direction more often than it has repeated.';
     $('pey').innerHTML = '<tr><th>Election</th><th class="n">Polls</th><th class="n">Result</th><th class="n">Miss</th><th>Polls were too favorable to</th></tr>' +
       P.by_year.map(r => '<tr><td>' + r.year + '</td><td class="n">' + sd(r.polls) + '</td><td class="n">' + sd(r.result) + '</td><td class="n">' + Math.abs(r.miss).toFixed(1) + '</td><td>' + (Math.abs(r.miss) < 0.05 ? 'Neither' : r.miss > 0 ? 'the Democrat' : 'the Republican') + '</td></tr>').join(''); })();
+  // ---- research: the misery index and the economy (misery.py writes data/misery.json from FRED's figures). Every
+  // sentence is chosen from the record by miseryText (tests/misery_cases.js): the years, the counts, the exceptions, the
+  // latest election and where the next one stands. Without the record the study is taken off the page, before the list
+  // of studies is made.
+  function miseryText(M) {
+    const R = M.rows, K = M.record, Ls = M.lesson, last = R[R.length - 1], PARTY = {D: 'Democrats', R: 'Republicans'};
+    const f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), pc1 = v => f1(v) + '%';
+    const nWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] || String(n);
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const month = m => new Date(m + '-15T12:00:00').toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
+    const quarter = m => ['first', 'second', 'third', 'fourth'][Math.floor((+m.slice(5, 7) - 1) / 3)] + ' quarter of ' + m.slice(0, 4);
+    const upTo = new Date(2001, M.pre.months - 1, 15).toLocaleDateString('en-US', {month: 'long'});      // the last month counted before the vote
+    // a figure's move from the year before (a) to the election year (b): "fell from 7.7 to 6.9"
+    const moved = (a, b, fmt) => b < a ? 'fell from ' + fmt(a) + ' to ' + fmt(b) : b > a ? 'rose from ' + fmt(a) + ' to ' + fmt(b) : 'stayed at ' + fmt(b);
+    const grew = (v, fmt) => v >= 0 ? 'grew ' + fmt(v) : 'shrank ' + fmt(-v);
+    // whom a rule points to: the party in power's nominee if it says that party keeps the White House, else the other's
+    const pick = (r, keeps) => esc(keeps ? (r.nominee || 'the ' + PARTY[r.party]) : (r.other || 'the ' + PARTY[r.party === 'D' ? 'R' : 'D']));
+    const base = Math.max(K.power_won, K.n - K.power_won), against = K.n - K.power_won >= K.power_won, cM = last.calls.misery, cG = last.calls.growth;
+    const out = {sub: 'Change from the year before the election to the election year, ' + K.first + ' to ' + K.last};
+    out.intro = 'A lesson for high-school economics classes, written by ' + esc(Ls.author) + ' for the ' + esc(Ls.publisher) + ', calls the presidential election from the economy with two rules. The first uses the misery index, the inflation rate plus the unemployment rate: if it has not risen from the year before the election to the election year, the party in power usually wins. ' +
+      'The second uses real GDP per person, the economy\'s output after inflation divided by the population: if it grows faster in the election year than in the year before, the party in power usually wins. When the misery index rises and growth slows in the same year, the lesson says, the party in power has always lost. ' +
+      'In ' + last.year + ' the misery index ' + moved(last.misery[0], last.misery[1], f1) + ', so the first rule pointed to ' + pick(last, cM) + (cM === last.won ? ', who won.' : ', who lost.');
+    const D = K.disagree, dn = D.years.length;
+    out.record = 'Checked on all ' + K.n + ' elections from ' + K.first + ' to ' + K.last + ', with the figures as they stand today, the misery index rule called ' + K.misery + ' and the growth rule ' + K.growth + '. The party in power kept the White House in ' + (against ? 'only ' : '') + K.power_won + ' of them, so ' + (against ? 'betting against it' : 'betting on it') + ' every time would have called ' + base + '. ' +
+      'Where the two rules agreed, in ' + K.agree.n + ' elections, they were right ' + K.agree.right + ' times' + (K.agree.missed.length ? ', missing ' + list(K.agree.missed) : '') + '. ' +
+      (dn ? 'They disagreed in ' + list(D.years) + ', and ' + (D.power_won === 0 ? (dn === 1 ? 'the party in power lost.' : dn === 2 ? 'the party in power lost both.' : 'the party in power lost all ' + nWord(dn) + '.') : D.power_won === dn ? (dn === 1 ? 'the party in power won.' : 'the party in power won ' + (dn === 2 ? 'both.' : 'all ' + nWord(dn) + '.')) : 'the party in power won ' + nWord(D.power_won) + ' of them.') : 'They never disagreed.');
+    out.cap = 'Each point is an election. Across: how many points faster or slower real GDP per person grew in the election year than in the year before. Up: how many points the misery index rose. Inflation is the change in a year\'s average consumer prices (CPI-U) and unemployment the year\'s average rate, both from the Bureau of Labor Statistics; growth is the change in real GDP per person, from the Bureau of Economic Analysis. All are read through FRED and rounded to one decimal, as the lesson does. ' +
+      'The rules are from ' + esc(Ls.author) + ', <a href="' + esc(Ls.url) + '" rel="noopener">“' + esc(Ls.title) + '”</a> (EconEdLink, ' + esc(Ls.publisher) + ').';
+    // the lesson's own years, the years outside them, and the "guaranteed loss"
+    const In = K.lesson, Out = K.outside, on = Out.years.length, rate = (k, Q) => Q[k] / (Q.n || Q.years.length);
+    let t = 'The lesson tests its rules on the ' + In.n + ' elections from ' + Ls.from + ' to ' + Ls.to + '. ' + (In.misery === Ls.misery && In.growth === Ls.growth ? 'For those years the figures here give exactly its counts, ' + In.misery + ' for the misery index and ' + In.growth + ' for growth' + (String(In.loss_rule) === String(Ls.loss_rule) ? ', and the same ' + nWord(In.loss_rule.length) + ' “guaranteed losses”.' : '.') : 'For those years the figures here give ' + In.misery + ' for the misery index and ' + In.growth + ' for growth, against the lesson\'s own ' + Ls.misery + ' and ' + Ls.growth + '.');
+    if (on) { const worse = rate('misery', Out) < rate('misery', In) && rate('growth', Out) < rate('growth', In), better = rate('misery', Out) > rate('misery', In) && rate('growth', Out) > rate('growth', In);
+      t += ' ' + (worse ? 'Outside them the rules do worse. ' : better ? 'Outside them the rules do better. ' : 'Outside them the record is mixed. ') + 'In ' + list(Out.years) + ' the misery index rule called ' + nWord(Out.misery) + ' of ' + nWord(on) + (Out.misses.misery.length ? ', missing ' + list(Out.misses.misery) : '') +
+        ', and the growth rule ' + nWord(Out.growth) + (Out.misses.growth.length ? ', missing ' + list(Out.misses.growth) : '') + '.'; }
+    const LR = K.loss_rule, ex = LR.exceptions.map(y => R.find(r => r.year === y)), untested = r => r.year < Ls.from || r.year > Ls.to;
+    const why = r => 'the misery index rose from ' + f1(r.misery[0]) + ' to ' + f1(r.misery[1]) + ' and growth slowed from ' + pc1(r.growth[0]) + ' to ' + pc1(r.growth[1]) + ', yet ' + esc(r.nominee || 'the ' + PARTY[r.party]) + ' won ' + r.share.toFixed(1) + '% of the two-party vote.';
+    if (LR.years.length) t += ex.length ? ' The “guaranteed loss” held in ' + nWord(LR.lost) + ' of the ' + nWord(LR.years.length) + ' elections where growth slowed as the misery index rose, but not in ' +
+        (ex.length === 1 ? ex[0].year + (untested(ex[0]) ? ', an election the lesson does not test' : '') + ': ' + why(ex[0]) : list(LR.exceptions) + '. ' + ex.map(r => 'In ' + r.year + (untested(r) ? ', an election the lesson does not test,' : '') + ' ' + why(r)).join(' '))
+      : ' The “guaranteed loss” held every time it applied: in ' + list(LR.years) + ' growth slowed as the misery index rose, and the party in power lost.';
+    out.lesson = t;
+    const notes = [];
+    if (R.some(r => !r.won && r.most_votes)) notes.push('*Won the most votes nationally but lost the Electoral College.');
+    if (R.some(r => r.won && !r.most_votes)) notes.push('†Won the Electoral College with fewer votes nationally.');
+    out.tableCap = 'What each rule says for the party in power; in bold where it was wrong. Where both say it loses, the lesson\'s “guaranteed loss” applies. ' + notes.join(' ') + (notes.length ? ' ' : '') + 'Figures as they stand today: consumer prices and unemployment through ' + month(M.through.prices) + ', real GDP per person through the ' + quarter(M.through.output) + '.';
+    // the latest election, in detail
+    const inf = last.inflation, un = last.unemployment, g = last.growth, P = last.pre, y0 = last.year - 1;
+    t = 'In ' + last.year + ' inflation ' + moved(inf[0], inf[1], pc1) + ((inf[1] - inf[0]) * (un[1] - un[0]) < 0 ? ' while ' : ' and ') + 'unemployment ' + moved(un[0], un[1], pc1) + ', so the misery index ' + moved(last.misery[0], last.misery[1], f1) + ' and the rule pointed to ' + pick(last, cM) + '.';
+    if (cM && !last.won && inf[1] < inf[0] && last.prices_4y != null) t += ' The index measures how fast prices are rising, not how far they have risen: prices in ' + last.year + ' were still ' + Math.round(last.prices_4y) + '% higher than in ' + (last.year - 4) + '.';
+    t += ' The growth rule ' + (cG === cM ? 'agreed' : 'pointed the other way') + (Math.abs(g[1] - g[0]) < 0.25 ? ', by a hair' : '') + ': real GDP per person ' + grew(g[1], pc1) + ', against ' + pc1(g[0]) + ' in ' + y0 + '.';
+    if (P.calls.growth !== cG) t += ' Counting only the first ' + nWord(M.pre.quarters) + ' quarters, the part of the year reported before the vote, growth was ' + (P.calls.growth ? 'faster' : 'slower') + ' than in the same quarters of ' + y0 + ' (' + pc1(P.growth[1]) + ' against ' + pc1(P.growth[0]) + '), and the rule would have pointed to ' + pick(last, P.calls.growth) + (P.calls.growth === cM ? ' too.' : '.');
+    if (P.calls.misery !== cM) t += ' Counting only January to ' + upTo + ', the misery index ' + moved(P.misery[0], P.misery[1], f1) + ', and the rule would have pointed to ' + pick(last, P.calls.misery) + '.';
+    t += ' The simplest version, which asks only whether real GDP per person grew at all, pointed to ' + pick(last, last.calls.positive) + '; over the ' + K.n + ' elections it called ' + K.positive + (K.positive < base ? ', worse than ' : K.positive === base ? ', no better than ' : '') + (K.positive <= base ? (against ? 'betting against the party in power every time.' : 'betting on the party in power every time.') : '.');
+    out.last = t;
+    const ch = K.pre.changed, cm = ch.misery, cg = ch.growth;
+    const preTxt = !cm.length && !cg.length ? 'every call stays the same' : !cm.length ? 'the misery index rule\'s calls stay the same, and the growth rule\'s change in ' + list(cg) + ', which leaves it at ' + K.pre.growth + ' of ' + K.n :
+      !cg.length ? 'the growth rule\'s calls stay the same, and the misery index rule\'s change in ' + list(cm) + ', which leaves it at ' + K.pre.misery + ' of ' + K.n : 'the misery index rule\'s calls change in ' + list(cm) + ' and the growth rule\'s in ' + list(cg) + ', which leaves them at ' + K.pre.misery + ' and ' + K.pre.growth + ' of ' + K.n;
+    out.cautions = 'Three cautions. Rules found by looking back over a few elections tend to fit those elections better than the next ones, and ' + K.n + ' elections are few. The figures are today\'s: real GDP in particular is revised for years, so a close call can change. And a calendar year runs past Election Day. Counting only January to ' + upTo + ' and the first ' + nWord(M.pre.quarters) + ' quarters, about the part of the year reported by the vote, ' + preTxt + '.';
+    // where the next election stands: the election year so far once its first figures are out; before that, the latest twelve months
+    const N = M.next, who = N.party ? 'the ' + PARTY[N.party] + ', the party in power' : 'the party in power', them = N.party ? 'them' : 'it';
+    const verdict = (m, gr, loss, would) => { const w = would ? 'would ' : '', fav = would ? 'would favor ' : 'favors ', cnt = would ? 'would count against ' : 'counts against ';
+      if (gr == null) return 'the misery index ' + (m ? fav : cnt) + who + '.';
+      if (m && gr) return 'both rules ' + (would ? 'would favor ' : 'favor ') + who + '.';
+      if (!m && !gr) return 'both rules ' + (would ? 'would count against ' : 'count against ') + who + (loss ? ', the lesson\'s “guaranteed loss”.' : '.');
+      return 'the misery index ' + (m ? fav : cnt) + who + ', and growth ' + w + (gr ? 'favor' + (would ? '' : 's') + ' ' + them : 'count' + (would ? '' : 's') + ' against ' + them) + '.'; };
+    const left = a => a.length ? ' (' + list(a.map(month)) + ', never published, ' + (a.length === 1 ? 'is' : 'are') + ' left out)' : '';
+    const above = v => Math.abs(v).toFixed(1) + '% ' + (v >= 0 ? 'higher' : 'lower');
+    out.head = N.done ? null : 'Where ' + N.year + ' stands';
+    if (N.done) out.next = null;
+    else if (N.so_far) { const S = N.so_far, a = S.before, b = S.now, qn = S.quarters;
+      out.next = 'So far in ' + N.year + ', on figures through ' + month(S.through) + ', consumer prices have averaged ' + above(b.inflation) + ' than in the same months of ' + (N.year - 1) + ' and unemployment has averaged ' + pc1(b.unemployment) + ': a misery index of ' + f1(b.misery) + ', against ' + f1(a.misery) + ' for all of ' + (N.year - 1) + '. ' +
+        (qn ? 'Real GDP per person in the first ' + (qn === 1 ? 'quarter' : nWord(qn) + ' quarters') + ' is ' + above(b.growth) + ' than in the same ' + (qn === 1 ? 'quarter' : 'quarters') + ' of ' + (N.year - 1) + ', against growth of ' + pc1(a.growth) + ' in ' + (N.year - 1) + '. ' : 'The first figure for real GDP per person in ' + N.year + ', for its first quarter, comes out at the end of April. ') +
+        'On these figures, ' + verdict(S.misery_call, qn ? S.growth_call : null, S.loss_rule, false) + ' None of this is part of the forecast.'; }
+    else { const Tr = N.trailing;
+      out.next = 'The rules compare ' + N.year + ' with ' + (N.year - 1) + ', so they cannot be read until ' + N.year + '’s figures start to come in, in February ' + N.year + '. For now, over the twelve months to ' + month(Tr.through) + ', consumer prices averaged ' + above(Tr.now.inflation) + ' than a year earlier and unemployment averaged ' + pc1(Tr.now.unemployment) + ', a misery index of ' + f1(Tr.now.misery) + ', against ' + f1(Tr.before.misery) + ' over the twelve months before' + left(Tr.skipped) + '. ' +
+        'Real GDP per person ' + grew(Tr.now.growth, pc1) + ' over the four quarters to the ' + quarter(Tr.output_through) + ', against ' + pc1(Tr.before.growth) + ' over the four before. Read as an election year, ' + verdict(Tr.calls.misery, Tr.calls.growth, Tr.calls.loss_rule, true) + ' None of this is part of the forecast.'; }
+    return out;
+  }
+  (function () { const M = DATA.misery, el = $('s-misery'); if (!M || !M.rows || !M.rows.length) { if (el) el.remove(); return; }
+    const R = M.rows, K = M.record, PARTY = {D: 'Democrats', R: 'Republicans'}, X_ = miseryText(M);
+    const f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), pc1 = v => f1(v) + '%', yy = y => '’' + String(y).slice(2);
+    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
+    if (X_.head == null) $('ms-next-h').remove(); else $('ms-next-h').textContent = X_.head;
+    $('ms-sub').textContent = X_.sub;
+    // the chart: each election placed by the change in growth (across) and in the misery index (up). It is drawn for the
+    // screen's width, narrower on a phone so the labels stay legible, and again when the width crosses that line.
+    const tip = r => '<b>' + r.year + '</b><br>' + (r.nominee ? esc(r.nominee) + ', for the ' : 'The ') + PARTY[r.party] + ' in power, ' + (r.won ? 'won' : 'lost') + '<br>Misery index ' + f1(r.misery[0]) + ' → ' + f1(r.misery[1]) + '<br>Growth ' + pc1(r.growth[0]) + ' → ' + pc1(r.growth[1]);
+    const drawMs = narrow => { const W = narrow ? 440 : 800, H = narrow ? 420 : 440, Lm = narrow ? 46 : 56, Rm = narrow ? 10 : 16, T = 16, Bm = 44;
+      const ext = Math.max(4, 2 * Math.ceil(Math.max.apply(null, R.map(r => Math.max(Math.abs(r.d_growth), Math.abs(r.d_misery)))) / 2));
+      const X = v => Lm + (v + ext) / (2 * ext) * (W - Lm - Rm), Y = v => T + (ext - v) / (2 * ext) * (H - T - Bm), sg = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Each election from ' + K.first + ' to ' + K.last + ' by the change from the year before in growth and in the misery index. Where both rules agreed, in ' + K.agree.n + ' elections, they were right ' + K.agree.right + ' times.">';
+      for (let v = -ext; v <= ext; v += 2) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + T + '" y2="' + (H - Bm) + '" stroke="' + (v ? 'var(--line)' : 'var(--ink2)') + '"/><text class="ax" x="' + X(v) + '" y="' + (H - Bm + 18) + '" text-anchor="middle">' + sg(v) + '</text>' +
+        '<line x1="' + Lm + '" x2="' + (W - Rm) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + (v ? 'var(--line)' : 'var(--ink2)') + '"/><text class="ax" x="' + (Lm - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + sg(v) + '</text>';
+      s += '<text class="ax" x="' + (W - Rm) + '" y="' + (H - 6) + '" text-anchor="end">Growth, points faster than the year before →</text><text class="ax" x="' + Lm + '" y="' + (H - 6) + '">← slower</text>' +
+        '<text class="ax" transform="translate(' + (narrow ? 12 : 16) + ' ' + (T + (H - T - Bm) / 2) + ') rotate(-90)" text-anchor="middle">Misery index, points higher than the year before →</text>';
+      // elections at the same spot share a point and a label; a label goes where it overlaps nothing already drawn
+      const groups = []; R.forEach(r => { const x = X(r.d_growth), y = Y(r.d_misery), g = groups.find(q => Math.abs(q.x - x) < 1 && Math.abs(q.y - y) < 1); if (g) g.rs.push(r); else groups.push({x, y, rs: [r]}); });
+      const boxes = groups.map(g => ({x0: g.x - 8, x1: g.x + 8, y0: g.y - 8, y1: g.y + 8})), hit = q => boxes.some(c => q.x0 < c.x1 && c.x0 < q.x1 && q.y0 < c.y1 && c.y0 < q.y1);
+      // what each corner means, in the corner unless a point is there, else just off the zero line; the year labels keep clear of it
+      [['Both rules: it loses', 'axb', 0, 1], ['Both rules: it wins', 'axb', 1, 0], ['The rules disagree', 'ax', 1, 1], ['The rules disagree', 'ax', 0, 0]].forEach(([words, cls, right, top]) => {
+        const w = 6.6 * words.length, x = right ? W - Rm - 8 : Lm + 8, x0 = right ? x - w : x;
+        const at = [top ? T + 16 : H - Bm - 10, top ? Y(0) - 8 : Y(0) + 18].map(y => ({x0, x1: x0 + w, y0: y - 11, y1: y + 3, y})).find(q => !hit(q)) || {x0, x1: x0 + w, y0: (top ? T + 5 : H - Bm - 21), y1: (top ? T + 19 : H - Bm - 7), y: top ? T + 16 : H - Bm - 10};
+        boxes.push(at); s += '<text class="' + cls + '" x="' + x + '" y="' + at.y + '"' + (right ? ' text-anchor="end"' : '') + '>' + words + '</text>'; });
+      groups.forEach(g => { const lab = g.rs.map(r => yy(r.year)).join(' '), w = 7 * lab.length + 2;
+        for (const [dx, dy, an] of [[10, 4, 'start'], [-10, 4, 'end'], [0, -11, 'middle'], [0, 20, 'middle'], [10, -9, 'start'], [-10, -9, 'end'], [10, 17, 'start'], [-10, 17, 'end']]) {
+          const x0 = an === 'start' ? g.x + dx : an === 'end' ? g.x + dx - w : g.x - w / 2, q = {x0, x1: x0 + w, y0: g.y + dy - 11, y1: g.y + dy + 3};
+          if (q.x0 < Lm || q.x1 > W - Rm || q.y0 < T || q.y1 > H - Bm || hit(q)) continue; boxes.push(q); g.lab = {x: g.x + dx, y: g.y + dy, an, lab}; break; }
+        if (!g.lab) g.lab = {x: g.x + 10, y: g.y + 4, an: 'start', lab}; });
+      groups.forEach((g, i) => { const won = g.rs.filter(r => r.won).length, all = won === g.rs.length, none = won === 0;
+        s += '<g data-ms="' + i + '" style="cursor:default"><circle cx="' + g.x + '" cy="' + g.y + '" r="11" fill="transparent"/><circle cx="' + g.x + '" cy="' + g.y + '" r="6" fill="' + (all ? 'var(--ink)' : 'var(--bg)') + '" stroke="var(--ink)" stroke-width="2"/>' + (!all && !none ? '<circle cx="' + g.x + '" cy="' + g.y + '" r="2.5" fill="var(--ink)"/>' : '') +
+          '<text class="ax" x="' + g.lab.x + '" y="' + g.lab.y + '" text-anchor="' + g.lab.an + '">' + g.lab.lab + '</text></g>'; });
+      $('ms').innerHTML = s + '</svg><div class="lg"><span><i class="o on"></i>The party in power kept the White House</span><span><i class="o"></i>It lost</span></div>';
+      document.querySelectorAll('[data-ms]').forEach(el => { const html = () => groups[+el.dataset.ms].rs.map(tip).join('<br>'); hover(el, html); el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tipShow(e, html()); }); }); };
+    let msNarrow = innerWidth < 640; drawMs(msNarrow);
+    window.addEventListener('resize', () => { if ((innerWidth < 640) !== msNarrow) { msNarrow = !msNarrow; drawMs(msNarrow); } });
+    $('mst').innerHTML = '<thead><tr><th>Election</th><th>Party in power</th><th class="n">Misery index</th><th class="n">Growth of real GDP per person</th><th>Misery rule</th><th>Growth rule</th><th>Result</th></tr></thead><tbody>' +
+      R.map(r => { const say = k => { const w = r.calls[k] ? 'Wins' : 'Loses'; return r.calls[k] === r.won ? w : '<b>' + w + '</b>'; };
+        return '<tr><td>' + r.year + '</td><td>' + PARTY[r.party] + (r.nominee ? ' (' + esc(r.nominee) + ')' : '') + '</td><td class="n"><span style="white-space:nowrap">' + f1(r.misery[0]) + ' → ' + f1(r.misery[1]) + '</span></td><td class="n"><span style="white-space:nowrap">' + pc1(r.growth[0]) + ' → ' + pc1(r.growth[1]) + '</span></td><td>' + say('misery') + '</td><td>' + say('growth') + '</td><td>' +
+          (r.won ? 'Won' : 'Lost') + (!r.won && r.most_votes ? '*' : r.won && !r.most_votes ? '†' : '') + '</td></tr>'; }).join('') + '</tbody>';
+  })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];
     $('toc').innerHTML = S.map(s => '<li><button data-go="' + s.id + '">' + s.querySelector('h2').textContent + '<span>' + s.dataset.k + '</span></button></li>').join('');

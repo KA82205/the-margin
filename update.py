@@ -7,6 +7,10 @@ Each run reads four things:
     Fifty-Two Keys                the count of keys and the spread of that site's run ahead (keys.json)
     electionbettingodds.com       the party odds
     PollResults.org               polls of single states (polls.py)
+and, on the first run of each day and on a run started by hand, one thing the forecast never reads:
+    FRED                          consumer prices, unemployment and real GDP per capita, for the Research tab's study of
+                                  the misery index (misery.py). A failure keeps the figures held, is a warning in the log,
+                                  and is recorded in the manifest (research.economy); it never stops or changes a forecast.
 
 What it read is then compared with what the last forecast was made from (data/fingerprint.json). The forecast is run again
 when any of these is true, and otherwise the run ends with nothing saved:
@@ -127,11 +131,13 @@ def fingerprint(day, nc, inp, sp):
 
 MARKETS = {}                                         # what this run read of the prediction markets, and whether it is news
 COLLECT = None                                       # the tests put a stand-in here, so that no test asks a market provider for anything
+ECON = {}                                            # this run's reading of FRED for the Research tab: read once, whatever the number of looks
+ECONOMY = None                                       # the tests put a stand-in here, so that no test reads FRED
 
 
-def read(inp, today, new_day, offline):
+def read(inp, today, new_day, offline, economy=False):
     """Everything from the four sources. Returns (the Nowcast, the inputs as they would now stand, the state polls, the
-    sources that could not be read)."""
+    sources that could not be read). With economy, FRED's figures for the Research tab are read as well (once a run)."""
     import polls, run_2028
     failed = []; inp = dict(inp); seen = dict(inp.get('read') or {}); now = datetime.datetime.now(ET)
     if not offline:
@@ -178,6 +184,15 @@ def read(inp, today, new_day, offline):
             up = dict(inp.get('upstream') or {}); up['fifty_two_keys'], inp['keys_dist'] = keys_version(feed); inp['upstream'] = up
         except Exception as e:                       # noqa: BLE001  keep the last count
             print(f'The Fifty-Two Keys count was not read ({type(e).__name__}); it is shown for comparison only and the forecast does not use it.')
+        if economy and 'tried' not in ECON:          # research only (misery.py): nothing the forecast reads
+            ECON['tried'] = True
+            try:
+                import misery as MI
+                got = (ECONOMY or MI.refresh)(); ECON.update(read=today, failed=None)
+                print('Economic figures for the Research tab (FRED):', (', '.join(got) + ' updated') if got else 'nothing new')
+            except Exception as e:                   # noqa: BLE001  the figures held stay
+                ECON['failed'] = f'{type(e).__name__}: {str(e)[:300]}'
+                print(f'::warning::The economic figures for the Research tab were not read ({ECON["failed"]}); the last ones stay. The forecast does not use them.')
         try:
             if polls.main([]) != 0: raise RuntimeError('no polls in hand')
             if any(v.get('answered') for k, v in (run_2028.state_poll_file().get('sources') or {}).items() if k in ('PollResults.org', "Tipping Point's saved copy")): seen['state_polls'] = today
@@ -185,6 +200,8 @@ def read(inp, today, new_day, offline):
         except Exception as e:                       # noqa: BLE001  keep the list in hand
             failed.append(f'the state polls ({type(e).__name__}: {e})')
     inp['net_approval'] = round(float(nc['approval']['approve']) - float(nc['approval']['disapprove']), 1)
+    if ECON.get('read'): seen['economy'] = ECON['read']
+    if 'failed' in ECON: inp['economy_failed'] = ECON['failed']
     inp['read'] = seen
     return nc, inp, run_2028.state_poll_file(), failed
 
@@ -269,9 +286,22 @@ def export(J, root='docs/api'):
            'model_version': J.get('model'), 'upstream': J.get('upstream'), 'archive': 'archive/index.json', 'history': 'https://github.com/KA82205/the-margin/blob/main/data/history.csv',
            'made': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'commit': os.environ.get('GITHUB_SHA', '')[:12] or None,
            'markets_read': (J.get('markets') or {}).get('read'), 'markets': {'counts': (J.get('markets') or {}).get('counts'), 'failed': (J.get('markets') or {}).get('failed')},
-           'sources': {'state polls': 'PollResults.org and VoteHub, CC BY 4.0; not affiliated with this site'}}
+           'sources': {'state polls': 'PollResults.org and VoteHub, CC BY 4.0; not affiliated with this site'},
+           'research': research()}
     tmp = os.path.join(root, 'manifest.json.tmp'); json.dump(man, open(tmp, 'w'), indent=1); os.replace(tmp, os.path.join(root, 'manifest.json'))
     return man
+
+
+def research():
+    """The figures behind the Research tab's misery index study, for the manifest: when FRED was last read, what failed
+    the last time it was tried (None when it worked), and the months and quarter the figures reach. The forecast does
+    not use them."""
+    try: held = json.load(open('data/inputs.json'))
+    except (OSError, ValueError): held = {}
+    try: through = json.load(open('data/misery.json')).get('through')
+    except (OSError, ValueError): through = None
+    return {'economy': {'source': 'FRED', 'read': (held.get('read') or {}).get('economy'), 'failed': held.get('economy_failed'), 'through': through,
+                        'used_by': 'the Research tab only (misery.py); not the forecast'}}
 
 
 # --------------------------------------------------------------------------------------------------------- the run
@@ -317,7 +347,7 @@ def main(argv):
     old = json.load(open('data/fingerprint.json')) if os.path.exists('data/fingerprint.json') else {}
     started = time.time()
     while True:
-        nc, inp, sp, failed = read(held, today, new_day, offline)
+        nc, inp, sp, failed = read(held, today, new_day, offline, economy=new_day or force)
         fp = fingerprint(today, nc, inp, sp); what = [k for k in fp if fp[k] != old.get(k)]
         if what or force or time.time() - started >= wait: break
         time.sleep(45)

@@ -10,7 +10,7 @@ from Civiqs and uploading it (see "What is done by hand").
 |---|---|---|---|
 | Tipping Point | `Update data and deploy site` | approval polls, national polls, the economy (FRED), state approval | the outside clock (minute 12 of each hour), GitHub's schedule (minute 17, often late), a `heartbeat`, a push (which is how a Civiqs page uploaded by hand is taken in), a run started by hand |
 | Fifty-Two Keys | `Update` | approval polls and polls naming a third candidate on every run; the economy (FRED), the forecasters' survey and, in the January after an election, the list of members of Congress, when a release could be out and on the day's first run | the outside clock (minute 22), GitHub's schedule (minute 7, often late), a `heartbeat`, a run started by hand |
-| The Margin | `Forecast` | the Tipping Point Nowcast (its models, national polls, approval) and state polls. Prediction markets and the Fifty-Two Keys count are read for comparison only | a notification from either of the other two, the outside clock (minute 42), GitHub's schedule (minute 37, often late), a `heartbeat`, a run started by hand |
+| The Margin | `Forecast` | the Tipping Point Nowcast (its models, national polls, approval) and state polls. Prediction markets and the Fifty-Two Keys count are read for comparison only, and FRED once a day for the Research tab's misery index study | a notification from either of the other two, the outside clock (minute 42), GitHub's schedule (minute 37, often late), a `heartbeat`, a run started by hand |
 
 Each run reads its sources, compares them with what the last result was made from, and stops there if nothing differs. Only
 a run that found something new recalculates, saves, archives and deploys. The first run of each day always goes through.
@@ -208,6 +208,7 @@ A failed run means "somebody should look", not "the site is down". The page alwa
 | Stale input (The Margin) | The Nowcast has not been read for a day, or the state polls for two | Check that Tipping Point's page is up; the last copy is used meanwhile |
 | The page left in pipeline/inbox was not used (Tipping Point) | A Civiqs page uploaded by hand failed a check: not the tracker, older than the copy held, or figures too far from it | `pipeline/inbox/LAST.md` in `tipping-point` gives the reason. The copy held is unchanged. Save the page again and upload it again |
 | Prediction markets: a provider was not read | One of Polymarket, Kalshi or Manifold did not answer | Nothing: the others are used, the last reading stays, and the forecast does not depend on any of them |
+| The economic figures for the Research tab were not read (The Margin) | FRED did not answer, or a series failed a check in `misery.py`: history cut short, a figure out of range, months missing, a revision or a jump too large, a change of units. The series that failed keeps its figures; the others are kept | Nothing for a day or two: it is tried again on the next day's first run, and the forecast never uses these figures. The manifest says when FRED was last read and what failed (`research.economy`). If it lasts, the reason names the series and the check; a check that stops a real figure (a shock larger than April 2020's) is widened in `misery.SERIES` |
 | The repository changed while this run was working | Two runs overlapped. The later one's result was dropped | Nothing: the next run starts from the new state |
 | What was computed does not look right (The Margin) | The presidential forecast's own numbers failed a check before it was kept or published (`output_checks.py`): a chance outside 0 to 1, a state outside its 80% interval, electoral votes not adding to 538, a distribution that does not add up. The run is marked failed at once | The forecast in place is the last good one. The log names the numbers; it means a fault in the model or an input it accepted, not a source that stopped answering |
 
@@ -272,7 +273,8 @@ authors' published methods and are not adjusted.
                       test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
                       published: python tests/test_output_checks.py; the presidential page's "What changed": python
-                      tests/test_changes.py and node tests/changed_cases.js)
+                      tests/test_changes.py and node tests/changed_cases.js; the misery index study: python
+                      tests/test_misery.py and node tests/misery_cases.js)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
     fifty-two-keys    python -m pytest tests
     tipping-point     python pipeline/tests/test_runs.py && python pipeline/tests/test_civiqs.py

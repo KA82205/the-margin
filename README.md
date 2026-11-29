@@ -37,7 +37,9 @@ end there. A run
 
 1. reads the Tipping Point Nowcast's file (national head-to-head polls, the two models' forecasts for the nation and each
    state, presidential approval among adults) and the state polls (below). The Fifty-Two Keys feed and the party odds from
-   electionbettingodds.com are read too, for display only;
+   electionbettingodds.com are read too, for display only. On the day's first run, and on a run started by hand, so are
+   FRED's consumer prices, unemployment and real GDP per capita, for the Research tab's misery index study only
+   (`misery.py`, below);
 2. compares what it read with what the last forecast was made from (`data/fingerprint.json`: one short hash for the
    national polls, the Nowcast's forecasts, approval, the state polls, the method's settings and the day). The time a
    source was read, and the time another site made its file, are not in the fingerprint;
@@ -67,8 +69,8 @@ the other site's page can take a minute or two to show what it has just saved.
 **When something cannot be read.** The last value is kept and the run goes on with a warning. The day's first run, and
 a run started by hand, end as failed if an input has gone stale: the Nowcast not read since the day before, or the state
 polls not read for two days. So a source that is down for an hour sends nothing, and one that stays down is reported once
-a day. The Fifty-Two Keys feed and the prediction markets cannot make a run fail: if one is not read the log says so and the page
-shows the last copy. A run that fails for any other reason is tried again the next hour and marked as failed at 7 a.m.,
+a day. The Fifty-Two Keys feed, the prediction markets and FRED's figures for the Research tab cannot make a run fail: if one is
+not read the log says so and the page shows the last copy (for FRED the manifest records it too, under `research.economy`). A run that fails for any other reason is tried again the next hour and marked as failed at 7 a.m.,
 1 p.m. and 7 p.m. Eastern only.
 
 **"Every hour" is what is asked of GitHub, not what GitHub promises.** GitHub starts scheduled runs when it has room.
@@ -134,6 +136,8 @@ python backtest.py              # the back-test of the published forecast, 2008-
 python backtest.py candidate    # the same for the candidate; writes data/backtest_candidate.csv
 python checks.py                # ratings test, every setting changed in turn, calibration (a few minutes)
 python research.py              # polling error by distance from the election, for the Research tab
+python misery.py                # FRED's figures for the misery index study, read, checked and kept in data/economy/
+python misery.py --offline      # the study's record (data/misery.json) from the figures in hand; make_page.py does this too
 python state_model_check.py     # the state models' share of a state's starting point
 python state_geography_check.py # the state models: their national level and their placing of the states, apart
 python timeline.py              # what the polls have been worth at each distance, and the curves that follow
@@ -351,6 +355,7 @@ it finally stood or left out, and the results above should be read with that in 
 | Prediction markets (shown, not used) | Polymarket, Kalshi and Manifold, through their public services, and electionbettingodds.com; read every hour, kept in `docs/markets/` |
 | What markets said of each state in 2024 (the market study only) | Polymarket's and Manifold's public price histories (`data/market_history_2024.csv`, read by `tools/market_history.py`) |
 | House vote by state, 1998-2024 (the trend study only) | FiveThirtyEight `election_results_house.csv` (`data/house_by_state.csv`: districts both parties contested) |
+| Consumer prices from 1913, real GDP per capita from 1947 and unemployment from 1948 (the Research tab's misery index study only) | FRED, Federal Reserve Bank of St. Louis: `CPIAUCNS` and `UNRATE` (Bureau of Labor Statistics) and `A939RX0Q048SBEA` (Bureau of Economic Analysis), read once a day by `misery.py` and kept in `data/economy/`. The rules are from William Bosshardt's lesson "Economic Misery and Presidential Elections" (EconEdLink, Council for Economic Education) |
 | DeSart's long-range model, 1996-2024 (the Research tab's study of it only) | His replication data for the 2021 and 2025 papers in *PS: Political Science & Politics*, Harvard Dataverse doi:10.7910/DVN/6GWHQB and doi:10.7910/DVN/HZGLY9, CC0 (`data/desart.csv`, made by `tools/fetch_desart.py` and `tools/make_desart.py`) |
 | House forecast: districts, leans, members and their plans (`house/`) | Wikipedia's overview of each House election (CC BY-SA 4.0), read every hour; the leans are the Cook Political Report's PVI as listed there |
 | House back-tests: results 2012-2024 | FiveThirtyEight `election_results_house.csv` (CC BY 4.0), in `data/house/training.csv`; later elections from Wikipedia |

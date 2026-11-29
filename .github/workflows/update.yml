@@ -53,12 +53,14 @@ jobs:
           python tests/test_polls.py
           python tests/test_update.py
           python tests/test_changes.py
+          python tests/test_misery.py
           python tests/test_markets.py
           python tests/test_freeze.py
           node tests/test_page.js
           node tests/intro_cases.js
           node tests/stand_cases.js
           node tests/changed_cases.js
+          node tests/misery_cases.js
           node tests/polls_page_cases.js
           python tests/test_poll_rules.py
 
