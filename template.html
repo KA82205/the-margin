@@ -682,48 +682,99 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
                          [popAhead.pct + '%', popAhead.who === 'Even' ? 'chance for each party of winning the most votes nationally' : popAhead.who + '\' chance of winning the most votes nationally'],
                          [tp.name, 'the state most likely to put the winner over 270']]
     .map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
-  // ---- what changed: the latest day the chance on show moved, and what moved it (data/changes.json). A day is recorded
-  // only when the whole-percent chance changes, so the box says nothing on days it held. The parts are the forecast's own
-  // split of the move (run_2028.change): each input's average effect over every order the inputs could have changed in.
+  // ---- what changed: the latest day the chance on show moved, and what moved it (data/changes.json, which
+  // run_2028.record_change writes only on such days). Every word is chosen from that record: the forecast's own split of
+  // the move between its inputs (run_2028.change: each input's average effect over every order the inputs could have
+  // changed in) and what changed in each input since the day before (run_2028.reasons). Nothing about a day is written in
+  // advance: names, windows, dates, sources and sizes all come from the data.
   function changedText(C) {
+    const R = C.reasons || {}, A = R.approval || {}, P = (C.parts || []).slice().sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
     const lead = C.shown[1] >= 50 ? 'Democrats' : 'Republicans', dem = lead === 'Democrats', own = v => dem ? v : 100 - v;
-    const was = own(C.shown[0]), now = own(C.shown[1]), up = now > was, flip = (C.shown[0] >= 50) !== (C.shown[1] >= 50);
-    const pts = d => (d > 0 ? '+' : '−') + Math.abs(100 * (dem ? d : -d)).toFixed(1) + (Math.abs(100 * d).toFixed(1) === '1.0' ? ' point' : ' points');
-    const ap = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1), mg = sh => { const v = 2 * (sh - 50); return Math.abs(v) < 0.05 ? 'even' : (v > 0 ? 'D+' : 'R+') + Math.abs(v).toFixed(1); };
-    let s = 'On ' + longDate(C.date) + ', ' + (flip ? 'the lead changed hands: ' : '') + lead + '’ chance of winning ' + (up ? 'rose' : 'fell') + ' from ' + was + '% to ' + now + '%';
+    const was = own(C.shown[0]), now = own(C.shown[1]), flip = (C.shown[0] >= 50) !== (C.shown[1] >= 50), gap = R.days ? R.days[0] - R.days[1] : 1;
+    const pts = d => { const v = Math.abs(100 * d).toFixed(1); return ((dem ? d : -d) > 0 ? '+' : '−') + v + (v === '1.0' ? ' point' : ' points'); };
+    const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+    const mg = sh => { const v = 2 * (sh - 50); return Math.abs(v) < 0.05 ? 'even' : (v > 0 ? 'D+' : 'R+') + Math.abs(v).toFixed(1); };
+    const md = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
+    const month = m => new Date(m + '-15T12:00:00').toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
+    const list = x => x.length < 2 ? x.join('') : x.slice(0, -1).join(', ') + ' and ' + x[x.length - 1];
+    const word = k => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][k] || String(k);
+    const some = (x, f) => list(x.slice(0, 3).map(f).concat(x.length > 3 ? [word(x.length - 3) + ' more'] : []));
+    const count = (k, w) => word(k) + ' ' + w + (k === 1 ? '' : 's'), cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const dir = (x, y) => y > x ? 'rising' : y < x ? 'falling' : 'holding';
+    // 1. the move
+    let s = 'On ' + longDate(C.date) + ', ' + (flip ? 'the lead changed hands: ' : '') + lead + '’ chance of winning ' + (now > was ? 'rose' : 'fell') + ' from ' + was + '%' +
+      (gap > 1 && C.since ? ' on ' + md(C.since) : '') + ' to ' + now + '%';
     if (Math.abs(own(C.chance[1]) - own(C.chance[0])) < 1.5) s += ' (' + own(C.chance[0]).toFixed(2) + '% to ' + own(C.chance[1]).toFixed(2) + '% before rounding)';
     s += '. ';
-    const P = (C.parts || []).slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), has = k => P.some(p => p.key === k);
-    const say = {approval: () => 'Trump’s net approval ' + (C.approval[1] < C.approval[0] ? 'fell' : 'rose') + ' from ' + ap(C.approval[0]) + ' to ' + ap(C.approval[1]),
-                 models: p => 'Tipping Point’s models, which the forecast averages in, moved toward the ' + (p.d > 0 ? 'Democrats' : 'Republicans'),
-                 polls: () => C.polls && C.polls[1] > C.polls[0] ? (C.polls[1] - C.polls[0]) + ' new national ' + (C.polls[1] - C.polls[0] === 1 ? 'poll' : 'polls') : 'changes to the national polls',
-                 state_polls: () => C.state_polls && C.state_polls[1] > C.state_polls[0] ? 'new state polls' : 'changes to the state polls',
-                 time: () => 'one day fewer until the election'};
     if (C.parts == null) return s + 'What moved it was not recorded that day.';
-    const bits = P.map(p => (say[p.key] ? say[p.key](p) : p.name) + ' (' + pts(p.d) + ')');
+    // 2. the split, largest first
+    const name = {approval: () => 'the president’s net approval' + (A.net ? ' ' + dir(A.net[0], A.net[1]) + (A.net[0] !== A.net[1] ? ' from ' + sgn(A.net[0]) + ' to ' + sgn(A.net[1]) : ' at ' + sgn(A.net[1])) : ''),
+                  models: p => 'Tipping Point’s models, which the forecast averages in, moving toward the ' + (p.d > 0 ? 'Democrats' : 'Republicans'),
+                  polls: () => 'the national polls', state_polls: () => 'the state polls',
+                  time: () => (gap === 1 ? 'one day' : word(gap) + ' days') + ' fewer until the election'};
+    const bits = P.map(p => (name[p.key] ? name[p.key](p) : p.name) + ' (' + pts(p.d) + ')');
     if (C.other != null && Math.abs(C.other) >= 0.0005) bits.push('other inputs (' + pts(C.other) + ')');
     if (C.method != null && Math.abs(C.method) >= 0.0005) bits.push('a change to the method (' + pts(C.method) + ')');
-    if (bits.length) s += 'What moved it: ' + (bits.length < 2 ? bits[0] : bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1]) + '. ';
-    if (has('approval') && has('models')) s += 'Both trace back to the approval average, which Tipping Point’s approval-and-economy model also reads. ';
-    // why the approval average moved: the polls that came into it and left it since the day before (run_2028.approval_polls)
-    const AP = C.approval_polls;
-    if (has('approval') && AP) {
-      const md = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
-      const one = q => q.pollster + '’s survey (' + Math.round(q.approve) + '% approve, ' + Math.round(q.disapprove) + '% disapprove, conducted to ' + md(q.end) + ')';
-      const both = (a, f) => a.length < 2 ? a.map(f).join('') : a.slice(0, -1).map(f).join(', ') + ' and ' + f(a[a.length - 1]);
-      const renewed = AP.added.filter(q => AP.dropped.some(o => o.pollster === q.pollster));
-      const fresh = AP.added.filter(q => !renewed.includes(q)), aged = AP.dropped.filter(q => !renewed.some(o => o.pollster === q.pollster));
-      const out = aged.filter(q => AP.window && q.end < AP.window[0]), gone = aged.filter(q => !out.includes(q));
-      const why = [];
-      if (fresh.length) why.push('new approval ' + (fresh.length === 1 ? 'poll' : 'polls') + ' came in: ' + both(fresh, one));
-      if (renewed.length) why.push(both(renewed, q => q.pollster) + (renewed.length === 1 ? ' published a newer poll' : ' published newer polls') + ', which replaced the older one');
-      if (out.length) why.push((fresh.length || renewed.length ? '' : 'no new approval poll came in, but ') + both(out, one) + (out.length === 1 ? ' aged' : ' aged') + ' out of the ' + AP.window_days + '-day average');
-      if (gone.length) why.push(both(gone, one) + ' left the average');
-      if (why.length) s += why.join('; ').replace(/^./, c => c.toUpperCase()) + '. ';
+    if (bits.length) s += 'What moved it: ' + list(bits) + '. ';
+    // 3. why each input moved: only what changed in it, and only for inputs whose part moved the chance or fed the models
+    const has = k => P.some(p => p.key === k), why = [];
+    if (A.net && (has('approval') || has('models'))) {                                                    // the approval average
+      const poll = q => q.pollster + '’s survey (' + Math.round(q.approve) + '% approve, ' + Math.round(q.disapprove) + '% disapprove, conducted to ' + md(q.end) + ')';
+      const ins = A.added || [], ren = A.renewed || [], aged = A.aged || [], left = A.left || [], rev = A.revised || [], ow = A.official_wait || [];
+      if (A.pooled && A.pooled[1] && !A.pooled[0]) why.push('the approval average moved to the official window, which began ' + md(A.window[0]) + ': every poll in it counts, by its size alone');
+      if (A.pooled && A.pooled[0] && !A.pooled[1]) why.push('the approval average went back to its trailing window of ' + A.window_days + ' days');
+      if (ow[1] && !ow[0]) why.push('the official approval window has opened, but the average keeps its trailing window until ' + ow[1].needed + ' pollsters have polled in it (' + ow[1].pollsters + ' so far)');
+      if (ins.length) why.push(count(ins.length, 'new approval poll') + ' came in: ' + some(ins, poll));
+      if (ren.length) why.push(list(ren.map(q => q.pollster)) + (ren.length === 1 ? ' published a newer poll, which replaced its older one' : ' published newer polls, which replaced their older ones'));
+      if (aged.length) why.push((ins.length || ren.length ? '' : 'no new approval poll came in, but ') + some(aged, poll) + ' aged out of the ' + A.window_days + '-day average');
+      if (left.length) why.push(some(left, poll) + (left.length === 1 ? ' was' : ' were') + ' taken out of the average');
+      if (rev.length) why.push(list(rev.map(q => q.pollster)) + (rev.length === 1 ? '’s figures were' : ' figures were') + ' revised');
     }
-    if (!has('polls') && !has('state_polls')) s += 'There were no new polls of the race itself. ';
-    s += 'The national margin went from ' + mg(C.national[0]) + ' to ' + mg(C.national[1]) + '.';
-    return s;
+    if (R.june_approval) why.push(R.june_approval[0] == null ? 'June is complete, so from today the forecast’s approval equation uses June’s net approval (' + sgn(R.june_approval[1]) + ')'
+                                                          : 'June’s net approval was revised from ' + sgn(R.june_approval[0]) + ' to ' + sgn(R.june_approval[1]));
+    const NP = R.national_polls;
+    if (NP && (has('polls') || has('models'))) {                                                       // the national polls of the race
+      const hp = q => q.pollster + ' (' + q.d + ' v ' + q.r + ', conducted to ' + md(q.end) + ')';
+      if (NP.added.length) why.push(count(NP.added.length, 'new national poll') + ' came in: ' + some(NP.added, hp));
+      if (NP.aged.length) why.push(count(NP.aged.length, 'national poll') + ' aged out of the ' + NP.window_days + '-day window');
+      if (NP.left.length) why.push(count(NP.left.length, 'national poll') + (NP.left.length === 1 ? ' was' : ' were') + ' taken out');
+      if (NP.average && NP.average[0] != null && NP.average[1] != null && Math.abs(NP.average[0] - NP.average[1]) >= 0.005) why.push('their average went from ' + mg(NP.average[0]) + ' to ' + mg(NP.average[1]));
+    }
+    const SP = R.state_polls;
+    if (SP && has('state_polls')) {                                                       // the state polls
+      if (SP.added.length) why.push(count(SP.added.length, 'new state poll') + ' came in, in ' + list(Array.from(new Set(SP.added.map(q => (ST[q.place] || {}).name || q.place)))));
+      if (SP.left.length) why.push(count(SP.left.length, 'state poll') + (SP.left.length === 1 ? ' was' : ' were') + ' taken out');
+    }
+    if (R.models && has('models')) {                                // the two models Tipping Point averages, and what each reads
+      const Mo = R.models, src = Mo.sources || {}, pub = k => /author/i.test(src[k] || '');
+      const label = {enns: pub('enns') ? 'the authors’ published approval-and-economy forecast' : 'Tipping Point’s approval-and-economy model',
+                     desart: pub('desart') ? 'the authors’ published long-range forecast' : 'Tipping Point’s long-range model'};
+      const cause = {enns: [], desart: []};
+      if (A.net && A.net[0] !== A.net[1]) cause.enns.push('the same approval average');
+      if (R.state_approval) cause.enns.push('new state approval figures' + (R.state_approval.source[1] ? ' from ' + R.state_approval.source[1] : '') + (R.state_approval.as_of[1] ? ', as of ' + md(R.state_approval.as_of[1]) : ''));
+      if (R.economy) {
+        const E = R.economy;
+        if (E.through[0] !== E.through[1] && E.through[1]) cause.enns.push('state economic figures through ' + month(E.through[1]));
+        else if (E.revised) cause.enns.push('revised state economic figures');
+        if (E.weight && E.weight[0] !== E.weight[1]) cause.enns.push('a new weight for the economy (' + E.weight[0] + ' to ' + E.weight[1] + ')');
+      }
+      if (R.vp) cause.enns.push('a change in the adjustment for the vice president' + (R.vp.name ? ', ' + R.vp.name : ''));
+      if (R.national_polls) cause.desart.push('the national polls');
+      if (R.candidates) cause.desart.push('a change in the candidates polled');
+      if (R.desart_final) cause.desart.push('its forecast being fixed from the polls of the autumn before the election');
+      if (R.authors) ['enns', 'desart'].forEach(k => { const o = ((R.authors.sources || [])[0] || {})[k], w = ((R.authors.sources || [])[1] || {})[k];
+        if (o !== w) cause[k].push(pub(k) ? 'the authors’ own published forecast, which replaced Tipping Point’s run of their model' : 'Tipping Point’s own run of the model, in place of the authors’ published forecast'); });
+      ['enns', 'desart'].forEach(k => {
+        const v = Mo[k]; if (!v || v[0] == null || v[1] == null || Math.abs(v[0] - v[1]) < 0.0005) return;
+        why.push(label[k] + ' went from ' + mg(v[0]) + ' to ' + mg(v[1]) + (cause[k].length ? ', on ' + list(cause[k]) : ', though nothing it reads changed, so the change is in how it is calculated'));
+      });
+    }
+    if (has('time')) why.push('as the election gets closer, the forecast’s uncertainty narrows and the polls count for more');
+    if (R.candidates && R.candidates.tickets_changed) why.push('the parties’ tickets changed');
+    if (R.method) { why.push('the method changed'); R.method.forEach(t => why.push(t.split(/(?<=\.)\s/)[0].replace(/\.$/, ''))); }
+    if (why.length) s += why.map(cap).join('. ') + '. ';
+    if (!R.national_polls && !R.state_polls) s += 'There were no new polls of the race itself. ';
+    return s + 'The national margin went from ' + mg(C.national[0]) + ' to ' + mg(C.national[1]) + '.';
   }
   const CH = (DATA.changes || []).slice(-1)[0];
   if (CH) { $('changed').hidden = false; $('changed').innerHTML = '<b>What changed</b><p>' + esc(changedText(CH)) + '</p>'; }

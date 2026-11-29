@@ -367,23 +367,117 @@ def record_change(J, h):
                       'other': c.get('other') if c.get('from') == p.date else None,
                       'method': round(float(c['p_prev']) - float(p.p_model), 5) if c.get('from') == p.date and c.get('p_prev') is not None else None,
                       'approval': c.get('approval'), 'polls': c.get('polls'), 'state_polls': c.get('state_polls'),
-                      'approval_polls': approval_polls() if c.get('from') == p.date else None})
+                      'reasons': reasons(p.date, J['as_of']) if c.get('from') == p.date else None})
     json.dump(sorted(L, key=lambda e: e['date']), open(CHANGES, 'w'), indent=1)
 
 
-def approval_polls():
-    """Why the approval average moved, from the Nowcast's own list of the polls in it, yesterday's and today's: the polls
-    that came into its window and those that left it (a poll leaves when it is older than the window, or when its
-    pollster publishes a newer one). With neither, the average moved only by how the polls are weighted."""
+def _moved(old, new, key, brief, renew=False):
+    """The entries of a list that came in and went out between two days: (added, renewed, dropped). With renew, a
+    pollster's new entry that takes the place of its old one (a list of each pollster's latest) is renewed, not added and
+    dropped."""
+    a, b = {key(q): q for q in old or []}, {key(q): q for q in new or []}
+    added, dropped = [b[k] for k in b if k not in a], [a[k] for k in a if k not in b]
+    who = lambda q: q.get('pollster')
+    renewed = [q for q in added if renew and any(who(o) == who(q) for o in dropped)]
+    return ([brief(q) for q in added if q not in renewed], [brief(q) for q in renewed],
+            [brief(q) for q in dropped if not any(who(r) == who(q) for r in renewed)])
+
+
+def reason_inputs():
+    """The two days' inputs reasons() compares: yesterday's and today's inputs, Nowcast and state polls, and the method log."""
     try:
-        old, new = (nowcast(prev=True).get('approval') or {}), (nowcast().get('approval') or {})
+        X = {'oi': json.load(open('data/prev_inputs.json')), 'ni': json.load(open('data/inputs.json')), 'onc': nowcast(prev=True), 'nc': nowcast()}
     except (FileNotFoundError, ValueError, KeyError):
         return None
-    key = lambda q: (q.get('pollster'), q.get('date'))
-    a, b = {key(q): q for q in old.get('polls') or []}, {key(q): q for q in new.get('polls') or []}
-    brief = lambda q: {'pollster': q.get('pollster'), 'end': q.get('date'), 'approve': q.get('approve'), 'disapprove': q.get('disapprove'), 'added': q.get('added')}
-    return {'added': [brief(b[k]) for k in b if k not in a], 'dropped': [brief(a[k]) for k in a if k not in b], 'window': new.get('window'),
-            'window_days': (pd.Timestamp(new['window'][1]) - pd.Timestamp(new['window'][0])).days if new.get('window') else None}
+    try: X['so'] = json.load(open('data/prev_state_polls.json'))
+    except FileNotFoundError: X['so'] = {}
+    X['sn'] = state_poll_file() or {}
+    try: X['methods'] = json.load(open('data/methods.json'))
+    except FileNotFoundError: X['methods'] = []
+    return X
+
+
+def reasons(since, date, X=None):
+    """What changed in each input between the day before's run and today's, read from the files the two runs used
+    (data/prev_inputs.json and data/inputs.json, data/prev_nowcast.js and data/nowcast.js, data/prev_state_polls.json and
+    data/state_polls.json) and from the method log (data/methods.json). Only what changed is kept, so the page's "What
+    changed" can say why each part of the split moved without a word written in advance about any day:
+        approval        the net approval, and the polls that came into the average, replaced a pollster's older one,
+                        aged out of its window or left it; the window, and whether it pools every poll (the official
+                        window) or is June's alone
+        state_approval  the state approval figures: their source and date
+        economy         the state economic figures: the latest month, revisions, the weight the economy is given
+        national_polls  the national head-to-head polls: in, aged out of the window or left, and their average
+        state_polls     the state polls
+        candidates      the people the national polls are about; tickets, the running mates once chosen
+        vp              the vice president's adjustment
+        authors         the authors' published forecasts put in place of Tipping Point's own runs of their models
+        desart_final    the long-range forecast fixed from the polls of the autumn before the election
+        models          the two models' estimates of the national vote, and their average
+        method          the site's own method changes logged since the day before
+        days            the days left until the election"""
+    X = X or reason_inputs()
+    if not X: return None
+    oi, ni, onc, nc, so, sn = X['oi'], X['ni'], X['onc'], X['nc'], X.get('so') or {}, X.get('sn') or {}
+    R = {}
+    g = lambda d, *ks: [(d.get(k) if isinstance(d, dict) else None) for k in ks]
+    oa, na = onc.get('approval') or {}, nc.get('approval') or {}
+    added, renewed, dropped = _moved(oa.get('polls'), na.get('polls'), lambda q: (q.get('pollster'), q.get('date')),
+                                     lambda q: {'pollster': q.get('pollster'), 'end': q.get('date'), 'approve': q.get('approve'), 'disapprove': q.get('disapprove')}, renew=True)
+    win = na.get('window') or [None, None]
+    ak = lambda q: (q.get('pollster'), q.get('date'))
+    old_by = {ak(q): q for q in oa.get('polls') or []}
+    revised = [{'pollster': q.get('pollster'), 'end': q.get('date'), 'approve': [old_by[ak(q)].get('approve'), q.get('approve')], 'disapprove': [old_by[ak(q)].get('disapprove'), q.get('disapprove')]}
+               for q in na.get('polls') or [] if ak(q) in old_by and (old_by[ak(q)].get('approve'), old_by[ak(q)].get('disapprove')) != (q.get('approve'), q.get('disapprove'))]
+    waiting = lambda a: (a.get('official_wait') or {}).get('pollsters')
+    if (oi.get('net_approval') != ni.get('net_approval') or added or renewed or dropped or revised or oa.get('pooled') != na.get('pooled')
+            or waiting(oa) != waiting(na)):
+        R['approval'] = {'net': [oi.get('net_approval'), ni.get('net_approval')], 'approve': [oa.get('approve'), na.get('approve')], 'disapprove': [oa.get('disapprove'), na.get('disapprove')],
+                         'added': added, 'renewed': renewed, 'aged': [q for q in dropped if win[0] and q['end'] < win[0]], 'left': [q for q in dropped if not (win[0] and q['end'] < win[0])],
+                         'window': win, 'window_days': (pd.Timestamp(win[1]) - pd.Timestamp(win[0])).days if all(win) else None,
+                         'revised': revised, 'pooled': [bool(oa.get('pooled')), bool(na.get('pooled'))],
+                         'official_wait': [oa.get('official_wait'), na.get('official_wait')]}
+    jo, jn = june_approval(onc, since), june_approval(nc, date)
+    if jo != jn: R['june_approval'] = [jo, jn]
+    osd, nsd = oa.get('state_data') or {}, na.get('state_data') or {}
+    if g(osd, 'name', 'as_of') != g(nsd, 'name', 'as_of'):
+        R['state_approval'] = {'source': [osd.get('name'), nsd.get('name')], 'as_of': [osd.get('as_of'), nsd.get('as_of')]}
+    oe, ne = onc.get('economy') or {}, nc.get('economy') or {}
+    if g(oe, 'through', 'latest', 'delta') != g(ne, 'through', 'latest', 'delta'):
+        R['economy'] = {'through': [oe.get('through'), ne.get('through')], 'revised': oe.get('through') == ne.get('through') and oe.get('latest') != ne.get('latest'),
+                        'weight': [oe.get('delta'), ne.get('delta')]}
+    oh, nh = onc.get('h2h') or {}, nc.get('h2h') or {}
+    pa, _, pdrop = _moved(oh.get('polls'), nh.get('polls'), lambda q: (q.get('pollster'), q.get('date'), q.get('d'), q.get('r'), q.get('share')),
+                          lambda q: {'pollster': q.get('pollster'), 'end': q.get('date'), 'd': q.get('d'), 'r': q.get('r'), 'share': q.get('share')})
+    hw = nh.get('window') or [None, None]
+    if pa or pdrop:
+        R['national_polls'] = {'added': pa, 'aged': [q for q in pdrop if hw[0] and q['end'] < hw[0]], 'left': [q for q in pdrop if not (hw[0] and q['end'] < hw[0])],
+                               'window_days': nh.get('days'), 'n': [len(oh.get('polls') or []), len(nh.get('polls') or [])],
+                               'average': [((onc.get('models') or {}).get('polls') or {}).get('avg'), ((nc.get('models') or {}).get('polls') or {}).get('avg')]}
+    sa, _, sd = _moved(so.get('polls'), sn.get('polls'), lambda q: (q.get('place'), q.get('pollster'), q.get('end'), tuple(q.get('pairings') or [])),
+                       lambda q: {'place': q.get('place'), 'pollster': q.get('pollster'), 'end': q.get('end')})
+    if sa or sd: R['state_polls'] = {'added': sa, 'left': sd, 'n': [len(so.get('polls') or []), len(sn.get('polls') or [])]}
+    people = lambda x: [p.get('name') for p in (x.get('h2h') or {}).get('people') or []]
+    if people(onc) != people(nc) or onc.get('tickets') != nc.get('tickets'):
+        R['candidates'] = {'people': [people(onc), people(nc)], 'tickets_changed': onc.get('tickets') != nc.get('tickets')}
+    ov, nv = onc.get('vp') or {}, nc.get('vp') or {}
+    if g(ov, 'gap', 'applied', 'kind') != g(nv, 'gap', 'applied', 'kind') or onc.get('sitting_vp') != nc.get('sitting_vp'):
+        R['vp'] = {'name': nc.get('sitting_vp'), 'gap': [ov.get('gap'), nv.get('gap')], 'applied': [ov.get('applied'), nv.get('applied')]}
+    oac, nac = ((onc.get('live') or {}).get('academic') or {}), ((nc.get('live') or {}).get('academic') or {})
+    if g(oac, 'fixed', 'sources') != g(nac, 'fixed', 'sources'):
+        R['authors'] = {'fixed': [oac.get('fixed'), nac.get('fixed')], 'sources': [oac.get('sources'), nac.get('sources')]}
+    if onc.get('desart_final') != nc.get('desart_final'):
+        R['desart_final'] = {'set': nc.get('desart_final') is not None}
+    om, nm = onc.get('models') or {}, nc.get('models') or {}
+    est = lambda m, k: round(float(m[k]['demPopular']), 3) if isinstance(m.get(k), dict) and m[k].get('demPopular') is not None else None
+    ests = {k: [est(om, k), est(nm, k)] for k in ('enns', 'desart')}
+    ests['combined'] = [round(float((onc.get('summary') or {}).get('demPopular') or 0), 3) or None, round(float((nc.get('summary') or {}).get('demPopular') or 0), 3) or None]
+    ests['sources'] = ((nc.get('live') or {}).get('academic') or {}).get('sources') or nc.get('model_sources') or {}
+    if any(v[0] != v[1] for k, v in ests.items() if k != 'sources'): R['models'] = ests
+    notes = [m['what'] for m in X.get('methods') or [] if since < m['date'] <= date]
+    if notes: R['method'] = notes
+    R['days'] = [(pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(since)).days, (pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(date)).days]
+    return R
 
 
 def main():

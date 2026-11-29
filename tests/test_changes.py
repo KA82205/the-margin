@@ -1,5 +1,7 @@
-"""The "What changed" record (run_2028.record_change): a day is written only when the chance the page shows, a whole
-percent, differs from the day before's; with the forecast's own split of what moved it; a day whose chance comes back
+"""The "What changed" record (run_2028.record_change and run_2028.reasons): a day is written only when the chance the
+page shows, a whole percent, differs from the day before's; with the forecast's own split of what moved it and what
+changed in each input (approval and its polls and window, state approval, the economy, the polls of the race, the
+candidates, the vice president, the authors' forecasts, the models, the site's own method); a day whose chance comes back
 loses its entry; and nothing breaks without a history.
 
     python tests/test_changes.py
@@ -14,9 +16,7 @@ import run_2028 as R                                                        # no
 
 R.CHANGES = os.path.join(tempfile.mkdtemp(), 'changes.json')                # never the real file
 POLL = lambda who, day, a, d: {'pollster': who, 'date': day, 'approve': a, 'disapprove': d, 'added': day}
-YESTERDAY = {'approval': {'window': ['2026-10-29', '2026-11-28'], 'polls': [POLL('YouGov', '2026-11-16', 34, 62), POLL('Ipsos', '2026-11-16', 32, 66), POLL('The Honest Poll', '2026-10-29', 37, 62)]}}
-TODAY = {'approval': {'window': ['2026-10-30', '2026-11-29'], 'polls': [POLL('YouGov', '2026-11-23', 33, 63), POLL('Ipsos', '2026-11-16', 32, 66), POLL('Verasight', '2026-11-25', 31, 66)]}}
-R.nowcast = lambda prev=False: YESTERDAY if prev else TODAY                 # never the real Nowcast files
+R.reason_inputs = lambda: None                                              # never the real files (each test that needs them gives its own)
 
 
 def history(p_dem, p_rep, date='2026-11-28'):
@@ -71,15 +71,98 @@ def test_a_split_from_another_day_is_not_given_as_the_reason():
     assert e['parts'] is None and e['method'] is None and e['shown'] == [70, 71]
 
 
-def test_the_approval_polls_that_came_in_and_left_are_named():
-    a = R.approval_polls()
-    assert [q['pollster'] for q in a['added']] == ['YouGov', 'Verasight'] and [q['pollster'] for q in a['dropped']] == ['YouGov', 'The Honest Poll']
-    assert a['window'] == ['2026-10-30', '2026-11-29'] and a['window_days'] == 30, 'a pollster\'s newer poll shows as one in and one out; the old poll past the window as out'
+def day(net=-31.2, polls=None, window=('2026-10-30', '2026-11-29'), pooled=False, wait=None, june=None, state=('Civiqs', '2026-11-26'), econ=('2026-09', {'AL': -0.17}, 0.55),
+        h2h=None, people=('A Person',), tickets=None, vp=(2.3, False), sources=None, enns=52.14, desart=49.85, final=None):
+    """One day's inputs as reasons() reads them: The Margin's inputs and Tipping Point's Nowcast, made up."""
+    nc = {'approval': {'approve': 32.5, 'disapprove': 32.5 - net, 'window': list(window), 'pooled': pooled, 'official_wait': wait, 'june': june or [],
+                       'polls': polls if polls is not None else [POLL('YouGov', '2026-11-23', 33, 63), POLL('Ipsos', '2026-11-16', 32, 66)],
+                       'state_data': {'name': state[0], 'as_of': state[1]}},
+          'economy': {'through': econ[0], 'latest': econ[1], 'delta': econ[2]},
+          'h2h': {'polls': h2h if h2h is not None else [{'pollster': 'Emerson', 'date': '2026-11-05', 'd': 'D Person', 'r': 'R Person', 'share': 50.2}], 'days': 180,
+                  'window': ['2026-06-02', '2026-11-29'], 'people': [{'name': x} for x in people]},
+          'tickets': tickets or {'dem': {}, 'rep': {}}, 'sitting_vp': 'JD Vance', 'vp': {'gap': vp[0], 'applied': vp[1], 'kind': 'approval'},
+          'live': {'academic': {'fixed': bool(sources), 'sources': sources or {'enns': 'site run', 'desart': 'site run'}}}, 'desart_final': final,
+          'models': {'enns': {'demPopular': enns}, 'desart': {'demPopular': desart}, 'polls': {'avg': 50.1}}, 'summary': {'demPopular': (enns + desart) / 2}}
+    return {'net_approval': net}, nc
+
+
+def two(old=None, new=None, so=None, sn=None, methods=None):
+    (oi, onc), (ni, nc) = day(**(old or {})), day(**(new or {}))
+    return {'oi': oi, 'ni': ni, 'onc': onc, 'nc': nc, 'so': so or {}, 'sn': sn or {}, 'methods': methods or []}
+
+
+def test_nothing_changed_gives_only_the_days():
+    assert R.reasons('2026-11-28', '2026-11-29', two()) == {'days': [710, 709]}
+
+
+def test_an_old_approval_poll_ages_out():
+    old = {'window': ('2026-10-29', '2026-11-28'), 'polls': [POLL('YouGov', '2026-11-23', 33, 63), POLL('The Honest Poll', '2026-10-29', 37, 62)]}
+    r = R.reasons('2026-11-28', '2026-11-29', two(old, {'net': -31.6, 'polls': [POLL('YouGov', '2026-11-23', 33, 63)], 'enns': 52.24}))
+    A = r['approval']
+    assert A['net'] == [-31.2, -31.6] and [q['pollster'] for q in A['aged']] == ['The Honest Poll'] and not (A['added'] or A['renewed'] or A['left'] or A['revised'])
+    assert A['window_days'] == 30 and r['models']['enns'] == [52.14, 52.24] and r['models']['desart'][0] == r['models']['desart'][1]
+
+
+def test_approval_polls_in_replaced_revised_and_the_official_window():
+    old = {'polls': [POLL('YouGov', '2026-11-16', 34, 62), POLL('Ipsos', '2026-11-16', 32, 66)]}
+    new = {'net': -30.0, 'polls': [POLL('YouGov', '2026-11-23', 33, 63), POLL('Ipsos', '2026-11-16', 33, 65), POLL('Gallup', '2026-11-25', 36, 60)]}
+    A = R.reasons('2026-11-28', '2026-11-29', two(old, new))['approval']
+    assert [q['pollster'] for q in A['added']] == ['Gallup'] and [q['pollster'] for q in A['renewed']] == ['YouGov'] and A['aged'] == [] and A['left'] == []
+    assert A['revised'] == [{'pollster': 'Ipsos', 'end': '2026-11-16', 'approve': [32, 33], 'disapprove': [66, 65]}]
+    A = R.reasons('2028-06-19', '2028-06-20', two({}, {'pooled': True, 'window': ('2028-06-01', '2028-06-20')}))['approval']
+    assert A['pooled'] == [False, True] and A['window'] == ['2028-06-01', '2028-06-20']
+    A = R.reasons('2028-05-31', '2028-06-01', two({}, {'wait': {'pollsters': 4, 'needed': 10}}))['approval']
+    assert A['official_wait'] == [None, {'pollsters': 4, 'needed': 10}]
+
+
+def test_june_approval_once_june_is_a_fact():
+    june = [{'d': f'2028-06-{d:02d}', 'a': 40.0, 'dis': 52.0} for d in range(1, 31)]
+    r = R.reasons('2028-07-07', '2028-07-08', two({'june': june}, {'june': june}))
+    assert r['june_approval'] == [None, -12.0], 'June\'s figure counts from July 8, not before'
+
+
+def test_state_approval_and_the_economy():
+    r = R.reasons('2026-12-30', '2026-12-31', two({}, {'state': ('Civiqs', '2026-12-30'), 'econ': ('2026-10', {'AL': -0.1}, 0.55), 'enns': 52.3}))
+    assert r['state_approval'] == {'source': ['Civiqs', 'Civiqs'], 'as_of': ['2026-11-26', '2026-12-30']}
+    assert r['economy'] == {'through': ['2026-09', '2026-10'], 'revised': False, 'weight': [0.55, 0.55]}
+    r = R.reasons('2026-12-30', '2026-12-31', two({}, {'econ': ('2026-09', {'AL': -0.2}, 0.6)}))
+    assert r['economy']['revised'] and r['economy']['weight'] == [0.55, 0.6]
+
+
+def test_the_polls_of_the_race():
+    old = {'h2h': [{'pollster': 'Old', 'date': '2026-05-30', 'd': 'D', 'r': 'R', 'share': 47}, {'pollster': 'Kept', 'date': '2026-11-05', 'd': 'D', 'r': 'R', 'share': 50}]}
+    new = {'h2h': [{'pollster': 'Kept', 'date': '2026-11-05', 'd': 'D', 'r': 'R', 'share': 50}, {'pollster': 'Emerson', 'date': '2026-12-02', 'd': 'D', 'r': 'R', 'share': 51}]}
+    sp_old, sp_new = {'polls': []}, {'polls': [{'place': 'PA', 'pollster': 'Quinnipiac', 'end': '2026-12-03', 'pairings': ['D v R']}]}
+    r = R.reasons('2026-12-02', '2026-12-03', two(old, new, sp_old, sp_new))
+    NP = r['national_polls']
+    assert [q['pollster'] for q in NP['added']] == ['Emerson'] and [q['pollster'] for q in NP['aged']] == ['Old'] and NP['left'] == [] and NP['window_days'] == 180
+    assert r['state_polls'] == {'added': [{'place': 'PA', 'pollster': 'Quinnipiac', 'end': '2026-12-03'}], 'left': [], 'n': [0, 1]}
+
+
+def test_candidates_running_mates_the_authors_and_the_long_range_forecast():
+    r = R.reasons('2027-11-06', '2027-11-07', two({}, {'people': ('B Person',), 'tickets': {'dem': {'vp': 'X'}, 'rep': {}}, 'vp': (3.1, True),
+                                                      'sources': {'enns': "authors' published forecast", 'desart': 'site run'}, 'final': {'national': 49.0}, 'enns': 53.0}))
+    assert r['candidates'] == {'people': [['A Person'], ['B Person']], 'tickets_changed': True}
+    assert r['vp'] == {'name': 'JD Vance', 'gap': [2.3, 3.1], 'applied': [False, True]} and r['desart_final'] == {'set': True}
+    assert r['authors']['sources'][1]['enns'].startswith('authors') and r['models']['sources']['enns'].startswith('authors')
+
+
+def test_the_sites_own_method_changes_since_the_day_before():
+    M = [{'date': '2026-11-25', 'what': 'Older.'}, {'date': '2026-11-29', 'what': 'New.'}, {'date': '2026-11-30', 'what': 'Later.'}]
+    assert R.reasons('2026-11-28', '2026-11-29', two(methods=M))['method'] == ['New.']
+
+
+def test_the_record_keeps_the_reasons():
     if os.path.exists(R.CHANGES): os.remove(R.CHANGES)
-    R.record_change(forecast(0.7059, 0.2891), history(0.6979, 0.2971))
-    assert entries()[0]['approval_polls'] == a
-    R.record_change(forecast(0.7059, 0.2891, split_from='2026-11-26'), history(0.6979, 0.2971))
-    assert entries()[0]['approval_polls'] is None, 'the polls are compared only across the day the split is from'
+    X = two({'polls': [POLL('YouGov', '2026-11-23', 33, 63), POLL('The Honest Poll', '2026-10-29', 37, 62)], 'window': ('2026-10-29', '2026-11-28')}, {'net': -31.6})
+    orig = R.reason_inputs; R.reason_inputs = lambda: X
+    try:
+        R.record_change(forecast(0.7059, 0.2891), history(0.6979, 0.2971))
+        assert [q['pollster'] for q in entries()[0]['reasons']['approval']['aged']] == ['The Honest Poll']
+        R.record_change(forecast(0.7059, 0.2891, split_from='2026-11-26'), history(0.6979, 0.2971))
+        assert entries()[0]['reasons'] is None, 'the reasons are compared only across the day the split is from'
+    finally:
+        R.reason_inputs = orig
 
 
 def test_no_history_writes_nothing():

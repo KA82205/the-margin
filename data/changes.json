@@ -44,22 +44,68 @@
    1,
    1
   ],
-  "approval_polls": {
-   "added": [],
-   "dropped": [
-    {
-     "pollster": "The Honest Poll",
-     "end": "2026-10-29",
-     "approve": 37.0,
-     "disapprove": 62.0,
-     "added": "2026-10-29"
+  "reasons": {
+   "approval": {
+    "net": [
+     -31.2,
+     -31.6
+    ],
+    "approve": [
+     32.6,
+     32.3
+    ],
+    "disapprove": [
+     63.8,
+     63.9
+    ],
+    "added": [],
+    "renewed": [],
+    "aged": [
+     {
+      "pollster": "The Honest Poll",
+      "end": "2026-10-29",
+      "approve": 37.0,
+      "disapprove": 62.0
+     }
+    ],
+    "left": [],
+    "window": [
+     "2026-10-30",
+     "2026-11-29"
+    ],
+    "window_days": 30,
+    "revised": [],
+    "pooled": [
+     false,
+     false
+    ],
+    "official_wait": [
+     null,
+     null
+    ]
+   },
+   "models": {
+    "enns": [
+     52.14,
+     52.235
+    ],
+    "desart": [
+     49.846,
+     49.846
+    ],
+    "combined": [
+     50.982,
+     51.029
+    ],
+    "sources": {
+     "enns": "site run",
+     "desart": "site run"
     }
-   ],
-   "window": [
-    "2026-10-30",
-    "2026-11-29"
-   ],
-   "window_days": 30
+   },
+   "days": [
+    710,
+    709
+   ]
   }
  }
 ]
