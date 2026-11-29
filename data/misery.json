@@ -1076,6 +1076,18 @@
   },
   "final_by": "2029-01",
   "population": 0.24,
+  "combos": {
+   "both": 0.381,
+   "misery_only": 0.356,
+   "growth_only": 0.067,
+   "neither": 0.196
+  },
+  "point": {
+   "d_misery": -0.9,
+   "d_growth": -0.3,
+   "sd_misery": 1.42,
+   "sd_growth": 2.37
+  },
   "status": "estimate",
   "years": {
    "2027": {
@@ -1133,7 +1145,44 @@
    }
   },
   "date": "2028-11-07",
-  "done": false
+  "done": false,
+  "win": {
+   "p": 0.405,
+   "party": "R",
+   "shrink": 2,
+   "record": {
+    "both": {
+     "won": 7,
+     "n": 9,
+     "rate": 0.713
+    },
+    "misery_only": {
+     "won": 0,
+     "n": 2,
+     "rate": 0.211
+    },
+    "growth_only": {
+     "won": 0,
+     "n": 1,
+     "rate": 0.281
+    },
+    "neither": {
+     "won": 1,
+     "n": 7,
+     "rate": 0.205
+    }
+   },
+   "overall": {
+    "won": 8,
+    "n": 19
+   },
+   "test": {
+    "right": 16,
+    "n": 19,
+    "brier": 0.184,
+    "brier_flat": 0.272
+   }
+  }
  },
  "lesson": {
   "from": 1960,

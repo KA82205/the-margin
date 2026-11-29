@@ -606,7 +606,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <figure class="mid"><b>The rules, election by election</b><div class="sub">The year before the election → the election year</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="mst"></table></div><figcaption id="mst-cap"></figcaption></figure>
 <div class="col"><p id="p-ms3"></p><p id="p-ms4"></p><h3 id="ms-next-h"></h3><p id="p-ms5"></p></div>
 <figure class="mid" id="ms-est-fig"><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="ms-est"></table></div><figcaption id="ms-est-cap"></figcaption></figure>
-<div class="col"><p id="p-ms6"></p></div></article>
+<div class="col"><p id="p-ms6"></p><p id="p-ms7"></p></div></article>
 <article class="study" id="s-longrange" data-k="Long-range forecasts"><div class="col"><h2>Can the states be forecast a year out?</h2><p id="p-lr"></p></div>
 <figure class="mid"><b>The long-range model's forecasts</b><div class="sub">Electoral votes, and the Democratic share of the two-party vote</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="lrp"></table></div><figcaption id="lrp-cap"></figcaption></figure>
 <div class="col"><p id="p-lr2"></p></div>
@@ -1275,7 +1275,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     const pct = p => Math.round(100 * p) + '%';
     const surveyMonth = w => ['February', 'May', 'August', 'November'][+w.slice(-1) - 1] + ' ' + w.slice(0, 4);
     out.head = N.done ? null : 'Where ' + N.year + ' stands';
-    out.next = out.estTable = out.estCap = out.after = null;
+    out.next = out.estTable = out.estCap = out.after = out.win = null;
     if (!N.done && N.status === 'waiting') out.next = 'The rules compare ' + N.year + ' with ' + (N.year - 1) + '. The figures and forecasts they would be estimated from are not in yet.';
     else if (!N.done) {
       const Y = N.year, Ys = [String(Y - 1), String(Y)], F = N.final, L = N.lean, C = N.chance, fin = N.status === 'final';
@@ -1292,9 +1292,18 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
       out.estTable = '<thead><tr><th></th>' + head(Ys[0]) + head(Ys[1]) + '<th>The rule says</th></tr></thead><tbody>' +
         '<tr><td>Misery index<br><small>inflation + unemployment</small></td><td class="n">' + f1(a.misery) + '<br><small>' + pc1(a.inflation) + ' + ' + pc1(a.unemployment) + '</small></td><td class="n">' + f1(b.misery) + '<br><small>' + pc1(b.inflation) + ' + ' + pc1(b.unemployment) + '</small></td><td>' + call('misery', L.misery) + '</td></tr>' +
         '<tr><td>Growth of real GDP per person</td><td class="n">' + pc1(a.growth) + '</td><td class="n">' + pc1(b.growth) + '</td><td>' + call('growth', L.growth) + '</td></tr>' +
-        '<tr><td>Both against ' + (P_ ? 'them' : 'it') + ', the “guaranteed loss”</td><td></td><td></td><td>' + (fin ? (L.loss_rule ? 'It happens (final)' : 'It does not happen (final)') : pct(pLoss) + ' chance it happens') + '</td></tr></tbody>';
+        '<tr><td>Both against ' + (P_ ? 'them' : 'it') + ', the “guaranteed loss”</td><td></td><td></td><td>' + (fin ? (L.loss_rule ? 'It happens (final)' : 'It does not happen (final)') : pct(pLoss) + ' chance it happens') + '</td></tr>' +
+        (N.win ? '<tr><td><b>Read through past elections</b></td><td></td><td></td><td><b>' + pct(N.win.p) + ' chance ' + who + ' ' + vb('keep', 'keeps') + ' the White House</b></td></tr>' : '') + '</tbody>';
       out.estCap = (fin ? 'Official figures, as they stand today.' : 'Each rule’s lean, and the chance that it holds once the official figures are in.' + (part ? ' Partly official: official figures for the months and quarters out, the forecasters’ for the rest.' : '') +
         (N.population != null ? ' Real GDP per person grows at the forecasters’ rate for the economy less the population’s growth over the latest four quarters (' + pc1(N.population).replace('%', ' percent') + ').' : ''));
+      // the rules read as one chance of keeping the White House, from how the party in power has done under each combination
+      if (N.win) { const Wn = N.win, Rc = Wn.record, dis = {won: Rc.misery_only.won + Rc.growth_only.won, n: Rc.misery_only.n + Rc.growth_only.n};
+        const rec = (o, where, first) => (o.won === 0 ? (o.n === 1 ? 'not the one' : o.n === 2 ? 'neither of the two' : 'none of the ' + o.n) : o.won + ' of the ' + o.n) + (first ? ' elections ' : ' ') + where, F_ = M.forecast, hd = F_ ? Math.round(100 * F_.p_dem / (F_.p_dem + F_.p_rep)) : null;
+        const fc = hd == null || !N.party ? '' : ' The Margin’s forecast, which reads the polls, approval and much more, gives ' + who + ' ' + (N.party === 'D' ? hd : 100 - hd) + '%.';
+        const here = fin ? Object.keys(N.combos).find(k => N.combos[k] === 1) : null, NAMES = {both: 'both rules favor ' + who, neither: 'both go against ' + (P_ ? 'them' : 'it'), misery_only: 'the rules disagree', growth_only: 'the rules disagree'};
+        out.win = fin && here ? 'With the official figures in, ' + NAMES[here] + '. The party in power won ' + rec(Rc[here], 'like that', true) + '; pulled toward the overall record (' + Wn.overall.won + ' wins in ' + Wn.overall.n + '), since it rests on few elections, that gives ' + who + ' a ' + pct(Wn.p) + ' chance of keeping the White House.' + fc :
+          'Put together, the two rules give ' + who + ' a ' + pct(Wn.p) + ' chance of keeping the White House. The party in power won ' + rec(Rc.both, 'where both rules favored it', true) + ', ' + rec(dis, 'where they disagreed') + ' and ' + rec(Rc.neither, 'where both went against it') + '. ' +
+          'Each record is pulled toward the overall one (' + Wn.overall.won + ' wins in ' + Wn.overall.n + '), since each rests on a handful of elections, and weighed by how likely its combination is for ' + Y + '. Tested on each past election with that one left out, chances made this way favored the winner in ' + Wn.test.right + ' of ' + Wn.test.n + '.' + fc; }
       const Mi = N.misses, Ca = N.calibration, both_ = !F.misery && !F.growth, only = F.misery ? 'growth' : 'misery';
       const missTxt = both_ ? 'the change in the misery index by ' + Mi.misery.toFixed(1) + ' points in a typical year and the change in growth by ' + Mi.growth.toFixed(1) :
         (only === 'growth' ? 'the change in growth by ' + Mi.growth.toFixed(1) : 'the change in the misery index by ' + Mi.misery.toFixed(1)) + ' points in a typical year';
@@ -1309,7 +1318,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
   (function () { const M = DATA.misery, el = $('s-misery'); if (!M || !M.rows || !M.rows.length) { if (el) el.remove(); return; }
     const R = M.rows, K = M.record, PARTY = {D: 'Democrats', R: 'Republicans'}, X_ = miseryText(M);
     const f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), pc1 = v => f1(v) + '%', yy = y => '’' + String(y).slice(2);
-    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next'], ['ms-est', 'estTable'], ['ms-est-cap', 'estCap'], ['p-ms6', 'after']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
+    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next'], ['ms-est', 'estTable'], ['ms-est-cap', 'estCap'], ['p-ms6', 'win'], ['p-ms7', 'after']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
     if (X_.estTable == null) $('ms-est-fig').remove();
     if (X_.head == null) $('ms-next-h').remove(); else $('ms-next-h').textContent = X_.head;
     $('ms-sub').textContent = X_.sub;
@@ -1317,7 +1326,8 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     // screen's width, narrower on a phone so the labels stay legible, and again when the width crosses that line.
     const tip = r => '<b>' + r.year + '</b><br>' + (r.nominee ? esc(r.nominee) + ', for the ' : 'The ') + PARTY[r.party] + ' in power, ' + (r.won ? 'won' : 'lost') + '<br>Misery index ' + f1(r.misery[0]) + ' → ' + f1(r.misery[1]) + '<br>Growth ' + pc1(r.growth[0]) + ' → ' + pc1(r.growth[1]);
     const drawMs = narrow => { const W = narrow ? 440 : 800, H = narrow ? 420 : 440, Lm = narrow ? 46 : 56, Rm = narrow ? 10 : 16, T = 16, Bm = 44;
-      const ext = Math.max(4, 2 * Math.ceil(Math.max.apply(null, R.map(r => Math.max(Math.abs(r.d_growth), Math.abs(r.d_misery)))) / 2));
+      const NX = M.next && !M.next.done && M.next.point ? M.next.point : null;          // 2028, where it is estimated to land, with its typical miss
+      const ext = Math.max(4, 2 * Math.ceil(Math.max.apply(null, R.map(r => Math.max(Math.abs(r.d_growth), Math.abs(r.d_misery))).concat(NX ? [Math.abs(NX.d_growth) + NX.sd_growth, Math.abs(NX.d_misery) + NX.sd_misery] : [])) / 2));
       const X = v => Lm + (v + ext) / (2 * ext) * (W - Lm - Rm), Y = v => T + (ext - v) / (2 * ext) * (H - T - Bm), sg = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
       let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Each election from ' + K.first + ' to ' + K.last + ' by the change from the year before in growth and in the misery index. Where both rules agreed, in ' + K.agree.n + ' elections, they were right ' + K.agree.right + ' times.">';
       for (let v = -ext; v <= ext; v += 2) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + T + '" y2="' + (H - Bm) + '" stroke="' + (v ? 'var(--line)' : 'var(--ink2)') + '"/><text class="ax" x="' + X(v) + '" y="' + (H - Bm + 18) + '" text-anchor="middle">' + sg(v) + '</text>' +
@@ -1327,6 +1337,9 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
       // elections at the same spot share a point and a label; a label goes where it overlaps nothing already drawn
       const groups = []; R.forEach(r => { const x = X(r.d_growth), y = Y(r.d_misery), g = groups.find(q => Math.abs(q.x - x) < 1 && Math.abs(q.y - y) < 1); if (g) g.rs.push(r); else groups.push({x, y, rs: [r]}); });
       const boxes = groups.map(g => ({x0: g.x - 8, x1: g.x + 8, y0: g.y - 8, y1: g.y + 8})), hit = q => boxes.some(c => q.x0 < c.x1 && c.x0 < q.x1 && q.y0 < c.y1 && c.y0 < q.y1);
+      const nx = NX ? {x: X(NX.d_growth), y: Y(NX.d_misery), final: M.next.status === 'final'} : null;
+      if (nx) { boxes.push({x0: nx.x - 10, x1: nx.x + 10, y0: nx.y - 10, y1: nx.y + 10});
+        if (!nx.final) s += '<g stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"><line x1="' + X(NX.d_growth - NX.sd_growth) + '" x2="' + X(NX.d_growth + NX.sd_growth) + '" y1="' + nx.y + '" y2="' + nx.y + '"/><line x1="' + nx.x + '" x2="' + nx.x + '" y1="' + Y(NX.d_misery - NX.sd_misery) + '" y2="' + Y(NX.d_misery + NX.sd_misery) + '"/></g>'; }
       // what each corner means, in the corner unless a point is there, else just off the zero line; the year labels keep clear of it
       [['Both rules: it loses', 'axb', 0, 1], ['Both rules: it wins', 'axb', 1, 0], ['The rules disagree', 'ax', 1, 1], ['The rules disagree', 'ax', 0, 0]].forEach(([words, cls, right, top]) => {
         const w = 6.6 * words.length, x = right ? W - Rm - 8 : Lm + 8, x0 = right ? x - w : x;
@@ -1337,10 +1350,23 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
           const x0 = an === 'start' ? g.x + dx : an === 'end' ? g.x + dx - w : g.x - w / 2, q = {x0, x1: x0 + w, y0: g.y + dy - 11, y1: g.y + dy + 3};
           if (q.x0 < Lm || q.x1 > W - Rm || q.y0 < T || q.y1 > H - Bm || hit(q)) continue; boxes.push(q); g.lab = {x: g.x + dx, y: g.y + dy, an, lab}; break; }
         if (!g.lab) g.lab = {x: g.x + 10, y: g.y + 4, an: 'start', lab}; });
+      if (nx) { const lab = '’' + String(M.next.year).slice(2) + (nx.final ? '' : ' estimate'), w = 7 * lab.length + 2; let at = null;
+        for (const [dx, dy, an] of [[-12, 20, 'end'], [12, 20, 'start'], [-12, -10, 'end'], [12, -10, 'start'], [0, 24, 'middle'], [0, -14, 'middle']]) {
+          const x0 = an === 'start' ? nx.x + dx : an === 'end' ? nx.x + dx - w : nx.x - w / 2, q = {x0, x1: x0 + w, y0: nx.y + dy - 11, y1: nx.y + dy + 3};
+          if (q.x0 < Lm || q.x1 > W - Rm || q.y0 < T || q.y1 > H - Bm || hit(q)) continue; boxes.push(q); at = {x: nx.x + dx, y: nx.y + dy, an}; break; }
+        nx.lab = Object.assign(at || {x: nx.x - 12, y: nx.y + 20, an: 'end'}, {lab}); }
       groups.forEach((g, i) => { const won = g.rs.filter(r => r.won).length, all = won === g.rs.length, none = won === 0;
         s += '<g data-ms="' + i + '" style="cursor:default"><circle cx="' + g.x + '" cy="' + g.y + '" r="11" fill="transparent"/><circle cx="' + g.x + '" cy="' + g.y + '" r="6" fill="' + (all ? 'var(--ink)' : 'var(--bg)') + '" stroke="var(--ink)" stroke-width="2"/>' + (!all && !none ? '<circle cx="' + g.x + '" cy="' + g.y + '" r="2.5" fill="var(--ink)"/>' : '') +
           '<text class="ax" x="' + g.lab.x + '" y="' + g.lab.y + '" text-anchor="' + g.lab.an + '">' + g.lab.lab + '</text></g>'; });
-      $('ms').innerHTML = s + '</svg><div class="lg"><span><i class="o on"></i>The party in power kept the White House</span><span><i class="o"></i>It lost</span></div>';
+      if (nx) s += '<g data-ms-next="1" style="cursor:default"><circle cx="' + nx.x + '" cy="' + nx.y + '" r="12" fill="transparent"/><path d="M' + nx.x + ' ' + (nx.y - 8) + 'L' + (nx.x + 8) + ' ' + nx.y + 'L' + nx.x + ' ' + (nx.y + 8) + 'L' + (nx.x - 8) + ' ' + nx.y + 'Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>' +
+        '<text class="axb" x="' + nx.lab.x + '" y="' + nx.lab.y + '" text-anchor="' + nx.lab.an + '">' + nx.lab.lab + '</text></g>';
+      $('ms').innerHTML = s + '</svg><div class="lg"><span><i class="o on"></i>The party in power kept the White House</span><span><i class="o"></i>It lost</span>' +
+        (nx ? '<span><i aria-hidden="true" style="display:inline-block;width:9px;height:9px;border:2px solid var(--ink);box-sizing:border-box;transform:rotate(45deg);margin:0 10px 0 2px;vertical-align:0"></i>' + M.next.year + (nx.final ? ', from its official figures' : ' as estimated today; the dashes span its typical miss') + '</span>' : '') + '</div>';
+      const nxEl = document.querySelector('[data-ms-next]');
+      if (nxEl) { const P_ = {D: 'Democrats', R: 'Republicans'}[M.next.party], A = M.next.years[String(M.next.year - 1)], B = M.next.years[String(M.next.year)];
+        const html = () => '<b>' + M.next.year + (nx.final ? '' : ', as estimated today') + '</b><br>' + (P_ ? 'The ' + P_ + ' in power' : 'The party in power') + '<br>Misery index ' + f1(A.misery) + ' → ' + f1(B.misery) + '<br>Growth ' + pc1(A.growth) + ' → ' + pc1(B.growth) +
+          (nx.final ? '' : '<br>Typical miss this far out: ' + NX.sd_misery.toFixed(1) + ' and ' + NX.sd_growth.toFixed(1) + ' points');
+        hover(nxEl, html); nxEl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tipShow(e, html()); }); }
       document.querySelectorAll('[data-ms]').forEach(el => { const html = () => groups[+el.dataset.ms].rs.map(tip).join('<br>'); hover(el, html); el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tipShow(e, html()); }); }); };
     let msNarrow = innerWidth < 640; drawMs(msNarrow);
     window.addEventListener('resize', () => { if ((innerWidth < 640) !== msNarrow) { msNarrow = !msNarrow; drawMs(msNarrow); } });

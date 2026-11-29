@@ -37,6 +37,9 @@ Where the next election stands (build: next)
     index the study uses a year at a time. Each estimate comes with the chance that its call holds, from how far the same
     estimate, made from every survey since 1981 with the official figures up to the survey, missed the year's change by
     how far ahead it was made (track). The estimate is final when the official figures for the whole year are in.
+    Read together, the two rules give one chance of keeping the White House (win_chance): how often the party in power
+    has won under each combination of their calls, pulled toward its overall record (SHRINK), weighed by how likely each
+    combination is for the next election.
 
     python misery.py             read FRED and the survey, check what they give, keep it, and build data/misery.json
     python misery.py --offline   build data/misery.json from the figures in data/economy/
@@ -70,6 +73,9 @@ SPF_PAGE = 'https://www.philadelphiafed.org/surveys-and-data/real-time-data-rese
 SPF_SHEETS = {'RGDP': '123456ABCD', 'UNEMP': '123456ABCD', 'CPI': '123456ABC'}
 SPF_LIMITS = {'RGDP': (100.0, 1e6), 'UNEMP': (1.0, 25.0), 'CPI': (-20.0, 30.0)}
 NEAR = 4.5                    # misses of estimates made within this many months of the same distance are pooled
+SHRINK = 2                    # elections at the overall rate added to each combination's record before it is read as a
+                              # chance (tests leaving one election out: about as good from 1 to 4, worse from 8)
+SIGNALS = {'both': (True, True), 'misery_only': (True, False), 'growth_only': (False, True), 'neither': (False, False)}
 DRAWS = 200000                # draws for the chance of the loss rule, which needs both figures at once
 # what the lesson itself says: the elections it checks, how many each rule called there, and where it finds the loss rule
 LESSON = {'from': 1960, 'to': 2016, 'n': 15, 'misery': 13, 'growth': 12, 'positive': 9, 'loss_rule': [1960, 1980, 2000, 2008, 2016],
@@ -429,14 +435,18 @@ def spread(rows, h, skip=None):
             'years': len({r['year'] for r in near}), 'rho': float(np.corrcoef(em, eg)[0, 1])}
 
 
-def chances(dm, dg, sm, sg, rho):
+def chances(dm, dg, sm, sg, rho, combos=False):
     """The chance that the misery index has not risen (dm, its estimated change, with a typical miss sm), that growth is
-    faster (dg, sg), and that both go against the party in power (the loss rule). A miss of 0 means the figure is final."""
+    faster (dg, sg), and that both go against the party in power (the loss rule). A miss of 0 means the figure is final.
+    With combos, also the chance of each combination of the two rules' calls (SIGNALS)."""
     pm = (1.0 if dm <= 0 else 0.0) if sm == 0 else phi(-dm / sm)
     pg = (1.0 if dg > 0 else 0.0) if sg == 0 else phi(dg / sg)
     z = np.random.default_rng(538).standard_normal((2, DRAWS))
     m = dm + sm * z[0]; g = dg + sg * (rho * z[0] + math.sqrt(max(0.0, 1 - rho ** 2)) * z[1])
-    return pm, pg, float(((m > 0) & (g < 0)).mean())
+    out = (pm, pg, float(((m > 0) & (g < 0)).mean()))
+    if not combos: return out
+    cm, cg = {True: m <= 0, False: m > 0}, {True: g > 0, False: g <= 0}
+    return out + ({k: float((cm[a] & cg[b]).mean()) for k, (a, b) in SIGNALS.items()},)
 
 
 def calibration(rows):
@@ -483,8 +493,10 @@ def standing(S, spf, year, party):
     rho = (sp_m or sp_g or {'rho': 0.0})['rho']
     if final['misery']: dm = b['misery'] - a['misery']                   # a final figure is read as the rule reads it: rounded
     if final['growth']: dg = b['growth'] - a['growth']
-    pm, pg, pl = chances(dm, dg, sm, sg, rho)
+    pm, pg, pl, combos = chances(dm, dg, sm, sg, rho, combos=True)
     lean = {'misery': pm >= 0.5, 'growth': pg > 0.5, 'loss_rule': pl > 0.5}
+    out['combos'] = {k: round(v, 3) for k, v in combos.items()}
+    out['point'] = {'d_misery': r1(b['misery'] - a['misery']), 'd_growth': r1(b['growth'] - a['growth']), 'sd_misery': round(sm, 2), 'sd_growth': round(sg, 2)}
     out.update(status='final' if all(final.values()) else 'estimate', years=shown, final=final, lean=lean,
                change={'misery': round(dm, 2), 'growth': round(dg, 2)},
                chance={'misery': round(max(pm, 1 - pm), 3), 'growth': round(max(pg, 1 - pg), 3), 'loss_rule': round(max(pl, 1 - pl), 3)},
@@ -495,6 +507,33 @@ def standing(S, spf, year, party):
 
 
 HISTORY = 'data/misery_estimates.csv'
+
+
+def by_signals(rows):
+    """How often the party in power kept the White House under each combination of the two rules' calls, and that record
+    read as a chance: SHRINK elections at the overall rate are added to each, since each rests on a handful of elections."""
+    base = sum(r['won'] for r in rows) / len(rows); out = {}
+    for k, (a, b) in SIGNALS.items():
+        R_ = [r for r in rows if r['calls']['misery'] == a and r['calls']['growth'] == b]; won = sum(r['won'] for r in R_)
+        out[k] = {'won': won, 'n': len(R_), 'rate': (won + SHRINK * base) / (len(R_) + SHRINK)}
+    return out, base
+
+
+def win_chance(rows, combos, party):
+    """The chance the party in power keeps the White House on the economy alone: each combination of the two rules' calls
+    weighed by its chance and by the record of past elections under it. With the record of a test that leaves each past
+    election out in turn: how often its chance favored the winner, and its Brier score against the overall rate alone."""
+    rec, base = by_signals(rows)
+    loo, flat = [], []
+    for i, r in enumerate(rows):
+        rest = rows[:i] + rows[i + 1:]; rr, bb = by_signals(rest)
+        k = next(k for k, ab in SIGNALS.items() if ab == (r['calls']['misery'], r['calls']['growth']))
+        loo.append((rr[k]['rate'], r['won'])); flat.append((bb, r['won']))
+    brier = lambda xs: float(np.mean([(p - w) ** 2 for p, w in xs]))
+    return {'p': round(sum(combos[k] * rec[k]['rate'] for k in SIGNALS), 3), 'party': party, 'shrink': SHRINK,
+            'record': {k: {'won': v['won'], 'n': v['n'], 'rate': round(v['rate'], 3)} for k, v in rec.items()},
+            'overall': {'won': int(sum(r['won'] for r in rows)), 'n': len(rows)},
+            'test': {'right': sum((p > 0.5) == w for p, w in loo), 'n': len(loo), 'brier': round(brier(loo), 3), 'brier_flat': round(brier(flat), 3)}}
 
 
 def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json', history=HISTORY, today=None):
@@ -534,6 +573,7 @@ def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json', history=HISTOR
     have = all(S[sid] is not None and len(S[sid]) for sid in SERIES)
     nxt = dict(standing(S, spf_load(root), year, party) if have else {'year': year, 'party': party, 'status': 'waiting'},
                date=MO.ELECTION[year], done=any(r['year'] == year for r in rows))
+    if nxt.get('combos'): nxt['win'] = win_chance(rows, nxt['combos'], party)
     gaps = [f'{d:%Y-%m}' for sid in ('CPIAUCNS', 'UNRATE') for d in pd.date_range(S[sid].index[0], S[sid].index[-1], freq='MS').difference(S[sid].index)]
     J = {'rows': rows, 'record': rec, 'next': nxt, 'lesson': LESSON, 'pre': {'months': PRE[0], 'quarters': PRE[1]},
          'through': {'prices': f'{S["CPIAUCNS"].index[-1]:%Y-%m}', 'unemployment': f'{S["UNRATE"].index[-1]:%Y-%m}', 'output': f'{S["A939RX0Q048SBEA"].index[-1]:%Y-%m}'},

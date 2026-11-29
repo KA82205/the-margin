@@ -182,6 +182,18 @@ def test_chances_and_the_final_call():
     pm, pg, pl = MI.chances(-0.9, -0.3, 1.4, 2.4, -0.47)
     assert abs(pm - MI.phi(0.9 / 1.4)) < 1e-12 and abs(pg - MI.phi(-0.3 / 2.4)) < 1e-12 and 0.05 < pl < 0.4
     assert MI.chances(0.0, 0.0, 1.0, 1.0, 0.0)[:2] == (0.5, 0.5)
+    *_, combos = MI.chances(-0.9, -0.3, 1.4, 2.4, -0.47, combos=True)
+    assert abs(sum(combos.values()) - 1) < 1e-9 and abs(combos['neither'] - pl) < 1e-9 and abs(combos['both'] + combos['misery_only'] - pm) < 1e-3, combos
+    assert MI.chances(0.3, 0.2, 0.0, 0.0, 0.0, combos=True)[3] == {'both': 0.0, 'misery_only': 0.0, 'growth_only': 1.0, 'neither': 0.0}, 'final figures: one combination for certain'
+    # the record under each combination, read as a chance; the chance of keeping the White House weighs them
+    rows = [{'year': y, 'won': w, 'calls': {'misery': m, 'growth': g}} for y, w, m, g in
+            [(1, True, True, True), (2, True, True, True), (3, False, True, True), (4, False, False, False), (5, False, False, False), (6, True, False, False), (7, False, True, False)]]
+    rec, base = MI.by_signals(rows)
+    assert base == 3 / 7 and rec['both']['won'] == 2 and rec['both']['n'] == 3 and abs(rec['both']['rate'] - (2 + MI.SHRINK * 3 / 7) / (3 + MI.SHRINK)) < 1e-12
+    assert rec['growth_only']['n'] == 0 and abs(rec['growth_only']['rate'] - 3 / 7) < 1e-12, 'a combination never seen takes the overall rate'
+    W = MI.win_chance(rows, {'both': 0.5, 'misery_only': 0.2, 'growth_only': 0.1, 'neither': 0.2}, 'R')
+    assert abs(W['p'] - round(sum(c * rec[k]['rate'] for k, c in {'both': 0.5, 'misery_only': 0.2, 'growth_only': 0.1, 'neither': 0.2}.items()), 3)) < 1e-9
+    assert W['overall'] == {'won': 3, 'n': 7} and W['test']['n'] == 7 and 0 <= W['test']['right'] <= 7 and W['party'] == 'R'
     assert MI.chances(0.2, -0.1, 0.0, 0.0, 0.0) == (0.0, 0.0, 1.0), 'final figures: no chance about it'
     assert MI.chances(-0.2, 0.1, 0.0, 0.0, 0.0) == (1.0, 1.0, 0.0)
     rows = [{'year': 2000 + i % 9, 'h': 24, 'em': (-1) ** i * 1.0, 'eg': (-1) ** (i // 2) * 2.0} for i in range(40)]
@@ -223,6 +235,8 @@ def test_the_record_built_from_the_figures_in_hand():
     if N['status'] == 'estimate':
         assert set(N['years']) == {'2027', '2028'} and all(0.5 <= N['chance'][k] <= 1 for k in N['chance']) and N['misses']['n'] >= 8
         assert N['calibration']['misery']['n'] > 300 and 0.5 < N['calibration']['growth']['said'] < 1
+        assert abs(sum(N['combos'].values()) - 1) < 1e-6 and 0 < N['win']['p'] < 1 and N['win']['overall']['n'] == K['n'] and N['win']['test']['brier'] < N['win']['test']['brier_flat']
+        assert N['point']['d_misery'] == MI.r1(N['years']['2028']['misery'] - N['years']['2027']['misery'])
     assert json.loads(json.dumps(J)) == J, 'the record is plain JSON'
 
 

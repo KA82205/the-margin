@@ -80,6 +80,7 @@ def main():
     # record written stays on the page and the run says so.
     try:
         import misery; data['misery'] = misery.build(today=f['as_of'])
+        if data['misery']: data['misery']['forecast'] = {'p_dem': f['p_dem'], 'p_rep': f.get('p_rep', 1 - f['p_dem'])}      # the forecast's chance, beside the rules' own
     except Exception as e:                           # noqa: BLE001  research only: the forecast page is still made
         print(f'::warning::The misery index study was not rebuilt ({type(e).__name__}: {e}); the last record is shown.')
         data['misery'] = json.load(open('data/misery.json')) if os.path.exists('data/misery.json') else None
