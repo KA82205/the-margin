@@ -1,5 +1,5 @@
 {
-"read": "2026-11-29T23:04Z",
+"read": "2026-11-29T23:14Z",
 "counts": {
 "Polymarket": 51,
 "Kalshi": 62,
@@ -20,7 +20,7 @@
 "volume": 6142,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-georgia-winner",
 "id": "2028-presidential-election-georgia-winner"
 },
@@ -63,7 +63,7 @@
 "volume": 5590,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-arizona-winner",
 "id": "2028-presidential-election-arizona-winner"
 },
@@ -82,7 +82,7 @@
 {
 "provider": "Manifold",
 "p": 0.6206,
-"quality": 0.1253,
+"quality": 0.1252,
 "real_money": false,
 "volume": 4792,
 "traders": 5,
@@ -106,7 +106,7 @@
 "volume": 8139,
 "traders": null,
 "spread": 0.01999999999999999,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-florida-winner",
 "id": "2028-presidential-election-florida-winner"
 },
@@ -149,7 +149,7 @@
 "volume": 13397,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-alaska-winner",
 "id": "2028-presidential-election-alaska-winner"
 },
@@ -192,14 +192,14 @@
 "volume": 502,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-idaho-winner",
 "id": "2028-presidential-election-idaho-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.0479,
-"quality": 0.1972,
+"quality": 0.1971,
 "real_money": true,
 "volume": 50,
 "traders": null,
@@ -223,7 +223,7 @@
 "volume": 788,
 "traders": null,
 "spread": 0.029999999999999916,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-hawaii-winner",
 "id": "2028-presidential-election-hawaii-winner"
 },
@@ -242,8 +242,8 @@
 ]
 },
 "winner:DE": {
-"p": 0.9369,
-"quality": 0.6936,
+"p": 0.937,
+"quality": 0.694,
 "real_money": true,
 "providers": [
 {
@@ -254,18 +254,18 @@
 "volume": 6758,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-delaware-winner",
 "id": "2028-presidential-election-delaware-winner"
 },
 {
 "provider": "Kalshi",
-"p": 0.9564,
-"quality": 0.2214,
+"p": 0.9563,
+"quality": 0.2227,
 "real_money": true,
 "volume": 30,
 "traders": null,
-"spread": 0.029000000000000026,
+"spread": 0.028000000000000025,
 "last_trade": "2026-11-19T15:39:59.436417Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-DE-28"
@@ -273,10 +273,22 @@
 ]
 },
 "winner:CT": {
-"p": 0.9539,
-"quality": 0.5857,
+"p": 0.9601,
+"quality": 0.6233,
 "real_money": true,
 "providers": [
+{
+"provider": "Polymarket",
+"p": 0.9699,
+"quality": 0.5051,
+"real_money": true,
+"volume": 1766,
+"traders": null,
+"spread": 0.032,
+"last_trade": "2026-11-29T23:13:20.425373Z",
+"url": "https://polymarket.com/event/2028-presidential-election-connecticut-winner",
+"id": "2028-presidential-election-connecticut-winner"
+},
 {
 "provider": "Kalshi",
 "p": 0.9461,
@@ -288,24 +300,12 @@
 "last_trade": "2026-11-19T15:39:56.290095Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-CT-28"
-},
-{
-"provider": "Polymarket",
-"p": 0.9609,
-"quality": 0.451,
-"real_money": true,
-"volume": 1766,
-"traders": null,
-"spread": 0.05,
-"last_trade": "2026-11-29T23:03:20.620321Z",
-"url": "https://polymarket.com/event/2028-presidential-election-connecticut-winner",
-"id": "2028-presidential-election-connecticut-winner"
 }
 ]
 },
 "winner:CO": {
 "p": 0.9101,
-"quality": 0.636,
+"quality": 0.6359,
 "real_money": true,
 "providers": [
 {
@@ -316,14 +316,14 @@
 "volume": 1695,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-colorado-winner",
 "id": "2028-presidential-election-colorado-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.8974,
-"quality": 0.3144,
+"quality": 0.3143,
 "real_money": true,
 "volume": 216,
 "traders": null,
@@ -348,7 +348,7 @@
 },
 "winner:CA": {
 "p": 0.9478,
-"quality": 0.8725,
+"quality": 0.8724,
 "real_money": true,
 "providers": [
 {
@@ -359,14 +359,14 @@
 "volume": 13359,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-california-winner",
 "id": "2028-presidential-election-california-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.9569,
-"quality": 0.657,
+"quality": 0.6569,
 "real_money": true,
 "volume": 16022,
 "traders": null,
@@ -378,7 +378,7 @@
 {
 "provider": "Manifold",
 "p": 0.9892,
-"quality": 0.0825,
+"quality": 0.0824,
 "real_money": false,
 "volume": 107,
 "traders": 3,
@@ -391,13 +391,13 @@
 },
 "winner:AR": {
 "p": 0.0651,
-"quality": 0.7385,
+"quality": 0.7384,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
 "p": 0.0647,
-"quality": 0.6127,
+"quality": 0.6126,
 "real_money": true,
 "volume": 22732,
 "traders": null,
@@ -414,7 +414,7 @@
 "volume": 1046,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-arkansas-winner",
 "id": "2028-presidential-election-arkansas-winner"
 }
@@ -433,14 +433,14 @@
 "volume": 1862,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-alabama-winner",
 "id": "2028-presidential-election-alabama-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.076,
-"quality": 0.4099,
+"quality": 0.4098,
 "real_money": true,
 "volume": 598,
 "traders": null,
@@ -464,7 +464,7 @@
 "volume": 15856,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-michigan-winner",
 "id": "2028-presidential-election-michigan-winner"
 },
@@ -507,7 +507,7 @@
 "volume": 14116,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-minnesota-winner",
 "id": "2028-presidential-election-minnesota-winner"
 },
@@ -550,7 +550,7 @@
 "volume": 11394,
 "traders": null,
 "spread": 0.01999999999999999,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-maine-winner",
 "id": "2028-presidential-election-maine-winner"
 },
@@ -593,14 +593,14 @@
 "volume": 12570,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-iowa-winner",
 "id": "2028-presidential-election-iowa-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.2892,
-"quality": 0.3383,
+"quality": 0.3382,
 "real_money": true,
 "volume": 195,
 "traders": null,
@@ -636,14 +636,14 @@
 "volume": 7337,
 "traders": null,
 "spread": 0.04000000000000001,
-"last_trade": "2026-11-29T23:01:20.940878Z",
+"last_trade": "2026-11-29T23:11:20.411101Z",
 "url": "https://polymarket.com/event/2028-presidential-election-mississippi-winner",
 "id": "2028-presidential-election-mississippi-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.151,
-"quality": 0.5473,
+"quality": 0.5472,
 "real_money": true,
 "volume": 3178,
 "traders": null,
@@ -667,26 +667,26 @@
 ]
 },
 "winner:MA": {
-"p": 0.9471,
-"quality": 0.4914,
+"p": 0.9477,
+"quality": 0.4913,
 "real_money": true,
 "providers": [
 {
 "provider": "Polymarket",
-"p": 0.9388,
+"p": 0.9397,
 "quality": 0.4543,
 "real_money": true,
 "volume": 531,
 "traders": null,
-"spread": 0.01800000000000001,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"spread": 0.016000000000000007,
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-massachusetts-winner",
 "id": "2028-presidential-election-massachusetts-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.9665,
-"quality": 0.1483,
+"quality": 0.1482,
 "real_money": true,
 "volume": 10,
 "traders": null,
@@ -710,14 +710,14 @@
 "volume": 3002,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-maryland-winner",
 "id": "2028-presidential-election-maryland-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.9441,
-"quality": 0.4728,
+"quality": 0.4727,
 "real_money": true,
 "volume": 1060,
 "traders": null,
@@ -741,7 +741,7 @@
 "volume": 1182,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-louisiana-winner",
 "id": "2028-presidential-election-louisiana-winner"
 },
@@ -761,7 +761,7 @@
 },
 "winner:KY": {
 "p": 0.1075,
-"quality": 0.6428,
+"quality": 0.6427,
 "real_money": true,
 "providers": [
 {
@@ -772,14 +772,14 @@
 "volume": 1725,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-kentucky-winner",
 "id": "2028-presidential-election-kentucky-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.0964,
-"quality": 0.4131,
+"quality": 0.413,
 "real_money": true,
 "volume": 1122,
 "traders": null,
@@ -792,7 +792,7 @@
 },
 "winner:KS": {
 "p": 0.172,
-"quality": 0.6965,
+"quality": 0.6964,
 "real_money": true,
 "providers": [
 {
@@ -803,14 +803,14 @@
 "volume": 2008,
 "traders": null,
 "spread": 0.01999999999999999,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-kansas-winner",
 "id": "2028-presidential-election-kansas-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.1845,
-"quality": 0.4171,
+"quality": 0.417,
 "real_money": true,
 "volume": 1005,
 "traders": null,
@@ -835,13 +835,13 @@
 },
 "winner:IN": {
 "p": 0.1157,
-"quality": 0.7401,
+"quality": 0.74,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
 "p": 0.1139,
-"quality": 0.5772,
+"quality": 0.5771,
 "real_money": true,
 "volume": 4941,
 "traders": null,
@@ -858,7 +858,7 @@
 "volume": 1623,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-indiana-winner",
 "id": "2028-presidential-election-indiana-winner"
 },
@@ -889,14 +889,14 @@
 "volume": 1855,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-illinois-winner",
 "id": "2028-presidential-election-illinois-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.9463,
-"quality": 0.2757,
+"quality": 0.2756,
 "real_money": true,
 "volume": 118,
 "traders": null,
@@ -920,14 +920,14 @@
 "volume": 11228,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-north-carolina-winner",
 "id": "2028-presidential-election-north-carolina-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.6212,
-"quality": 0.5836,
+"quality": 0.5835,
 "real_money": true,
 "volume": 5424,
 "traders": null,
@@ -963,14 +963,14 @@
 "volume": 3780,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-nevada-winner",
 "id": "2028-presidential-election-nevada-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.6569,
-"quality": 0.4867,
+"quality": 0.4866,
 "real_money": true,
 "volume": 3190,
 "traders": null,
@@ -982,7 +982,7 @@
 {
 "provider": "Manifold",
 "p": 0.622,
-"quality": 0.1066,
+"quality": 0.1065,
 "real_money": false,
 "volume": 4022,
 "traders": 5,
@@ -1006,14 +1006,14 @@
 "volume": 16448,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-ohio-winner",
 "id": "2028-presidential-election-ohio-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.365,
-"quality": 0.5099,
+"quality": 0.5098,
 "real_money": true,
 "volume": 1831,
 "traders": null,
@@ -1038,7 +1038,7 @@
 },
 "winner:NM": {
 "p": 0.8919,
-"quality": 0.7166,
+"quality": 0.7165,
 "real_money": true,
 "providers": [
 {
@@ -1049,14 +1049,14 @@
 "volume": 7901,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-mexico-winner",
 "id": "2028-presidential-election-new-mexico-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.8894,
-"quality": 0.2679,
+"quality": 0.2678,
 "real_money": true,
 "volume": 159,
 "traders": null,
@@ -1080,14 +1080,14 @@
 "volume": 10792,
 "traders": null,
 "spread": 0.01999999999999999,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-hampshire-winner",
 "id": "2028-presidential-election-new-hampshire-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.7551,
-"quality": 0.4144,
+"quality": 0.4143,
 "real_money": true,
 "volume": 961,
 "traders": null,
@@ -1123,7 +1123,7 @@
 "volume": 10685,
 "traders": null,
 "spread": 0.08600000000000002,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-jersey-winner",
 "id": "2028-presidential-election-new-jersey-winner"
 },
@@ -1166,14 +1166,14 @@
 "volume": 2632,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-oklahoma-winner",
 "id": "2028-presidential-election-oklahoma-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.0564,
-"quality": 0.3101,
+"quality": 0.31,
 "real_money": true,
 "volume": 800,
 "traders": null,
@@ -1197,7 +1197,7 @@
 "volume": 1024,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-nebraska-winner",
 "id": "2028-presidential-election-nebraska-winner"
 },
@@ -1228,7 +1228,7 @@
 "volume": 2190,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-montana-winner",
 "id": "2028-presidential-election-montana-winner"
 },
@@ -1248,13 +1248,13 @@
 },
 "winner:NY": {
 "p": 0.9177,
-"quality": 0.8433,
+"quality": 0.8432,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
 "p": 0.9213,
-"quality": 0.7322,
+"quality": 0.7321,
 "real_money": true,
 "volume": 48517,
 "traders": null,
@@ -1271,7 +1271,7 @@
 "volume": 463,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-york-winner",
 "id": "2028-presidential-election-new-york-winner"
 }
@@ -1290,7 +1290,7 @@
 "volume": 997,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:11:20.411101Z",
 "url": "https://polymarket.com/event/2028-presidential-election-north-dakota-winner",
 "id": "2028-presidential-election-north-dakota-winner"
 },
@@ -1321,7 +1321,7 @@
 "volume": 4568,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-11-29T23:01:20.940878Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-missouri-winner",
 "id": "2028-presidential-election-missouri-winner"
 },
@@ -1352,14 +1352,14 @@
 "volume": 5414,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-pennsylvania-winner",
 "id": "2028-presidential-election-pennsylvania-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.6567,
-"quality": 0.2162,
+"quality": 0.2161,
 "real_money": true,
 "volume": 35,
 "traders": null,
@@ -1384,13 +1384,13 @@
 },
 "winner:TX": {
 "p": 0.3961,
-"quality": 0.857,
+"quality": 0.8569,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
 "p": 0.3881,
-"quality": 0.6773,
+"quality": 0.6772,
 "real_money": true,
 "volume": 21591,
 "traders": null,
@@ -1407,7 +1407,7 @@
 "volume": 13053,
 "traders": null,
 "spread": 0.06999999999999995,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-texas-winner",
 "id": "2028-presidential-election-texas-winner"
 },
@@ -1438,14 +1438,14 @@
 "volume": 7778,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-virginia-winner",
 "id": "2028-presidential-election-virginia-winner"
 },
 {
 "provider": "Manifold",
 "p": 0.8926,
-"quality": 0.0738,
+"quality": 0.0737,
 "real_money": false,
 "volume": 10071,
 "traders": 3,
@@ -1469,7 +1469,7 @@
 "volume": 11693,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-washington-winner",
 "id": "2028-presidential-election-washington-winner"
 },
@@ -1488,26 +1488,26 @@
 ]
 },
 "winner:VT": {
-"p": 0.9405,
-"quality": 0.7387,
+"p": 0.9383,
+"quality": 0.7386,
 "real_money": true,
 "providers": [
 {
 "provider": "Polymarket",
-"p": 0.9282,
+"p": 0.9235,
 "quality": 0.6127,
 "real_money": true,
 "volume": 4745,
 "traders": null,
-"spread": 0.020000000000000004,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"spread": 0.010000000000000009,
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-vermont-winner",
 "id": "2028-presidential-election-vermont-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.9366,
-"quality": 0.4213,
+"quality": 0.4212,
 "real_money": true,
 "volume": 948,
 "traders": null,
@@ -1519,7 +1519,7 @@
 {
 "provider": "Manifold",
 "p": 0.99,
-"quality": 0.0825,
+"quality": 0.0824,
 "real_money": false,
 "volume": 203,
 "traders": 3,
@@ -1532,13 +1532,13 @@
 },
 "winner:WV": {
 "p": 0.0984,
-"quality": 0.6659,
+"quality": 0.6658,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
 "p": 0.0923,
-"quality": 0.5486,
+"quality": 0.5485,
 "real_money": true,
 "volume": 7957,
 "traders": null,
@@ -1555,7 +1555,7 @@
 "volume": 653,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:11:20.411101Z",
 "url": "https://polymarket.com/event/2028-presidential-election-west-virginia-winner",
 "id": "2028-presidential-election-west-virginia-winner"
 }
@@ -1563,13 +1563,13 @@
 },
 "winner:UT": {
 "p": 0.1261,
-"quality": 0.7123,
+"quality": 0.7122,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
 "p": 0.1095,
-"quality": 0.5737,
+"quality": 0.5736,
 "real_money": true,
 "volume": 4687,
 "traders": null,
@@ -1586,7 +1586,7 @@
 "volume": 2797,
 "traders": null,
 "spread": 0.040000000000000036,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-utah-winner",
 "id": "2028-presidential-election-utah-winner"
 },
@@ -1617,7 +1617,7 @@
 "volume": 3409,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-tennessee-winner",
 "id": "2028-presidential-election-tennessee-winner"
 },
@@ -1649,7 +1649,7 @@
 },
 "winner:SD": {
 "p": 0.0564,
-"quality": 0.5334,
+"quality": 0.5333,
 "real_money": true,
 "providers": [
 {
@@ -1660,14 +1660,14 @@
 "volume": 712,
 "traders": null,
 "spread": 0.03,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-south-dakota-winner",
 "id": "2028-presidential-election-south-dakota-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.032,
-"quality": 0.3371,
+"quality": 0.337,
 "real_money": true,
 "volume": 266,
 "traders": null,
@@ -1691,7 +1691,7 @@
 "volume": 469,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-rhode-island-winner",
 "id": "2028-presidential-election-rhode-island-winner"
 },
@@ -1722,7 +1722,7 @@
 "volume": 1838,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-oregon-winner",
 "id": "2028-presidential-election-oregon-winner"
 },
@@ -1753,14 +1753,14 @@
 "volume": 4724,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-south-carolina-winner",
 "id": "2028-presidential-election-south-carolina-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.199,
-"quality": 0.385,
+"quality": 0.3849,
 "real_money": true,
 "volume": 405,
 "traders": null,
@@ -1796,14 +1796,14 @@
 "volume": 3041898,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/which-party-wins-2028-us-presidential-election",
 "id": "which-party-wins-2028-us-presidential-election"
 },
 {
 "provider": "Kalshi",
 "p": 0.6683,
-"quality": 0.9227,
+"quality": 0.9226,
 "real_money": true,
 "volume": 954191,
 "traders": null,
@@ -1815,7 +1815,7 @@
 {
 "provider": "Manifold",
 "p": 0.6754,
-"quality": 0.3061,
+"quality": 0.306,
 "real_money": false,
 "volume": 17915,
 "traders": 118,
@@ -1840,14 +1840,14 @@
 "volume": 454,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:13:20.425373Z",
 "url": "https://polymarket.com/event/2028-presidential-election-wyoming-winner",
 "id": "2028-presidential-election-wyoming-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.0651,
-"quality": 0.286,
+"quality": 0.2859,
 "real_money": true,
 "volume": 101,
 "traders": null,
@@ -1871,14 +1871,14 @@
 "volume": 6142,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-11-29T23:03:20.620321Z",
+"last_trade": "2026-11-29T23:11:20.411101Z",
 "url": "https://polymarket.com/event/2028-presidential-election-wisconsin-winner",
 "id": "2028-presidential-election-wisconsin-winner"
 },
 {
 "provider": "Kalshi",
 "p": 0.6238,
-"quality": 0.4028,
+"quality": 0.4027,
 "real_money": true,
 "volume": 793,
 "traders": null,
