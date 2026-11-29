@@ -606,7 +606,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <figure class="mid"><b>The rules, election by election</b><div class="sub">The year before the election → the election year</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="mst"></table></div><figcaption id="mst-cap"></figcaption></figure>
 <div class="col"><p id="p-ms3"></p><p id="p-ms4"></p><h3 id="ms-next-h"></h3><p id="p-ms5"></p></div>
 <figure class="mid" id="ms-est-fig"><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="ms-est"></table></div><figcaption id="ms-est-cap"></figcaption></figure>
-<div class="col"><p id="p-ms6"></p><p id="p-ms7"></p></div></article>
+<div class="col"><p id="p-ms6"></p><p id="p-ms7"></p><p id="p-ms8"></p></div></article>
 <article class="study" id="s-longrange" data-k="Long-range forecasts"><div class="col"><h2>Can the states be forecast a year out?</h2><p id="p-lr"></p></div>
 <figure class="mid"><b>The long-range model's forecasts</b><div class="sub">Electoral votes, and the Democratic share of the two-party vote</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="lrp"></table></div><figcaption id="lrp-cap"></figcaption></figure>
 <div class="col"><p id="p-lr2"></p></div>
@@ -1275,7 +1275,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     const pct = p => Math.round(100 * p) + '%';
     const surveyMonth = w => ['February', 'May', 'August', 'November'][+w.slice(-1) - 1] + ' ' + w.slice(0, 4);
     out.head = N.done ? null : 'Where ' + N.year + ' stands';
-    out.next = out.estTable = out.estCap = out.after = out.win = null;
+    out.next = out.estTable = out.estCap = out.after = out.win = out.added = null;
     if (!N.done && N.status === 'waiting') out.next = 'The rules compare ' + N.year + ' with ' + (N.year - 1) + '. The figures and forecasts they would be estimated from are not in yet.';
     else if (!N.done) {
       const Y = N.year, Ys = [String(Y - 1), String(Y)], F = N.final, L = N.lean, C = N.chance, fin = N.status === 'final';
@@ -1293,32 +1293,53 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
         '<tr><td>Misery index<br><small>inflation + unemployment</small></td><td class="n">' + f1(a.misery) + '<br><small>' + pc1(a.inflation) + ' + ' + pc1(a.unemployment) + '</small></td><td class="n">' + f1(b.misery) + '<br><small>' + pc1(b.inflation) + ' + ' + pc1(b.unemployment) + '</small></td><td>' + call('misery', L.misery) + '</td></tr>' +
         '<tr><td>Growth of real GDP per person</td><td class="n">' + pc1(a.growth) + '</td><td class="n">' + pc1(b.growth) + '</td><td>' + call('growth', L.growth) + '</td></tr>' +
         '<tr><td>Both against ' + (P_ ? 'them' : 'it') + ', the “guaranteed loss”</td><td></td><td></td><td>' + (fin ? (L.loss_rule ? 'It happens (final)' : 'It does not happen (final)') : pct(pLoss) + ' chance it happens') + '</td></tr>' +
-        (N.win ? '<tr><td><b>Read through past elections</b></td><td></td><td></td><td><b>' + pct(N.win.p) + ' chance ' + who + ' ' + vb('keep', 'keeps') + ' the White House</b></td></tr>' : '') + '</tbody>';
+        (N.win ? '<tr><td><b>Read through past elections</b></td><td></td><td></td><td><b>' + pct(N.win.p) + ' chance ' + who + ' ' + vb('keep', 'keeps') + ' the White House</b></td></tr>' : '') +
+        (N.added ? [['time', 'time for change'], ['approval', 'approval'], ['both', 'both']].filter(([k]) => N.added.variants[k]).map(([k, w]) => '<tr><td>With ' + w + ' added<br><small>added here; not in the lesson</small></td><td></td><td></td><td>' +
+          pct(N.added.variants[k].p) + ' chance ' + who + ' ' + vb('keep', 'keeps') + ' the White House</td></tr>').join('') : '') + '</tbody>';
       out.estCap = (fin ? 'Official figures, as they stand today.' : 'Each rule’s lean, and the chance that it holds once the official figures are in.' + (part ? ' Partly official: official figures for the months and quarters out, the forecasters’ for the rest.' : '') +
         (N.population != null ? ' Real GDP per person grows at the forecasters’ rate for the economy less the population’s growth over the latest four quarters (' + pc1(N.population).replace('%', ' percent') + ').' : ''));
       // the rules read as one chance of keeping the White House, from how the party in power has done under each combination
+      let fcAdded = '';
       if (N.win) { const Wn = N.win, Rc = Wn.record, dis = {won: Rc.misery_only.won + Rc.growth_only.won, n: Rc.misery_only.n + Rc.growth_only.n};
         const rec = (o, where, first) => (o.won === 0 ? (o.n === 1 ? 'not the one' : o.n === 2 ? 'neither of the two' : 'none of the ' + o.n) : o.won + ' of the ' + o.n) + (first ? ' elections ' : ' ') + where, F_ = M.forecast, hd = F_ ? Math.round(100 * F_.p_dem / (F_.p_dem + F_.p_rep)) : null;
-        const fc = hd == null || !N.party ? '' : ' The Margin’s forecast, which reads the polls, approval and much more, gives ' + who + ' ' + (N.party === 'D' ? hd : 100 - hd) + '%.';
+        const fc = hd == null || !N.party || N.added ? '' : ' The Margin’s forecast, which reads the polls, approval and much more, gives ' + who + ' ' + (N.party === 'D' ? hd : 100 - hd) + '%.';
+        fcAdded = hd == null || !N.party ? '' : ' The Margin’s forecast, which reads the polls as well, gives ' + who + ' ' + (N.party === 'D' ? hd : 100 - hd) + '%.';
         const here = fin ? Object.keys(N.combos).find(k => N.combos[k] === 1) : null, NAMES = {both: 'both rules favor ' + who, neither: 'both go against ' + (P_ ? 'them' : 'it'), misery_only: 'the rules disagree', growth_only: 'the rules disagree'};
         out.win = fin && here ? 'With the official figures in, ' + NAMES[here] + '. The party in power won ' + rec(Rc[here], 'like that', true) + '; pulled toward the overall record (' + Wn.overall.won + ' wins in ' + Wn.overall.n + '), since it rests on few elections, that gives ' + who + ' a ' + pct(Wn.p) + ' chance of keeping the White House.' + fc :
           'Put together, the two rules give ' + who + ' a ' + pct(Wn.p) + ' chance of keeping the White House. The party in power won ' + rec(Rc.both, 'where both rules favored it', true) + ', ' + rec(dis, 'where they disagreed') + ' and ' + rec(Rc.neither, 'where both went against it') + '. ' +
           'Each record is pulled toward the overall one (' + Wn.overall.won + ' wins in ' + Wn.overall.n + '), since each rests on a handful of elections, and weighed by how likely its combination is for ' + Y + '. Tested on each past election with that one left out, chances made this way favored the winner in ' + Wn.test.right + ' of ' + Wn.test.n + '.' + fc; }
+      // added to the lesson, as a note: time for change and approval, each laid on top of the rules' chance
+      if (N.added && N.win) { const Ad = N.added, V = Ad.variants, base_ = V.rules ? V.rules.p : N.win.p, Ap = Ad.approval;
+        const ord = k => ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'][k - 1] || k + 'th';
+        const move = k => V[k].p > base_ + 0.005 ? 'raises ' + (P_ ? 'the ' + P_ + '’' : 'its') + ' chance to ' + pct(V[k].p) : V[k].p < base_ - 0.005 ? 'lowers it to ' + pct(V[k].p) : 'leaves it at ' + pct(V[k].p);
+        const parts = [];
+        if (V.time) parts.push('time for change ' + move('time'));
+        if (V.approval) parts.push('approval ' + (parts.length ? move('approval').replace(/^raises .* chance to/, 'raises it to') : move('approval')));
+        const tested = ['rules', 'time', 'approval', 'both'].filter(k => V[k]).map(k => pct(V[k].test.to_winner) + (k === 'rules' ? ' from the rules alone' : k === 'time' ? ' with time for change' : k === 'approval' ? ' with approval' : ' with both'));
+        out.added = 'Added here, as a note, are two things the lesson leaves out and the forecast’s own fundamentals read. ' +
+          (V.time ? 'Time for change: since ' + K.first + ', a party seeking a second term has kept the White House ' + Ad.first_term.won + ' times in ' + Ad.first_term.n + ', and one that has held it longer ' + Ad.longer.won + ' time' + (Ad.longer.won === 1 ? '' : 's') + ' in ' + Ad.longer.n + '; ' +
+            who + ' ' + (Ad.terms === 1 ? vb('are', 'is') + ' seeking a second term. ' : vb('have', 'has') + ' held it for ' + Ad.terms + ' terms. ') : '') +
+          (V.approval ? 'Approval: the president’s net approval in June of the election year, which ' + (Ap.final ? 'was ' + f1(Ap.now) + ' in June ' + Y + '. ' : 'stands at ' + f1(Ap.now) + ' now and could move about ' + Math.round(Ap.sd) + ' points either way by June ' + Y + '. ') : '') +
+          'Laid on top of the rules’ ' + pct(base_) + ', as far as each has moved past elections, ' + parts.join(' and ') + (V.both ? '; with both, it is ' + pct(V.both.p) : '') + '. ' +
+          'Tested on each past election with that one left out, the chance given to the eventual winner averaged ' + tested.slice(0, -1).join(', ') + (tested.length > 1 ? ' and ' : '') + tested[tested.length - 1] +
+          (V.both ? ', which favored the winner in ' + V.both.test.right + ' of ' + V.both.test.n : '') + '.' + fcAdded; }
       const Mi = N.misses, Ca = N.calibration, both_ = !F.misery && !F.growth, only = F.misery ? 'growth' : 'misery';
       const missTxt = both_ ? 'the change in the misery index by ' + Mi.misery.toFixed(1) + ' points in a typical year and the change in growth by ' + Mi.growth.toFixed(1) :
         (only === 'growth' ? 'the change in growth by ' + Mi.growth.toFixed(1) : 'the change in the misery index by ' + Mi.misery.toFixed(1)) + ' points in a typical year';
       const heldTxt = !Ca ? '' : both_ ? pct(Ca.misery.came_true) + ' of the time for the misery index, where they had said ' + pct(Ca.misery.said) + ' on average, and ' + pct(Ca.growth.came_true) + ' for growth, where they had said ' + pct(Ca.growth.said) :
         pct(Ca[only].came_true) + ' of the time for ' + (only === 'growth' ? 'growth' : 'the misery index') + ', where they had said ' + pct(Ca[only].said);
-      out.after = fin ? 'Real GDP is revised for years after the fact; the call follows the figures as they stand, as it does for every election above. None of this is part of the forecast.' :
-        'The chances come from how far estimates made the same way have missed. From every survey since ' + Mi.from + ', estimates made about as far ahead as this one, ' + N.ahead[both_ ? 'misery' : only] + ' months before the end of the year, missed ' + missTxt + '. ' +
-        (Ca ? 'Made the same way for every past year, the leans held ' + heldTxt + '. ' : '') + 'None of this is part of the forecast.';
+      out.after = fin ? 'Real GDP is revised for years after the fact; the call follows the figures as they stand, as it does for every election above.' :
+        'The chances come from how far estimates made the same way have missed. From every survey since ' + Mi.from + ', estimates made about as far ahead as this one, ' + N.ahead[both_ ? 'misery' : only] + ' months before the end of the year, missed ' + missTxt + '.' +
+        (Ca ? ' Made the same way for every past year, the leans held ' + heldTxt + '.' : '');
     }
+    const last_ = ['added', 'win', 'after'].find(k => out[k]);              // the section ends by saying none of it is the forecast
+    if (last_) out[last_] += ' None of this is part of the forecast.';
     return out;
   }
   (function () { const M = DATA.misery, el = $('s-misery'); if (!M || !M.rows || !M.rows.length) { if (el) el.remove(); return; }
     const R = M.rows, K = M.record, PARTY = {D: 'Democrats', R: 'Republicans'}, X_ = miseryText(M);
     const f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), pc1 = v => f1(v) + '%', yy = y => '’' + String(y).slice(2);
-    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next'], ['ms-est', 'estTable'], ['ms-est-cap', 'estCap'], ['p-ms6', 'win'], ['p-ms7', 'after']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
+    [['p-ms', 'intro'], ['p-ms1', 'record'], ['ms-cap', 'cap'], ['p-ms2', 'lesson'], ['mst-cap', 'tableCap'], ['p-ms3', 'last'], ['p-ms4', 'cautions'], ['p-ms5', 'next'], ['ms-est', 'estTable'], ['ms-est-cap', 'estCap'], ['p-ms6', 'after'], ['p-ms7', 'win'], ['p-ms8', 'added']].forEach(([id, k]) => { if (X_[k] == null) $(id).remove(); else $(id).innerHTML = X_[k]; });
     if (X_.estTable == null) $('ms-est-fig').remove();
     if (X_.head == null) $('ms-next-h').remove(); else $('ms-next-h').textContent = X_.head;
     $('ms-sub').textContent = X_.sub;

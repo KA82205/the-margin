@@ -209,6 +209,34 @@ def test_chances_and_the_final_call():
     assert {N['years'][y]['months'] for y in N['years']} == {12} and {N['years'][y]['quarters'] for y in N['years']} == {4}
 
 
+def test_approval_and_time_for_change_are_added_on_top():
+    path = os.path.join(tempfile.mkdtemp(), 'f.json')
+    json.dump({'approval_open': 0.25, 'inputs': {'net_approval': -20.0, 'approval_allowance': 15.0, 'june_approval': None}}, open(path, 'w'))
+    assert MI.approval_now(path) == {'now': -20.0, 'sd': 7.5, 'final': False}, "today's figure, with the forecast's allowance as far as it is still open"
+    json.dump({'approval_open': 0.0, 'inputs': {'net_approval': -20.0, 'approval_allowance': 15.0, 'june_approval': -18.0}}, open(path, 'w'))
+    assert MI.approval_now(path) == {'now': -18.0, 'sd': 0.0, 'final': True} and MI.approval_now(path + '.missing') is None
+    # past elections where approval decided: a low figure pulls the chance down, a high one up; nothing added leaves it alone
+    calls = [(True, True), (True, False), (False, True), (False, False)]
+    rows = [{'year': 1952 + 4 * i, 'party': 'D' if i % 2 else 'R', 'won': i % 3 != 0, 'term1': i % 2, 'juneapp': (25.0 if i % 3 != 0 else -25.0) + i,
+             'calls': {'misery': calls[i % 4][0], 'growth': calls[i % 4][1]}} for i in range(16)]
+    combos = {'both': 0.4, 'misery_only': 0.3, 'growth_only': 0.1, 'neither': 0.2}
+    low = MI.added(rows, combos, 2016, 'R', {'now': -30.0, 'sd': 0.0, 'final': True}); high = MI.added(rows, combos, 2016, 'R', {'now': 30.0, 'sd': 0.0, 'final': True})
+    assert abs(low['variants']['rules']['p'] - MI.win_chance(rows, combos, 'R')['p']) < 1e-9, "nothing added: the rules' own chance"
+    assert low['variants']['approval']['p'] < low['variants']['rules']['p'] < high['variants']['approval']['p']
+    assert low['variants']['approval']['test']['to_winner'] > low['variants']['rules']['test']['to_winner'], 'where approval decided, adding it helps'
+    wide = MI.added(rows, combos, 2016, 'R', {'now': -30.0, 'sd': 40.0, 'final': False})
+    assert low['variants']['approval']['p'] < wide['variants']['approval']['p'] < 0.5, 'a figure that can still move a long way says less'
+    assert set(MI.added(rows, combos, 2016, 'R', None)['variants']) == {'rules', 'time'}, 'no approval to add: no approval rows'
+    # time for change for the next election is read from the results: the party in power won the last one; did it win the one before?
+    two = [dict(rows[0], year=2008, party='D', won=False), dict(rows[1], year=2012, party='R', won=True)]          # Republicans won 2008 and 2012
+    one = [dict(rows[0], year=2008, party='R', won=False), dict(rows[1], year=2012, party='D', won=False)]          # Democrats won 2008, Republicans 2012
+    assert MI.added(rows[2:] + two, combos, 2016, 'R', None)['terms'] == 2 and MI.added(rows[2:] + one, combos, 2016, 'R', None)['terms'] == 1
+    J = MI.build(out=None); N = J['next']
+    if N.get('added'):
+        A = N['added']; assert A['terms'] == 1 and abs(A['variants']['rules']['p'] - N['win']['p']) < 1e-9 and A['first_term']['n'] + A['longer']['n'] == J['record']['n']
+        assert A['variants']['both']['test']['to_winner'] > A['variants']['rules']['test']['to_winner'], 'on past elections, adding both helped'
+
+
 def test_the_estimate_is_logged_when_it_moves():
     path = os.path.join(tempfile.mkdtemp(), 'log.csv')
     N = {'year': 2028, 'status': 'estimate', 'survey': '2026Q4', 'through': {'prices': '2026-10', 'output': '2026-07'},
@@ -243,5 +271,5 @@ def test_the_record_built_from_the_figures_in_hand():
 if __name__ == '__main__':
     test_a_download_is_read_and_checked(); test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read(); test_a_year_is_compared_on_the_months_both_have()
     test_the_rules_as_the_lesson_words_them(); test_the_survey_is_read_and_checked(); test_the_survey_fills_its_years(); test_the_estimate_puts_official_figures_first()
-    test_chances_and_the_final_call(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand()
+    test_chances_and_the_final_call(); test_approval_and_time_for_change_are_added_on_top(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand()
     print('ok (the misery index study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record)')

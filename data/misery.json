@@ -6,6 +6,8 @@
    "won": false,
    "most_votes": false,
    "share": 44.6,
+   "term1": 0,
+   "juneapp": -26.0,
    "nominee": "Stevenson",
    "other": "Eisenhower",
    "inflation": [
@@ -56,6 +58,8 @@
    "won": true,
    "most_votes": true,
    "share": 57.8,
+   "term1": 1,
+   "juneapp": 55.0,
    "nominee": "Eisenhower",
    "other": "Stevenson",
    "inflation": [
@@ -106,6 +110,8 @@
    "won": false,
    "most_votes": false,
    "share": 49.9,
+   "term1": 0,
+   "juneapp": 30.0,
    "nominee": "Nixon",
    "other": "Kennedy",
    "inflation": [
@@ -156,6 +162,8 @@
    "won": true,
    "most_votes": true,
    "share": 61.3,
+   "term1": 1,
+   "juneapp": 59.0,
    "nominee": "Johnson",
    "other": "Goldwater",
    "inflation": [
@@ -206,6 +214,8 @@
    "won": false,
    "most_votes": false,
    "share": 49.6,
+   "term1": 0,
+   "juneapp": -7.0,
    "nominee": "Humphrey",
    "other": "Nixon",
    "inflation": [
@@ -256,6 +266,8 @@
    "won": true,
    "most_votes": true,
    "share": 61.8,
+   "term1": 1,
+   "juneapp": 23.0,
    "nominee": "Nixon",
    "other": "McGovern",
    "inflation": [
@@ -306,6 +318,8 @@
    "won": false,
    "most_votes": false,
    "share": 48.9,
+   "term1": 0,
+   "juneapp": 5.0,
    "nominee": "Ford",
    "other": "Carter",
    "inflation": [
@@ -356,6 +370,8 @@
    "won": false,
    "most_votes": false,
    "share": 44.7,
+   "term1": 1,
+   "juneapp": -27.0,
    "nominee": "Carter",
    "other": "Reagan",
    "inflation": [
@@ -406,6 +422,8 @@
    "won": true,
    "most_votes": true,
    "share": 59.2,
+   "term1": 1,
+   "juneapp": 18.0,
    "nominee": "Reagan",
    "other": "Mondale",
    "inflation": [
@@ -456,6 +474,8 @@
    "won": true,
    "most_votes": true,
    "share": 53.9,
+   "term1": 0,
+   "juneapp": 8.0,
    "nominee": "Bush",
    "other": "Dukakis",
    "inflation": [
@@ -506,6 +526,8 @@
    "won": false,
    "most_votes": false,
    "share": 46.5,
+   "term1": 0,
+   "juneapp": -17.0,
    "nominee": "Bush",
    "other": "Clinton",
    "inflation": [
@@ -556,6 +578,8 @@
    "won": true,
    "most_votes": true,
    "share": 54.7,
+   "term1": 1,
+   "juneapp": 10.0,
    "nominee": "Clinton",
    "other": "Dole",
    "inflation": [
@@ -606,6 +630,8 @@
    "won": false,
    "most_votes": true,
    "share": 50.3,
+   "term1": 0,
+   "juneapp": 15.0,
    "nominee": "Gore",
    "other": "Bush",
    "inflation": [
@@ -656,6 +682,8 @@
    "won": true,
    "most_votes": true,
    "share": 51.2,
+   "term1": 1,
+   "juneapp": -1.0,
    "nominee": "Bush",
    "other": "Kerry",
    "inflation": [
@@ -706,6 +734,8 @@
    "won": false,
    "most_votes": false,
    "share": 46.3,
+   "term1": 0,
+   "juneapp": -40.0,
    "nominee": "McCain",
    "other": "Obama",
    "inflation": [
@@ -756,6 +786,8 @@
    "won": true,
    "most_votes": true,
    "share": 52.0,
+   "term1": 1,
+   "juneapp": 1.0,
    "nominee": "Obama",
    "other": "Romney",
    "inflation": [
@@ -806,6 +838,8 @@
    "won": false,
    "most_votes": true,
    "share": 51.1,
+   "term1": 0,
+   "juneapp": 4.0,
    "nominee": "Clinton",
    "other": "Trump",
    "inflation": [
@@ -856,6 +890,8 @@
    "won": false,
    "most_votes": false,
    "share": 47.7,
+   "term1": 1,
+   "juneapp": -19.0,
    "nominee": "Trump",
    "other": "Biden",
    "inflation": [
@@ -906,6 +942,8 @@
    "won": false,
    "most_votes": false,
    "share": 49.2,
+   "term1": 1,
+   "juneapp": -20.0,
    "nominee": "Harris",
    "other": "Trump",
    "inflation": [
@@ -1181,6 +1219,61 @@
     "n": 19,
     "brier": 0.184,
     "brier_flat": 0.272
+   }
+  },
+  "added": {
+   "variants": {
+    "rules": {
+     "p": 0.405,
+     "test": {
+      "right": 16,
+      "n": 19,
+      "to_winner": 0.622,
+      "brier": 0.184
+     }
+    },
+    "time": {
+     "p": 0.526,
+     "test": {
+      "right": 15,
+      "n": 19,
+      "to_winner": 0.678,
+      "brier": 0.148
+     }
+    },
+    "approval": {
+     "p": 0.13,
+     "test": {
+      "right": 16,
+      "n": 19,
+      "to_winner": 0.723,
+      "brier": 0.125
+     }
+    },
+    "both": {
+     "p": 0.199,
+     "test": {
+      "right": 17,
+      "n": 19,
+      "to_winner": 0.777,
+      "brier": 0.081
+     }
+    }
+   },
+   "terms": 1,
+   "approval": {
+    "now": -31.6,
+    "sd": 14.95,
+    "final": false
+   },
+   "ridge": 1.0,
+   "first_term": {
+    "won": 7,
+    "n": 10
+   },
+   "longer": {
+    "won": 1,
+    "n": 9
    }
   }
  },

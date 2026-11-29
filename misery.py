@@ -39,7 +39,8 @@ Where the next election stands (build: next)
     how far ahead it was made (track). The estimate is final when the official figures for the whole year are in.
     Read together, the two rules give one chance of keeping the White House (win_chance): how often the party in power
     has won under each combination of their calls, pulled toward its overall record (SHRINK), weighed by how likely each
-    combination is for the next election.
+    combination is for the next election. Added to that, as a note on the page (added): time for change and the
+    president's June approval, each laid on top of the rules' chance as far as it moved past elections.
 
     python misery.py             read FRED and the survey, check what they give, keep it, and build data/misery.json
     python misery.py --offline   build data/misery.json from the figures in data/economy/
@@ -76,6 +77,15 @@ NEAR = 4.5                    # misses of estimates made within this many months
 SHRINK = 2                    # elections at the overall rate added to each combination's record before it is read as a
                               # chance (tests leaving one election out: about as good from 1 to 4, worse from 8)
 SIGNALS = {'both': (True, True), 'misery_only': (True, False), 'growth_only': (False, True), 'neither': (False, False)}
+# Added to the lesson's rules, as a note on the page: the two things the forecast's own fundamentals read. Time for change:
+# whether the party in power is seeking a second term. Approval: the president's net approval in June of the election year
+# (Gallup's, from Alan Abramowitz's data; for the next election the forecast's own figure and its allowance for how far it
+# can move by June). Each moves the rules' chance as far as it moved past elections: a logistic fit on top of that chance
+# (each past election's from the other elections), centred so that nothing added leaves it as it is, its weights pulled
+# toward none by RIDGE (tests leaving one election out: about the same from 0.5 to 2).
+RIDGE = 1.0
+APPROVAL_STEP = 20.0          # net approval is read in steps of 20 points
+ADDED = {'rules': (), 'time': ('time',), 'approval': ('approval',), 'both': ('time', 'approval')}
 DRAWS = 200000                # draws for the chance of the loss rule, which needs both figures at once
 # what the lesson itself says: the elections it checks, how many each rule called there, and where it finds the loss rule
 LESSON = {'from': 1960, 'to': 2016, 'n': 15, 'misery': 13, 'growth': 12, 'positive': 9, 'loss_rule': [1960, 1980, 2000, 2008, 2016],
@@ -299,6 +309,7 @@ def elections():
         else: continue
         name = lambda col: None if y not in nh.index or pd.isna(nh.at[y, col]) else str(nh.at[y, col])
         out.append({'year': y, 'party': 'D' if r.deminc else 'R', 'won': bool(won), 'most_votes': bool(r.incvote > 50), 'share': round(float(r.incvote), 1),
+                    'term1': int(r.term1), 'juneapp': float(r.juneapp),
                     'nominee': name('office_nominee'), 'other': name('challenger')})
     return out
 
@@ -519,6 +530,59 @@ def by_signals(rows):
     return out, base
 
 
+def approval_now(forecast):
+    """The president's net approval as the forecast holds it for June of the election year: June's own figure once it is
+    a fact, else today's with the forecast's allowance for how far it can move by then (its spread, in points)."""
+    try: f = json.load(open(forecast))
+    except (OSError, ValueError): return None
+    I = f.get('inputs') or {}; june = I.get('june_approval')
+    now = june if june is not None else I.get('net_approval')
+    if now is None: return None
+    sd = 0.0 if june is not None else float(I.get('approval_allowance') or 0) * math.sqrt(max(float(f.get('approval_open') or 0), 0.0))
+    return {'now': float(now), 'sd': round(sd, 2), 'final': june is not None}
+
+
+def added(rows, combos, year, party, approval):
+    """The rules' chance with time for change, approval, or both laid on top (ADDED), for the next election, and how each
+    did on past elections, each left out in turn: how often it favored the winner and the chance it gave the winner on
+    average. Time for change for the next election is read from the results: the party in power won the last election;
+    it seeks a second term if it did not win the one before."""
+    y = np.array([float(r['won']) for r in rows]); n = len(rows)
+    X = {'time': np.array([float(r['term1']) for r in rows]), 'approval': np.array([r['juneapp'] for r in rows]) / APPROVAL_STEP}
+    key = lambda r: next(k for k, ab in SIGNALS.items() if ab == (r['calls']['misery'], r['calls']['growth']))
+    lg = lambda p: math.log(p / (1 - p))
+    rate = lambda idx, k: by_signals([rows[j] for j in idx])[0][k]['rate']
+    def fit(idx, cols):
+        if not cols: return np.zeros(0), {}
+        off = np.array([lg(rate([k for k in idx if k != j], key(rows[j]))) for j in idx])
+        mu = {c: float(X[c][idx].mean()) for c in cols}; A = np.column_stack([X[c][idx] - mu[c] for c in cols]); b = np.zeros(len(cols))
+        for _ in range(100):
+            p = 1 / (1 + np.exp(-(off + A @ b))); W = p * (1 - p) + 1e-9
+            b = b + np.linalg.solve(A.T @ (A * W[:, None]) + RIDGE * np.eye(len(cols)), A.T @ (y[idx] - p) - RIDGE * b)
+        return b, mu
+    chance = lambda r_, b, mu, cols, v: 1 / (1 + math.exp(-(lg(r_) + sum(bj * (v[c] - mu[c]) for bj, c in zip(b, cols)))))
+    won = lambda r: r['party'] if r['won'] else ('R' if r['party'] == 'D' else 'D')
+    by_year = {r['year']: won(r) for r in rows}; terms, k = 0, year - 4
+    while party and by_year.get(k) == party: terms += 1; k -= 4
+    nodes, weights = np.polynomial.hermite_e.hermegauss(40); weights = weights / weights.sum()
+    full = {k: v['rate'] for k, v in by_signals(rows)[0].items()}; out = {}
+    for name, cols in ADDED.items():
+        if ('time' in cols and not terms) or ('approval' in cols and approval is None): continue
+        P = []
+        for i in range(n):
+            tr = [j for j in range(n) if j != i]; b, mu = fit(tr, cols)
+            P.append(chance(rate(tr, key(rows[i])), b, mu, cols, {c: X[c][i] for c in cols}))
+        P = np.array(P); b, mu = fit(list(range(n)), cols)
+        draws = [(approval['now'] + approval['sd'] * x) / APPROVAL_STEP for x in nodes] if 'approval' in cols else [None]
+        w = weights if 'approval' in cols else [1.0]
+        p = sum(c * sum(wi * chance(full[k], b, mu, cols, {'time': 1.0 if terms == 1 else 0.0, 'approval': a}) for wi, a in zip(w, draws)) for k, c in combos.items())
+        out[name] = {'p': round(float(p), 3), 'test': {'right': int(((P > 0.5) == (y == 1)).sum()), 'n': n, 'to_winner': round(float(np.mean(np.where(y == 1, P, 1 - P))), 3),
+                                                       'brier': round(float(np.mean((P - y) ** 2)), 3)}}
+    first = [r for r in rows if r['term1']]; longer = [r for r in rows if not r['term1']]
+    return {'variants': out, 'terms': terms, 'approval': approval, 'ridge': RIDGE,
+            'first_term': {'won': sum(r['won'] for r in first), 'n': len(first)}, 'longer': {'won': sum(r['won'] for r in longer), 'n': len(longer)}}
+
+
 def win_chance(rows, combos, party):
     """The chance the party in power keeps the White House on the economy alone: each combination of the two rules' calls
     weighed by its chance and by the record of past elections under it. With the record of a test that leaves each past
@@ -573,7 +637,9 @@ def build(root=ROOT, out=OUT, forecast='data/forecast_2028.json', history=HISTOR
     have = all(S[sid] is not None and len(S[sid]) for sid in SERIES)
     nxt = dict(standing(S, spf_load(root), year, party) if have else {'year': year, 'party': party, 'status': 'waiting'},
                date=MO.ELECTION[year], done=any(r['year'] == year for r in rows))
-    if nxt.get('combos'): nxt['win'] = win_chance(rows, nxt['combos'], party)
+    if nxt.get('combos'):
+        nxt['win'] = win_chance(rows, nxt['combos'], party)
+        nxt['added'] = added(rows, nxt['combos'], year, party, approval_now(forecast))
     gaps = [f'{d:%Y-%m}' for sid in ('CPIAUCNS', 'UNRATE') for d in pd.date_range(S[sid].index[0], S[sid].index[-1], freq='MS').difference(S[sid].index)]
     J = {'rows': rows, 'record': rec, 'next': nxt, 'lesson': LESSON, 'pre': {'months': PRE[0], 'quarters': PRE[1]},
          'through': {'prices': f'{S["CPIAUCNS"].index[-1]:%Y-%m}', 'unemployment': f'{S["UNRATE"].index[-1]:%Y-%m}', 'output': f'{S["A939RX0Q048SBEA"].index[-1]:%Y-%m}'},
