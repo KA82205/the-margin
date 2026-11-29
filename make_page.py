@@ -47,7 +47,9 @@ def main():
     ck['keys_study'] = {'hybrid': {'national': kmean('hybrid', 'national')}, 'half': {'national': kmean('half', 'national')}, 'none': {'national': kmean('no keys', 'national')}, 'line': ks['parts']['keys line']['size']}
     f.pop('candidate', None); f.pop('state_poll_sources', None)      # the forecast under review is kept in the data file and is not part of the page
     data = {'f': f, 'back': back, 'checks': ck, 'contact': CONTACT, 'research': json.load(open('data/research.json')), 'history': [{'date': r.date, 'p': round(r.p_dem, 4), 'sim': round(r.p_model, 4), 'national': r.national, **({'rep': round(r.p_rep, 4)} if 'p_rep' in hist.columns and r.p_rep == r.p_rep else {})} for r in hist.itertuples()],
-            'methods': json.load(open('data/methods.json'))}
+            'methods': json.load(open('data/methods.json')),
+            # the latest days the chance on show moved, and what moved it (run_2028.record_change); none on a day it held
+            'changes': (json.load(open('data/changes.json')) if os.path.exists('data/changes.json') else [])[-5:]}
     try:
         kept = json.load(open('docs/archive/index.json')); data['archive'] = {'n': len(kept), 'first': kept[0]['made'][:10]} if kept else None
         notes = {n['file']: n['note'] for n in (json.load(open('docs/archive/notes.json')) if os.path.exists('docs/archive/notes.json') else [])}      # corrections to what was recorded about a kept forecast; the forecast itself is never touched

@@ -338,6 +338,38 @@ def change(NOW, nc, res, errs, t, today_p, since=None):
             'approval': [old['net_approval'], NOW['net_approval']], 'state_polls': [len(sp_old.get('polls') or []), len(sp_new.get('polls') or [])], 'market': [round(old['market_dem'], 4), round(NOW['market_dem'], 4)],
             'polls': [len(onc['h2h']['polls']), len(nc['h2h']['polls'])], 'days': [(pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(old['as_of'])).days, (pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(NOW['as_of'])).days]}
 
+CHANGES = 'data/changes.json'
+
+
+def shown(p_dem, p_rep):
+    """The Democrats' chance as the page shows it: of the simulated elections that are not ties, a whole percent, halves
+    rounded up as the page rounds them."""
+    return int(np.floor(100 * p_dem / (p_dem + p_rep) + 0.5))
+
+
+def record_change(J, h):
+    """data/changes.json: an entry for each day the chance the page shows (a whole percent) differs from the day before's,
+    with what moved it (change() above): the parts, what is left over, and any difference between the day before's
+    published chance and the same inputs run through today's code (a change to the method). Nothing is written on a day
+    the shown chance holds, and a day whose chance comes back to the day before's loses its entry. The page's "What
+    changed" shows the latest entry."""
+    L = json.load(open(CHANGES)) if os.path.exists(CHANGES) else []
+    L = [e for e in L if e['date'] != J['as_of']]
+    prev = h[h.date < J['as_of']] if 'date' in h else h
+    if len(prev) and 'p_rep' in prev and prev.p_rep.iloc[-1] == prev.p_rep.iloc[-1]:
+        p = prev.iloc[-1]; c = J.get('change') or {}
+        was, now = shown(float(p.p_dem), float(p.p_rep)), shown(J['p_dem'], J['p_rep'])
+        if was != now:
+            L.append({'date': J['as_of'], 'since': p.date, 'shown': [was, now],
+                      'chance': [round(100 * float(p.p_dem) / (float(p.p_dem) + float(p.p_rep)), 2), round(100 * J['p_dem'] / (J['p_dem'] + J['p_rep']), 2)],
+                      'national': [round(float(p.national), 2), round(J['national'], 2)], 'ev_median': [int(p.ev_median), int(J['ev_median'])],
+                      'parts': [x for x in c.get('parts', []) if abs(x['d']) >= 0.0005] if c.get('from') == p.date else None,
+                      'other': c.get('other') if c.get('from') == p.date else None,
+                      'method': round(float(c['p_prev']) - float(p.p_model), 5) if c.get('from') == p.date and c.get('p_prev') is not None else None,
+                      'approval': c.get('approval'), 'polls': c.get('polls'), 'state_polls': c.get('state_polls')})
+    json.dump(sorted(L, key=lambda e: e['date']), open(CHANGES, 'w'), indent=1)
+
+
 def main():
     NOW = inputs(); TODAY = NOW['as_of']
     res = pd.read_csv('data/results.csv'); errs = pd.read_csv('data/average_errors.csv'); t = F.table(); nc = nowcast()
@@ -412,6 +444,7 @@ def main():
     except FileNotFoundError:
         h = pd.DataFrame()
     pd.concat([h, pd.DataFrame([row])]).sort_values('date').to_csv(HISTORY, index=False)
+    record_change(J, h)
     quiet = ('ev_dist', 'states', 'settings', 'inputs', 'state_poll_list', 'state_poll_sources', 'candidate', 'funnel', 'markets', 'market_sensitivity')
     print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in J.items() if k not in quiet}); print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in J['inputs'].items()})
     print('under review:', {k: (round(v, 3) if isinstance(v, float) else v) for k, v in cand.items() if k not in ('states', 'settings', 'parts', 'hybrid', 'keys_vote', 'recommended')}, {k: round(v, 2) for k, v in cand['parts'].items() if v is not None})

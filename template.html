@@ -81,6 +81,9 @@ h1{font:500 clamp(40px,4.6vw,60px)/1.05 var(--serif);letter-spacing:-.02em;margi
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 .keys strong{display:block;font:500 22px/28px var(--sans);letter-spacing:-.01em}
 .keys span{display:block;color:var(--muted);font-size:13px;line-height:20px}
+.changed{margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+.changed b{display:block;font-size:13px;line-height:20px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.changed p{margin:0;font-size:15px;line-height:23px;color:var(--ink2)}
 .map path{stroke:var(--bg);stroke-width:.8;cursor:pointer;transition:opacity .15s var(--ease)}
 .map path.sel{stroke:var(--ink);stroke-width:2.2}
 .map.dim path:not(.hot):not(.sel){opacity:.45}
@@ -319,6 +322,7 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     <div class="bar" id="odds"></div>
     <p class="tie-note">Winning probabilities exclude Electoral College ties.</p>
     <div class="keys" id="keys"></div>
+    <div class="changed" id="changed" hidden></div>
   </div>
   <div class="mapbox">
     <div class="map" id="map-svg"></div>
@@ -678,6 +682,35 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
                          [popAhead.pct + '%', popAhead.who === 'Even' ? 'chance for each party of winning the most votes nationally' : popAhead.who + '\' chance of winning the most votes nationally'],
                          [tp.name, 'the state most likely to put the winner over 270']]
     .map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+  // ---- what changed: the latest day the chance on show moved, and what moved it (data/changes.json). A day is recorded
+  // only when the whole-percent chance changes, so the box says nothing on days it held. The parts are the forecast's own
+  // split of the move (run_2028.change): each input's average effect over every order the inputs could have changed in.
+  function changedText(C) {
+    const lead = C.shown[1] >= 50 ? 'Democrats' : 'Republicans', dem = lead === 'Democrats', own = v => dem ? v : 100 - v;
+    const was = own(C.shown[0]), now = own(C.shown[1]), up = now > was, flip = (C.shown[0] >= 50) !== (C.shown[1] >= 50);
+    const pts = d => (d > 0 ? '+' : '−') + Math.abs(100 * (dem ? d : -d)).toFixed(1) + (Math.abs(100 * d).toFixed(1) === '1.0' ? ' point' : ' points');
+    const ap = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1), mg = sh => { const v = 2 * (sh - 50); return Math.abs(v) < 0.05 ? 'even' : (v > 0 ? 'D+' : 'R+') + Math.abs(v).toFixed(1); };
+    let s = 'On ' + longDate(C.date) + ', ' + (flip ? 'the lead changed hands: ' : '') + lead + '’ chance of winning ' + (up ? 'rose' : 'fell') + ' from ' + was + '% to ' + now + '%';
+    if (Math.abs(own(C.chance[1]) - own(C.chance[0])) < 1.5) s += ' (' + own(C.chance[0]).toFixed(2) + '% to ' + own(C.chance[1]).toFixed(2) + '% before rounding)';
+    s += '. ';
+    const P = (C.parts || []).slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), has = k => P.some(p => p.key === k);
+    const say = {approval: () => 'Trump’s net approval ' + (C.approval[1] < C.approval[0] ? 'fell' : 'rose') + ' from ' + ap(C.approval[0]) + ' to ' + ap(C.approval[1]),
+                 models: p => 'Tipping Point’s models, which the forecast averages in, moved toward the ' + (p.d > 0 ? 'Democrats' : 'Republicans'),
+                 polls: () => C.polls && C.polls[1] > C.polls[0] ? (C.polls[1] - C.polls[0]) + ' new national ' + (C.polls[1] - C.polls[0] === 1 ? 'poll' : 'polls') : 'changes to the national polls',
+                 state_polls: () => C.state_polls && C.state_polls[1] > C.state_polls[0] ? 'new state polls' : 'changes to the state polls',
+                 time: () => 'one day fewer until the election'};
+    if (C.parts == null) return s + 'What moved it was not recorded that day.';
+    const bits = P.map(p => (say[p.key] ? say[p.key](p) : p.name) + ' (' + pts(p.d) + ')');
+    if (C.other != null && Math.abs(C.other) >= 0.0005) bits.push('other inputs (' + pts(C.other) + ')');
+    if (C.method != null && Math.abs(C.method) >= 0.0005) bits.push('a change to the method (' + pts(C.method) + ')');
+    if (bits.length) s += 'What moved it: ' + (bits.length < 2 ? bits[0] : bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1]) + '. ';
+    if (has('approval') && has('models')) s += 'Both trace back to the same approval polls, which Tipping Point’s approval-and-economy model also reads. ';
+    if (!has('polls') && !has('state_polls')) s += 'There were no new polls. ';
+    s += 'The national margin went from ' + mg(C.national[0]) + ' to ' + mg(C.national[1]) + '.';
+    return s;
+  }
+  const CH = (DATA.changes || []).slice(-1)[0];
+  if (CH) { $('changed').hidden = false; $('changed').innerHTML = '<b>What changed</b><p>' + esc(changedText(CH)) + '</p>'; }
   // ---- the introduction: written from the day's inputs, never a fixed story. Margins are of the two-party national vote.
   function introText(F) {
     const I = F.inputs || {}, m = sh => 2 * (sh - 50), fmt = v => Math.abs(v) < 0.05 ? 'even' : (v > 0 ? 'D+' : 'R+') + Math.abs(v).toFixed(1);

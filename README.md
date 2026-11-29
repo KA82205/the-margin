@@ -19,7 +19,9 @@ The election is 713 days away and neither party has a nominee. Read it as a lean
 ## The site
 
 One self-contained page, `docs/index.html`, with eight tabs: **Presidency** (the map, the forecast day by day, the
-national margin, the closest states, and a profile of every state and district; `#states/PA` opens one directly),
+national margin, the closest states, a profile of every state and district, `#states/PA` opening one directly, and
+"What changed": on the latest day the chance shown moved, by how much and what moved it, from the forecast's own split
+of the move in `data/changes.json`, written only on such days),
 **Senate** (every race and the chamber, from `docs/api/senate.json`), **House** (all 435 districts and the chamber, from
 `docs/api/house.json`), **Governors** (every race through the next even year and the governorships, from
 `docs/api/governor.json`), **Polls** (every poll the sources hold for the president, the Senate, the House and the

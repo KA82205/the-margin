@@ -271,7 +271,8 @@ authors' published methods and are not adjusted.
                       (the Senate, each on its own: python tests/test_senate_live.py, test_after_election.py,
                       test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
-                      published: python tests/test_output_checks.py)
+                      published: python tests/test_output_checks.py; the presidential page's "What changed": python
+                      tests/test_changes.py)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
     fifty-two-keys    python -m pytest tests
     tipping-point     python pipeline/tests/test_runs.py && python pipeline/tests/test_civiqs.py
