@@ -184,7 +184,14 @@ th{font-weight:400;color:var(--muted);text-align:left;font-size:12px;line-height
 td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right}td:last-child,th:last-child{padding-right:0}
-#rt td:first-child,#set td:nth-child(2),#set td:nth-child(3){white-space:nowrap}
+#rt-all td:first-child,#set td:nth-child(2),#set td:nth-child(3){white-space:nowrap}
+.rtl .rw{display:grid;grid-template-columns:152px minmax(0,1fr) 72px 104px;gap:0 16px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.rtl.rt-w3 .rw{grid-template-columns:152px minmax(0,1fr) 112px}
+.rtl .rw.hd{min-height:0;padding-bottom:8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
+.rtl .rs-bar{display:flex;gap:2px;height:14px}.rtl .rs-bar i{display:block;height:100%;border-radius:3px;min-width:3px}
+.rtl .bw{display:flex;align-items:center;gap:8px}.rtl .bw i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--muted);opacity:.55}.rtl .bw i.on{background:var(--ink);opacity:1}.rtl .bw span{color:var(--ink2);font-size:13px}
+.rtl .r{text-align:right}.rtl .m{color:var(--ink2)}.rtl .rw.on .lb{font-weight:500}
+@media (max-width:640px){.rtl .rw,.rtl.rt-w3 .rw{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:8px 0}.rtl.rt-w3 .rw{grid-template-columns:minmax(0,1fr) auto}.rtl .rw .rs-bar,.rtl .rw .bw{grid-column:1/-1;grid-row:2}.rtl .rw.hd .gap{display:none}}
 .scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid var(--d);outline-offset:2px}
 .inrow{display:grid;grid-template-columns:144px 112px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 .inrow:first-of-type{border-top:1px solid var(--line2)}
@@ -581,9 +588,10 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
 <div class="col lead"><h1>Research</h1><p class="stand">A notebook of questions about elections, looked at with data. These pieces stand apart from the forecast: each one asks something, shows the numbers, and says what they do and do not show.</p></div>
 <div class="col"><ul class="toc" id="toc"></ul></div>
 <article class="study" id="s-ratings" data-k="Expert ratings"><div class="col"><h2>How good are expert ratings?</h2><p id="p-rt1"></p></div>
-<figure class="mid"><b>What happened in states at each rating</b><div class="sub">Presidential elections, 2008 to 2024</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="rt1"></table></div><figcaption>Cook Political Report's final ratings for 2008 to 2020 and Sabato's Crystal Ball for 2008 to 2024, averaged where both rated a state and rounded to the nearest rating.</figcaption></figure>
+<figure class="mid"><b>What happened in states at each rating</b><div class="sub">Presidential elections, 2008 to 2024. Each bar splits the states at that rating by who won them.</div><div class="rtl" id="rt1"></div><div class="legend" id="rt1-lg"></div><figcaption>Cook Political Report's final ratings for 2008 to 2020 and Sabato's Crystal Ball for 2008 to 2024, averaged where both rated a state and rounded to the nearest rating.</figcaption></figure>
 <div class="col"><p id="p-rt"></p></div>
-<figure class="mid"><b>Polls alone against polls blended with ratings</b><div class="sub">State forecasts on the last day, 2008 to 2024</div><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="rt"></table></div><figcaption>Each rating was read as a vote share, three points a step from a toss-up, and blended with a poll-based forecast of the state at the weight shown. Close states are those rated lean or toss-up.</figcaption></figure></article>
+<figure class="mid"><b>Polls alone against polls blended with ratings</b><div class="sub">Typical miss in the close states on the last day, 2008 to 2024, in points. Shorter is better.</div><div class="rtl rt-w3" id="rt"></div><figcaption>Each rating was read as a vote share, three points a step from a toss-up, and blended with a poll-based forecast of the state at the weight shown. Close states are those rated lean or toss-up.</figcaption>
+<details class="more"><summary>Every measure</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="rt-all"></table></div></details></figure></article>
 <article class="study" id="s-polls" data-k="Polling error"><div class="col"><h2>How far off are the polls, and when?</h2><p id="p-pe"></p></div>
 <figure class="mid"><b>How far polling averages stood from the result</b><div class="sub">Typical miss on the margin, in points, by days before the election</div><div id="pe"></div><figcaption>FiveThirtyEight's published polling averages for the presidential elections of 1972 to 2016, national and state. The miss is the gap between the two leading candidates in the average against the gap in the result.</figcaption></figure>
 <div class="col"><p id="p-pe2"></p></div>
@@ -1184,12 +1192,20 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
     const lean = RR.filter(x => x.rating === 3 || x.rating === 5), leanOk = lean.reduce((s, x) => s + (x.rating === 3 ? x.dem_won : x.n - x.dem_won), 0), leanN = lean.reduce((s, x) => s + x.n, 0), toss = RR.find(x => x.rating === 4);
     $('p-rt1').innerHTML = 'Forecasters such as the Cook Political Report and Sabato\'s Crystal Ball sort every state into seven ratings, from solid for one party to solid for the other. When they commit, they are rarely wrong: states rated lean went the way of the rating ' + leanOk + ' times in ' + leanN +
       ', and likely and solid states almost always did. The toss-ups are what the name says. Of ' + toss.n + ', Democrats won ' + toss.dem_won + '.';
-    $('rt1').innerHTML = '<tr><th>Rating</th><th class="n">States</th><th class="n">Won by Democrats</th><th class="n">Won by Republicans</th><th class="n">Average result</th></tr>' +
-      RR.map(x => '<tr><td>' + NM[x.rating] + '</td><td class="n">' + x.n + '</td><td class="n">' + x.dem_won + '</td><td class="n">' + (x.n - x.dem_won) + '</td><td class="n ' + cls(x.share) + '">' + mg(x.share) + '</td></tr>').join('');
+    // what happened at each rating: a bar split by who won the states, how many each party won, and the average result
+    $('rt1').innerHTML = '<div class="rw hd"><span>Rating</span><span class="gap"></span><span class="r">Won, D–R</span><span class="r">Average result</span></div>' +
+      RR.map(x => { const d = x.dem_won, r = x.n - x.dem_won;
+        return '<div class="rw"><span class="lb">' + NM[x.rating] + '</span><span class="rs-bar" aria-hidden="true">' + (d ? '<i style="flex:' + d + ';background:var(--d)"></i>' : '') + (r ? '<i style="flex:' + r + ';background:var(--r)"></i>' : '') +
+          '</span><span class="r m">' + d + '–' + r + '</span><span class="r ' + cls(x.share) + '">' + mg(x.share) + '</span></div>'; }).join('');
+    $('rt1-lg').innerHTML = '<span><i style="background:var(--d)"></i>Won by Democrats</span><span><i style="background:var(--r)"></i>Won by Republicans</span>';
     $('p-rt').innerHTML = 'Do the ratings know anything the polls do not? One way to check is to blend them with a poll-based forecast of each state and see whether it gets closer to the result. It does not. With no ratings the forecast called ' + a.called + ' of ' + a.of + ' states and districts; with ratings given 15% of the weight it called ' + b.called +
       ', and its typical miss in the close states went from ' + a.close_miss.toFixed(2) + ' to ' + b.close_miss.toFixed(2) + ' points. The more weight the ratings got, the worse it did. That fits how the ratings are made. Where a state is close, the raters say toss-up, which adds no direction, and where they do pick a side the polls have usually picked it too. Ratings may be worth more where polls are scarce, as in most House districts.';
-    $('rt').innerHTML = '<tr><th>Weight on ratings</th><th class="n">States and districts called</th><th class="n">Typical state miss</th><th class="n">Close states called, of ' + a.close_n + '</th><th class="n">Typical miss in close states</th><th class="n">Average chance for the winner</th></tr>' +
-      R.map(r => '<tr><td>' + (r.weight === 0 ? 'None, polls alone' : pc(r.weight)) + '</td><td class="n">' + r.called + '</td><td class="n">' + r.state_miss.toFixed(2) + '</td><td class="n">' + r.close_called + '</td><td class="n">' + r.close_miss.toFixed(2) + '</td><td class="n">' + in100(r.p_winner) + '</td></tr>').join('');
+    // the blend: the typical miss in the close states at each weight on the ratings, polls alone marked; every measure folded below
+    const top = Math.max.apply(null, R.map(r => r.close_miss)) * 1.15, wName = r => r.weight === 0 ? 'Polls alone' : r.weight === 1 ? 'Ratings alone' : pc(r.weight) + ' on ratings';
+    $('rt').innerHTML = '<div class="rw hd"><span>Weight on ratings</span><span class="gap">Typical miss in close states</span><span class="r">Close states called</span></div>' +
+      R.map(r => '<div class="rw' + (r.weight === 0 ? ' on' : '') + '"><span class="lb">' + wName(r) + '</span><span class="bw"><i' + (r.weight === 0 ? ' class="on"' : '') + ' style="width:' + (100 * r.close_miss / top).toFixed(1) + '%"></i><span>' + r.close_miss.toFixed(2) + '</span></span><span class="r m">' + r.close_called + ' of ' + r.close_n + '</span></div>').join('');
+    $('rt-all').innerHTML = '<tr><th>Weight on ratings</th><th class="n">States and districts called</th><th class="n">Typical state miss</th><th class="n">Close states called, of ' + a.close_n + '</th><th class="n">Typical miss in close states</th><th class="n">Average chance for the winner</th></tr>' +
+      R.map(r => '<tr><td>' + wName(r) + '</td><td class="n">' + r.called + ' of ' + r.of + '</td><td class="n">' + r.state_miss.toFixed(2) + '</td><td class="n">' + r.close_called + '</td><td class="n">' + r.close_miss.toFixed(2) + '</td><td class="n">' + in100(r.p_winner) + '</td></tr>').join('');
   })();
   $('bd').innerHTML = '<tr><th>Days out</th><th class="n">Favored the winner, of 5</th><th class="n">Average chance for the winner</th><th class="n">National miss</th><th class="n">Typical state miss</th><th class="n">States and districts called</th><th class="n">Inside the 80% range</th></tr>' +
     B.by_day.slice().sort((a, b) => b.days - a.days).map(r => '<tr><td>' + r.days + '</td><td class="n">' + r.called + '</td><td class="n">' + in100(r.p_winner) + '</td><td class="n">' + r.national.toFixed(1) + '</td><td class="n">' + r.state_mae.toFixed(1) + '</td><td class="n">' + r.states + ' of ' + r.of + '</td><td class="n">' + pc(r.cover80) + '</td></tr>').join('');
@@ -2280,7 +2296,11 @@ ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
       tipHide(); };
     const navh = () => document.documentElement.style.setProperty('--navh', document.querySelector('nav').offsetHeight + 'px');
     navh(); window.addEventListener('resize', navh);
-    window.addEventListener('hashchange', go); go(); })();
+    window.addEventListener('hashchange', go); go();
+    // a tab's link clicked while already on that tab leaves the address as it is, so no hashchange: back to the top here
+    document.querySelector('nav').addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const href = a.getAttribute('href'), here = location.hash || '#presidency';
+      if (href === here) { e.preventDefault(); tipHide(); window.scrollTo({top: 0, behavior: 'smooth'}); } }); })();
   $('src-market').textContent = 'Prediction markets: ' + F.inputs.market_note + '.';
   (function () {
     const I = F.inputs, U = F.upstream || {}, K = U.fifty_two_keys || {}, T = U.tipping_point || {};
