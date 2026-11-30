@@ -389,6 +389,18 @@ def say(key, value):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'{key}={value}\n')
 
 
+def comparison_news(held, inp, markets_moved):
+    """What is new among the things shown beside the forecast but not read by it: the prediction markets, and the
+    Fifty-Two Keys feed (which version of it the page shows, the alternatives on the Model tab built from its count, and
+    Lichtman's keys as it reports them). Either brings the page and its manifest up to date without a new forecast. The
+    Fifty-Two Keys site publishes its day's update a few minutes after this site's first run of the day, so without this
+    the page went on naming the day before's feed until something else moved the forecast."""
+    news = ['prediction markets'] if markets_moved else []
+    was, now = (held.get('upstream') or {}).get('fifty_two_keys'), (inp.get('upstream') or {}).get('fifty_two_keys')
+    if now and (now != was or inp.get('lichtman_2028') != held.get('lichtman_2028')): news.append('Fifty-Two Keys')
+    return news
+
+
 def checked_run():
     """run_2028.py, then its numbers checked (output_checks.py) before anything is kept or published. A forecast that
     fails is put back to the last one, and the run stops, marked as failed at once."""
@@ -421,16 +433,19 @@ def main(argv):
         time.sleep(45)
     for f in failed: print(f'::warning::Could not read {f}; the last copy is used.')
     if not what and not force:
-        if not MARKETS.get('moved'):
+        news = comparison_news(held, inp, MARKETS.get('moved'))
+        if not news:
             print(f'Nothing new since the forecast of {held["as_of"]}: no run.'); say('changed', 'false')
             return 0
-        # Only the markets moved. The official forecast is not made again: the same inputs give the same simulated elections,
-        # so its figures, its archive and its record stand. The comparison beside it, and the record of prices, are brought up
-        # to date.
+        # Only what is shown beside the forecast moved: the markets, or the Fifty-Two Keys feed. The official forecast is not
+        # made again: the inputs it reads are the same, so it gives the same simulated elections, and its figures, its archive
+        # and its record stand. The comparison beside it, the record of prices and the manifest are brought up to date.
         import markets as MK, make_page
-        print('New: prediction markets only. The official forecast is unchanged; the comparison and the price record are updated.')
-        json.dump(inp, open('data/inputs.json', 'w'), indent=1); checked_run(); print('Price lines added:', MK.keep(MARKETS['reading'])); make_page.main(); export(json.load(open('data/forecast_2028.json')))
-        say('changed', 'true'); say('what', 'prediction markets (comparison only)')
+        print('New: ' + ' and '.join(news) + ' only. The official forecast is unchanged; what is shown beside it is updated.')
+        json.dump(inp, open('data/inputs.json', 'w'), indent=1); checked_run()
+        if MARKETS.get('reading'): print('Price lines added:', MK.keep(MARKETS['reading']))
+        make_page.main(); export(json.load(open('data/forecast_2028.json')))
+        say('changed', 'true'); say('what', ' and '.join(news) + ' (comparison only)')
         return 0
     print('New:', ', '.join(what) if what else 'nothing (forced)')
     json.dump(inp, open('data/inputs.json', 'w'), indent=1)

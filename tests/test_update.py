@@ -179,6 +179,27 @@ def test_the_economic_figures_for_research_never_touch_the_forecast():
         U.get = real; polls.main = real_polls; U.ECON.clear(); U.ECONOMY = lambda: []
 
 
+def test_a_new_fifty_two_keys_feed_brings_the_page_up_to_date_without_a_new_forecast():
+    # the Fifty-Two Keys site publishes its day a few minutes after this site's first run of the day; the forecast does not
+    # read it, but the page shows it, so a new version of the feed alone is news for the page (and the manifest), not for
+    # the forecast
+    v = lambda date, h='a': {'date': date, 'hash': h}
+    held = {'upstream': {'fifty_two_keys': v('2026-11-28'), 'tipping_point': {'as_of': '2026-11-29'}}, 'lichtman_2028': {'n': 1}}
+    same = copy.deepcopy(held)
+    assert U.comparison_news(held, same, False) == [] and U.comparison_news(held, same, True) == ['prediction markets']
+    newer = copy.deepcopy(held); newer['upstream']['fifty_two_keys'] = v('2026-11-29')
+    assert U.comparison_news(held, newer, False) == ['Fifty-Two Keys'] and U.comparison_news(held, newer, True) == ['prediction markets', 'Fifty-Two Keys']
+    moved = copy.deepcopy(held); moved['upstream']['fifty_two_keys'] = v('2026-11-28', 'b')
+    told = copy.deepcopy(held); told['lichtman_2028'] = {'n': 2}
+    assert U.comparison_news(held, moved, False) == ['Fifty-Two Keys'] and U.comparison_news(held, told, False) == ['Fifty-Two Keys']
+    unread = {'upstream': {}, 'lichtman_2028': {'n': 1}}                    # the feed could not be read: the last copy stands, nothing is new
+    assert U.comparison_news({'upstream': {}, 'lichtman_2028': {'n': 1}}, unread, False) == []
+    # and the forecast's own fingerprint still leaves the feed out: a new feed alone never makes a new forecast
+    nc = nowcast(); inp = inputs(); a = U.fingerprint('2026-11-29', nc, inp, {})
+    inp2 = copy.deepcopy(inp); inp2['keys'] = 0.5; inp2['upstream'] = dict(inp2.get('upstream') or {}, fifty_two_keys=v('2026-11-30', 'c'))
+    assert U.fingerprint('2026-11-29', nc, inp2, {}) == a
+
+
 def test_lichtmans_keys_are_read_from_the_feed():
     # the six of his keys that Fifty-Two Keys scores from data, as its feed gives them; for the Research tab only
     calls = {'D01': {'status': 'settled', 'value': False, 'final': False}, 'E01': {'status': 'settled', 'value': False, 'final': True},
