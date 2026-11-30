@@ -79,6 +79,23 @@ def keys(text):
     return round(index, 3), round(sd, 3), round(mean, 3), f"Fifty-Two Keys, {k['as_of']}: {k['likely']['in_favor']} of {k['keys']} keys in the Republicans' favor if each open key lands the way it leans"
 
 
+LICHTMAN = {'1': 'D01', '2': 'E04', '3': 'E01', '4': 'E03', '5': 'A09', '6': 'B01'}     # Lichtman's keys that Fifty-Two Keys scores from data
+
+
+def lichtman_2028(text):
+    """For the Research tab only: Lichtman's six keys that Fifty-Two Keys scores from published data, as its feed gives
+    them, each its call (settled or not, and whether final) or its chance of holding for the party in office. The other
+    seven of his keys are his own judgment and are not in the feed. Nothing the forecast reads."""
+    k = json.loads(text); calls, chances = k.get('calls') or {}, k.get('chances') or {}
+    out = {'as_of': k.get('as_of'), 'date': k.get('date'), 'party_in_office': k.get('party_in_office'), 'page': k.get('page'), 'keys': {}}
+    for n, i in LICHTMAN.items():
+        c = calls.get(i) or {}; p = chances.get(i)
+        out['keys'][n] = {'id': i, 'status': c.get('status'), 'value': c.get('value'), 'final': c.get('final'), 'chance': None if p is None else round(float(p), 3)}
+    ok = lambda v: (v['status'] == 'settled' and isinstance(v['value'], bool)) or (v['status'] != 'settled' and v['chance'] is not None and 0 <= v['chance'] <= 1)
+    assert out['party_in_office'] in ('D', 'R') and out['as_of'] and all(ok(v) for v in out['keys'].values()), 'the keys feed is not in the shape expected for Lichtman\'s keys'
+    return out
+
+
 def short(x):
     return hashlib.sha256(json.dumps(x, sort_keys=True, separators=(',', ':')).encode()).hexdigest()[:16]
 
@@ -179,12 +196,18 @@ def read(inp, today, new_day, offline, economy=False):
             print('Prediction markets:', reading['counts'], '| places with a figure:', sum(1 for k, v in reading['combined'].items() if v.get('p') is not None), '| moved' if MARKETS.get('moved') else '| no move worth a new page')
         except Exception as e:                       # noqa: BLE001  the last reading stays
             print(f'Prediction markets were not read ({type(e).__name__}: {str(e)[:100]}); they are shown for comparison only and the forecast does not use them.')
+        feed = None
         try:
             feed = get(KEYS_URL)
             inp['keys'], inp['keys_sd'], inp['keys_mean'], inp['keys_note'] = keys(feed); seen['keys'] = today
             up = dict(inp.get('upstream') or {}); up['fifty_two_keys'], inp['keys_dist'] = keys_version(feed); inp['upstream'] = up
         except Exception as e:                       # noqa: BLE001  keep the last count
             print(f'The Fifty-Two Keys count was not read ({type(e).__name__}); it is shown for comparison only and the forecast does not use it.')
+        if feed is not None:                         # the Research tab's study of Lichtman's keys: never the forecast
+            try:
+                inp['lichtman_2028'] = lichtman_2028(feed)
+            except Exception as e:                   # noqa: BLE001  keep the last reading
+                print(f'Lichtman\'s keys were not read from the Fifty-Two Keys feed ({type(e).__name__}); the last reading is shown.')
         if economy and 'tried' not in ECON:          # research only (misery.py): nothing the forecast reads
             ECON['tried'] = True
             try:

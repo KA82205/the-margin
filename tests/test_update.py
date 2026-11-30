@@ -178,6 +178,34 @@ def test_the_economic_figures_for_research_never_touch_the_forecast():
         U.get = real; polls.main = real_polls; U.ECON.clear(); U.ECONOMY = lambda: []
 
 
+def test_lichtmans_keys_are_read_from_the_feed():
+    # the six of his keys that Fifty-Two Keys scores from data, as its feed gives them; for the Research tab only
+    calls = {'D01': {'status': 'settled', 'value': False, 'final': False}, 'E01': {'status': 'settled', 'value': False, 'final': True},
+             'E03': {'status': 'unresolved', 'value': None, 'final': False}, 'E04': {'status': 'unresolved', 'value': None, 'final': False},
+             'A09': {'status': 'unresolved', 'value': None, 'final': False}, 'B01': {'status': 'unresolved', 'value': None, 'final': False}}
+    k = {'as_of': 'November 29, 2026', 'date': '2026-11-29', 'party_in_office': 'R', 'page': 'https://ka82205.github.io/fifty-two-keys/', 'calls': calls,
+         'chances': {'E03': 0.776, 'E04': 0.6134, 'A09': 0.668, 'B01': 0.377, 'A01': 0.657}}
+    L = U.lichtman_2028(json.dumps(k))
+    assert sorted(L['keys']) == ['1', '2', '3', '4', '5', '6'] and L['keys']['1'] == {'id': 'D01', 'status': 'settled', 'value': False, 'final': False, 'chance': None}
+    assert L['keys']['2']['chance'] == 0.613 and L['keys']['6']['chance'] == 0.377 and L['party_in_office'] == 'R' and L['as_of'] == 'November 29, 2026'
+    for bad in (dict(k, party_in_office=None), dict(k, chances={}), dict(k, calls=dict(calls, D01={'status': 'settled', 'value': None, 'final': False})),
+                dict(k, chances=dict(k['chances'], B01=1.7))):
+        try:
+            U.lichtman_2028(json.dumps(bad)); raise RuntimeError('a keys feed that is not in shape was accepted for Lichtman\'s keys')
+        except AssertionError:
+            pass
+
+
+def test_lichtmans_ratings_are_wikipedias():
+    # his ratings as kept (data/lichtman13_wikipedia.csv, checked against Wikipedia's tables) and the record the page shows
+    import csv
+    R = json.load(open('data/research.json'))['lichtman']; rows = {int(r['year']): r for r in csv.DictReader(open('data/lichtman13_wikipedia.csv'))}
+    for x in R['years']:
+        r = rows[x['year']]; assert x['false'] == [i for i in range(1, 14) if r[f'key{i}'] == 'F'] and int(r['false_keys']) == len(x['false']) and r['incumbent_party'] == x['party'], x['year']
+    assert R['n'] == 19 and R['right'] == 17 and R['missed'] == [2000, 2024] and R['open_n'] == 8 and R['true']['3'] == 11 and R['true_open']['3'] == 0
+    assert [x['year'] for x in R['years'] if len(x['false']) >= 6] == [1952, 1960, 1968, 1976, 1980, 1992, 2008, 2016, 2020]
+
+
 if __name__ == '__main__':
     for name, fn in sorted(globals().items()):
         if name.startswith('test_') and callable(fn):

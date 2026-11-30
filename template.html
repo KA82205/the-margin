@@ -362,12 +362,32 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .mk .d,.mk .n{text-align:right;font-variant-numeric:tabular-nums}.mk .p{font-variant-numeric:tabular-nums}.mk .rw:not(.hd) .d,.mk .rw:not(.hd) .p{color:var(--ink2)}.mk .rw.on .d,.mk .rw.on .p{color:var(--ink);font-weight:500}
 .mk.mkx .rw{grid-template-columns:208px 36px minmax(0,1fr) 36px 44px 56px 44px}.mk .ph{display:none}
 .rtl.mks .rw{grid-template-columns:256px minmax(0,1fr) 112px}
+/* Lichtman's keys for 2028: each key, its 2028 standing (a bar split by the chance it holds, which favors the party in
+   power), and how often it held from 1952 to 2024 */
+.lk .rw{display:grid;grid-template-columns:28px minmax(0,1fr) 216px 76px;gap:0 16px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.lk .rw.hd{min-height:0;padding:0 0 8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
+.lk .rw.gp{display:block;min-height:0;padding:16px 0 6px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;font-weight:600;color:var(--ink2)}
+.lk .no{color:var(--muted);font-variant-numeric:tabular-nums}.lk .kn small{display:block;font-size:12px;line-height:16px;color:var(--muted)}.lk .kn .ph{display:none}
+.lk .st{display:flex;flex-direction:column;gap:6px}.lk .st b{font-weight:500}.lk .st small{color:var(--muted);font-size:12px;line-height:16px;font-weight:400}.lk .st.op{color:var(--muted)}
+.lk .sb{position:relative;display:flex;gap:2px;height:10px}.lk .sb i{display:block;height:100%;min-width:3px}.lk .sb i:first-child{border-radius:4px 0 0 4px}.lk .sb i:last-child{border-radius:0 4px 4px 0}.lk .sb i:only-child{border-radius:4px}
+.lk .sb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink2)}
+.lk .hs{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+/* false keys at each election: a column each, open where the party in power lost, six marked */
+.kc,.kcx{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6px}
+.kc{position:relative;align-items:end;height:200px;border-bottom:1px solid var(--line2);margin-top:24px}
+.kc > div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.kc em{font-style:normal;font-size:12px;line-height:16px;color:var(--ink2);margin-bottom:4px;font-variant-numeric:tabular-nums}.kc .miss em{color:var(--ink);font-weight:600}
+.kc i{display:block;width:100%;max-width:28px;border-radius:4px 4px 0 0;box-sizing:border-box;background:currentColor}.kc i.lost{background:var(--bg);border:2px solid currentColor;border-bottom:0}
+.kc .th{position:absolute;left:0;right:0;display:block;height:0;border-top:1px dashed var(--ink2);pointer-events:none}
+.kcx{margin-top:6px;font-size:12px;line-height:16px;color:var(--muted);text-align:center}
 @media (max-width:640px){
   .lrp .el{grid-template-columns:44px 58px minmax(0,1fr) 58px;gap:6px 8px}.lrp .px{display:none}.lrp .k,.lrp .n{font-size:13px}
   .rtl.lrm .rw{grid-template-columns:minmax(0,1fr) auto}
   .pel.lrc .rw{grid-template-columns:60px minmax(0,1fr) 28px}.pel.lrc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.lrc .hd .w{display:none}.pel.lrc .w .ph{display:inline}
   .mk .rw,.mk.mkx .rw{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px 8px;padding:8px 0}.mk .rw .lb{grid-column:1/-1}.mk .rw.hd .lb{display:none}.mk .px{display:none}.mk .ph{display:inline}
   .rtl.mks .rw{grid-template-columns:minmax(0,1fr) auto}
+  .lk .rw{grid-template-columns:22px minmax(0,1fr);gap:6px 8px}.lk .rw .st{grid-column:2}.lk .rw .hs,.lk .rw.hd .st{display:none}.lk .kn .ph{display:block}
+  .kc,.kcx{gap:0 2px}.kc{height:170px}.kc em,.kcx{font-size:10px}
 }
 @media (max-width:640px){
   .pel.mvc .rw{grid-template-columns:100px minmax(0,1fr)}
@@ -690,6 +710,11 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 <div class="col"><p id="p-pmb1"></p><p id="p-pmb2"></p><h3 id="pmb-next-h"></h3><p id="p-pmb3"></p><table class="pmb-now" id="pmb-now"></table>
 <details class="more" id="pmb-est"><summary>The 2028 economy so far</summary><p id="pmb-est-p"></p><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pmb-est-t"></table></div><p class="cap" id="pmb-est-cap"></p></details>
 <p id="p-pmb4"></p></div></article>
+<article class="study" id="s-keys" data-k="Lichtman's keys"><div class="col"><h2>Where do Lichtman's 13 keys stand for 2028?</h2><p id="p-lk"></p><div class="keys" id="lk-keys"></div></div>
+<figure class="mid"><b>The 13 keys for 2028</b><div class="sub" id="lk-sub"></div><div class="lk" id="lk"></div><div class="legend" id="lk-lg"></div><figcaption id="lk-cap"></figcaption></figure>
+<div class="col"><p id="p-lk2"></p></div>
+<figure class="mid"><b>False keys at each election, 1952 to 2024</b><div class="sub">Six or more and the party in power loses, by Lichtman's rule</div><div id="lkh"></div><div class="legend" id="lkh-lg"></div><figcaption id="lkh-cap"></figcaption></figure>
+<div class="col"><p id="p-lk3"></p></div></article>
 <article class="study" id="s-longrange" data-k="Long-range forecasts"><div class="col"><h2>Can the states be forecast a year out?</h2><p id="p-lr"></p></div>
 <figure class="mid"><b>The long-range model's forecasts</b><div class="sub">Electoral votes forecast a year out against the result, and the Democrat's share of the two-party vote</div><div class="lrp" id="lrp"></div><div class="legend" id="lrp-lg"></div><figcaption id="lrp-cap"></figcaption></figure>
 <div class="col"><p id="p-lr2"></p></div>
@@ -1450,6 +1475,73 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
     $('pmbt').innerHTML = '<thead><tr><th>Election</th><th>Primary Model</th><th>The two rules</th><th>The call</th><th>Winner</th></tr></thead><tbody>' +
       R.map(x => '<tr><td>' + x.year + '</td><td>' + name(x, 'pm') + '</td><td>' + name(x, 'rules') + '</td><td>' + (x.call === x.won ? name(x, 'call') : '<b>' + name(x, 'call') + '</b>') + '</td><td>' + name(x, 'won') + (x.won !== x.most_votes ? '*' : '') + '</td></tr>').join('') +
       '</tbody><tfoot><tr><td colspan="5" style="border:0;color:var(--muted);font-size:13px">A call that missed is in bold. * Won the Electoral College and lost the national vote.</td></tr></tfoot>';
+  })();
+  // ---- research: Lichtman's 13 keys. His own ratings of 1952 to 2024 as Wikipedia lists them (research.py, lichtman), and
+  // for 2028 the six keys Fifty-Two Keys scores from published data, as its feed gave them at the last reading (update.py).
+  // The seven judgment keys are his own calls: they are left open, with how often each has held.
+  (function () { const H = (DATA.research || {}).lichtman, L28 = DATA.lichtman_2028, el = $('s-keys'); if (!H || !H.years || !H.years.length) { if (el) el.remove(); return; }
+    const Y = 2028, PARTY = {D: 'Democrats', R: 'Republicans'}, col = p => p === 'D' ? 'var(--d)' : 'var(--r)';
+    const KEYS = [['Party mandate', 'The party in power holds more House seats after the midterm than after the one before', 'Scored from House seats: after the ' + (Y - 2) + ' midterm against after ' + (Y - 6) + '.'],
+      ['No primary contest', 'No serious contest for the nomination of the party in power', 'Holds if the nominee wins at least two-thirds of the delegates.'],
+      ['Incumbent seeking re-election', 'The party’s candidate is the sitting president', 'A fact of the calendar.'],
+      ['No third party', 'No significant third-party or independent campaign', 'Holds if no third candidate reaches 10% in the June ' + Y + ' polls.'],
+      ['Strong short-term economy', 'The economy is not in recession during the campaign', 'Holds if unemployment is not signalling a recession in June ' + Y + ': its three-month average less than half a point above its low of the year before.'],
+      ['Strong long-term economy', 'Real growth per person this term at least matches the average of the two terms before', 'Scored from real GDP per person through June ' + Y + '.'],
+      ['Major policy change', 'The administration makes major changes in national policy'], ['No social unrest', 'No sustained social unrest during the term'],
+      ['No scandal', 'No major scandal touches the administration'], ['No foreign or military failure', 'No major failure abroad or in military affairs'],
+      ['Major foreign or military success', 'A major success abroad or in military affairs'], ['Charismatic incumbent', 'The candidate of the party in power is charismatic or a national hero'],
+      ['Uncharismatic challenger', 'The other party’s candidate is neither charismatic nor a national hero']];
+    const inP = L28 && L28.party_in_office, who = inP ? PARTY[inP] : null, other = inP ? PARTY[inP === 'D' ? 'R' : 'D'] : null;
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    // a data key's standing: settled true or false, or its chance of holding (which favors the party in power)
+    const st = n => { const k = L28 && L28.keys && L28.keys[String(n)]; if (!k) return null;
+      return k.status === 'settled' ? {p: k.value ? 1 : 0, label: k.value ? 'True' : 'False', sub: k.final ? 'settled' : 'settled, not yet final'} :
+        {p: k.chance, label: Math.abs(k.chance - 0.5) < 0.005 ? 'Even' : k.chance > 0.5 ? 'Leans true' : 'Leans false', sub: pc(k.chance) + ' chance it holds'}; };
+    const bar = p => { const d = inP === 'D' ? p : 1 - p, r = 1 - d;
+      return '<span class="sb" aria-hidden="true">' + (d > 0 ? '<i style="flex:' + d + ';background:var(--d)"></i>' : '') + (r > 0 ? '<i style="flex:' + r + ';background:var(--r)"></i>' : '') + '</span>'; };
+    const hist = n => 'True in ' + H.true[String(n)] + ' of ' + H.n + ' since 1952';
+    const row = n => { const K = KEYS[n - 1], s = st(n);
+      return '<div class="rw" data-lk="' + n + '"><span class="no">' + n + '</span><span class="kn">' + K[0] + '<small>' + K[1] + '</small><small class="ph">' + hist(n) + '</small></span>' +
+        (s ? '<span class="st"><span><b>' + s.label + '</b> <small>' + s.sub + '</small></span>' + bar(s.p) + '</span>' : '<span class="st op">' + (n <= 6 ? 'Not read yet' : 'Not rated yet') + '<small>' + (n <= 6 ? 'from Fifty-Two Keys' : 'Lichtman’s judgment') + '</small></span>') +
+        '<span class="hs">' + H.true[String(n)] + ' of ' + H.n + '</span></div>'; };
+    const done = [1, 2, 3, 4, 5, 6].map(n => [n, st(n)]).filter(q => q[1]), settledF = done.filter(q => q[1].label === 'False').map(q => q[0]), leanF = done.filter(q => q[1].label === 'Leans false').map(q => q[0]);
+    $('lk').innerHTML = '<div class="rw hd"><span></span><span>Key</span><span class="st">' + Y + (who ? ', for the ' + who : '') + '</span><span class="hs">True since 1952</span></div>' +
+      '<div class="rw gp">Scored from published data</div>' + [1, 2, 3, 4, 5, 6].map(row).join('') + '<div class="rw gp">Lichtman’s own judgment</div>' + [7, 8, 9, 10, 11, 12, 13].map(row).join('');
+    document.querySelectorAll('#lk [data-lk]').forEach(el => { const n = +el.dataset.lk, K = KEYS[n - 1], s = st(n);
+      tapTip(el, () => '<b>Key ' + n + ': ' + K[0] + '</b><br>' + K[1] + '<br>' + Y + ': ' + (s ? s.label + ', ' + s.sub + ' (Fifty-Two Keys). ' + K[2] : n <= 6 ? 'not read yet' : 'not rated yet; this key is Lichtman’s own judgment') +
+        '<br>Since 1952: true in ' + H.true[String(n)] + ' of ' + H.n + ' elections, and in ' + H.true_open[String(n)] + ' of the ' + H.open_n + ' without the sitting president running'); });
+    $('lk-sub').textContent = who ? 'The ' + who + ' hold the White House, so the keys are read for them: a key that holds favors the ' + who + ', a false one the ' + other + '.' : 'A key that holds favors the party in power.';
+    $('lk-lg').innerHTML = who ? '<span><i style="background:' + col(inP) + '"></i>Chance it holds, which favors the ' + who + '</span><span><i style="background:' + col(inP === 'D' ? 'R' : 'D') + '"></i>Chance it is false, which favors the ' + other + '</span>' : '';
+    $('lk-cap').innerHTML = (L28 ? Y + ': the six keys <a href="' + esc(L28.page || 'https://ka82205.github.io/fifty-two-keys/') + '" rel="noopener">Fifty-Two Keys</a> scores from published data, as its feed gave them on ' + esc(L28.as_of) + '. Its chances are, for the nomination and third-party keys, how often they have held in past elections, and for the two economy keys, its run of the economy ahead to June ' + Y + '. ' : '') +
+      'Since 1952: Lichtman’s own ratings of each election, as listed on Wikipedia’s <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House" rel="noopener">“The Keys to the White House”</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>). The keys are worded here in short.';
+    // the record: false keys at each election, a column each in the colour of the party in power, open where it lost
+    const R = H.years, miss = H.missed, top = Math.max(10, Math.max.apply(null, R.map(x => x.false.length)) + 1), yy = y => '’' + String(y).slice(2);
+    $('lk-keys').innerHTML = [[settledF.length + ' of 13', 'keys already false' + (who ? ' for the ' + who : '')], ['6 false', 'and the party in power loses, by Lichtman’s rule'], [H.right + ' of ' + H.n, 'elections called since 1952, missing ' + list(miss.map(String))]]
+      .map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+    $('p-lk').innerHTML = 'Allan Lichtman’s 13 keys are true-or-false statements about the party that holds the White House. When six or more are false, it loses; otherwise it keeps the presidency. The keys were built on the elections up to 1980, and he has called each election with them since ' + H.first_prediction + '. ' +
+      'Read with his rule against the winner of the Electoral College, his own ratings call ' + H.right + ' of the ' + H.n + ' elections from ' + R[0].year + ' to ' + R[R.length - 1].year + ', missing ' + list(miss.map(String)) + '.' + (miss.includes(2000) ? ' Lichtman counts 2000 as a hit: until 2016 he said the keys called the national vote, which Al Gore won.' : '');
+    if (who && done.length) {
+      const why = n => n === 1 ? 'after the ' + (Y - 2) + ' midterm they hold fewer House seats than after ' + (Y - 6) : n === 3 ? 'the sitting president will not be on the ballot' : 'the ' + KEYS[n - 1][0].toLowerCase() + ' key is false';
+      const open = done.filter(q => q[1].label !== 'True' && q[1].label !== 'False'), named = {2: 'the nomination key', 4: 'the third-party key', 5: 'the short-term economy', 6: 'the long-term economy'};
+      const proj = settledF.length + leanF.length, need = 6 - proj, nW = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][n] || String(n);
+      $('p-lk2').innerHTML = 'For ' + Y + ' the ' + who + ' hold the White House, so the keys are read for them. ' + (settledF.length ? (settledF.length === 1 ? 'One is already false: ' : ['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][settledF.length] + ' are already false: ') + list(settledF.map(why)) + '. ' : 'None is settled yet. ') +
+        (open.length ? '<a href="' + esc(L28.page || 'https://ka82205.github.io/fifty-two-keys/') + '" rel="noopener">Fifty-Two Keys</a>, which scores ' + (open.length === 4 ? 'four more' : open.length + ' more') + ' from published data, gives ' + list(open.map(q => (named[q[0]] || 'key ' + q[0]) + ' ' + (q === open[0] ? 'a ' + pc(q[1].p) + ' chance of holding' : pc(q[1].p)))) + '. ' : '') +
+        (need <= 0 ? 'With those landing the way they lean, ' + proj + ' keys would be false: enough under Lichtman’s rule to call it against the ' + who + ' whatever the judgment keys say.' :
+          need > 7 ? 'Even with all seven judgment keys false, the count would stay under six.' :
+          'If ' + (open.length ? 'those land the way they lean' : 'nothing else changes') + ', ' + nW(proj) + ' key' + (proj === 1 ? '' : 's') + ' would be false, so ' + nW(need) + ' false among the seven judgment keys would make six, the point at which Lichtman’s rule calls a loss for the party in power; with ' + nW(need - 1) + ' or fewer against them, the keys would call it for the ' + who + '.') +
+        ' Lichtman has not rated the judgment keys for ' + Y + '.';
+    } else $('p-lk2').remove();
+    const close = R.filter(x => x.false.length === 5 || x.false.length === 6), closeRight = close.filter(x => x.right).length;
+    $('lkh').innerHTML = '<div class="kc" style="--n:' + R.length + '" role="img" aria-label="False keys at each election from ' + R[0].year + ' to ' + R[R.length - 1].year + ': ' + R.map(x => x.false.length + ' in ' + x.year).join(', ') + '.">' +
+      '<div class="th" style="bottom:calc((100% - 20px) * ' + (6 / top).toFixed(4) + ')"></div>' +
+      R.map((x, i) => '<div data-lkh="' + i + '"' + (x.right ? '' : ' class="miss"') + '><em>' + x.false.length + '</em><i' + (x.kept ? '' : ' class="lost"') + ' style="color:' + col(x.party) + ';height:calc((100% - 20px) * ' + (x.false.length / top).toFixed(4) + ')"></i></div>').join('') + '</div>' +
+      '<div class="kcx" style="--n:' + R.length + '" aria-hidden="true">' + R.map(x => '<span' + (x.right ? '' : ' style="color:var(--ink);font-weight:600"') + '>' + yy(x.year) + '</span>').join('') + '</div>';
+    document.querySelectorAll('#lkh [data-lkh]').forEach(el => { const x = R[+el.dataset.lkh], n = x.false.length;
+      tapTip(el, () => '<b>' + x.year + ': ' + esc(x.nominee) + ' for the ' + PARTY[x.party] + ', in power, against ' + esc(x.other) + '</b><br>' + n + ' false key' + (n === 1 ? '' : 's') + (n ? ': ' + x.false.map(k => KEYS[k - 1][0].toLowerCase()).join(', ') : '') +
+        '<br>The keys said the ' + PARTY[x.party] + ' ' + (n >= 6 ? 'lose' : 'keep the White House') + '; they ' + (x.kept ? 'kept it' : 'lost') + (x.right ? '' : ', a miss') + (x.hindsight ? '<br>Rated after the fact' : '<br>Lichtman’s call before the election')); });
+    $('lkh-lg').innerHTML = '<span><i style="background:var(--d)"></i>Democrats in power</span><span><i style="background:var(--r)"></i>Republicans in power</span><span><i style="box-shadow:inset 0 0 0 2px var(--muted)"></i>Open: the party in power lost</span><span><i style="width:16px;height:0;border-radius:0;border-top:1px dashed var(--ink2)"></i>Six false keys</span>';
+    $('lkh-cap').innerHTML = 'Lichtman’s own ratings, as listed on Wikipedia: up to 1980 made after the fact, and from ' + H.first_prediction + ' the calls he made before each election. In bold, the elections the keys missed. The calls count the winner of the Electoral College' + (miss.includes(2000) ? '; in 2000 Gore, whom the keys favored, won the national vote and lost the Electoral College' : '') + '.';
+    $('p-lk3').innerHTML = 'In a close year one key decides the call. In ' + list(close.map(x => String(x.year))) + ' the count was five or six, so a single key rated the other way would have changed it' + (close.length ? '; the keys called ' + (closeRight === close.length ? 'all ' + ['', '', 'two', 'three', 'four', 'five'][close.length] : ['none', 'one', 'two', 'three', 'four'][closeRight] + ' of those ' + ['', '', 'two', 'three', 'four', 'five'][close.length]) + ' right' : '') + '. Seven of the thirteen keys rest on Lichtman’s judgment, which is why they are left open here until he rates them. None of this is part of the forecast.';
   })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];

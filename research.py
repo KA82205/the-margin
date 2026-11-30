@@ -142,7 +142,31 @@ for y, polls, call, ev, share, p in pub:
                       'dem': WHO[y][0], 'result_share': round(float(nat2[y]), 1), 'right': call_party == w})
 out['long_range'] = {'published': published, 'right': sum(x['right'] for x in published), 'years': lr_rows,
                      'model': total('fc'), 'last': total('last'), 'even': total('even'), 'site': total('site', 'site_p')}
+
+# 7 Allan Lichtman's 13 keys: his ratings of each election as Wikipedia's "The Keys to the White House" lists them
+# (data/lichtman13_wikipedia.csv: the retrospective table to 1980 and his predictions from 1984, CC BY-SA), read with his
+# rule (six or more false keys and the party in office loses) and scored against the winner of the Electoral College, as
+# everywhere on this site. For each key: how often it was true, in all 19 elections and in the 8 without the sitting
+# president on the ballot (his key 3 false), as 2028 is. The 2028 standing of the six keys Fifty-Two Keys scores from data
+# is read from its feed by update.py; the seven judgment keys are Lichtman's own calls and are not rated here.
+NOMINEES = {1952: ('Stevenson', 'Eisenhower'), 1956: ('Eisenhower', 'Stevenson'), 1960: ('Nixon', 'Kennedy'), 1964: ('Johnson', 'Goldwater'), 1968: ('Humphrey', 'Nixon'),
+            1972: ('Nixon', 'McGovern'), 1976: ('Ford', 'Carter'), 1980: ('Carter', 'Reagan'), 1984: ('Reagan', 'Mondale'), 1988: ('Bush', 'Dukakis'), 1992: ('Bush', 'Clinton'),
+            1996: ('Clinton', 'Dole'), 2000: ('Gore', 'Bush'), 2004: ('Bush', 'Kerry'), 2008: ('McCain', 'Obama'), 2012: ('Obama', 'Romney'), 2016: ('Clinton', 'Trump'),
+            2020: ('Trump', 'Biden'), 2024: ('Harris', 'Trump')}         # the party in office's nominee, then the other party's
+lk = pd.read_csv('data/lichtman13_wikipedia.csv'); lk = lk[lk.year >= 1952]
+lk_rows = []
+for r in lk.itertuples():
+    y = int(r.year); false = [i for i in range(1, 14) if getattr(r, f'key{i}') == 'F']
+    assert len(false) == int(r.false_keys) and all(getattr(r, f'key{i}') in ('T', 'F') for i in range(1, 14)), f'Lichtman {y}: the ratings and the count disagree'
+    lk_rows.append({'year': y, 'party': r.incumbent_party, 'nominee': NOMINEES[y][0], 'other': NOMINEES[y][1], 'false': false, 'kept': bool(took[y]),
+                    'right': (len(false) < 6) == bool(took[y]), 'hindsight': y < 1984})
+lk_open = [x for x in lk_rows if 3 in x['false']]
+out['lichtman'] = {'years': lk_rows, 'n': len(lk_rows), 'right': sum(x['right'] for x in lk_rows), 'missed': [x['year'] for x in lk_rows if not x['right']],
+                   'true': {str(i): sum(i not in x['false'] for x in lk_rows) for i in range(1, 14)}, 'open_n': len(lk_open),
+                   'true_open': {str(i): sum(i not in x['false'] for x in lk_open) for i in range(1, 14)}, 'first_prediction': 1984}
+assert out['lichtman']['n'] == 19 and out['lichtman']['open_n'] == 8 and out['lichtman']['missed'] == [2000, 2024], out['lichtman']['missed']
 json.dump(out, open('data/research.json', 'w'), indent=1)
+print('lichtman', out['lichtman']['right'], 'of', out['lichtman']['n'], 'missed', out['lichtman']['missed'], 'true', out['lichtman']['true'], 'open', out['lichtman']['true_open'])
 print('tilt', [(x['year'], x['state'], x['tilt']) for x in tilt], out['tilt']['toward_rep'], out['tilt']['toward_dem'], out['tilt']['typical'])
 print('approval', {k: v for k, v in out['approval'].items() if k != 'points'})
 print('movers', out['movers']['states'][:5], out['movers']['states'][-5:], out['movers']['toward_rep'], out['movers']['toward_dem'], out['movers']['close'], out['movers']['persist'], out['movers']['persist_1976'])
