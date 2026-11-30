@@ -51,7 +51,8 @@ move = (L[2024] - L[2012]).dropna().sort_values()
 close = lambda y: int(((2 * (st[st.year == y].dem2 - 50)).abs() < 5).sum())
 out['movers'] = {'states': [{'state': s, 'from': round(float(L[2012][s]), 1), 'to': round(float(L[2024][s]), 1), 'move': round(float(v), 1)} for s, v in move.items()],
                  'toward_rep': int((move < -1).sum()), 'toward_dem': int((move > 1).sum()),
-                 'close': [{'year': int(y), 'n': close(y), 'ev': int(st[(st.year == y) & ((2 * (st.dem2 - 50)).abs() < 5)].ev.sum())} for y in sorted(st.year.unique())],
+                 'close': [{'year': int(y), 'n': close(y), 'ev': int(st[(st.year == y) & ((2 * (st.dem2 - 50)).abs() < 5)].ev.sum()),
+                            'states': sorted(st[(st.year == y) & ((2 * (st.dem2 - 50)).abs() < 5)].state)} for y in sorted(st.year.unique())],
                  'persist': round(float(np.corrcoef(L[2020].dropna(), L[2024].dropna())[0, 1]), 3), 'persist_1976': round(float(np.corrcoef(L[1972].dropna(), L[1976].dropna())[0, 1]), 2)}
 
 # 4 Do the polls miss everywhere at once? Final state polling averages against results, 1972 to 2016
@@ -78,20 +79,22 @@ def walk(cols, first=1976):
 pa = p.merge(t[['year', 'juneapp']], on='year'); p['juneapp'] = pa.juneapp.values
 w_gap, w_app, w_both = walk(['gap', 'term1']), walk(['juneapp', 'term1']), walk(['juneapp', 'term1', 'gap'])
 mae = lambda d, y0=1976: round(float(np.mean([abs(v) for y, v in d.items() if y >= y0])), 2)
-# the published record of Helmut Norpoth's Primary Model, first used in 1996: (year, its call, the winner)
+# the published record of Helmut Norpoth's Primary Model, first used in 1996: (year, its call, the winner), and each one's party
 published = [(1996, 'Clinton', 'Clinton'), (2000, 'Gore', 'Bush'), (2004, 'Bush', 'Bush'), (2008, 'Obama', 'Obama'), (2012, 'Obama', 'Obama'), (2016, 'Trump', 'Trump'), (2020, 'Trump', 'Biden'), (2024, 'Harris', 'Trump')]
+PARTY_OF = {'Clinton': 'D', 'Gore': 'D', 'Bush': 'R', 'Obama': 'D', 'Trump': 'R', 'Biden': 'D', 'Harris': 'D'}
 out['primary'] = {'points': [{'year': int(a.year), 'gap': int(a.gap), 'share': round(float(a.incvote), 1), 'won': int(a.won), 'who': a.office_ran, 'against': a.challenger} for a in p.itertuples()],
                   'r': round(float(np.corrcoef(p.gap, p.incvote)[0, 1]), 2), 'stronger_won': int(((p.gap > 0) == (p.won == 1)).sum()), 'n': int(len(p)),
                   'lost_nh': [int(y) for y in p.year[p.office_won == 0]], 'lost_nh_won': int(p.won[p.office_won == 0].sum()),
-                  'published': [{'year': y, 'call': c, 'winner': w, 'right': c == w} for y, c, w in published], 'published_right': sum(c == w for _, c, w in published),
+                  'published': [{'year': y, 'call': c, 'winner': w, 'right': c == w, 'call_party': PARTY_OF[c], 'winner_party': PARTY_OF[w]} for y, c, w in published], 'published_right': sum(c == w for _, c, w in published),
                   'walk': {'primary': mae(w_gap), 'approval': mae(w_app), 'both': mae(w_both), 'since2008': {'primary': mae(w_gap, 2008), 'approval': mae(w_app, 2008), 'both': mae(w_both, 2008)}, 'n': len(w_gap),
                            'better_with': [y for y in w_both if abs(w_both[y]) < abs(w_app[y])]}}
 # sitting presidents on the New Hampshire ballot, and what became of their party in November
 SITTING = [1952, 1956, 1964, 1968, 1972, 1976, 1980, 1984, 1992, 1996, 2004, 2012, 2020, 2024]
+LEFT_RACE = [1952, 1968, 2024]               # the president later left the race and his party nominated someone else
 sit = p[p.year.isin(SITTING)]; weak, strong = sit[sit.office_share < 60], sit[sit.office_share >= 60]
 out['primary']['sitting'] = {'n': int(len(sit)), 'weak': int(len(weak)), 'weak_won': int(weak.won.sum()), 'weak_years': [int(y) for y in weak.year], 'strong': int(len(strong)), 'strong_won': int(strong.won.sum()),
                              'strong_lost': [int(y) for y in strong.year[strong.won == 0]],
-                             'points': [{'year': int(a.year), 'who': a.office_ran, 'share': int(a.office_share), 'won': int(a.won)} for a in sit.itertuples()]}
+                             'points': [{'year': int(a.year), 'who': a.office_ran, 'share': int(a.office_share), 'won': int(a.won), 'left': int(a.year) in LEFT_RACE} for a in sit.itertuples()]}
 out['primary']['r_approval'] = out['approval']['r']
 
 # 6 The states a year out: Jay DeSart's long-range model (data/desart.csv, from his replication data, tools/make_desart.py).

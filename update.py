@@ -9,7 +9,7 @@ Each run reads four things:
     PollResults.org               polls of single states (polls.py)
 and, on the first run of each day and on a run started by hand, one thing the forecast never reads:
     FRED and the Philadelphia Fed consumer prices, unemployment, real GDP per capita and the population, and the Survey
-                                  of Professional Forecasters, for the Research tab's study of the misery index (misery.py).
+                                  of Professional Forecasters, for the Research tab's primaries and economy study (misery.py).
                                   A failure keeps what is held, is a warning in the log, and is recorded in the manifest
                                   (research.economy); it never stops or changes a forecast.
 
@@ -294,7 +294,7 @@ def export(J, root='docs/api'):
 
 
 def research():
-    """The figures behind the Research tab's misery index study, for the manifest: when FRED was last read, what failed
+    """The figures behind the Research tab's primaries and economy study, for the manifest: when FRED was last read, what failed
     the last time it was tried (None when it worked), and the months and quarter the figures reach. The forecast does
     not use them."""
     try: held = json.load(open('data/inputs.json'))

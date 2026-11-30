@@ -727,72 +727,227 @@
    {
     "year": 1972,
     "n": 0,
-    "ev": 0
+    "ev": 0,
+    "states": []
    },
    {
     "year": 1976,
     "n": 19,
-    "ev": 256
+    "ev": 256,
+    "states": [
+     "CA",
+     "HI",
+     "IA",
+     "IL",
+     "ME",
+     "MO",
+     "MS",
+     "NJ",
+     "NM",
+     "NV",
+     "OH",
+     "OK",
+     "OR",
+     "PA",
+     "SD",
+     "TX",
+     "VA",
+     "WA",
+     "WI"
+    ]
    },
    {
     "year": 1980,
     "n": 15,
-    "ev": 152
+    "ev": 152,
+    "states": [
+     "AL",
+     "AR",
+     "DE",
+     "HI",
+     "KY",
+     "MA",
+     "MD",
+     "ME",
+     "MN",
+     "MS",
+     "NC",
+     "NY",
+     "SC",
+     "TN",
+     "WV"
+    ]
    },
    {
     "year": 1984,
     "n": 3,
-    "ev": 27
+    "ev": 27,
+    "states": [
+     "MA",
+     "MN",
+     "RI"
+    ]
    },
    {
     "year": 1988,
     "n": 10,
-    "ev": 154
+    "ev": 154,
+    "states": [
+     "CA",
+     "IL",
+     "MD",
+     "MO",
+     "OR",
+     "PA",
+     "VT",
+     "WA",
+     "WI",
+     "WV"
+    ]
    },
    {
     "year": 1992,
     "n": 13,
-    "ev": 158
+    "ev": 158,
+    "states": [
+     "AZ",
+     "FL",
+     "GA",
+     "KY",
+     "MT",
+     "NC",
+     "NH",
+     "NJ",
+     "NV",
+     "OH",
+     "SC",
+     "SD",
+     "TX"
+    ]
    },
    {
     "year": 1996,
     "n": 9,
-    "ev": 71
+    "ev": 71,
+    "states": [
+     "AZ",
+     "CO",
+     "GA",
+     "KY",
+     "MT",
+     "NV",
+     "SD",
+     "TN",
+     "VA"
+    ]
    },
    {
     "year": 2000,
     "n": 12,
-    "ev": 139
+    "ev": 139,
+    "states": [
+     "FL",
+     "IA",
+     "MN",
+     "MO",
+     "NH",
+     "NM",
+     "NV",
+     "OH",
+     "OR",
+     "PA",
+     "TN",
+     "WI"
+    ]
    },
    {
     "year": 2004,
     "n": 11,
-    "ev": 115
+    "ev": 115,
+    "states": [
+     "CO",
+     "IA",
+     "MI",
+     "MN",
+     "NH",
+     "NM",
+     "NV",
+     "OH",
+     "OR",
+     "PA",
+     "WI"
+    ]
    },
    {
     "year": 2008,
     "n": 6,
-    "ev": 87
+    "ev": 87,
+    "states": [
+     "FL",
+     "IN",
+     "MO",
+     "MT",
+     "NC",
+     "OH"
+    ]
    },
    {
     "year": 2012,
     "n": 4,
-    "ev": 75
+    "ev": 75,
+    "states": [
+     "FL",
+     "NC",
+     "OH",
+     "VA"
+    ]
    },
    {
     "year": 2016,
     "n": 10,
-    "ev": 123
+    "ev": 123,
+    "states": [
+     "AZ",
+     "FL",
+     "ME",
+     "MI",
+     "MN",
+     "NC",
+     "NH",
+     "NV",
+     "PA",
+     "WI"
+    ]
    },
    {
     "year": 2020,
     "n": 8,
-    "ev": 123
+    "ev": 123,
+    "states": [
+     "AZ",
+     "FL",
+     "GA",
+     "MI",
+     "NC",
+     "NV",
+     "PA",
+     "WI"
+    ]
    },
    {
     "year": 2024,
     "n": 8,
-    "ev": 96
+    "ev": 96,
+    "states": [
+     "GA",
+     "MI",
+     "MN",
+     "NC",
+     "NH",
+     "NV",
+     "PA",
+     "WI"
+    ]
    }
   ],
   "persist": 0.995,
@@ -1057,49 +1212,65 @@
     "year": 1996,
     "call": "Clinton",
     "winner": "Clinton",
-    "right": true
+    "right": true,
+    "call_party": "D",
+    "winner_party": "D"
    },
    {
     "year": 2000,
     "call": "Gore",
     "winner": "Bush",
-    "right": false
+    "right": false,
+    "call_party": "D",
+    "winner_party": "R"
    },
    {
     "year": 2004,
     "call": "Bush",
     "winner": "Bush",
-    "right": true
+    "right": true,
+    "call_party": "R",
+    "winner_party": "R"
    },
    {
     "year": 2008,
     "call": "Obama",
     "winner": "Obama",
-    "right": true
+    "right": true,
+    "call_party": "D",
+    "winner_party": "D"
    },
    {
     "year": 2012,
     "call": "Obama",
     "winner": "Obama",
-    "right": true
+    "right": true,
+    "call_party": "D",
+    "winner_party": "D"
    },
    {
     "year": 2016,
     "call": "Trump",
     "winner": "Trump",
-    "right": true
+    "right": true,
+    "call_party": "R",
+    "winner_party": "R"
    },
    {
     "year": 2020,
     "call": "Trump",
     "winner": "Biden",
-    "right": false
+    "right": false,
+    "call_party": "R",
+    "winner_party": "D"
    },
    {
     "year": 2024,
     "call": "Harris",
     "winner": "Trump",
-    "right": false
+    "right": false,
+    "call_party": "D",
+    "winner_party": "R"
    }
   ],
   "published_right": 5,
@@ -1142,85 +1313,99 @@
      "year": 1952,
      "who": "Truman",
      "share": 44,
-     "won": 0
+     "won": 0,
+     "left": true
     },
     {
      "year": 1956,
      "who": "Eisenhower",
      "share": 94,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 1964,
      "who": "Johnson",
      "share": 95,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 1968,
      "who": "Johnson",
      "share": 50,
-     "won": 0
+     "won": 0,
+     "left": true
     },
     {
      "year": 1972,
      "who": "Nixon",
      "share": 68,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 1976,
      "who": "Ford",
      "share": 50,
-     "won": 0
+     "won": 0,
+     "left": false
     },
     {
      "year": 1980,
      "who": "Carter",
      "share": 48,
-     "won": 0
+     "won": 0,
+     "left": false
     },
     {
      "year": 1984,
      "who": "Reagan",
      "share": 86,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 1992,
      "who": "Bush",
      "share": 53,
-     "won": 0
+     "won": 0,
+     "left": false
     },
     {
      "year": 1996,
      "who": "Clinton",
      "share": 84,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 2004,
      "who": "Bush",
      "share": 81,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 2012,
      "who": "Obama",
      "share": 81,
-     "won": 1
+     "won": 1,
+     "left": false
     },
     {
      "year": 2020,
      "who": "Trump",
      "share": 86,
-     "won": 0
+     "won": 0,
+     "left": false
     },
     {
      "year": 2024,
      "who": "Biden",
      "share": 64,
-     "won": 0
+     "won": 0,
+     "left": true
     }
    ]
   },

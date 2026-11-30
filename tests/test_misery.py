@@ -1,4 +1,4 @@
-"""The misery index study (misery.py): what FRED gives is checked before it is kept, a series that fails keeps the
+"""The figures behind the primaries and economy study (misery.py): what FRED gives is checked before it is kept, a series that fails keeps the
 figures held while the others are still read, a year is compared with the one before on the months both have, each
 rule is read off the figures as the lesson words it, and the election year is read as it comes in. Stand-ins for FRED
 throughout; the figures in data/economy/ only for the shape of the record built from them.
@@ -314,4 +314,4 @@ if __name__ == '__main__':
     test_a_download_is_read_and_checked(); test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read(); test_a_year_is_compared_on_the_months_both_have()
     test_the_rules_as_the_lesson_words_them(); test_the_survey_is_read_and_checked(); test_the_survey_fills_its_years(); test_the_estimate_puts_official_figures_first()
     test_chances_and_the_final_call(); test_the_model_adds_time_for_change_and_approval_to_the_rules(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand(); test_the_primary_model_and_the_rules_together()
-    print('ok (the misery index study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record, the Primary Model and the rules together)')
+    print('ok (the figures behind the primaries and economy study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record, the Primary Model and the rules together)')

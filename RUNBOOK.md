@@ -10,7 +10,7 @@ from Civiqs and uploading it (see "What is done by hand").
 |---|---|---|---|
 | Tipping Point | `Update data and deploy site` | approval polls, national polls, the economy (FRED), state approval | the outside clock (minute 12 of each hour), GitHub's schedule (minute 17, often late), a `heartbeat`, a push (which is how a Civiqs page uploaded by hand is taken in), a run started by hand |
 | Fifty-Two Keys | `Update` | approval polls and polls naming a third candidate on every run; the economy (FRED), the forecasters' survey and, in the January after an election, the list of members of Congress, when a release could be out and on the day's first run | the outside clock (minute 22), GitHub's schedule (minute 7, often late), a `heartbeat`, a run started by hand |
-| The Margin | `Forecast` | the Tipping Point Nowcast (its models, national polls, approval) and state polls. Prediction markets and the Fifty-Two Keys count are read for comparison only, and FRED and the Survey of Professional Forecasters once a day for the Research tab's misery index study | a notification from either of the other two, the outside clock (minute 42), GitHub's schedule (minute 37, often late), a `heartbeat`, a run started by hand |
+| The Margin | `Forecast` | the Tipping Point Nowcast (its models, national polls, approval) and state polls. Prediction markets and the Fifty-Two Keys count are read for comparison only, and FRED and the Survey of Professional Forecasters once a day for the Research tab's primaries and economy study | a notification from either of the other two, the outside clock (minute 42), GitHub's schedule (minute 37, often late), a `heartbeat`, a run started by hand |
 
 Each run reads its sources, compares them with what the last result was made from, and stops there if nothing differs. Only
 a run that found something new recalculates, saves, archives and deploys. The first run of each day always goes through.
@@ -282,7 +282,7 @@ authors' published methods and are not adjusted.
                       test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
                       published: python tests/test_output_checks.py; the presidential page's "What changed": python
-                      tests/test_changes.py and node tests/changed_cases.js; the misery index study: python
+                      tests/test_changes.py and node tests/changed_cases.js; the primaries and economy study: python
                       tests/test_misery.py and node tests/misery_cases.js)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
     fifty-two-keys    python -m pytest tests

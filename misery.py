@@ -1,5 +1,6 @@
 """The misery index and the economy in election years: the rules of a high-school economics lesson, checked on every
-presidential election the official monthly figures reach (the Research tab's "Can the misery index call the election?").
+presidential election the official monthly figures reach, and joined to the Primary Model's calls (the Research tab's
+"Can the primaries and the economy call it together?").
 Nothing here is used by the forecast.
 
 The lesson
