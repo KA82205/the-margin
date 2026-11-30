@@ -188,6 +188,9 @@ def test_lichtmans_keys_are_read_from_the_feed():
     L = U.lichtman_2028(json.dumps(k))
     assert sorted(L['keys']) == ['1', '2', '3', '4', '5', '6'] and L['keys']['1'] == {'id': 'D01', 'status': 'settled', 'value': False, 'final': False, 'chance': None}
     assert L['keys']['2']['chance'] == 0.613 and L['keys']['6']['chance'] == 0.377 and L['party_in_office'] == 'R' and L['as_of'] == 'November 29, 2026'
+    # a key called on early evidence (provisional) has a value and no chance; one held back keeps its chance
+    later = dict(k, calls=dict(calls, E04={'status': 'provisional', 'value': True, 'final': False}, E03={'status': 'held', 'value': None, 'final': False}), chances={'E03': 0.7, 'A09': 0.6, 'B01': 0.4})
+    L2 = U.lichtman_2028(json.dumps(later)); assert L2['keys']['2'] == {'id': 'E04', 'status': 'provisional', 'value': True, 'final': False, 'chance': None} and L2['keys']['4']['chance'] == 0.7
     for bad in (dict(k, party_in_office=None), dict(k, chances={}), dict(k, calls=dict(calls, D01={'status': 'settled', 'value': None, 'final': False})),
                 dict(k, chances=dict(k['chances'], B01=1.7))):
         try:
@@ -204,6 +207,34 @@ def test_lichtmans_ratings_are_wikipedias():
         r = rows[x['year']]; assert x['false'] == [i for i in range(1, 14) if r[f'key{i}'] == 'F'] and int(r['false_keys']) == len(x['false']) and r['incumbent_party'] == x['party'], x['year']
     assert R['n'] == 19 and R['right'] == 17 and R['missed'] == [2000, 2024] and R['open_n'] == 8 and R['true']['3'] == 11 and R['true_open']['3'] == 0
     assert [x['year'] for x in R['years'] if len(x['false']) >= 6] == [1952, 1960, 1968, 1976, 1980, 1992, 2008, 2016, 2020]
+
+
+def test_lichtmans_own_ratings_are_read_from_wikipedia_and_wait_a_day():
+    # his row for an election in Wikipedia's table of his predictions (a cut of the real page), then made-up rows for 2028
+    import lichtman as LI
+    page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lichtman_table.html')).read()
+    r = LI.ratings(page, 2024)
+    assert r['complete'] and r['false'] == 4 and [k for k, v in r['keys'].items() if v is False] == ['1', '3', '10', '12'] and r['incumbent'] == 'Kamala Harris' and r['predicted'] == 'Kamala Harris'
+    assert LI.ratings(page, 2016)['false'] == 6 and LI.ratings(page, 2016)['predicted'] == 'Donald Trump' and LI.ratings(page, 2028) is None
+    row = lambda cells: page.replace('</tbody></table>', '<tr><td>2028</td><td>Republican nominee<p>(Republican)</p></td><td>Democratic nominee<p>(Democratic)</p></td>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr></tbody></table>')
+    keys = ['False', 'True', 'False', 'True', 'True', 'False', 'True', 'True', 'False', 'True', 'False', 'False', 'True']
+    full = LI.ratings(row(keys + ['6', 'Democratic nominee', '']), 2028)
+    assert full['complete'] and full['false'] == 6 and full['predicted'] == 'Democratic nominee' and full['challenger'] == 'Democratic nominee'
+    part = LI.ratings(row(keys[:6] + ['Undecided'] * 7 + ['', '', '']), 2028)
+    assert not part['complete'] and part['false'] is None and sum(v is not None for v in part['keys'].values()) == 6 and part['predicted'] is None
+    for bad in (row(keys + ['5', 'Democratic nominee', '']), '<p>no table here</p>'):
+        try:
+            LI.ratings(bad, 2028); raise RuntimeError('a table that does not add up, or no table, was accepted')
+        except AssertionError:
+            pass
+    # a reading is shown only once it has stood on two different days, and so is its taking away
+    s = LI.step(None, '2028-09-05', None, 1); assert s['shown'] is None and s['read'] == '2028-09-05'
+    s = LI.step(s, '2028-09-06', full, 2); assert s['shown'] is None
+    s = LI.step(s, '2028-09-06', full, 3); assert s['shown'] is None                                    # the same day again: still waiting
+    s = LI.step(s, '2028-09-07', part, 4); assert s['shown'] is None and s['seen']['row'] == part      # changed before it stood: waits again
+    s = LI.step(s, '2028-09-08', part, 5); assert s['shown'] == part and s['revision'] == 5
+    s = LI.step(s, '2028-09-09', None, 6); assert s['shown'] == part                                   # gone for a day only: still shown
+    s = LI.step(s, '2028-09-10', None, 7); assert s['shown'] is None
 
 
 if __name__ == '__main__':

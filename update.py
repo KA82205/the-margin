@@ -91,7 +91,8 @@ def lichtman_2028(text):
     for n, i in LICHTMAN.items():
         c = calls.get(i) or {}; p = chances.get(i)
         out['keys'][n] = {'id': i, 'status': c.get('status'), 'value': c.get('value'), 'final': c.get('final'), 'chance': None if p is None else round(float(p), 3)}
-    ok = lambda v: (v['status'] == 'settled' and isinstance(v['value'], bool)) or (v['status'] != 'settled' and v['chance'] is not None and 0 <= v['chance'] <= 1)
+    called = lambda v: v['status'] in ('settled', 'provisional')            # called on an event (provisional: on early evidence), else a chance
+    ok = lambda v: (called(v) and isinstance(v['value'], bool)) or (not called(v) and v['status'] in ('unresolved', 'held') and v['chance'] is not None and 0 <= v['chance'] <= 1)
     assert out['party_in_office'] in ('D', 'R') and out['as_of'] and all(ok(v) for v in out['keys'].values()), 'the keys feed is not in the shape expected for Lichtman\'s keys'
     return out
 
@@ -151,6 +152,7 @@ MARKETS = {}                                         # what this run read of the
 COLLECT = None                                       # the tests put a stand-in here, so that no test asks a market provider for anything
 ECON = {}                                            # this run's reading of FRED for the Research tab: read once, whatever the number of looks
 ECONOMY = None                                       # the tests put a stand-in here, so that no test reads FRED
+LW = {}                                              # this run's reading of Lichtman's own ratings on Wikipedia (lichtman.py): once a run
 
 
 def read(inp, today, new_day, offline, economy=False):
@@ -217,6 +219,17 @@ def read(inp, today, new_day, offline, economy=False):
             except Exception as e:                   # noqa: BLE001  the figures held stay
                 ECON['failed'] = f'{type(e).__name__}: {str(e)[:300]}'
                 print(f'::warning::The economic figures for the Research tab were not read ({ECON["failed"]}); the last ones stay. The forecast does not use them.')
+        if economy and 'tried' not in LW:            # research only (lichtman.py): his own ratings of the coming election, once a day
+            LW['tried'] = True
+            try:
+                import lichtman as LI
+                page = json.loads(get(LI.URL))['parse']; got = LI.ratings(page['text'])
+                LW['record'] = LI.step(inp.get('lichtman_wiki'), today, got, page.get('revid'))
+                print('Lichtman\'s ratings for ' + str(LI.YEAR) + ' on Wikipedia:', 'none yet' if got is None else f"{sum(v is not None for v in got['keys'].values())} of 13 keys rated",
+                      '| shown' if LW['record']['shown'] is not None else '| none shown')
+            except Exception as e:                   # noqa: BLE001  the last reading stays
+                print(f'Lichtman\'s ratings were not read from Wikipedia ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use them.')
+        if 'record' in LW: inp['lichtman_wiki'] = LW['record']
         try:
             if polls.main([]) != 0: raise RuntimeError('no polls in hand')
             if any(v.get('answered') for k, v in (run_2028.state_poll_file().get('sources') or {}).items() if k in ('PollResults.org', "Tipping Point's saved copy")): seen['state_polls'] = today

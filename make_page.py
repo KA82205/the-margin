@@ -77,7 +77,10 @@ def main():
     if os.path.exists('data/method_change.json'): data['method_change'] = json.load(open('data/method_change.json'))
     # Lichtman's 13 keys (Research tab): the six that Fifty-Two Keys scores from data, as its feed gave them at the last reading
     # (update.py keeps them with the inputs). The forecast does not read them.
-    data['lichtman_2028'] = (json.load(open('data/inputs.json')) if os.path.exists('data/inputs.json') else {}).get('lichtman_2028')
+    held_in = json.load(open('data/inputs.json')) if os.path.exists('data/inputs.json') else {}
+    data['lichtman_2028'] = held_in.get('lichtman_2028')
+    # and his own ratings of 2028 once Wikipedia's table of his predictions has them (lichtman.py): the reading shown, and when read
+    lw = held_in.get('lichtman_wiki') or {}; data['lichtman_wiki'] = {'shown': lw.get('shown'), 'read': lw.get('read'), 'revision': lw.get('revision')} if lw else None
     # the misery index and growth in election years, for the Research tab's primaries and economy study: built from the figures in data/economy/ each time
     # the page is made, so the page and the code that reads the figures never disagree. If the build fails, the last
     # record written stays on the page and the run says so.
