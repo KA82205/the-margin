@@ -117,5 +117,114 @@
     709
    ]
   }
+ },
+ {
+  "date": "2026-11-30",
+  "since": "2026-11-29",
+  "shown": [
+   71,
+   73
+  ],
+  "chance": [
+   70.94,
+   73.49
+  ],
+  "national": [
+   52.12,
+   52.36
+  ],
+  "ev_median": [
+   302,
+   306
+  ],
+  "parts": [
+   {
+    "key": "approval",
+    "name": "Presidential approval",
+    "d": 0.0141
+   },
+   {
+    "key": "models",
+    "name": "Tipping Point's models",
+    "d": 0.01145
+   }
+  ],
+  "other": 0.0,
+  "method": 5e-05,
+  "approval": [
+   -31.6,
+   -33.4
+  ],
+  "polls": [
+   28,
+   28
+  ],
+  "state_polls": [
+   1,
+   1
+  ],
+  "reasons": {
+   "approval": {
+    "net": [
+     -31.6,
+     -33.4
+    ],
+    "approve": [
+     32.3,
+     31.6
+    ],
+    "disapprove": [
+     63.9,
+     65.0
+    ],
+    "added": [],
+    "renewed": [],
+    "aged": [
+     {
+      "pollster": "TIPP Insights",
+      "end": "2026-10-30",
+      "approve": 41.0,
+      "disapprove": 51.0
+     }
+    ],
+    "left": [],
+    "window": [
+     "2026-10-31",
+     "2026-11-30"
+    ],
+    "window_days": 30,
+    "revised": [],
+    "pooled": [
+     false,
+     false
+    ],
+    "official_wait": [
+     null,
+     null
+    ]
+   },
+   "models": {
+    "enns": [
+     52.235,
+     52.456
+    ],
+    "desart": [
+     49.846,
+     49.846
+    ],
+    "combined": [
+     51.029,
+     51.14
+    ],
+    "sources": {
+     "enns": "site run",
+     "desart": "site run"
+    }
+   },
+   "days": [
+    709,
+    708
+   ]
+  }
  }
 ]
