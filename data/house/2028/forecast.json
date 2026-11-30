@@ -1,8 +1,8 @@
 {
- "as_of": "2026-11-29",
+ "as_of": "2026-11-30",
  "year": 2028,
  "election": "2028-11-07",
- "days_out": 709,
+ "days_out": 708,
  "distance_used": 365,
  "note": "Further out than the furthest distance tested (a year): the year-out fit is used, and the shared error widened past a year at the rate it grows within the year. Margins are the Democrats' share less the Republicans', in points.",
  "house_now": {
@@ -17,7 +17,7 @@
   "approval": 35.9,
   "level": 52.719,
   "gap": 0.5464,
-  "senate_as_of": "2026-11-29",
+  "senate_as_of": "2026-11-30",
   "president": "Donald Trump",
   "president_party": "R"
  },
@@ -46,13 +46,13 @@
   "NY": "pending"
  },
  "presidential_forecast": {
-  "as_of": "2026-11-29",
-  "p_dem": 0.7058
+  "as_of": "2026-11-30",
+  "p_dem": 0.7317
  },
  "simulation": {
   "sims": 40000,
-  "shared_sd": 2.6863,
-  "shared_sd_beside_president": 2.1115,
+  "shared_sd": 2.6852,
+  "shared_sd_beside_president": 2.1106,
   "district_sd": 2.9405,
   "pres_link": 0.5
  },
@@ -61,13 +61,13 @@
   "dem_seats_median": 236,
   "low80": 211,
   "high80": 260,
-  "p_dem_majority": 0.8384,
+  "p_dem_majority": 0.8385,
   "p_tie": 0.0,
-  "p_dem_president": 0.7058,
-  "p_dem_majority_if_dem_president": 0.9213,
-  "p_dem_majority_if_rep_president": 0.6359,
-  "p_dem_both": 0.6503,
-  "p_rep_both": 0.1053
+  "p_dem_president": 0.7317,
+  "p_dem_majority_if_dem_president": 0.9184,
+  "p_dem_majority_if_rep_president": 0.6171,
+  "p_dem_both": 0.672,
+  "p_rep_both": 0.101
  },
  "seat_distribution": {
   "86": 3e-05,
@@ -93,10 +93,10 @@
   "134": 5e-05,
   "135": 5e-05,
   "136": 7e-05,
-  "137": 5e-05,
-  "138": 5e-05,
-  "139": 5e-05,
-  "140": 7e-05,
+  "137": 3e-05,
+  "138": 7e-05,
+  "139": 3e-05,
+  "140": 0.0001,
   "141": 5e-05,
   "142": 5e-05,
   "143": 3e-05,
@@ -112,12 +112,12 @@
   "154": 7e-05,
   "155": 5e-05,
   "156": 0.0002,
-  "157": 0.00013,
-  "158": 0.00015,
+  "157": 0.0001,
+  "158": 0.00017,
   "159": 0.00017,
   "160": 0.00013,
-  "161": 0.00013,
-  "162": 0.00025,
+  "161": 0.0001,
+  "162": 0.00028,
   "163": 0.0001,
   "164": 0.00013,
   "165": 0.00028,
@@ -125,169 +125,169 @@
   "167": 0.00028,
   "168": 0.00017,
   "169": 0.00045,
-  "170": 0.00028,
-  "171": 0.00028,
-  "172": 0.00052,
+  "170": 0.00025,
+  "171": 0.0003,
+  "172": 0.0005,
   "173": 0.00042,
-  "174": 0.00045,
+  "174": 0.00047,
   "175": 0.0005,
-  "176": 0.00052,
-  "177": 0.00042,
-  "178": 0.00052,
-  "179": 0.0004,
+  "176": 0.0005,
+  "177": 0.0004,
+  "178": 0.00057,
+  "179": 0.00038,
   "180": 0.00065,
-  "181": 0.00065,
+  "181": 0.00068,
   "182": 0.0007,
-  "183": 0.00065,
-  "184": 0.0007,
-  "185": 0.00112,
-  "186": 0.00088,
+  "183": 0.00063,
+  "184": 0.00072,
+  "185": 0.0011,
+  "186": 0.0009,
   "187": 0.0012,
   "188": 0.00085,
-  "189": 0.00118,
-  "190": 0.00137,
-  "191": 0.0015,
+  "189": 0.00112,
+  "190": 0.00135,
+  "191": 0.00155,
   "192": 0.00153,
-  "193": 0.00143,
-  "194": 0.00155,
+  "193": 0.0014,
+  "194": 0.00158,
   "195": 0.0019,
   "196": 0.00217,
-  "197": 0.0022,
-  "198": 0.00298,
-  "199": 0.00278,
+  "197": 0.00213,
+  "198": 0.00302,
+  "199": 0.00275,
   "200": 0.00295,
-  "201": 0.00323,
-  "202": 0.00435,
-  "203": 0.00378,
-  "204": 0.00505,
+  "201": 0.00315,
+  "202": 0.0044,
+  "203": 0.00385,
+  "204": 0.00498,
   "205": 0.0052,
   "206": 0.0051,
-  "207": 0.00588,
+  "207": 0.00592,
   "208": 0.00613,
-  "209": 0.00595,
-  "210": 0.0077,
+  "209": 0.00588,
+  "210": 0.0078,
   "211": 0.00783,
-  "212": 0.00852,
-  "213": 0.0099,
-  "214": 0.00935,
-  "215": 0.01025,
-  "216": 0.0116,
+  "212": 0.0085,
+  "213": 0.00978,
+  "214": 0.0094,
+  "215": 0.01038,
+  "216": 0.01153,
   "217": 0.01185,
-  "218": 0.01238,
-  "219": 0.013,
+  "218": 0.01243,
+  "219": 0.0129,
   "220": 0.0145,
-  "221": 0.01422,
-  "222": 0.01648,
-  "223": 0.01678,
-  "224": 0.01792,
-  "225": 0.01825,
-  "226": 0.01868,
-  "227": 0.01982,
-  "228": 0.02113,
-  "229": 0.02032,
+  "221": 0.0143,
+  "222": 0.01635,
+  "223": 0.0168,
+  "224": 0.01802,
+  "225": 0.0182,
+  "226": 0.01872,
+  "227": 0.0199,
+  "228": 0.0209,
+  "229": 0.02048,
   "230": 0.02187,
-  "231": 0.0218,
-  "232": 0.02073,
-  "233": 0.02148,
-  "234": 0.02318,
-  "235": 0.0231,
-  "236": 0.02332,
-  "237": 0.02215,
-  "238": 0.0242,
-  "239": 0.02275,
-  "240": 0.0218,
-  "241": 0.02117,
-  "242": 0.0208,
-  "243": 0.02155,
-  "244": 0.01865,
-  "245": 0.0186,
-  "246": 0.01798,
-  "247": 0.01777,
-  "248": 0.0161,
-  "249": 0.016,
-  "250": 0.01537,
-  "251": 0.01418,
-  "252": 0.01395,
-  "253": 0.01335,
-  "254": 0.01192,
-  "255": 0.0105,
-  "256": 0.01025,
-  "257": 0.00905,
-  "258": 0.00885,
+  "231": 0.0219,
+  "232": 0.0206,
+  "233": 0.0216,
+  "234": 0.0232,
+  "235": 0.02307,
+  "236": 0.0233,
+  "237": 0.02225,
+  "238": 0.02403,
+  "239": 0.02285,
+  "240": 0.02175,
+  "241": 0.02123,
+  "242": 0.02085,
+  "243": 0.0215,
+  "244": 0.01872,
+  "245": 0.01858,
+  "246": 0.01795,
+  "247": 0.01783,
+  "248": 0.016,
+  "249": 0.01615,
+  "250": 0.0154,
+  "251": 0.014,
+  "252": 0.01413,
+  "253": 0.0133,
+  "254": 0.0119,
+  "255": 0.01033,
+  "256": 0.01033,
+  "257": 0.00918,
+  "258": 0.0088,
   "259": 0.00822,
-  "260": 0.00702,
-  "261": 0.00647,
-  "262": 0.00645,
-  "263": 0.00635,
-  "264": 0.006,
+  "260": 0.00695,
+  "261": 0.0065,
+  "262": 0.0064,
+  "263": 0.00643,
+  "264": 0.00595,
   "265": 0.00505,
-  "266": 0.00477,
-  "267": 0.00502,
-  "268": 0.00355,
+  "266": 0.00483,
+  "267": 0.005,
+  "268": 0.00352,
   "269": 0.00428,
-  "270": 0.00305,
-  "271": 0.0038,
-  "272": 0.00298,
-  "273": 0.00248,
-  "274": 0.00217,
+  "270": 0.00308,
+  "271": 0.00382,
+  "272": 0.00295,
+  "273": 0.0025,
+  "274": 0.00213,
   "275": 0.00278,
-  "276": 0.00178,
-  "277": 0.00208,
+  "276": 0.00175,
+  "277": 0.0021,
   "278": 0.00175,
-  "279": 0.00213,
-  "280": 0.0015,
-  "281": 0.00135,
-  "282": 0.00133,
-  "283": 0.0011,
+  "279": 0.0021,
+  "280": 0.00155,
+  "281": 0.00133,
+  "282": 0.00135,
+  "283": 0.00105,
   "284": 0.00125,
-  "285": 0.0012,
-  "286": 0.0013,
-  "287": 0.00077,
+  "285": 0.00128,
+  "286": 0.00125,
+  "287": 0.0008,
   "288": 0.00108,
-  "289": 0.00093,
+  "289": 0.00088,
   "290": 0.00055,
-  "291": 0.00052,
-  "292": 0.00057,
+  "291": 0.00057,
+  "292": 0.00052,
   "293": 0.0006,
-  "294": 0.00052,
-  "295": 0.00052,
-  "296": 0.0006,
+  "294": 0.00055,
+  "295": 0.0005,
+  "296": 0.00063,
   "297": 0.0005,
   "298": 0.00025,
-  "299": 0.0003,
+  "299": 0.00028,
   "300": 0.00045,
   "301": 0.00025,
   "302": 0.0004,
-  "303": 0.00035,
-  "304": 0.00042,
-  "305": 0.0002,
-  "306": 0.00045,
-  "307": 0.00038,
+  "303": 0.00038,
+  "304": 0.00045,
+  "305": 0.00015,
+  "306": 0.0005,
+  "307": 0.00032,
   "308": 0.0002,
-  "309": 0.0001,
-  "310": 0.0002,
+  "309": 0.00013,
+  "310": 0.00017,
   "311": 7e-05,
   "312": 5e-05,
-  "313": 7e-05,
-  "314": 0.00017,
+  "313": 0.0001,
+  "314": 0.00015,
   "315": 0.00028,
   "316": 0.00017,
-  "317": 0.00013,
+  "317": 0.00015,
   "318": 0.00013,
-  "319": 0.00013,
+  "319": 0.0001,
   "320": 0.00013,
   "321": 5e-05,
   "322": 0.0002,
   "323": 7e-05,
   "324": 3e-05,
-  "325": 0.00013,
-  "326": 5e-05,
+  "325": 0.00015,
+  "326": 3e-05,
   "327": 5e-05,
   "328": 0.00013,
   "329": 3e-05,
   "330": 0.00015,
-  "331": 0.00013,
-  "332": 0.00013,
+  "331": 0.00015,
+  "332": 0.0001,
   "333": 3e-05,
   "334": 5e-05,
   "335": 5e-05,
@@ -302,7 +302,8 @@
   "344": 0.0001,
   "346": 5e-05,
   "347": 5e-05,
-  "349": 7e-05,
+  "348": 3e-05,
+  "349": 5e-05,
   "351": 3e-05,
   "352": 0.00015,
   "353": 0.0001,
@@ -323,7 +324,7 @@
   "389": 3e-05,
   "394": 3e-05,
   "402": 3e-05,
-  "410": 3e-05,
+  "409": 3e-05,
   "413": 3e-05,
   "417": 3e-05,
   "421": 3e-05,
@@ -346,16 +347,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0956,
+   "p_dem": 0.0955,
    "margin": -10.4,
-   "low80": -20.56,
-   "high80": -0.2,
+   "low80": -20.55,
+   "high80": -0.21,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1202,
-   "p_dem_if_rep_president": 0.0362
+   "p_dem_if_dem_president": 0.118,
+   "p_dem_if_rep_president": 0.0342
   },
   {
    "state": "AL",
@@ -402,14 +403,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.3152,
    "margin": -3.73,
-   "low80": -13.81,
+   "low80": -13.8,
    "high80": 6.38,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3765,
-   "p_dem_if_rep_president": 0.1672
+   "p_dem_if_dem_president": 0.3715,
+   "p_dem_if_rep_president": 0.1613
   },
   {
    "state": "AL",
@@ -544,7 +545,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9967
+   "p_dem_if_rep_president": 0.9966
   },
   {
    "state": "AR",
@@ -597,8 +598,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0626,
-   "p_dem_if_rep_president": 0.0172
+   "p_dem_if_dem_president": 0.0614,
+   "p_dem_if_rep_president": 0.016
   },
   {
    "state": "AR",
@@ -618,13 +619,13 @@
    "p_member_runs": 0.832,
    "p_dem": 0.004,
    "margin": -22.4,
-   "low80": -32.73,
-   "high80": -11.97,
+   "low80": -32.72,
+   "high80": -11.98,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0053,
+   "p_dem_if_dem_president": 0.0051,
    "p_dem_if_rep_president": 0.0011
   },
   {
@@ -670,7 +671,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.8174,
+   "p_dem": 0.8173,
    "margin": 7.1,
    "low80": -3.07,
    "high80": 17.21,
@@ -678,8 +679,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.8732,
-   "p_dem_if_rep_president": 0.6818
+   "p_dem_if_dem_president": 0.8696,
+   "p_dem_if_rep_president": 0.6724
   },
   {
    "state": "AZ",
@@ -697,16 +698,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0759,
+   "p_dem": 0.076,
    "margin": -11.68,
    "low80": -22.02,
-   "high80": -1.24,
+   "high80": -1.25,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0963,
-   "p_dem_if_rep_president": 0.0266
+   "p_dem_if_dem_president": 0.0943,
+   "p_dem_if_rep_president": 0.0257
   },
   {
    "state": "AZ",
@@ -726,7 +727,7 @@
    "p_member_runs": 0.935,
    "p_dem": 1.0,
    "margin": 48.39,
-   "low80": 38.28,
+   "low80": 38.29,
    "high80": 58.51,
    "nominees": null,
    "poll_margin": null,
@@ -759,8 +760,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9865,
-   "p_dem_if_rep_president": 0.94
+   "p_dem_if_dem_president": 0.986,
+   "p_dem_if_rep_president": 0.9373
   },
   {
    "state": "AZ",
@@ -781,13 +782,13 @@
    "p_dem": 0.0171,
    "margin": -17.59,
    "low80": -27.76,
-   "high80": -7.54,
+   "high80": -7.55,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0226,
-   "p_dem_if_rep_president": 0.0039
+   "p_dem_if_dem_president": 0.022,
+   "p_dem_if_rep_president": 0.0037
   },
   {
    "state": "AZ",
@@ -805,16 +806,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.8708,
+   "p_dem": 0.8707,
    "margin": 8.88,
-   "low80": -1.23,
+   "low80": -1.22,
    "high80": 19.04,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9166,
-   "p_dem_if_rep_president": 0.7582
+   "p_dem_if_dem_president": 0.9139,
+   "p_dem_if_rep_president": 0.7513
   },
   {
    "state": "AZ",
@@ -835,12 +836,12 @@
    "p_dem": 0.9997,
    "margin": 32.26,
    "low80": 22.16,
-   "high80": 42.41,
+   "high80": 42.4,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9998,
+   "p_dem_if_dem_president": 0.9997,
    "p_dem_if_rep_president": 0.9997
   },
   {
@@ -859,7 +860,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0401,
+   "p_dem": 0.0399,
    "margin": -13.98,
    "low80": -24.09,
    "high80": -3.85,
@@ -867,8 +868,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.052,
-   "p_dem_if_rep_president": 0.0114
+   "p_dem_if_dem_president": 0.0506,
+   "p_dem_if_rep_president": 0.0108
   },
   {
    "state": "AZ",
@@ -894,8 +895,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0018,
-   "p_dem_if_rep_president": 0.0003
+   "p_dem_if_dem_president": 0.0017,
+   "p_dem_if_rep_president": 0.0004
   },
   {
    "state": "CA",
@@ -915,14 +916,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.9948,
    "margin": 21.49,
-   "low80": 11.44,
+   "low80": 11.45,
    "high80": 31.54,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9978,
-   "p_dem_if_rep_president": 0.9873
+   "p_dem_if_dem_president": 0.9977,
+   "p_dem_if_rep_president": 0.9864
   },
   {
    "state": "CA",
@@ -949,7 +950,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9996
+   "p_dem_if_rep_president": 0.9995
   },
   {
    "state": "CA",
@@ -975,8 +976,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9963,
-   "p_dem_if_rep_president": 0.9802
+   "p_dem_if_dem_president": 0.9962,
+   "p_dem_if_rep_president": 0.9789
   },
   {
    "state": "CA",
@@ -1002,8 +1003,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9988,
-   "p_dem_if_rep_president": 0.9925
+   "p_dem_if_dem_president": 0.9986,
+   "p_dem_if_rep_president": 0.9921
   },
   {
    "state": "CA",
@@ -1023,14 +1024,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0197,
    "margin": -17.0,
-   "low80": -27.41,
+   "low80": -27.4,
    "high80": -6.55,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0259,
-   "p_dem_if_rep_president": 0.0048
+   "p_dem_if_dem_president": 0.0252,
+   "p_dem_if_rep_president": 0.0045
   },
   {
    "state": "CA",
@@ -1051,13 +1052,13 @@
    "p_dem": 0.986,
    "margin": 17.93,
    "low80": 7.85,
-   "high80": 27.97,
+   "high80": 27.96,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9935,
-   "p_dem_if_rep_president": 0.9676
+   "p_dem_if_dem_president": 0.9933,
+   "p_dem_if_rep_president": 0.9657
   },
   {
    "state": "CA",
@@ -1078,13 +1079,13 @@
    "p_dem": 0.994,
    "margin": 21.1,
    "low80": 10.84,
-   "high80": 31.24,
+   "high80": 31.23,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9973,
-   "p_dem_if_rep_president": 0.9859
+   "p_dem_if_dem_president": 0.9972,
+   "p_dem_if_rep_president": 0.9848
   },
   {
    "state": "CA",
@@ -1137,8 +1138,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9989,
-   "p_dem_if_rep_president": 0.9927
+   "p_dem_if_dem_president": 0.9988,
+   "p_dem_if_rep_president": 0.9921
   },
   {
    "state": "CA",
@@ -1245,8 +1246,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9649,
-   "p_dem_if_rep_president": 0.8856
+   "p_dem_if_dem_president": 0.9641,
+   "p_dem_if_rep_president": 0.8808
   },
   {
    "state": "CA",
@@ -1294,7 +1295,7 @@
    "p_dem": 1.0,
    "margin": 55.23,
    "low80": 45.1,
-   "high80": 65.42,
+   "high80": 65.41,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -1426,15 +1427,15 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0007,
+   "p_dem": 0.0006,
    "margin": -28.32,
    "low80": -38.51,
-   "high80": -18.15,
+   "high80": -18.14,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0009,
+   "p_dem_if_dem_president": 0.0008,
    "p_dem_if_rep_president": 0.0002
   },
   {
@@ -1461,8 +1462,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.993,
-   "p_dem_if_rep_president": 0.9652
+   "p_dem_if_dem_president": 0.9927,
+   "p_dem_if_rep_president": 0.9634
   },
   {
    "state": "CA",
@@ -1480,16 +1481,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9139,
+   "p_dem": 0.914,
    "margin": 10.75,
    "low80": 0.69,
-   "high80": 20.83,
+   "high80": 20.82,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9471,
-   "p_dem_if_rep_president": 0.8331
+   "p_dem_if_dem_president": 0.9455,
+   "p_dem_if_rep_president": 0.827
   },
   {
    "state": "CA",
@@ -1509,14 +1510,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0342,
    "margin": -15.21,
-   "low80": -25.56,
-   "high80": -4.85,
+   "low80": -25.55,
+   "high80": -4.86,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0442,
-   "p_dem_if_rep_president": 0.01
+   "p_dem_if_dem_president": 0.0435,
+   "p_dem_if_rep_president": 0.0086
   },
   {
    "state": "CA",
@@ -1543,7 +1544,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 1.0,
-   "p_dem_if_rep_president": 0.9995
+   "p_dem_if_rep_president": 0.9994
   },
   {
    "state": "CA",
@@ -1569,8 +1570,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9865,
-   "p_dem_if_rep_president": 0.9413
+   "p_dem_if_dem_president": 0.9862,
+   "p_dem_if_rep_president": 0.938
   },
   {
    "state": "CA",
@@ -1597,7 +1598,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9959
+   "p_dem_if_rep_president": 0.9955
   },
   {
    "state": "CA",
@@ -1615,7 +1616,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9911,
+   "p_dem": 0.9912,
    "margin": 19.7,
    "low80": 9.56,
    "high80": 29.79,
@@ -1623,8 +1624,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9968,
-   "p_dem_if_rep_president": 0.9774
+   "p_dem_if_dem_president": 0.9967,
+   "p_dem_if_rep_president": 0.976
   },
   {
    "state": "CA",
@@ -1644,7 +1645,7 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9999,
    "margin": 33.67,
-   "low80": 23.49,
+   "low80": 23.5,
    "high80": 43.81,
    "nominees": null,
    "poll_margin": null,
@@ -1732,7 +1733,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9989,
-   "p_dem_if_rep_president": 0.9933
+   "p_dem_if_rep_president": 0.9927
   },
   {
    "state": "CA",
@@ -1759,7 +1760,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9995
+   "p_dem_if_rep_president": 0.9994
   },
   {
    "state": "CA",
@@ -1779,14 +1780,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9941,
    "margin": 21.12,
-   "low80": 10.98,
+   "low80": 10.99,
    "high80": 31.26,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9977,
-   "p_dem_if_rep_president": 0.9855
+   "p_dem_if_dem_president": 0.9976,
+   "p_dem_if_rep_president": 0.9845
   },
   {
    "state": "CA",
@@ -1840,7 +1841,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.996,
-   "p_dem_if_rep_president": 0.9798
+   "p_dem_if_rep_president": 0.9784
   },
   {
    "state": "CA",
@@ -1921,7 +1922,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9986,
-   "p_dem_if_rep_president": 0.9933
+   "p_dem_if_rep_president": 0.9928
   },
   {
    "state": "CA",
@@ -1948,7 +1949,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9972,
-   "p_dem_if_rep_president": 0.9873
+   "p_dem_if_rep_president": 0.9864
   },
   {
    "state": "CA",
@@ -1974,8 +1975,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1405,
-   "p_dem_if_rep_president": 0.0445
+   "p_dem_if_dem_president": 0.1379,
+   "p_dem_if_rep_president": 0.0424
   },
   {
    "state": "CA",
@@ -2002,7 +2003,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9972
+   "p_dem_if_rep_president": 0.997
   },
   {
    "state": "CA",
@@ -2022,14 +2023,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9968,
    "margin": 22.88,
-   "low80": 12.7,
-   "high80": 33.08,
+   "low80": 12.71,
+   "high80": 33.07,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9985,
-   "p_dem_if_rep_president": 0.9926
+   "p_dem_if_rep_president": 0.992
   },
   {
    "state": "CA",
@@ -2101,16 +2102,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9631,
+   "p_dem": 0.9632,
    "margin": 14.35,
    "low80": 4.21,
-   "high80": 24.46,
+   "high80": 24.45,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9789,
-   "p_dem_if_rep_president": 0.9249
+   "p_dem_if_dem_president": 0.9786,
+   "p_dem_if_rep_president": 0.9205
   },
   {
    "state": "CA",
@@ -2137,7 +2138,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9996,
-   "p_dem_if_rep_president": 0.9975
+   "p_dem_if_rep_president": 0.9973
   },
   {
    "state": "CA",
@@ -2163,8 +2164,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9965,
-   "p_dem_if_rep_president": 0.9799
+   "p_dem_if_dem_president": 0.9964,
+   "p_dem_if_rep_president": 0.9785
   },
   {
    "state": "CA",
@@ -2184,14 +2185,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.9431,
    "margin": 12.53,
-   "low80": 2.46,
+   "low80": 2.47,
    "high80": 22.63,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9666,
-   "p_dem_if_rep_president": 0.886
+   "p_dem_if_dem_president": 0.9656,
+   "p_dem_if_rep_president": 0.8814
   },
   {
    "state": "CA",
@@ -2217,8 +2218,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9977,
-   "p_dem_if_rep_president": 0.9878
+   "p_dem_if_dem_president": 0.9976,
+   "p_dem_if_rep_president": 0.9869
   },
   {
    "state": "CA",
@@ -2245,7 +2246,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9972
+   "p_dem_if_rep_president": 0.997
   },
   {
    "state": "CA",
@@ -2272,7 +2273,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9972
+   "p_dem_if_rep_president": 0.997
   },
   {
    "state": "CA",
@@ -2298,8 +2299,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9995,
-   "p_dem_if_rep_president": 0.9984
+   "p_dem_if_dem_president": 0.9996,
+   "p_dem_if_rep_president": 0.9983
   },
   {
    "state": "CO",
@@ -2374,13 +2375,13 @@
    "p_dem": 0.14,
    "margin": -8.58,
    "low80": -18.76,
-   "high80": 1.62,
+   "high80": 1.61,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1748,
-   "p_dem_if_rep_president": 0.0561
+   "p_dem_if_dem_president": 0.1716,
+   "p_dem_if_rep_president": 0.0536
   },
   {
    "state": "CO",
@@ -2398,16 +2399,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.1795,
+   "p_dem": 0.1794,
    "margin": -7.28,
    "low80": -17.44,
-   "high80": 2.77,
+   "high80": 2.76,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2228,
-   "p_dem_if_rep_president": 0.0747
+   "p_dem_if_dem_president": 0.2186,
+   "p_dem_if_rep_president": 0.0716
   },
   {
    "state": "CO",
@@ -2433,8 +2434,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5727,
-   "p_dem_if_rep_president": 0.3112
+   "p_dem_if_dem_president": 0.5675,
+   "p_dem_if_rep_president": 0.3015
   },
   {
    "state": "CO",
@@ -2454,14 +2455,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9993,
    "margin": 28.28,
-   "low80": 18.08,
-   "high80": 38.51,
+   "low80": 18.09,
+   "high80": 38.5,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9996,
-   "p_dem_if_rep_president": 0.9987
+   "p_dem_if_rep_president": 0.9986
   },
   {
    "state": "CO",
@@ -2488,7 +2489,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9984,
-   "p_dem_if_rep_president": 0.99
+   "p_dem_if_rep_president": 0.9892
   },
   {
    "state": "CO",
@@ -2514,8 +2515,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9144,
-   "p_dem_if_rep_president": 0.7647
+   "p_dem_if_dem_president": 0.9126,
+   "p_dem_if_rep_president": 0.7558
   },
   {
    "state": "CT",
@@ -2560,16 +2561,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.9733,
+   "p_dem": 0.9734,
    "margin": 15.66,
    "low80": 5.41,
-   "high80": 25.84,
+   "high80": 25.83,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9864,
-   "p_dem_if_rep_president": 0.9412
+   "p_dem_if_dem_president": 0.9862,
+   "p_dem_if_rep_president": 0.9378
   },
   {
    "state": "CT",
@@ -2590,13 +2591,13 @@
    "p_dem": 0.9967,
    "margin": 22.82,
    "low80": 12.66,
-   "high80": 33.06,
+   "high80": 33.05,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9985,
-   "p_dem_if_rep_president": 0.9922
+   "p_dem_if_rep_president": 0.9918
   },
   {
    "state": "CT",
@@ -2616,14 +2617,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9998,
    "margin": 31.84,
-   "low80": 21.58,
+   "low80": 21.59,
    "high80": 42.05,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9998,
-   "p_dem_if_rep_president": 0.9997
+   "p_dem_if_rep_president": 0.9996
   },
   {
    "state": "CT",
@@ -2649,8 +2650,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9753,
-   "p_dem_if_rep_president": 0.9079
+   "p_dem_if_dem_president": 0.9748,
+   "p_dem_if_rep_president": 0.903
   },
   {
    "state": "DE",
@@ -2677,7 +2678,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9988,
-   "p_dem_if_rep_president": 0.9933
+   "p_dem_if_rep_president": 0.9928
   },
   {
    "state": "FL",
@@ -2730,8 +2731,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0543,
-   "p_dem_if_rep_president": 0.0102
+   "p_dem_if_dem_president": 0.0529,
+   "p_dem_if_rep_president": 0.0096
   },
   {
    "state": "FL",
@@ -2752,13 +2753,13 @@
    "p_dem": 0.0203,
    "margin": -17.0,
    "low80": -27.33,
-   "high80": -6.64,
+   "high80": -6.65,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0266,
-   "p_dem_if_rep_president": 0.0053
+   "p_dem_if_dem_president": 0.0258,
+   "p_dem_if_rep_president": 0.0052
   },
   {
    "state": "FL",
@@ -2776,7 +2777,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.1569,
+   "p_dem": 0.1568,
    "margin": -8.06,
    "low80": -18.26,
    "high80": 2.28,
@@ -2784,8 +2785,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1971,
-   "p_dem_if_rep_president": 0.0593
+   "p_dem_if_dem_president": 0.1935,
+   "p_dem_if_rep_president": 0.0557
   },
   {
    "state": "FL",
@@ -2811,8 +2812,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0264,
-   "p_dem_if_rep_president": 0.0042
+   "p_dem_if_dem_president": 0.0257,
+   "p_dem_if_rep_president": 0.0039
   },
   {
    "state": "FL",
@@ -2830,16 +2831,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.002,
+   "p_dem": 0.0019,
    "margin": -24.77,
    "low80": -34.96,
-   "high80": -14.54,
+   "high80": -14.55,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0026,
-   "p_dem_if_rep_president": 0.0004
+   "p_dem_if_dem_president": 0.0025,
+   "p_dem_if_rep_president": 0.0005
   },
   {
    "state": "FL",
@@ -2865,8 +2866,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1784,
-   "p_dem_if_rep_president": 0.0484
+   "p_dem_if_dem_president": 0.1748,
+   "p_dem_if_rep_president": 0.0455
   },
   {
    "state": "FL",
@@ -2884,16 +2885,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0406,
+   "p_dem": 0.0405,
    "margin": -13.95,
    "low80": -24.19,
-   "high80": -3.78,
+   "high80": -3.79,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0532,
-   "p_dem_if_rep_president": 0.0099
+   "p_dem_if_dem_president": 0.0518,
+   "p_dem_if_rep_president": 0.0094
   },
   {
    "state": "FL",
@@ -2919,8 +2920,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2781,
-   "p_dem_if_rep_president": 0.1009
+   "p_dem_if_dem_president": 0.2736,
+   "p_dem_if_rep_president": 0.0963
   },
   {
    "state": "FL",
@@ -2947,7 +2948,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9993
+   "p_dem_if_rep_president": 0.9992
   },
   {
    "state": "FL",
@@ -2973,8 +2974,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0817,
-   "p_dem_if_rep_president": 0.0191
+   "p_dem_if_dem_president": 0.08,
+   "p_dem_if_rep_president": 0.0178
   },
   {
    "state": "FL",
@@ -3000,8 +3001,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0969,
-   "p_dem_if_rep_president": 0.022
+   "p_dem_if_dem_president": 0.0947,
+   "p_dem_if_rep_president": 0.0203
   },
   {
    "state": "FL",
@@ -3019,7 +3020,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.1097,
+   "p_dem": 0.1095,
    "margin": -9.9,
    "low80": -20.27,
    "high80": 0.42,
@@ -3027,8 +3028,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1397,
-   "p_dem_if_rep_president": 0.0376
+   "p_dem_if_dem_president": 0.1364,
+   "p_dem_if_rep_president": 0.0363
   },
   {
    "state": "FL",
@@ -3046,16 +3047,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.5644,
+   "p_dem": 0.5645,
    "margin": 1.29,
-   "low80": -8.92,
-   "high80": 11.5,
+   "low80": -8.91,
+   "high80": 11.49,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.6422,
-   "p_dem_if_rep_president": 0.3757
+   "p_dem_if_dem_president": 0.6369,
+   "p_dem_if_rep_president": 0.365
   },
   {
    "state": "FL",
@@ -3081,8 +3082,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.041,
-   "p_dem_if_rep_president": 0.0082
+   "p_dem_if_dem_president": 0.04,
+   "p_dem_if_rep_president": 0.0077
   },
   {
    "state": "FL",
@@ -3100,7 +3101,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0942,
+   "p_dem": 0.0941,
    "margin": -10.38,
    "low80": -20.56,
    "high80": -0.27,
@@ -3108,8 +3109,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1203,
-   "p_dem_if_rep_president": 0.0309
+   "p_dem_if_dem_president": 0.1178,
+   "p_dem_if_rep_president": 0.0291
   },
   {
    "state": "FL",
@@ -3127,7 +3128,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.021,
+   "p_dem": 0.0209,
    "margin": -16.97,
    "low80": -27.33,
    "high80": -6.6,
@@ -3135,8 +3136,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0275,
-   "p_dem_if_rep_president": 0.0053
+   "p_dem_if_dem_president": 0.0267,
+   "p_dem_if_rep_president": 0.0051
   },
   {
    "state": "FL",
@@ -3162,8 +3163,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0657,
-   "p_dem_if_rep_president": 0.0145
+   "p_dem_if_dem_president": 0.0642,
+   "p_dem_if_rep_president": 0.0139
   },
   {
    "state": "FL",
@@ -3189,8 +3190,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0028,
-   "p_dem_if_rep_president": 0.0004
+   "p_dem_if_dem_president": 0.0027,
+   "p_dem_if_rep_president": 0.0005
   },
   {
    "state": "FL",
@@ -3237,14 +3238,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.074,
    "margin": -11.67,
-   "low80": -21.97,
+   "low80": -21.96,
    "high80": -1.35,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0945,
-   "p_dem_if_rep_president": 0.0247
+   "p_dem_if_dem_president": 0.0925,
+   "p_dem_if_rep_president": 0.0226
   },
   {
    "state": "FL",
@@ -3270,8 +3271,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.6643,
-   "p_dem_if_rep_president": 0.3999
+   "p_dem_if_dem_president": 0.6596,
+   "p_dem_if_rep_president": 0.3886
   },
   {
    "state": "FL",
@@ -3291,14 +3292,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9983,
    "margin": 24.69,
-   "low80": 14.46,
+   "low80": 14.47,
    "high80": 34.86,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9955
+   "p_dem_if_rep_president": 0.9951
   },
   {
    "state": "FL",
@@ -3351,8 +3352,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7282,
-   "p_dem_if_rep_president": 0.4743
+   "p_dem_if_dem_president": 0.7236,
+   "p_dem_if_rep_president": 0.4627
   },
   {
    "state": "FL",
@@ -3370,7 +3371,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0762,
+   "p_dem": 0.0761,
    "margin": -11.67,
    "low80": -21.96,
    "high80": -1.32,
@@ -3378,8 +3379,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0976,
-   "p_dem_if_rep_president": 0.0248
+   "p_dem_if_dem_president": 0.0954,
+   "p_dem_if_rep_president": 0.0234
   },
   {
    "state": "FL",
@@ -3397,16 +3398,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.1121,
+   "p_dem": 0.112,
    "margin": -9.88,
    "low80": -20.19,
-   "high80": 0.56,
+   "high80": 0.55,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1418,
-   "p_dem_if_rep_president": 0.0402
+   "p_dem_if_dem_president": 0.1392,
+   "p_dem_if_rep_president": 0.0373
   },
   {
    "state": "FL",
@@ -3424,7 +3425,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0204,
+   "p_dem": 0.0203,
    "margin": -17.04,
    "low80": -27.43,
    "high80": -6.73,
@@ -3432,8 +3433,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0267,
-   "p_dem_if_rep_president": 0.0051
+   "p_dem_if_dem_president": 0.0259,
+   "p_dem_if_rep_president": 0.005
   },
   {
    "state": "GA",
@@ -3454,12 +3455,12 @@
    "p_dem": 0.0406,
    "margin": -13.98,
    "low80": -24.14,
-   "high80": -3.77,
+   "high80": -3.78,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0534,
+   "p_dem_if_dem_president": 0.0518,
    "p_dem_if_rep_president": 0.0099
   },
   {
@@ -3486,8 +3487,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9875,
-   "p_dem_if_rep_president": 0.9374
+   "p_dem_if_dem_president": 0.987,
+   "p_dem_if_rep_president": 0.9339
   },
   {
    "state": "GA",
@@ -3513,7 +3514,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0016,
+   "p_dem_if_dem_president": 0.0015,
    "p_dem_if_rep_president": 0.0003
   },
   {
@@ -3589,7 +3590,7 @@
    "p_dem": 1.0,
    "margin": 53.38,
    "low80": 43.22,
-   "high80": 63.55,
+   "high80": 63.54,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -3613,7 +3614,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0132,
+   "p_dem": 0.0131,
    "margin": -18.79,
    "low80": -29.08,
    "high80": -8.43,
@@ -3621,8 +3622,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0176,
-   "p_dem_if_rep_president": 0.0026
+   "p_dem_if_dem_president": 0.0169,
+   "p_dem_if_rep_president": 0.0027
   },
   {
    "state": "GA",
@@ -3642,14 +3643,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0015,
    "margin": -25.95,
-   "low80": -36.33,
+   "low80": -36.32,
    "high80": -15.55,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0019,
-   "p_dem_if_rep_president": 0.0004
+   "p_dem_if_dem_president": 0.0018,
+   "p_dem_if_rep_president": 0.0005
   },
   {
    "state": "GA",
@@ -3696,14 +3697,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0092,
    "margin": -19.38,
-   "low80": -29.62,
+   "low80": -29.61,
    "high80": -9.24,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0119,
-   "p_dem_if_rep_president": 0.0026
+   "p_dem_if_dem_president": 0.0117,
+   "p_dem_if_rep_president": 0.0024
   },
   {
    "state": "GA",
@@ -3729,8 +3730,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.008,
-   "p_dem_if_rep_president": 0.0013
+   "p_dem_if_dem_president": 0.0078,
+   "p_dem_if_rep_president": 0.0012
   },
   {
    "state": "GA",
@@ -3756,8 +3757,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0983,
-   "p_dem_if_rep_president": 0.0231
+   "p_dem_if_dem_president": 0.0959,
+   "p_dem_if_rep_president": 0.0225
   },
   {
    "state": "GA",
@@ -3810,7 +3811,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0004,
+   "p_dem_if_dem_president": 0.0003,
    "p_dem_if_rep_president": 0.0001
   },
   {
@@ -3830,7 +3831,7 @@
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
    "p_dem": 0.9998,
-   "margin": 31.87,
+   "margin": 31.88,
    "low80": 21.74,
    "high80": 42.06,
    "nominees": null,
@@ -3838,7 +3839,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9995
+   "p_dem_if_rep_president": 0.9994
   },
   {
    "state": "HI",
@@ -3865,7 +3866,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.999
+   "p_dem_if_rep_president": 0.9989
   },
   {
    "state": "IA",
@@ -3885,14 +3886,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.5841,
    "margin": 1.69,
-   "low80": -8.38,
+   "low80": -8.37,
    "high80": 11.77,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.6582,
-   "p_dem_if_rep_president": 0.4044
+   "p_dem_if_dem_president": 0.6537,
+   "p_dem_if_rep_president": 0.3926
   },
   {
    "state": "IA",
@@ -3912,14 +3913,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.5915,
    "margin": 1.74,
-   "low80": -8.39,
+   "low80": -8.38,
    "high80": 11.81,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.6653,
-   "p_dem_if_rep_president": 0.4127
+   "p_dem_if_dem_president": 0.66,
+   "p_dem_if_rep_president": 0.4028
   },
   {
    "state": "IA",
@@ -3937,7 +3938,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.7512,
+   "p_dem": 0.7514,
    "margin": 5.34,
    "low80": -4.67,
    "high80": 15.42,
@@ -3945,8 +3946,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.8138,
-   "p_dem_if_rep_president": 0.5996
+   "p_dem_if_dem_president": 0.8108,
+   "p_dem_if_rep_president": 0.5883
   },
   {
    "state": "IA",
@@ -3972,8 +3973,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0013,
-   "p_dem_if_rep_president": 0.0003
+   "p_dem_if_dem_president": 0.0012,
+   "p_dem_if_rep_president": 0.0004
   },
   {
    "state": "ID",
@@ -4020,14 +4021,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0049,
    "margin": -22.38,
-   "low80": -32.61,
+   "low80": -32.6,
    "high80": -11.99,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0064,
-   "p_dem_if_rep_president": 0.0012
+   "p_dem_if_dem_president": 0.0062,
+   "p_dem_if_rep_president": 0.0013
   },
   {
    "state": "IL",
@@ -4048,7 +4049,7 @@
    "p_dem": 1.0,
    "margin": 40.86,
    "low80": 30.67,
-   "high80": 51.09,
+   "high80": 51.08,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -4075,7 +4076,7 @@
    "p_dem": 1.0,
    "margin": 41.25,
    "low80": 31.15,
-   "high80": 51.4,
+   "high80": 51.39,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -4128,7 +4129,7 @@
    "p_member_runs": 0.935,
    "p_dem": 1.0,
    "margin": 39.44,
-   "low80": 29.28,
+   "low80": 29.29,
    "high80": 49.52,
    "nominees": null,
    "poll_margin": null,
@@ -4188,8 +4189,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9758,
-   "p_dem_if_rep_president": 0.913
+   "p_dem_if_dem_president": 0.9749,
+   "p_dem_if_rep_president": 0.9097
   },
   {
    "state": "IL",
@@ -4242,8 +4243,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9935,
-   "p_dem_if_rep_president": 0.9685
+   "p_dem_if_dem_president": 0.9933,
+   "p_dem_if_rep_president": 0.9667
   },
   {
    "state": "IL",
@@ -4264,7 +4265,7 @@
    "p_dem": 1.0,
    "margin": 43.07,
    "low80": 32.95,
-   "high80": 53.2,
+   "high80": 53.19,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -4297,7 +4298,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9984
+   "p_dem_if_rep_president": 0.9982
   },
   {
    "state": "IL",
@@ -4317,14 +4318,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9902,
    "margin": 19.32,
-   "low80": 9.02,
+   "low80": 9.03,
    "high80": 29.52,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9956,
-   "p_dem_if_rep_president": 0.9772
+   "p_dem_if_dem_president": 0.9953,
+   "p_dem_if_rep_president": 0.9763
   },
   {
    "state": "IL",
@@ -4369,7 +4370,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.9827,
+   "p_dem": 0.9828,
    "margin": 17.55,
    "low80": 7.37,
    "high80": 27.75,
@@ -4377,8 +4378,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9915,
-   "p_dem_if_rep_president": 0.9613
+   "p_dem_if_dem_president": 0.9913,
+   "p_dem_if_rep_president": 0.9591
   },
   {
    "state": "IL",
@@ -4396,7 +4397,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.958,
+   "p_dem": 0.9581,
    "margin": 13.89,
    "low80": 3.7,
    "high80": 24.01,
@@ -4404,8 +4405,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9778,
-   "p_dem_if_rep_president": 0.9095
+   "p_dem_if_dem_president": 0.9771,
+   "p_dem_if_rep_president": 0.9054
   },
   {
    "state": "IL",
@@ -4452,14 +4453,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.013,
    "margin": -18.83,
-   "low80": -29.22,
+   "low80": -29.21,
    "high80": -8.4,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0172,
-   "p_dem_if_rep_president": 0.0029
+   "p_dem_if_dem_president": 0.0169,
+   "p_dem_if_rep_president": 0.0025
   },
   {
    "state": "IL",
@@ -4480,13 +4481,13 @@
    "p_dem": 0.9587,
    "margin": 13.89,
    "low80": 3.7,
-   "high80": 24.13,
+   "high80": 24.12,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9776,
-   "p_dem_if_rep_president": 0.9129
+   "p_dem_if_dem_president": 0.9768,
+   "p_dem_if_rep_president": 0.9088
   },
   {
    "state": "IN",
@@ -4512,8 +4513,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9371,
-   "p_dem_if_rep_president": 0.813
+   "p_dem_if_dem_president": 0.9352,
+   "p_dem_if_rep_president": 0.8062
   },
   {
    "state": "IN",
@@ -4539,8 +4540,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.006,
-   "p_dem_if_rep_president": 0.0011
+   "p_dem_if_dem_president": 0.0058,
+   "p_dem_if_rep_president": 0.001
   },
   {
    "state": "IN",
@@ -4612,7 +4613,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.2459,
+   "p_dem": 0.2458,
    "margin": -5.45,
    "low80": -15.56,
    "high80": 4.64,
@@ -4620,8 +4621,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3036,
-   "p_dem_if_rep_president": 0.1056
+   "p_dem_if_dem_president": 0.2979,
+   "p_dem_if_rep_president": 0.102
   },
   {
    "state": "IN",
@@ -4641,7 +4642,7 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0009,
    "margin": -28.36,
-   "low80": -38.53,
+   "low80": -38.52,
    "high80": -18.18,
    "nominees": null,
    "poll_margin": null,
@@ -4668,7 +4669,7 @@
    "p_member_runs": 0.832,
    "p_dem": 1.0,
    "margin": 46.21,
-   "low80": 36.01,
+   "low80": 36.02,
    "high80": 56.28,
    "nominees": null,
    "poll_margin": null,
@@ -4696,12 +4697,12 @@
    "p_dem": 0.0003,
    "margin": -31.91,
    "low80": -42.14,
-   "high80": -21.83,
+   "high80": -21.84,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0005,
+   "p_dem_if_dem_president": 0.0004,
    "p_dem_if_rep_president": 0.0001
   },
   {
@@ -4728,8 +4729,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0022,
-   "p_dem_if_rep_president": 0.0003
+   "p_dem_if_dem_president": 0.0021,
+   "p_dem_if_rep_president": 0.0004
   },
   {
    "state": "KS",
@@ -4755,7 +4756,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0012,
+   "p_dem_if_dem_president": 0.0011,
    "p_dem_if_rep_president": 0.0003
   },
   {
@@ -4782,8 +4783,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0204,
-   "p_dem_if_rep_president": 0.0041
+   "p_dem_if_dem_president": 0.0198,
+   "p_dem_if_rep_president": 0.0039
   },
   {
    "state": "KS",
@@ -4809,8 +4810,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9591,
-   "p_dem_if_rep_president": 0.87
+   "p_dem_if_dem_president": 0.9578,
+   "p_dem_if_rep_president": 0.8648
   },
   {
    "state": "KS",
@@ -4828,7 +4829,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0075,
+   "p_dem": 0.0074,
    "margin": -20.61,
    "low80": -30.97,
    "high80": -10.17,
@@ -4836,8 +4837,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0099,
-   "p_dem_if_rep_president": 0.0014
+   "p_dem_if_dem_president": 0.0096,
+   "p_dem_if_rep_president": 0.0012
   },
   {
    "state": "KY",
@@ -4917,7 +4918,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9994,
+   "p_dem_if_dem_president": 0.9993,
    "p_dem_if_rep_president": 0.9969
   },
   {
@@ -4939,7 +4940,7 @@
    "p_dem": 0.0003,
    "margin": -31.95,
    "low80": -42.03,
-   "high80": -21.83,
+   "high80": -21.84,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -4990,7 +4991,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.3215,
+   "p_dem": 0.3214,
    "margin": -3.63,
    "low80": -13.72,
    "high80": 6.53,
@@ -4998,8 +4999,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3833,
-   "p_dem_if_rep_president": 0.1726
+   "p_dem_if_dem_president": 0.3781,
+   "p_dem_if_rep_president": 0.1666
   },
   {
    "state": "LA",
@@ -5046,8 +5047,8 @@
    "p_member_runs": 0.832,
    "p_dem": 1.0,
    "margin": 53.43,
-   "low80": 43.32,
-   "high80": 63.53,
+   "low80": 43.33,
+   "high80": 63.52,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -5107,7 +5108,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.0007,
-   "p_dem_if_rep_president": 0.0004
+   "p_dem_if_rep_president": 0.0005
   },
   {
    "state": "LA",
@@ -5128,7 +5129,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.0023,
-   "p_dem_if_rep_president": 0.0006
+   "p_dem_if_rep_president": 0.0007
   },
   {
    "state": "LA",
@@ -5148,7 +5149,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0039,
+   "p_dem_if_dem_president": 0.0038,
    "p_dem_if_rep_president": 0.0009
   },
   {
@@ -5176,7 +5177,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9984,
-   "p_dem_if_rep_president": 0.9916
+   "p_dem_if_rep_president": 0.991
   },
   {
    "state": "MA",
@@ -5203,7 +5204,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9994
+   "p_dem_if_rep_president": 0.9993
   },
   {
    "state": "MA",
@@ -5230,7 +5231,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9997,
-   "p_dem_if_rep_president": 0.9984
+   "p_dem_if_rep_president": 0.9982
   },
   {
    "state": "MA",
@@ -5257,7 +5258,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9997,
-   "p_dem_if_rep_president": 0.9978
+   "p_dem_if_rep_president": 0.9976
   },
   {
    "state": "MA",
@@ -5365,7 +5366,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 1.0,
-   "p_dem_if_rep_president": 0.9996
+   "p_dem_if_rep_president": 0.9995
   },
   {
    "state": "MA",
@@ -5386,13 +5387,13 @@
    "p_dem": 0.9899,
    "margin": 19.28,
    "low80": 9.1,
-   "high80": 29.43,
+   "high80": 29.42,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9954,
-   "p_dem_if_rep_president": 0.9764
+   "p_dem_if_dem_president": 0.9952,
+   "p_dem_if_rep_president": 0.9753
   },
   {
    "state": "MD",
@@ -5418,8 +5419,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0644,
-   "p_dem_if_rep_president": 0.0143
+   "p_dem_if_dem_president": 0.0629,
+   "p_dem_if_rep_president": 0.0138
   },
   {
    "state": "MD",
@@ -5446,7 +5447,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9973
+   "p_dem_if_rep_president": 0.9972
   },
   {
    "state": "MD",
@@ -5473,7 +5474,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9992
+   "p_dem_if_rep_president": 0.9991
   },
   {
    "state": "MD",
@@ -5545,16 +5546,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9624,
+   "p_dem": 0.9625,
    "margin": 14.29,
    "low80": 4.17,
-   "high80": 24.37,
+   "high80": 24.36,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9801,
-   "p_dem_if_rep_president": 0.9189
+   "p_dem_if_dem_president": 0.9796,
+   "p_dem_if_rep_president": 0.9148
   },
   {
    "state": "MD",
@@ -5635,7 +5636,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9998,
-   "p_dem_if_rep_president": 0.9984
+   "p_dem_if_rep_president": 0.9983
   },
   {
    "state": "ME",
@@ -5661,8 +5662,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2375,
-   "p_dem_if_rep_president": 0.0866
+   "p_dem_if_dem_president": 0.233,
+   "p_dem_if_rep_president": 0.0844
   },
   {
    "state": "MI",
@@ -5688,8 +5689,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.016,
-   "p_dem_if_rep_president": 0.0016
+   "p_dem_if_dem_president": 0.0154,
+   "p_dem_if_rep_president": 0.0017
   },
   {
    "state": "MI",
@@ -5715,7 +5716,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0022,
+   "p_dem_if_dem_president": 0.0021,
    "p_dem_if_rep_president": 0.0001
   },
   {
@@ -5742,8 +5743,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9871,
-   "p_dem_if_rep_president": 0.9426
+   "p_dem_if_dem_president": 0.9869,
+   "p_dem_if_rep_president": 0.9392
   },
   {
    "state": "MI",
@@ -5761,16 +5762,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.6759,
+   "p_dem": 0.676,
    "margin": 3.51,
    "low80": -6.71,
-   "high80": 13.6,
+   "high80": 13.59,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7525,
-   "p_dem_if_rep_president": 0.49
+   "p_dem_if_dem_president": 0.7477,
+   "p_dem_if_rep_president": 0.4785
   },
   {
    "state": "MI",
@@ -5796,8 +5797,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0067,
-   "p_dem_if_rep_president": 0.0006
+   "p_dem_if_dem_president": 0.0065,
+   "p_dem_if_rep_president": 0.0007
   },
   {
    "state": "MI",
@@ -5818,13 +5819,13 @@
    "p_dem": 0.9995,
    "margin": 30.1,
    "low80": 19.9,
-   "high80": 40.16,
+   "high80": 40.15,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9998,
-   "p_dem_if_rep_president": 0.9988
+   "p_dem_if_rep_president": 0.9987
   },
   {
    "state": "MI",
@@ -5842,7 +5843,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.8719,
+   "p_dem": 0.872,
    "margin": 8.93,
    "low80": -1.18,
    "high80": 19.07,
@@ -5850,8 +5851,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9194,
-   "p_dem_if_rep_president": 0.7565
+   "p_dem_if_dem_president": 0.9174,
+   "p_dem_if_rep_president": 0.7473
   },
   {
    "state": "MI",
@@ -5869,7 +5870,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.8188,
+   "p_dem": 0.8189,
    "margin": 7.11,
    "low80": -2.87,
    "high80": 17.13,
@@ -5877,8 +5878,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.8776,
-   "p_dem_if_rep_president": 0.6752
+   "p_dem_if_dem_president": 0.8747,
+   "p_dem_if_rep_president": 0.6648
   },
   {
    "state": "MI",
@@ -5931,8 +5932,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7521,
-   "p_dem_if_rep_president": 0.4844
+   "p_dem_if_dem_president": 0.7476,
+   "p_dem_if_rep_president": 0.4726
   },
   {
    "state": "MI",
@@ -5959,7 +5960,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9952
+   "p_dem_if_rep_president": 0.9951
   },
   {
    "state": "MI",
@@ -5980,7 +5981,7 @@
    "p_dem": 1.0,
    "margin": 46.22,
    "low80": 36.0,
-   "high80": 56.4,
+   "high80": 56.39,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -6027,14 +6028,14 @@
    "p_member_runs": null,
    "p_dem": 0.2439,
    "margin": -5.33,
-   "low80": -15.29,
+   "low80": -15.28,
    "high80": 4.62,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2951,
-   "p_dem_if_rep_president": 0.1202
+   "p_dem_if_dem_president": 0.29,
+   "p_dem_if_rep_president": 0.1174
   },
   {
    "state": "MN",
@@ -6052,7 +6053,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9617,
+   "p_dem": 0.9618,
    "margin": 14.27,
    "low80": 4.02,
    "high80": 24.42,
@@ -6060,8 +6061,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9786,
-   "p_dem_if_rep_president": 0.9207
+   "p_dem_if_dem_president": 0.9782,
+   "p_dem_if_rep_president": 0.9164
   },
   {
    "state": "MN",
@@ -6082,13 +6083,13 @@
    "p_dem": 0.9992,
    "margin": 28.6,
    "low80": 18.48,
-   "high80": 38.66,
+   "high80": 38.65,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9996,
-   "p_dem_if_rep_president": 0.998
+   "p_dem_if_dem_president": 0.9997,
+   "p_dem_if_rep_president": 0.9978
   },
   {
    "state": "MN",
@@ -6163,13 +6164,13 @@
    "p_dem": 0.02,
    "margin": -16.99,
    "low80": -27.41,
-   "high80": -6.55,
+   "high80": -6.56,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0267,
-   "p_dem_if_rep_president": 0.0038
+   "p_dem_if_dem_president": 0.026,
+   "p_dem_if_rep_president": 0.0036
   },
   {
    "state": "MN",
@@ -6222,8 +6223,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0997,
-   "p_dem_if_rep_president": 0.0266
+   "p_dem_if_dem_president": 0.0973,
+   "p_dem_if_rep_president": 0.026
   },
   {
    "state": "MO",
@@ -6244,7 +6245,7 @@
    "p_dem": 1.0,
    "margin": 61.03,
    "low80": 50.93,
-   "high80": 71.0,
+   "high80": 70.99,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -6276,8 +6277,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.661,
-   "p_dem_if_rep_president": 0.4104
+   "p_dem_if_dem_president": 0.6559,
+   "p_dem_if_rep_president": 0.401
   },
   {
    "state": "MO",
@@ -6303,8 +6304,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0051,
-   "p_dem_if_rep_president": 0.0009
+   "p_dem_if_dem_president": 0.005,
+   "p_dem_if_rep_president": 0.0008
   },
   {
    "state": "MO",
@@ -6352,12 +6353,12 @@
    "p_dem": 0.9994,
    "margin": 30.04,
    "low80": 19.79,
-   "high80": 40.24,
+   "high80": 40.23,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9998,
+   "p_dem_if_dem_president": 0.9997,
    "p_dem_if_rep_president": 0.9987
   },
   {
@@ -6433,7 +6434,7 @@
    "p_dem": 0.0,
    "margin": -47.5,
    "low80": -57.86,
-   "high80": -37.14,
+   "high80": -37.15,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -6465,7 +6466,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0006,
+   "p_dem_if_dem_president": 0.0005,
    "p_dem_if_rep_president": 0.0003
   },
   {
@@ -6487,13 +6488,13 @@
    "p_dem": 0.9992,
    "margin": 28.23,
    "low80": 18.02,
-   "high80": 38.35,
+   "high80": 38.34,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9975
+   "p_dem_if_dem_president": 0.9998,
+   "p_dem_if_rep_president": 0.9974
   },
   {
    "state": "MS",
@@ -6513,14 +6514,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0028,
    "margin": -24.18,
-   "low80": -34.53,
+   "low80": -34.52,
    "high80": -13.73,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0037,
-   "p_dem_if_rep_president": 0.0005
+   "p_dem_if_dem_president": 0.0036,
+   "p_dem_if_rep_president": 0.0006
   },
   {
    "state": "MS",
@@ -6573,8 +6574,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5696,
-   "p_dem_if_rep_president": 0.3111
+   "p_dem_if_dem_president": 0.5635,
+   "p_dem_if_rep_president": 0.3025
   },
   {
    "state": "MT",
@@ -6601,7 +6602,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.0016,
-   "p_dem_if_rep_president": 0.0003
+   "p_dem_if_rep_president": 0.0004
   },
   {
    "state": "NC",
@@ -6619,7 +6620,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.4761,
+   "p_dem": 0.476,
    "margin": -0.48,
    "low80": -10.73,
    "high80": 9.71,
@@ -6627,8 +6628,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5566,
-   "p_dem_if_rep_president": 0.2798
+   "p_dem_if_dem_president": 0.5506,
+   "p_dem_if_rep_president": 0.2699
   },
   {
    "state": "NC",
@@ -6676,13 +6677,13 @@
    "p_dem": 0.4036,
    "margin": -1.92,
    "low80": -11.95,
-   "high80": 8.07,
+   "high80": 8.06,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.4789,
-   "p_dem_if_rep_president": 0.2205
+   "p_dem_if_dem_president": 0.473,
+   "p_dem_if_rep_president": 0.2116
   },
   {
    "state": "NC",
@@ -6727,7 +6728,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.1746,
+   "p_dem": 0.1745,
    "margin": -7.28,
    "low80": -17.36,
    "high80": 2.75,
@@ -6735,8 +6736,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2196,
-   "p_dem_if_rep_president": 0.0655
+   "p_dem_if_dem_president": 0.2157,
+   "p_dem_if_rep_president": 0.0614
   },
   {
    "state": "NC",
@@ -6757,13 +6758,13 @@
    "p_dem": 0.1782,
    "margin": -7.3,
    "low80": -17.47,
-   "high80": 2.74,
+   "high80": 2.73,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2241,
-   "p_dem_if_rep_president": 0.0671
+   "p_dem_if_dem_president": 0.2197,
+   "p_dem_if_rep_president": 0.0643
   },
   {
    "state": "NC",
@@ -6789,8 +6790,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0969,
-   "p_dem_if_rep_president": 0.0239
+   "p_dem_if_dem_president": 0.0949,
+   "p_dem_if_rep_president": 0.0226
   },
   {
    "state": "NC",
@@ -6808,7 +6809,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0163,
+   "p_dem": 0.0162,
    "margin": -17.56,
    "low80": -27.75,
    "high80": -7.35,
@@ -6816,8 +6817,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0215,
-   "p_dem_if_rep_president": 0.0036
+   "p_dem_if_dem_president": 0.0208,
+   "p_dem_if_rep_president": 0.0034
   },
   {
    "state": "NC",
@@ -6837,14 +6838,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.2396,
    "margin": -5.51,
-   "low80": -15.63,
+   "low80": -15.62,
    "high80": 4.59,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2975,
-   "p_dem_if_rep_president": 0.099
+   "p_dem_if_dem_president": 0.2923,
+   "p_dem_if_rep_president": 0.0947
   },
   {
    "state": "NC",
@@ -6864,14 +6865,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0271,
    "margin": -15.77,
-   "low80": -25.97,
+   "low80": -25.96,
    "high80": -5.53,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0353,
-   "p_dem_if_rep_president": 0.007
+   "p_dem_if_dem_president": 0.0345,
+   "p_dem_if_rep_president": 0.0065
   },
   {
    "state": "NC",
@@ -6889,16 +6890,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.4927,
+   "p_dem": 0.4928,
    "margin": -0.13,
-   "low80": -10.21,
+   "low80": -10.2,
    "high80": 9.97,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5744,
-   "p_dem_if_rep_president": 0.2941
+   "p_dem_if_dem_president": 0.5682,
+   "p_dem_if_rep_president": 0.2844
   },
   {
    "state": "NC",
@@ -6943,16 +6944,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.2397,
+   "p_dem": 0.2396,
    "margin": -5.48,
    "low80": -15.57,
-   "high80": 4.62,
+   "high80": 4.61,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2973,
-   "p_dem_if_rep_president": 0.1009
+   "p_dem_if_dem_president": 0.2925,
+   "p_dem_if_rep_president": 0.0951
   },
   {
    "state": "NC",
@@ -6973,13 +6974,13 @@
    "p_dem": 0.2419,
    "margin": -5.46,
    "low80": -15.55,
-   "high80": 4.62,
+   "high80": 4.61,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3,
-   "p_dem_if_rep_president": 0.102
+   "p_dem_if_dem_president": 0.2943,
+   "p_dem_if_rep_president": 0.0984
   },
   {
    "state": "ND",
@@ -6999,7 +7000,7 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0003,
    "margin": -31.87,
-   "low80": -42.03,
+   "low80": -42.02,
    "high80": -21.63,
    "nominees": null,
    "poll_margin": null,
@@ -7026,14 +7027,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.1105,
    "margin": -9.87,
-   "low80": -20.24,
+   "low80": -20.23,
    "high80": 0.51,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1388,
-   "p_dem_if_rep_president": 0.0422
+   "p_dem_if_dem_president": 0.1363,
+   "p_dem_if_rep_president": 0.0397
   },
   {
    "state": "NE",
@@ -7059,8 +7060,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9781,
-   "p_dem_if_rep_president": 0.9225
+   "p_dem_if_dem_president": 0.9776,
+   "p_dem_if_rep_president": 0.9187
   },
   {
    "state": "NE",
@@ -7105,7 +7106,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9428,
+   "p_dem": 0.9429,
    "margin": 12.46,
    "low80": 2.43,
    "high80": 22.52,
@@ -7113,8 +7114,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9667,
-   "p_dem_if_rep_president": 0.8848
+   "p_dem_if_dem_president": 0.9654,
+   "p_dem_if_rep_president": 0.8807
   },
   {
    "state": "NH",
@@ -7132,16 +7133,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9427,
+   "p_dem": 0.9428,
    "margin": 12.5,
    "low80": 2.34,
-   "high80": 22.68,
+   "high80": 22.67,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9659,
-   "p_dem_if_rep_president": 0.8862
+   "p_dem_if_dem_president": 0.9646,
+   "p_dem_if_rep_president": 0.8819
   },
   {
    "state": "NJ",
@@ -7167,8 +7168,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9995,
-   "p_dem_if_rep_president": 0.9966
+   "p_dem_if_dem_president": 0.9994,
+   "p_dem_if_rep_president": 0.9965
   },
   {
    "state": "NJ",
@@ -7194,8 +7195,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5723,
-   "p_dem_if_rep_president": 0.3108
+   "p_dem_if_dem_president": 0.5663,
+   "p_dem_if_rep_president": 0.3022
   },
   {
    "state": "NJ",
@@ -7215,14 +7216,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.9859,
    "margin": 17.86,
-   "low80": 7.81,
+   "low80": 7.82,
    "high80": 28.0,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9932,
-   "p_dem_if_rep_president": 0.968
+   "p_dem_if_dem_president": 0.9931,
+   "p_dem_if_rep_president": 0.9661
   },
   {
    "state": "NJ",
@@ -7248,7 +7249,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0035,
+   "p_dem_if_dem_president": 0.0034,
    "p_dem_if_rep_president": 0.0003
   },
   {
@@ -7269,14 +7270,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9324,
    "margin": 12.08,
-   "low80": 1.8,
+   "low80": 1.81,
    "high80": 22.31,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9596,
-   "p_dem_if_rep_president": 0.8658
+   "p_dem_if_dem_president": 0.9589,
+   "p_dem_if_rep_president": 0.859
   },
   {
    "state": "NJ",
@@ -7296,14 +7297,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9832,
    "margin": 17.5,
-   "low80": 7.26,
-   "high80": 27.78,
+   "low80": 7.27,
+   "high80": 27.77,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9923,
-   "p_dem_if_rep_president": 0.9608
+   "p_dem_if_dem_president": 0.9922,
+   "p_dem_if_rep_president": 0.9584
   },
   {
    "state": "NJ",
@@ -7329,8 +7330,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9135,
-   "p_dem_if_rep_president": 0.7687
+   "p_dem_if_dem_president": 0.9116,
+   "p_dem_if_rep_president": 0.7608
   },
   {
    "state": "NJ",
@@ -7375,7 +7376,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9424,
+   "p_dem": 0.9425,
    "margin": 12.48,
    "low80": 2.39,
    "high80": 22.61,
@@ -7383,8 +7384,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9668,
-   "p_dem_if_rep_president": 0.8829
+   "p_dem_if_dem_president": 0.9657,
+   "p_dem_if_rep_president": 0.878
   },
   {
    "state": "NJ",
@@ -7437,8 +7438,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9943,
-   "p_dem_if_rep_president": 0.9659
+   "p_dem_if_dem_president": 0.9942,
+   "p_dem_if_rep_president": 0.9637
   },
   {
    "state": "NJ",
@@ -7465,7 +7466,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9998,
-   "p_dem_if_rep_president": 0.9995
+   "p_dem_if_rep_president": 0.9994
   },
   {
    "state": "NM",
@@ -7486,13 +7487,13 @@
    "p_dem": 0.9944,
    "margin": 21.01,
    "low80": 10.9,
-   "high80": 31.12,
+   "high80": 31.11,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9975,
-   "p_dem_if_rep_president": 0.9868
+   "p_dem_if_dem_president": 0.9974,
+   "p_dem_if_rep_president": 0.986
   },
   {
    "state": "NM",
@@ -7518,8 +7519,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9035,
-   "p_dem_if_rep_president": 0.7453
+   "p_dem_if_dem_president": 0.901,
+   "p_dem_if_rep_president": 0.7372
   },
   {
    "state": "NM",
@@ -7545,8 +7546,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9773,
-   "p_dem_if_rep_president": 0.9114
+   "p_dem_if_dem_president": 0.9765,
+   "p_dem_if_rep_president": 0.9078
   },
   {
    "state": "NV",
@@ -7566,14 +7567,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9334,
    "margin": 12.1,
-   "low80": 1.83,
+   "low80": 1.84,
    "high80": 22.3,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9608,
-   "p_dem_if_rep_president": 0.8667
+   "p_dem_if_dem_president": 0.9593,
+   "p_dem_if_rep_president": 0.8619
   },
   {
    "state": "NV",
@@ -7599,8 +7600,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3879,
-   "p_dem_if_rep_president": 0.1661
+   "p_dem_if_dem_president": 0.383,
+   "p_dem_if_rep_president": 0.1584
   },
   {
    "state": "NV",
@@ -7618,16 +7619,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.902,
+   "p_dem": 0.9021,
    "margin": 10.3,
-   "low80": 0.08,
+   "low80": 0.09,
    "high80": 20.49,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9391,
-   "p_dem_if_rep_president": 0.8116
+   "p_dem_if_dem_president": 0.9376,
+   "p_dem_if_rep_president": 0.8035
   },
   {
    "state": "NV",
@@ -7647,14 +7648,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9346,
    "margin": 12.14,
-   "low80": 1.92,
+   "low80": 1.91,
    "high80": 22.3,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9609,
-   "p_dem_if_rep_president": 0.8706
+   "p_dem_if_dem_president": 0.9601,
+   "p_dem_if_rep_president": 0.8641
   },
   {
    "state": "NY",
@@ -7674,14 +7675,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.218,
    "margin": -6.24,
-   "low80": -16.57,
+   "low80": -16.56,
    "high80": 4.1,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.266,
-   "p_dem_if_rep_president": 0.1028
+   "p_dem_if_dem_president": 0.2618,
+   "p_dem_if_rep_president": 0.0982
   },
   {
    "state": "NY",
@@ -7707,8 +7708,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1386,
-   "p_dem_if_rep_president": 0.0414
+   "p_dem_if_dem_president": 0.136,
+   "p_dem_if_rep_president": 0.0391
   },
   {
    "state": "NY",
@@ -7734,8 +7735,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9155,
-   "p_dem_if_rep_president": 0.7642
+   "p_dem_if_dem_president": 0.9132,
+   "p_dem_if_rep_president": 0.7559
   },
   {
    "state": "NY",
@@ -7753,7 +7754,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9429,
+   "p_dem": 0.943,
    "margin": 12.49,
    "low80": 2.36,
    "high80": 22.58,
@@ -7761,8 +7762,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9674,
-   "p_dem_if_rep_president": 0.8835
+   "p_dem_if_dem_president": 0.9666,
+   "p_dem_if_rep_president": 0.8777
   },
   {
    "state": "NY",
@@ -7815,8 +7816,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9958,
-   "p_dem_if_rep_president": 0.9766
+   "p_dem_if_dem_president": 0.9957,
+   "p_dem_if_rep_president": 0.9751
   },
   {
    "state": "NY",
@@ -7942,7 +7943,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0198,
+   "p_dem": 0.0197,
    "margin": -17.04,
    "low80": -27.36,
    "high80": -6.69,
@@ -7950,8 +7951,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.026,
-   "p_dem_if_rep_president": 0.0047
+   "p_dem_if_dem_president": 0.0253,
+   "p_dem_if_rep_president": 0.0043
   },
   {
    "state": "NY",
@@ -8025,7 +8026,7 @@
    "p_member_runs": 0.832,
    "p_dem": 1.0,
    "margin": 42.57,
-   "low80": 32.36,
+   "low80": 32.37,
    "high80": 52.8,
    "nominees": null,
    "poll_margin": null,
@@ -8079,7 +8080,7 @@
    "p_member_runs": 0.935,
    "p_dem": 1.0,
    "margin": 41.21,
-   "low80": 31.14,
+   "low80": 31.15,
    "high80": 51.2,
    "nominees": null,
    "poll_margin": null,
@@ -8112,8 +8113,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9446,
-   "p_dem_if_rep_president": 0.8337
+   "p_dem_if_dem_president": 0.943,
+   "p_dem_if_rep_president": 0.8278
   },
   {
    "state": "NY",
@@ -8133,14 +8134,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9349,
    "margin": 12.1,
-   "low80": 1.95,
+   "low80": 1.96,
    "high80": 22.24,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9614,
-   "p_dem_if_rep_president": 0.8701
+   "p_dem_if_dem_president": 0.9601,
+   "p_dem_if_rep_president": 0.865
   },
   {
    "state": "NY",
@@ -8166,8 +8167,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9457,
-   "p_dem_if_rep_president": 0.8276
+   "p_dem_if_dem_president": 0.9441,
+   "p_dem_if_rep_president": 0.8215
   },
   {
    "state": "NY",
@@ -8193,8 +8194,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9981,
-   "p_dem_if_rep_president": 0.9926
+   "p_dem_if_dem_president": 0.9982,
+   "p_dem_if_rep_president": 0.992
   },
   {
    "state": "NY",
@@ -8215,13 +8216,13 @@
    "p_dem": 0.0159,
    "margin": -17.6,
    "low80": -27.75,
-   "high80": -7.45,
+   "high80": -7.46,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0211,
-   "p_dem_if_rep_president": 0.0031
+   "p_dem_if_dem_president": 0.0206,
+   "p_dem_if_rep_president": 0.003
   },
   {
    "state": "NY",
@@ -8247,8 +8248,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9892,
-   "p_dem_if_rep_president": 0.9487
+   "p_dem_if_dem_president": 0.9889,
+   "p_dem_if_rep_president": 0.9458
   },
   {
    "state": "NY",
@@ -8274,8 +8275,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.025,
-   "p_dem_if_rep_president": 0.0046
+   "p_dem_if_dem_president": 0.0244,
+   "p_dem_if_rep_president": 0.0044
   },
   {
    "state": "NY",
@@ -8295,14 +8296,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0127,
    "margin": -18.8,
-   "low80": -29.16,
-   "high80": -8.31,
+   "low80": -29.15,
+   "high80": -8.32,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0166,
-   "p_dem_if_rep_president": 0.0033
+   "p_dem_if_dem_president": 0.0163,
+   "p_dem_if_rep_president": 0.0028
   },
   {
    "state": "NY",
@@ -8329,7 +8330,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9968
+   "p_dem_if_rep_president": 0.9965
   },
   {
    "state": "NY",
@@ -8349,7 +8350,7 @@
    "p_member_runs": 0.935,
    "p_dem": 0.9994,
    "margin": 28.64,
-   "low80": 18.52,
+   "low80": 18.53,
    "high80": 38.75,
    "nominees": null,
    "poll_margin": null,
@@ -8374,16 +8375,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.8015,
+   "p_dem": 0.8016,
    "margin": 6.69,
-   "low80": -3.57,
+   "low80": -3.56,
    "high80": 16.91,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.8585,
-   "p_dem_if_rep_president": 0.6627
+   "p_dem_if_dem_president": 0.8556,
+   "p_dem_if_rep_president": 0.6532
   },
   {
    "state": "OH",
@@ -8403,7 +8404,7 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0001,
    "margin": -37.31,
-   "low80": -47.42,
+   "low80": -47.41,
    "high80": -27.14,
    "nominees": null,
    "poll_margin": null,
@@ -8490,8 +8491,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.01,
-   "p_dem_if_rep_president": 0.0016
+   "p_dem_if_dem_president": 0.0096,
+   "p_dem_if_rep_president": 0.0015
   },
   {
    "state": "OH",
@@ -8536,7 +8537,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.4971,
+   "p_dem": 0.497,
    "margin": -0.07,
    "low80": -10.24,
    "high80": 10.13,
@@ -8544,8 +8545,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5764,
-   "p_dem_if_rep_president": 0.3054
+   "p_dem_if_dem_president": 0.571,
+   "p_dem_if_rep_president": 0.2945
   },
   {
    "state": "OH",
@@ -8571,8 +8572,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0647,
-   "p_dem_if_rep_president": 0.0122
+   "p_dem_if_dem_president": 0.0631,
+   "p_dem_if_rep_president": 0.0116
   },
   {
    "state": "OH",
@@ -8590,16 +8591,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.4781,
+   "p_dem": 0.4782,
    "margin": -0.41,
-   "low80": -10.61,
-   "high80": 9.79,
+   "low80": -10.6,
+   "high80": 9.8,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.5567,
-   "p_dem_if_rep_president": 0.2876
+   "p_dem_if_dem_president": 0.5508,
+   "p_dem_if_rep_president": 0.2785
   },
   {
    "state": "OH",
@@ -8625,8 +8626,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.668,
-   "p_dem_if_rep_president": 0.3952
+   "p_dem_if_dem_president": 0.662,
+   "p_dem_if_rep_president": 0.3848
   },
   {
    "state": "OH",
@@ -8646,7 +8647,7 @@
    "p_member_runs": 0.832,
    "p_dem": 1.0,
    "margin": 58.78,
-   "low80": 48.67,
+   "low80": 48.68,
    "high80": 68.94,
    "nominees": null,
    "poll_margin": null,
@@ -8674,7 +8675,7 @@
    "p_dem": 0.0017,
    "margin": -25.98,
    "low80": -36.3,
-   "high80": -15.71,
+   "high80": -15.72,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -8698,16 +8699,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.9333,
+   "p_dem": 0.9334,
    "margin": 12.11,
-   "low80": 1.78,
+   "low80": 1.79,
    "high80": 22.23,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9618,
-   "p_dem_if_rep_president": 0.8639
+   "p_dem_if_dem_president": 0.9605,
+   "p_dem_if_rep_president": 0.8586
   },
   {
    "state": "OH",
@@ -8733,8 +8734,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0273,
-   "p_dem_if_rep_president": 0.0047
+   "p_dem_if_dem_president": 0.0266,
+   "p_dem_if_rep_president": 0.0045
   },
   {
    "state": "OH",
@@ -8752,7 +8753,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.4947,
+   "p_dem": 0.4948,
    "margin": -0.09,
    "low80": -10.19,
    "high80": 10.03,
@@ -8760,8 +8761,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.572,
-   "p_dem_if_rep_president": 0.3066
+   "p_dem_if_dem_president": 0.567,
+   "p_dem_if_rep_president": 0.2957
   },
   {
    "state": "OK",
@@ -8787,7 +8788,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0129,
+   "p_dem_if_dem_president": 0.0125,
    "p_dem_if_rep_president": 0.0027
   },
   {
@@ -8808,8 +8809,8 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0,
    "margin": -49.37,
-   "low80": -59.73,
-   "high80": -38.95,
+   "low80": -59.72,
+   "high80": -38.96,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -8836,7 +8837,7 @@
    "p_dem": 0.0,
    "margin": -40.35,
    "low80": -50.61,
-   "high80": -30.02,
+   "high80": -30.03,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -8863,7 +8864,7 @@
    "p_dem": 0.0006,
    "margin": -29.59,
    "low80": -39.88,
-   "high80": -19.23,
+   "high80": -19.22,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -8890,13 +8891,13 @@
    "p_dem": 0.0326,
    "margin": -15.2,
    "low80": -25.61,
-   "high80": -4.79,
+   "high80": -4.8,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0414,
-   "p_dem_if_rep_president": 0.0116
+   "p_dem_if_dem_president": 0.0405,
+   "p_dem_if_rep_president": 0.0109
   },
   {
    "state": "OR",
@@ -8949,8 +8950,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0034,
-   "p_dem_if_rep_president": 0.001
+   "p_dem_if_dem_president": 0.0033,
+   "p_dem_if_rep_president": 0.0011
   },
   {
    "state": "OR",
@@ -8995,7 +8996,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.99,
+   "p_dem": 0.9901,
    "margin": 19.25,
    "low80": 9.04,
    "high80": 29.49,
@@ -9003,8 +9004,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9951,
-   "p_dem_if_rep_president": 0.9777
+   "p_dem_if_dem_president": 0.995,
+   "p_dem_if_rep_president": 0.9767
   },
   {
    "state": "OR",
@@ -9025,13 +9026,13 @@
    "p_dem": 0.9764,
    "margin": 16.03,
    "low80": 5.94,
-   "high80": 26.14,
+   "high80": 26.13,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9884,
-   "p_dem_if_rep_president": 0.947
+   "p_dem_if_dem_president": 0.9878,
+   "p_dem_if_rep_president": 0.9449
   },
   {
    "state": "OR",
@@ -9049,7 +9050,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.9896,
+   "p_dem": 0.9897,
    "margin": 19.27,
    "low80": 9.09,
    "high80": 29.42,
@@ -9058,7 +9059,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9951,
-   "p_dem_if_rep_president": 0.9761
+   "p_dem_if_rep_president": 0.9746
   },
   {
    "state": "PA",
@@ -9084,8 +9085,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9469,
-   "p_dem_if_rep_president": 0.8262
+   "p_dem_if_dem_president": 0.946,
+   "p_dem_if_rep_president": 0.8171
   },
   {
    "state": "PA",
@@ -9106,7 +9107,7 @@
    "p_dem": 1.0,
    "margin": 42.6,
    "low80": 32.55,
-   "high80": 52.72,
+   "high80": 52.71,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -9165,8 +9166,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9987,
-   "p_dem_if_rep_president": 0.9906
+   "p_dem_if_dem_president": 0.9986,
+   "p_dem_if_rep_president": 0.9899
   },
   {
    "state": "PA",
@@ -9186,7 +9187,7 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9999,
    "margin": 35.45,
-   "low80": 25.31,
+   "low80": 25.32,
    "high80": 45.62,
    "nominees": null,
    "poll_margin": null,
@@ -9211,16 +9212,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.991,
+   "p_dem": 0.9911,
    "margin": 19.24,
-   "low80": 9.01,
+   "low80": 9.02,
    "high80": 29.4,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9961,
-   "p_dem_if_rep_president": 0.9788
+   "p_dem_if_dem_president": 0.996,
+   "p_dem_if_rep_president": 0.9774
   },
   {
    "state": "PA",
@@ -9241,13 +9242,13 @@
    "p_dem": 0.8177,
    "margin": 7.08,
    "low80": -3.05,
-   "high80": 17.18,
+   "high80": 17.17,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.8767,
-   "p_dem_if_rep_president": 0.6745
+   "p_dem_if_dem_president": 0.8736,
+   "p_dem_if_rep_president": 0.6644
   },
   {
    "state": "PA",
@@ -9273,8 +9274,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.6664,
-   "p_dem_if_rep_president": 0.3883
+   "p_dem_if_dem_president": 0.6616,
+   "p_dem_if_rep_president": 0.3749
   },
   {
    "state": "PA",
@@ -9321,14 +9322,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.6755,
    "margin": 3.56,
-   "low80": -6.56,
+   "low80": -6.55,
    "high80": 13.63,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7534,
-   "p_dem_if_rep_president": 0.4871
+   "p_dem_if_dem_president": 0.7493,
+   "p_dem_if_rep_president": 0.4735
   },
   {
    "state": "PA",
@@ -9348,14 +9349,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0115,
    "margin": -18.86,
-   "low80": -29.26,
-   "high80": -8.45,
+   "low80": -29.25,
+   "high80": -8.46,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0151,
-   "p_dem_if_rep_president": 0.0031
+   "p_dem_if_dem_president": 0.0147,
+   "p_dem_if_rep_president": 0.0029
   },
   {
    "state": "PA",
@@ -9376,13 +9377,13 @@
    "p_dem": 0.9987,
    "margin": 26.43,
    "low80": 16.27,
-   "high80": 36.67,
+   "high80": 36.66,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9995,
-   "p_dem_if_rep_president": 0.9968
+   "p_dem_if_dem_president": 0.9994,
+   "p_dem_if_rep_president": 0.9969
   },
   {
    "state": "PA",
@@ -9435,7 +9436,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0007,
+   "p_dem_if_dem_president": 0.0006,
    "p_dem_if_rep_president": 0.0
   },
   {
@@ -9489,8 +9490,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0168,
-   "p_dem_if_rep_president": 0.0025
+   "p_dem_if_dem_president": 0.0162,
+   "p_dem_if_rep_president": 0.0027
   },
   {
    "state": "PA",
@@ -9516,8 +9517,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9778,
-   "p_dem_if_rep_president": 0.9072
+   "p_dem_if_dem_president": 0.9769,
+   "p_dem_if_rep_president": 0.9029
   },
   {
    "state": "RI",
@@ -9544,7 +9545,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9998,
-   "p_dem_if_rep_president": 0.9993
+   "p_dem_if_rep_president": 0.9992
   },
   {
    "state": "RI",
@@ -9570,8 +9571,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9858,
-   "p_dem_if_rep_president": 0.9422
+   "p_dem_if_dem_president": 0.9853,
+   "p_dem_if_rep_president": 0.9395
   },
   {
    "state": "SC",
@@ -9597,8 +9598,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.4828,
-   "p_dem_if_rep_president": 0.2217
+   "p_dem_if_dem_president": 0.4772,
+   "p_dem_if_rep_president": 0.2126
   },
   {
    "state": "SC",
@@ -9616,16 +9617,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0754,
+   "p_dem": 0.0753,
    "margin": -11.65,
    "low80": -21.92,
-   "high80": -1.26,
+   "high80": -1.27,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0973,
-   "p_dem_if_rep_president": 0.022
+   "p_dem_if_dem_president": 0.0952,
+   "p_dem_if_rep_president": 0.0207
   },
   {
    "state": "SC",
@@ -9673,13 +9674,13 @@
    "p_dem": 0.0126,
    "margin": -18.84,
    "low80": -29.2,
-   "high80": -8.44,
+   "high80": -8.45,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0171,
-   "p_dem_if_rep_president": 0.0018
+   "p_dem_if_dem_president": 0.0166,
+   "p_dem_if_rep_president": 0.0019
   },
   {
    "state": "SC",
@@ -9705,8 +9706,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.012,
-   "p_dem_if_rep_president": 0.0022
+   "p_dem_if_dem_president": 0.0116,
+   "p_dem_if_rep_president": 0.0021
   },
   {
    "state": "SC",
@@ -9733,7 +9734,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9994
+   "p_dem_if_rep_president": 0.9993
   },
   {
    "state": "SC",
@@ -9753,13 +9754,13 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0069,
    "margin": -20.64,
-   "low80": -30.98,
+   "low80": -30.97,
    "high80": -10.32,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0092,
+   "p_dem_if_dem_president": 0.0089,
    "p_dem_if_rep_president": 0.0014
   },
   {
@@ -9786,8 +9787,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0021,
-   "p_dem_if_rep_president": 0.0001
+   "p_dem_if_dem_president": 0.002,
+   "p_dem_if_rep_president": 0.0
   },
   {
    "state": "TN",
@@ -9840,8 +9841,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0019,
-   "p_dem_if_rep_president": 0.0006
+   "p_dem_if_dem_president": 0.0018,
+   "p_dem_if_rep_president": 0.0007
   },
   {
    "state": "TN",
@@ -9886,16 +9887,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0829,
+   "p_dem": 0.0828,
    "margin": -10.93,
    "low80": -21.02,
-   "high80": -0.81,
+   "high80": -0.82,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1059,
-   "p_dem_if_rep_president": 0.0272
+   "p_dem_if_dem_president": 0.1039,
+   "p_dem_if_rep_president": 0.0253
   },
   {
    "state": "TN",
@@ -9916,13 +9917,13 @@
    "p_dem": 0.0159,
    "margin": -17.52,
    "low80": -27.66,
-   "high80": -7.36,
+   "high80": -7.37,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0205,
-   "p_dem_if_rep_president": 0.0048
+   "p_dem_if_dem_president": 0.02,
+   "p_dem_if_rep_president": 0.0047
   },
   {
    "state": "TN",
@@ -9943,12 +9944,12 @@
    "p_dem": 0.0032,
    "margin": -22.96,
    "low80": -33.08,
-   "high80": -12.68,
+   "high80": -12.69,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0044,
+   "p_dem_if_dem_president": 0.0043,
    "p_dem_if_rep_president": 0.0005
   },
   {
@@ -9970,13 +9971,13 @@
    "p_dem": 0.0088,
    "margin": -19.37,
    "low80": -29.52,
-   "high80": -9.17,
+   "high80": -9.18,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0112,
-   "p_dem_if_rep_president": 0.0031
+   "p_dem_if_dem_president": 0.0109,
+   "p_dem_if_rep_president": 0.003
   },
   {
    "state": "TN",
@@ -9997,13 +9998,13 @@
    "p_dem": 0.0191,
    "margin": -17.03,
    "low80": -27.36,
-   "high80": -6.66,
+   "high80": -6.67,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0253,
-   "p_dem_if_rep_president": 0.0041
+   "p_dem_if_dem_president": 0.0245,
+   "p_dem_if_rep_president": 0.004
   },
   {
    "state": "TN",
@@ -10021,16 +10022,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0255,
+   "p_dem": 0.0254,
    "margin": -15.79,
-   "low80": -25.95,
+   "low80": -25.94,
    "high80": -5.72,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0332,
-   "p_dem_if_rep_president": 0.0068
+   "p_dem_if_dem_president": 0.0323,
+   "p_dem_if_rep_president": 0.0067
   },
   {
    "state": "TX",
@@ -10050,7 +10051,7 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0001,
    "margin": -42.12,
-   "low80": -52.47,
+   "low80": -52.46,
    "high80": -31.8,
    "nominees": null,
    "poll_margin": null,
@@ -10077,14 +10078,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0095,
    "margin": -19.38,
-   "low80": -29.53,
+   "low80": -29.52,
    "high80": -9.21,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0125,
-   "p_dem_if_rep_president": 0.0024
+   "p_dem_if_dem_president": 0.0122,
+   "p_dem_if_rep_president": 0.0022
   },
   {
    "state": "TX",
@@ -10110,8 +10111,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0163,
-   "p_dem_if_rep_president": 0.0023
+   "p_dem_if_dem_president": 0.0157,
+   "p_dem_if_rep_president": 0.0025
   },
   {
    "state": "TX",
@@ -10131,13 +10132,13 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0066,
    "margin": -20.57,
-   "low80": -30.9,
+   "low80": -30.89,
    "high80": -10.16,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0087,
+   "p_dem_if_dem_president": 0.0085,
    "p_dem_if_rep_president": 0.0016
   },
   {
@@ -10164,8 +10165,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0246,
-   "p_dem_if_rep_president": 0.0051
+   "p_dem_if_dem_president": 0.024,
+   "p_dem_if_rep_president": 0.0049
   },
   {
    "state": "TX",
@@ -10191,8 +10192,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0151,
-   "p_dem_if_rep_president": 0.0022
+   "p_dem_if_dem_president": 0.0146,
+   "p_dem_if_rep_president": 0.0023
   },
   {
    "state": "TX",
@@ -10219,7 +10220,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9999,
-   "p_dem_if_rep_president": 0.9996
+   "p_dem_if_rep_president": 0.9995
   },
   {
    "state": "TX",
@@ -10239,13 +10240,13 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0034,
    "margin": -22.97,
-   "low80": -33.13,
-   "high80": -12.85,
+   "low80": -33.12,
+   "high80": -12.86,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0044,
+   "p_dem_if_dem_president": 0.0043,
    "p_dem_if_rep_president": 0.0007
   },
   {
@@ -10264,7 +10265,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.1765,
+   "p_dem": 0.1764,
    "margin": -7.29,
    "low80": -17.35,
    "high80": 2.77,
@@ -10272,8 +10273,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.2195,
-   "p_dem_if_rep_president": 0.0724
+   "p_dem_if_dem_president": 0.2154,
+   "p_dem_if_rep_president": 0.0695
   },
   {
    "state": "TX",
@@ -10291,7 +10292,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.015,
+   "p_dem": 0.0149,
    "margin": -17.6,
    "low80": -27.74,
    "high80": -7.51,
@@ -10299,8 +10300,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0198,
-   "p_dem_if_rep_president": 0.0036
+   "p_dem_if_dem_president": 0.0192,
+   "p_dem_if_rep_president": 0.0034
   },
   {
    "state": "TX",
@@ -10353,7 +10354,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.013,
+   "p_dem_if_dem_president": 0.0127,
    "p_dem_if_rep_president": 0.0021
   },
   {
@@ -10407,8 +10408,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0098,
-   "p_dem_if_rep_president": 0.0016
+   "p_dem_if_dem_president": 0.0095,
+   "p_dem_if_rep_president": 0.0017
   },
   {
    "state": "TX",
@@ -10434,8 +10435,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3804,
-   "p_dem_if_rep_president": 0.1693
+   "p_dem_if_dem_president": 0.3756,
+   "p_dem_if_rep_president": 0.1622
   },
   {
    "state": "TX",
@@ -10462,7 +10463,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9996,
-   "p_dem_if_rep_president": 0.9978
+   "p_dem_if_rep_president": 0.9977
   },
   {
    "state": "TX",
@@ -10482,14 +10483,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0201,
    "margin": -17.0,
-   "low80": -27.28,
+   "low80": -27.27,
    "high80": -6.72,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0263,
-   "p_dem_if_rep_president": 0.0051
+   "p_dem_if_dem_president": 0.0257,
+   "p_dem_if_rep_president": 0.0045
   },
   {
    "state": "TX",
@@ -10596,7 +10597,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0201,
+   "p_dem_if_dem_president": 0.0195,
    "p_dem_if_rep_president": 0.0048
   },
   {
@@ -10623,7 +10624,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0123,
+   "p_dem_if_dem_president": 0.012,
    "p_dem_if_rep_president": 0.0022
   },
   {
@@ -10650,8 +10651,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.3781,
-   "p_dem_if_rep_president": 0.1705
+   "p_dem_if_dem_president": 0.3733,
+   "p_dem_if_rep_president": 0.164
   },
   {
    "state": "TX",
@@ -10669,7 +10670,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.0498,
+   "p_dem": 0.0497,
    "margin": -13.43,
    "low80": -23.66,
    "high80": -3.14,
@@ -10677,8 +10678,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0639,
-   "p_dem_if_rep_president": 0.0159
+   "p_dem_if_dem_president": 0.0625,
+   "p_dem_if_rep_president": 0.0149
   },
   {
    "state": "TX",
@@ -10704,8 +10705,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0159,
-   "p_dem_if_rep_president": 0.0036
+   "p_dem_if_dem_president": 0.0155,
+   "p_dem_if_rep_president": 0.0035
   },
   {
    "state": "TX",
@@ -10726,12 +10727,12 @@
    "p_dem": 0.0094,
    "margin": -19.42,
    "low80": -29.57,
-   "high80": -9.26,
+   "high80": -9.27,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0122,
+   "p_dem_if_dem_president": 0.0119,
    "p_dem_if_rep_president": 0.0025
   },
   {
@@ -10752,14 +10753,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0198,
    "margin": -17.0,
-   "low80": -27.31,
+   "low80": -27.3,
    "high80": -6.66,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0262,
-   "p_dem_if_rep_president": 0.0041
+   "p_dem_if_dem_president": 0.0254,
+   "p_dem_if_rep_president": 0.0045
   },
   {
    "state": "TX",
@@ -10785,8 +10786,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7276,
-   "p_dem_if_rep_president": 0.4884
+   "p_dem_if_dem_president": 0.7233,
+   "p_dem_if_rep_president": 0.4781
   },
   {
    "state": "TX",
@@ -10866,8 +10867,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0169,
-   "p_dem_if_rep_president": 0.003
+   "p_dem_if_dem_president": 0.0165,
+   "p_dem_if_rep_president": 0.0028
   },
   {
    "state": "TX",
@@ -10893,8 +10894,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0509,
-   "p_dem_if_rep_president": 0.0115
+   "p_dem_if_dem_president": 0.0497,
+   "p_dem_if_rep_president": 0.0113
   },
   {
    "state": "TX",
@@ -10914,7 +10915,7 @@
    "p_member_runs": 0.935,
    "p_dem": 1.0,
    "margin": 41.18,
-   "low80": 31.1,
+   "low80": 31.11,
    "high80": 51.27,
    "nominees": null,
    "poll_margin": null,
@@ -10939,16 +10940,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.832,
-   "p_dem": 0.656,
+   "p_dem": 0.6561,
    "margin": 3.13,
    "low80": -7.09,
-   "high80": 13.3,
+   "high80": 13.29,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7255,
-   "p_dem_if_rep_president": 0.4871
+   "p_dem_if_dem_president": 0.7216,
+   "p_dem_if_rep_president": 0.4761
   },
   {
    "state": "TX",
@@ -10968,14 +10969,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.5887,
    "margin": 1.7,
-   "low80": -8.43,
+   "low80": -8.42,
    "high80": 11.77,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.661,
-   "p_dem_if_rep_president": 0.4136
+   "p_dem_if_dem_president": 0.6559,
+   "p_dem_if_rep_president": 0.4045
   },
   {
    "state": "TX",
@@ -11001,7 +11002,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.009,
+   "p_dem_if_dem_president": 0.0087,
    "p_dem_if_rep_president": 0.0019
   },
   {
@@ -11049,14 +11050,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.0163,
    "margin": -17.6,
-   "low80": -27.79,
+   "low80": -27.78,
    "high80": -7.42,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0215,
-   "p_dem_if_rep_president": 0.0036
+   "p_dem_if_dem_president": 0.021,
+   "p_dem_if_rep_president": 0.0032
   },
   {
    "state": "UT",
@@ -11109,7 +11110,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0024,
+   "p_dem_if_dem_president": 0.0023,
    "p_dem_if_rep_president": 0.0003
   },
   {
@@ -11130,7 +11131,7 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0002,
    "margin": -36.69,
-   "low80": -47.03,
+   "low80": -47.02,
    "high80": -26.27,
    "nominees": null,
    "poll_margin": null,
@@ -11190,8 +11191,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7487,
-   "p_dem_if_rep_president": 0.4954
+   "p_dem_if_dem_president": 0.744,
+   "p_dem_if_rep_president": 0.4836
   },
   {
    "state": "VA",
@@ -11209,7 +11210,7 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.8716,
+   "p_dem": 0.8717,
    "margin": 8.92,
    "low80": -1.2,
    "high80": 19.03,
@@ -11217,8 +11218,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9186,
-   "p_dem_if_rep_president": 0.7581
+   "p_dem_if_dem_president": 0.9156,
+   "p_dem_if_rep_president": 0.751
   },
   {
    "state": "VA",
@@ -11238,7 +11239,7 @@
    "p_member_runs": 0.832,
    "p_dem": 1.0,
    "margin": 40.83,
-   "low80": 30.72,
+   "low80": 30.73,
    "high80": 51.0,
    "nominees": null,
    "poll_margin": null,
@@ -11290,16 +11291,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.0951,
+   "p_dem": 0.095,
    "margin": -10.4,
-   "low80": -20.6,
+   "low80": -20.59,
    "high80": -0.23,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1211,
-   "p_dem_if_rep_president": 0.0321
+   "p_dem_if_dem_president": 0.1185,
+   "p_dem_if_rep_president": 0.0306
   },
   {
    "state": "VA",
@@ -11325,8 +11326,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.011,
-   "p_dem_if_rep_president": 0.0017
+   "p_dem_if_dem_president": 0.0107,
+   "p_dem_if_rep_president": 0.0018
   },
   {
    "state": "VA",
@@ -11344,16 +11345,16 @@
    "plan": "Has not said",
    "status": "Incumbent's intent unknown",
    "p_member_runs": 0.935,
-   "p_dem": 0.9431,
+   "p_dem": 0.9432,
    "margin": 12.46,
-   "low80": 2.35,
+   "low80": 2.36,
    "high80": 22.5,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9686,
-   "p_dem_if_rep_president": 0.8813
+   "p_dem_if_dem_president": 0.9674,
+   "p_dem_if_rep_president": 0.8771
   },
   {
    "state": "VA",
@@ -11434,7 +11435,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.997,
-   "p_dem_if_rep_president": 0.9805
+   "p_dem_if_rep_president": 0.979
   },
   {
    "state": "VA",
@@ -11508,7 +11509,7 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9999,
    "margin": 35.47,
-   "low80": 25.24,
+   "low80": 25.25,
    "high80": 45.66,
    "nominees": null,
    "poll_margin": null,
@@ -11542,7 +11543,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9997,
-   "p_dem_if_rep_president": 0.9986
+   "p_dem_if_rep_president": 0.9985
   },
   {
    "state": "WA",
@@ -11563,13 +11564,13 @@
    "p_dem": 0.7312,
    "margin": 4.89,
    "low80": -5.26,
-   "high80": 15.02,
+   "high80": 15.01,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7947,
-   "p_dem_if_rep_president": 0.5757
+   "p_dem_if_dem_president": 0.7916,
+   "p_dem_if_rep_president": 0.5634
   },
   {
    "state": "WA",
@@ -11590,13 +11591,13 @@
    "p_dem": 0.0157,
    "margin": -17.57,
    "low80": -27.77,
-   "high80": -7.4,
+   "high80": -7.41,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0207,
-   "p_dem_if_rep_president": 0.0035
+   "p_dem_if_dem_president": 0.0203,
+   "p_dem_if_rep_president": 0.0032
   },
   {
    "state": "WA",
@@ -11622,8 +11623,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.1711,
-   "p_dem_if_rep_president": 0.0609
+   "p_dem_if_dem_president": 0.1687,
+   "p_dem_if_rep_president": 0.0575
   },
   {
    "state": "WA",
@@ -11644,13 +11645,13 @@
    "p_dem": 0.9989,
    "margin": 26.91,
    "low80": 16.71,
-   "high80": 37.02,
+   "high80": 37.01,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.9994,
-   "p_dem_if_rep_president": 0.9976
+   "p_dem_if_rep_president": 0.9974
   },
   {
    "state": "WA",
@@ -11670,7 +11671,7 @@
    "p_member_runs": 0.832,
    "p_dem": 1.0,
    "margin": 78.56,
-   "low80": 68.4,
+   "low80": 68.41,
    "high80": 88.74,
    "nominees": null,
    "poll_margin": null,
@@ -11697,14 +11698,14 @@
    "p_member_runs": 0.832,
    "p_dem": 0.9582,
    "margin": 13.89,
-   "low80": 3.72,
+   "low80": 3.73,
    "high80": 23.99,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.9759,
-   "p_dem_if_rep_president": 0.9148
+   "p_dem_if_dem_president": 0.9751,
+   "p_dem_if_rep_president": 0.9112
   },
   {
    "state": "WA",
@@ -11725,7 +11726,7 @@
    "p_dem": 1.0,
    "margin": 48.04,
    "low80": 37.8,
-   "high80": 58.26,
+   "high80": 58.25,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -11758,7 +11759,7 @@
    "polls": 0,
    "poll_share": 0.0,
    "p_dem_if_dem_president": 0.999,
-   "p_dem_if_rep_president": 0.9952
+   "p_dem_if_rep_president": 0.9948
   },
   {
    "state": "WI",
@@ -11778,14 +11779,14 @@
    "p_member_runs": 0.935,
    "p_dem": 0.751,
    "margin": 5.34,
-   "low80": -4.85,
+   "low80": -4.84,
    "high80": 15.45,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.8199,
-   "p_dem_if_rep_president": 0.5829
+   "p_dem_if_dem_president": 0.8158,
+   "p_dem_if_rep_president": 0.5718
   },
   {
    "state": "WI",
@@ -11806,7 +11807,7 @@
    "p_dem": 1.0,
    "margin": 46.23,
    "low80": 35.97,
-   "high80": 56.41,
+   "high80": 56.4,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
@@ -11838,8 +11839,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.7531,
-   "p_dem_if_rep_president": 0.4828
+   "p_dem_if_dem_president": 0.748,
+   "p_dem_if_rep_president": 0.472
   },
   {
    "state": "WI",
@@ -11892,7 +11893,7 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0176,
+   "p_dem_if_dem_president": 0.0171,
    "p_dem_if_rep_president": 0.0032
   },
   {
@@ -11914,13 +11915,13 @@
    "p_dem": 0.0493,
    "margin": -13.42,
    "low80": -23.82,
-   "high80": -3.05,
+   "high80": -3.06,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0634,
-   "p_dem_if_rep_president": 0.0156
+   "p_dem_if_dem_president": 0.0618,
+   "p_dem_if_rep_president": 0.0149
   },
   {
    "state": "WI",
@@ -11946,8 +11947,8 @@
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0128,
-   "p_dem_if_rep_president": 0.0019
+   "p_dem_if_dem_president": 0.0124,
+   "p_dem_if_rep_president": 0.0018
   },
   {
    "state": "WI",
@@ -11968,13 +11969,13 @@
    "p_dem": 0.0415,
    "margin": -13.96,
    "low80": -24.05,
-   "high80": -3.76,
+   "high80": -3.77,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
    "poll_share": 0.0,
-   "p_dem_if_dem_president": 0.0548,
-   "p_dem_if_rep_president": 0.0099
+   "p_dem_if_dem_president": 0.0533,
+   "p_dem_if_rep_president": 0.0095
   },
   {
    "state": "WV",
@@ -11994,7 +11995,7 @@
    "p_member_runs": 0.832,
    "p_dem": 0.0001,
    "margin": -38.58,
-   "low80": -48.93,
+   "low80": -48.92,
    "high80": -28.19,
    "nominees": null,
    "poll_margin": null,
@@ -12022,7 +12023,7 @@
    "p_dem": 0.0002,
    "margin": -35.52,
    "low80": -45.63,
-   "high80": -25.37,
+   "high80": -25.38,
    "nominees": null,
    "poll_margin": null,
    "polls": 0,
