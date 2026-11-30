@@ -181,6 +181,7 @@ def read(inp, today, new_day, offline, economy=False):
     if not offline:
         try:
             d, r = odds(get(ODDS_URL)); price = round(d / (d + r), 4); seen['odds'] = today
+            inp['odds_listed'] = {'dem': d, 'rep': r, 'at': now.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')}     # as the page lists them, for the Research tab
             if new_day or abs(price - inp['market_dem']) >= ODDS_STEP:        # small hourly wobbles are not news
                 inp['market_dem'] = price
                 inp['market_note'] = f"electionbettingodds.com, party to win the presidency, {now.strftime('%B')} {now.day}, {now.year}: Democrats {d}%, Republicans {r}%"

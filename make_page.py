@@ -79,6 +79,7 @@ def main():
     # (update.py keeps them with the inputs). The forecast does not read them.
     held_in = json.load(open('data/inputs.json')) if os.path.exists('data/inputs.json') else {}
     data['lichtman_2028'] = held_in.get('lichtman_2028')
+    data['odds_listed'] = held_in.get('odds_listed')        # Election Betting Odds as its page lists them at the last reading (Research tab)
     # and his own ratings of 2028 once Wikipedia's table of his predictions has them (lichtman.py): the reading shown, and when read
     lw = held_in.get('lichtman_wiki') or {}; data['lichtman_wiki'] = {'shown': lw.get('shown'), 'read': lw.get('read'), 'revision': lw.get('revision')} if lw else None
     # the misery index and growth in election years, for the Research tab's primaries and economy study: built from the figures in data/economy/ each time

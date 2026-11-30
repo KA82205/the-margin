@@ -61,6 +61,7 @@ def test_small_moves_in_the_odds_are_not_news():
         feed['odds'] = page(d0 + 0.4, 100 - d0 - 0.4)
         _, inp, _, failed = U.read(held, held['as_of'], False, False)
         assert inp['market_dem'] == held['market_dem'] and inp['market_note'] == held['market_note']         # under a point: the price in use stays
+        assert inp['odds_listed']['dem'] == float(f'{d0 + 0.4:.1f}') and inp['odds_listed']['rep'] == float(f'{100 - d0 - 0.4:.1f}')   # but the figures as listed are kept for the Research tab
         assert any('Nowcast' in f for f in failed) and not any('Keys' in f or 'odds' in f for f in failed)   # the Nowcast is needed and is reported; the Keys count is for show and is not
         assert inp['keys'] == held['keys']                                                                    # and keep their last values
         feed['odds'] = page(d0 + 2.0, 100 - d0 - 2.0)

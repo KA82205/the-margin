@@ -322,7 +322,8 @@ def combine(contracts, now, aggregate=None):
         # part of the rest, never for the sum
         qs = sorted((c['quality'] for c in use), reverse=True); together = min(1.0, qs[0] + 0.25 * sum(qs[1:]))
         res[k] = {'p': round(1 / (1 + math.exp(-z)), 4), 'quality': round(together, 4), 'real_money': any(c['real_money'] for c in use),
-                  'providers': [{'provider': c['provider'], 'p': round(c['p'], 4), 'quality': c['quality'], 'real_money': c['real_money'], 'volume': c.get('volume'), 'traders': c.get('traders'), 'spread': c.get('spread'),
+                  'providers': [{'provider': c['provider'], 'p': round(c['p'], 4), 'dem': None if c.get('dem') is None else round(c['dem'], 4), 'rep': None if c.get('rep') is None else round(c['rep'], 4),
+                                 'quality': c['quality'], 'real_money': c['real_money'], 'volume': c.get('volume'), 'traders': c.get('traders'), 'spread': c.get('spread'),
                                  'last_trade': c.get('last_trade'), 'url': c.get('url'), 'id': c['id']} for c in sorted(use, key=lambda c: -c['quality'])]}
     if aggregate is not None:
         k = 'winner:US'

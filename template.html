@@ -353,7 +353,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .pel.lrc .yr small{display:block;font-size:12px;line-height:16px;color:var(--muted)}
 .pel.lrc .w{font-size:13px;line-height:18px;color:var(--ink2);padding:6px 0}.pel.lrc .w .ph{display:none}.pel.lrc .hd .w{padding:0;font-size:12px;line-height:16px}
 /* the markets today and the market-informed runs: each one's chance as a bar split at 50%, the Democrats' share on the left */
-.mk .rw{display:grid;grid-template-columns:232px 40px minmax(0,1fr) 40px;gap:0 12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.mk .rw{display:grid;grid-template-columns:232px 48px minmax(0,1fr) 48px;gap:0 12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
 .mk .rw.hd{min-height:0;padding:0 0 8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
 .mk .rw.gp{display:block;min-height:0;padding:16px 0 6px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;font-weight:600;color:var(--ink2)}
 .mk .lb small{display:block;font-size:12px;line-height:16px;color:var(--muted)}.mk .rw.on .lb{font-weight:500}
@@ -361,7 +361,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .mk .sb::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--ink2)}
 .mk .hd .t50{position:relative;align-self:stretch}.mk .hd .t50 span{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
 .mk .d,.mk .n{text-align:right;font-variant-numeric:tabular-nums}.mk .p{font-variant-numeric:tabular-nums}.mk .rw:not(.hd) .d,.mk .rw:not(.hd) .p{color:var(--ink2)}.mk .rw.on .d,.mk .rw.on .p{color:var(--ink);font-weight:500}
-.mk.mkx .rw{grid-template-columns:208px 36px minmax(0,1fr) 36px 44px 56px 44px}.mk .ph{display:none}
+.mk.mkx .rw{grid-template-columns:200px 48px minmax(0,1fr) 48px 44px 56px 44px}.mk .ph{display:none}
 .rtl.mks .rw{grid-template-columns:256px minmax(0,1fr) 112px}
 /* Lichtman's keys for 2028: each key, its 2028 standing (a bar split by the chance it holds, which favors the party in
    power), and how often it held from 1952 to 2024 */
@@ -385,7 +385,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
   .lrp .el{grid-template-columns:44px 58px minmax(0,1fr) 58px;gap:6px 8px}.lrp .px{display:none}.lrp .k,.lrp .n{font-size:13px}
   .rtl.lrm .rw{grid-template-columns:minmax(0,1fr) auto}
   .pel.lrc .rw{grid-template-columns:60px minmax(0,1fr) 28px}.pel.lrc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.lrc .hd .w{display:none}.pel.lrc .w .ph{display:inline}
-  .mk .rw,.mk.mkx .rw{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px 8px;padding:8px 0}.mk .rw .lb{grid-column:1/-1}.mk .rw.hd .lb{display:none}.mk .px{display:none}.mk .ph{display:inline}
+  .mk .rw,.mk.mkx .rw{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 8px;padding:8px 0}.mk .rw .lb{grid-column:1/-1}.mk .rw.hd .lb{display:none}.mk .px{display:none}.mk .ph{display:inline}
   .rtl.mks .rw{grid-template-columns:minmax(0,1fr) auto}
   .lk .rw{grid-template-columns:22px minmax(0,1fr);gap:6px 8px}.lk .rw .st{grid-column:2}.lk .rw .hs,.lk .rw.hd .st{display:none}.lk .kn .ph{display:block}
   .kc,.kcx{gap:0 2px}.kc{height:170px}.kc em,.kcx{font-size:10px}
@@ -1068,20 +1068,24 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
     const spread = p => p.spread != null ? ', ' + Math.max(1, Math.round(100 * p.spread)) + (Math.round(100 * p.spread) <= 1 ? ' cent' : ' cents') + ' between bid and ask' : '';
     const link = p => p.url ? '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.provider) + '</a>' : esc(p.provider);
     const rows = [['The Margin, official forecast', [F.p_dem, F.p_rep], 'The share of all simulated elections each party wins outright; 269 to 269 in ' + pc(F.p_tie || 0, 1), true]];
-    (us.providers || []).forEach(p => rows.push([link(p), [p.p, 1 - p.p], depth(p) + spread(p)]));
-    if (K.election_betting_odds != null && !(us.providers || []).some(p => p.provider === 'Election Betting Odds')) rows.push(['<a href="https://electionbettingodds.com/" rel="noopener">Election Betting Odds</a>', [K.election_betting_odds, 1 - K.election_betting_odds], 'An average of several exchanges, so not counted again beside them']);
-    if (us.p != null && (us.providers || []).length > 1) rows.push(['Markets together, by quality', [us.p, 1 - us.p], 'Each provider\'s best market, weighted by how much is staked, how recently it traded and how tight its prices are']);
+    const own = p => p.dem != null || p.rep != null ? [p.dem != null ? p.dem : 1 - p.rep, p.rep != null ? p.rep : 1 - p.dem] : [p.p, 1 - p.p];      // as the market lists them
+    (us.providers || []).forEach(p => rows.push([link(p), own(p), depth(p) + spread(p)]));
+    const EL = DATA.odds_listed;
+    if (K.election_betting_odds != null && !(us.providers || []).some(p => p.provider === 'Election Betting Odds')) rows.push(['<a href="https://electionbettingodds.com/" rel="noopener">Election Betting Odds</a>',
+      EL ? [EL.dem / 100, EL.rep / 100] : [K.election_betting_odds, 1 - K.election_betting_odds], 'An average of several exchanges, so not counted again beside them']);
+    if (us.p != null && (us.providers || []).length > 1) rows.push(['Markets together, by quality', [us.p, 1 - us.p], 'Each provider\'s best market, weighted by how much is staked, how recently it traded and how tight its prices are; the two parties only']);
     if (inf.p_dem != null) rows.push(['Market-informed run, experimental', [inf.p_dem, inf.p_rep != null ? inf.p_rep : 1 - inf.p_dem], 'The official simulated elections, weighted toward ' + inf.events + ' market prices. Not the forecast']);
     // the national popular vote is another question, so it has its own rows: the forecast's chance and the markets'
     const PV = K.popular_vote, pop = PV && PV.p != null ? [['The Margin, official forecast', [F.p_popular, 1 - F.p_popular], 'The share of simulated elections in which each party wins more votes nationwide', true],
-      [(PV.providers || []).length === 1 ? link(PV.providers[0]) : 'Markets', [PV.p, 1 - PV.p], (PV.providers || []).length === 1 ? depth(PV.providers[0]) + spread(PV.providers[0]) : 'Each provider\'s best market, weighted by quality']] : [];
+      [(PV.providers || []).length === 1 ? link(PV.providers[0]) : 'Markets', (PV.providers || []).length === 1 ? own(PV.providers[0]) : [PV.p, 1 - PV.p], (PV.providers || []).length === 1 ? depth(PV.providers[0]) + spread(PV.providers[0]) : 'Each provider\'s best market, weighted by quality']] : [];
     // each one's chance as a bar split at 50%, the Democrats' share on the left
-    const mkRow = (r, extra) => '<div class="rw' + (r[3] ? ' on' : '') + '"><span class="lb">' + r[0] + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</span><span class="d">' + pc(r[1][0]) + '</span>' +
-      '<span class="sb" aria-hidden="true"><i style="flex:' + r[1][0] + ';background:var(--d)"></i><i style="flex:' + r[1][1] + ';background:var(--r)"></i></span><span class="p">' + pc(r[1][1]) + '</span>' + (extra || '') + '</div>';
+    const mkRow = (r, extra) => { const d = r[1][0], q = r[1][1], gap = Math.max(0, 1 - d - q);
+      return '<div class="rw' + (r[3] ? ' on' : '') + '"><span class="lb">' + r[0] + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</span><span class="d">' + pc(d, 1) + '</span>' +
+        '<span class="sb" aria-hidden="true"><i style="flex:' + d + ';background:var(--d)"></i>' + (gap >= 0.001 ? '<i style="flex:' + gap + ';background:var(--line2)"></i>' : '') + '<i style="flex:' + q + ';background:var(--r)"></i></span><span class="p">' + pc(q, 1) + '</span>' + (extra || '') + '</div>'; };
     const mkHd = (lab, more) => '<div class="rw hd"><span class="lb">' + lab + '</span><span class="d">Dem.</span><span class="t50" aria-hidden="true"><span>50%</span></span><span class="p">Rep.</span>' + (more || '') + '</div>';
     $('mk-t').innerHTML = mkHd('Source') + '<div class="rw gp">Who wins the presidency</div>' + rows.map(r => mkRow(r)).join('') + (pop.length ? '<div class="rw gp">Who wins the most votes nationwide</div>' + pop.map(r => mkRow(r)).join('') : '');
     const failed = Object.keys(K.failed || {});
-    $('mk-cap').textContent = 'Read ' + (K.read || '').replace('T', ' ').replace('Z', ' UTC') + '.' + (failed.length ? ' Not read this time: ' + failed.join(', ') + '.' : '') + ' Each state\'s profile shows the markets for that state.';
+    $('mk-cap').textContent = 'Read ' + (K.read || '').replace('T', ' ').replace('Z', ' UTC') + '.' + (failed.length ? ' Not read this time: ' + failed.join(', ') + '.' : '') + ' Each market as it lists its prices, the middle of the bid and the ask where it has both. In gray, what neither party has: other candidates, a 269 to 269 tie in the forecast, or prices that do not add up to 100. Each state\'s profile shows the markets for that state.';
     // the Model tab: what the experimental run is and what it gives
     $('mm-p').innerHTML = 'The official forecast gives prediction markets no weight (the end of this piece says why). Beside it, an <b>experimental</b> run asks what the same simulated elections would say if the markets were partly believed. It does not move the headline. It gives every simulated election a weight, so that each event a market prices (the national winner, a state) happens a little more or less often: its chance moves toward the market\'s by half the market\'s quality, on the log-odds scale. A thin market moves almost nothing. ' +
       'Because whole elections are weighted, the chance of winning, the electoral votes, each state and the national vote stay consistent with each other. If the markets pulled so hard that fewer than a quarter of the elections would effectively remain, every pull is halved.';
