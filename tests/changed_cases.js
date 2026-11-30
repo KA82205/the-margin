@@ -19,14 +19,14 @@ const poll = (who, end, ap, dis) => ({pollster: who, end, approve: ap, disapprov
 const enns = {models: {enns: [52.14, 52.4], desart: [49.846, 49.846], sources: {enns: 'site run', desart: 'site run'}}};
 const cases = [
   ['November 29: an old poll ages out', base, [/^On November 29, 2026, Democrats’ chance of winning rose from 70% to 71% \(70\.16% to 70\.95% before rounding\)\./,
-    /What moved it: Tipping Point’s models, which the forecast averages in, moving toward the Democrats \(\+0\.5 points\) and the president’s net approval falling from −31\.2 to −31\.6 \(\+0\.3 points\)\./,
+    /What moved it: the president’s net approval falling from −31\.2 to −31\.6, which moved both models the forecast averages: its own approval equation \(\+0\.3 points\) and Tipping Point’s \(\+0\.5 points\)\./,
     /No new approval poll came in, but The Honest Poll’s survey \(37% approve, 62% disapprove, conducted to October 29\) aged out of the 30-day average\./,
     /Tipping Point’s approval-and-economy model went from D\+4\.3 to D\+4\.5, on the same approval average\./, /There were no new polls of the race itself\./, /D\+4\.1 to D\+4\.2\.$/],
-    [/long-range model went/, /method/]],
+    [/long-range model went/, /method/, /which the forecast averages in/]],
   ['approval climbs on a new poll', day({shown: [71, 69], chance: [70.9, 69.2], parts: [{key: 'approval', d: -0.012}, {key: 'models', d: -0.006}]},
     {approval: A({net: [-31.6, -29.8], added: [poll('YouGov', '2026-12-01', 38, 58)]}), models: {enns: [52.235, 51.8], desart: [49.846, 49.846]}}),
-    [/fell from 71% to 69%/, /the president’s net approval rising from −31\.6 to −29\.8 \(−1\.2 points\)/, /One new approval poll came in: YouGov’s survey \(38% approve, 58% disapprove, conducted to December 1\)\./,
-     /moving toward the Republicans \(−0\.6 points\)/], [/aged out/, /no new approval poll/]],
+    [/fell from 71% to 69%/, /the president’s net approval rising from −31\.6 to −29\.8, which moved both models the forecast averages: its own approval equation \(−1\.2 points\) and Tipping Point’s \(−0\.6 points\)\./,
+     /One new approval poll came in: YouGov’s survey \(38% approve, 58% disapprove, conducted to December 1\)\./], [/aged out/, /no new approval poll/, /moving toward the Republicans/]],
   ['a pollster replaces its poll, another is revised', day({}, {approval: A({renewed: [poll('Ipsos', '2026-11-30', 31, 66)], revised: [{pollster: 'Verasight', end: '2026-11-13', approve: [31, 32], disapprove: [66, 65]}]})}),
     [/Ipsos published a newer poll, which replaced its older one\./, /Verasight’s figures were revised\./], [/no new approval poll/]],
   ['four polls age out', day({}, {approval: A({aged: [poll('A', '2026-10-29', 40, 55), poll('B', '2026-10-29', 41, 54), poll('C', '2026-10-29', 39, 57), poll('D', '2026-10-29', 38, 58)]})}),
@@ -71,6 +71,15 @@ const cases = [
     [/on a change in the adjustment for the vice president, JD Vance\./]],
   ['tickets and candidates', day({parts: [{key: 'models', d: 0.003}]}, {approval: undefined, candidates: {people: [['A'], ['B']], tickets_changed: true}, models: {enns: [52.2, 52.2], desart: [49.8, 50.4]}}),
     [/long-range model went from R\+0\.4 to D\+0\.8, on a change in the candidates polled\./, /The parties’ tickets changed\./]],
+  ['approval and the economy both feed the models: kept apart', day({parts: [{key: 'models', d: 0.009}, {key: 'approval', d: 0.003}]}, {economy: {through: ['2026-09', '2026-10'], revised: false, weight: [0.55, 0.55]}, ...enns}),
+    [/What moved it: Tipping Point’s models, which the forecast averages in, moving toward the Democrats \(\+0\.9 points\) and the president’s net approval falling from −31\.2 to −31\.6 \(\+0\.3 points\)\./,
+     /on the same approval average and state economic figures through October 2026\./], [/which moved both models/]],
+  ['the two move opposite ways: kept apart', day({parts: [{key: 'approval', d: 0.004}, {key: 'models', d: -0.002}]}),
+    [/the president’s net approval falling from −31\.2 to −31\.6 \(\+0\.4 points\) and Tipping Point’s models, which the forecast averages in, moving toward the Republicans \(−0\.2 points\)\./], [/which moved both models/]],
+  ['approval through both models, and a day less', day({shown: [70, 72], chance: [70.3, 71.6], parts: [{key: 'approval', d: 0.008}, {key: 'models', d: 0.005}, {key: 'time', d: 0.001}]}),
+    [/What moved it: the president’s net approval falling from −31\.2 to −31\.6, which moved both models the forecast averages: its own approval equation \(\+0\.8 points\) and Tipping Point’s \(\+0\.5 points\); and one day fewer until the election \(\+0\.1 points\)\./]],
+  ['the long-range model moves too: kept apart', day({parts: [{key: 'approval', d: 0.004}, {key: 'models', d: 0.003}]}, {models: {enns: [52.14, 52.235], desart: [49.846, 50.1], sources: {}}}),
+    [/\(\+0\.4 points\) and Tipping Point’s models, which the forecast averages in, moving toward the Democrats \(\+0\.3 points\)\./], [/which moved both models/]],
 ];
 let bad = 0;
 for (const [name, C, must, no = []] of cases) {

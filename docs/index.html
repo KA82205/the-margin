@@ -872,10 +872,21 @@ const DATA = {"f":{"as_of":"2026-11-30","days_out":708,"p_dem":0.731525,"p_model
                   models: p => 'Tipping Point’s models, which the forecast averages in, moving toward the ' + (p.d > 0 ? 'Democrats' : 'Republicans'),
                   polls: () => 'the national polls', state_polls: () => 'the state polls',
                   time: () => (gap === 1 ? 'one day' : word(gap) + ' days') + ' fewer until the election'};
-    const bits = P.map(p => (name[p.key] ? name[p.key](p) : p.name) + ' (' + pts(p.d) + ')');
+    // The approval equation and Tipping Point's models read the same approval average. When approval is the only thing that
+    // changed in what Tipping Point's models read, and both parts moved the same way, the two parts are one move seen
+    // through two models and are written as one: the approval change, then each model's half of it.
+    const pa = P.find(p => p.key === 'approval'), pm = P.find(p => p.key === 'models'), Mo = R.models || {};
+    const still = v => !v || v[0] == null || v[1] == null || Math.abs(v[0] - v[1]) < 0.0005;
+    const tied = !!(pa && pm && (pa.d > 0) === (pm.d > 0) && A.net && A.net[0] !== A.net[1] && R.models && !still(Mo.enns) && still(Mo.desart) &&
+      !R.state_approval && !R.economy && !R.vp && !R.authors && !R.national_polls && !R.candidates && !R.desart_final && !R.june_approval);
+    const bits = [];
+    P.forEach(p => { if (tied && (p === pa || p === pm)) { if (p === P.find(q => q === pa || q === pm))
+        bits.push(name.approval() + ', which moved both models the forecast averages: its own approval equation (' + pts(pa.d) + ') and Tipping Point’s (' + pts(pm.d) + ')'); return; }
+      bits.push((name[p.key] ? name[p.key](p) : p.name) + ' (' + pts(p.d) + ')'); });
     if (C.other != null && Math.abs(C.other) >= 0.0005) bits.push('other inputs (' + pts(C.other) + ')');
     if (C.method != null && Math.abs(C.method) >= 0.0005) bits.push('a change to the method (' + pts(C.method) + ')');
-    if (bits.length) s += 'What moved it: ' + list(bits) + '. ';
+    const semi = x => x.length < 2 ? x.join('') : x.slice(0, -1).join('; ') + '; and ' + x[x.length - 1];          // the joined part has an "and" of its own
+    if (bits.length) s += 'What moved it: ' + (tied ? semi(bits) : list(bits)) + '. ';
     // 3. why each input moved: only what changed in it, and only for inputs whose part moved the chance or fed the models
     const has = k => P.some(p => p.key === k), why = [];
     if (A.net && (has('approval') || has('models'))) {                                                    // the approval average
