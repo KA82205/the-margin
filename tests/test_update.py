@@ -238,6 +238,67 @@ def test_lichtmans_own_ratings_are_read_from_wikipedia_and_wait_a_day():
     s = LI.step(s, '2028-09-10', None, 7); assert s['shown'] is None
 
 
+POLLYVOTE_2024 = ('Forecast\t\t\nPresident\tHarris\tTrump\nElectoral College: Toss-up\t272.71277375\t265.28722625\nPopular vote: Toss-up\t50.487500000000004\t49.512499999999996\n'
+                  'Last update: November 5, 2024, 7:15 AM EST\t\t\n' + '\t\t\n' * 20)       # pollyvote.com/data/us24/pollyvote_latest.csv, as it stands
+
+
+def test_the_pollyvotes_forecast_is_read_from_its_own_table():
+    # its 2024 table as the site keeps it; then the shapes that must not be taken
+    r = U.pollyvote(POLLYVOTE_2024)
+    assert r == {'names': ['Harris', 'Trump'], 'share': [50.49, 49.51], 'ev': [272.7, 265.3], 'updated': 'November 5, 2024, 7:15 AM EST'}, r
+    assert U.pollyvote(POLLYVOTE_2024.replace('Electoral College: Toss-up\t272.71277375\t265.28722625\n', ''))['ev'] is None, 'a table with no electoral votes keeps its shares'
+    for bad in (POLLYVOTE_2024.replace('50.487500000000004', '60.4875'), POLLYVOTE_2024.replace('President\tHarris\tTrump', 'President\t\t'), '<html>Not found</html>',
+                POLLYVOTE_2024.replace('272.71277375', '372.7')):
+        try:
+            U.pollyvote(bad); raise RuntimeError('a PollyVote table that does not add up was accepted')
+        except (AssertionError, ValueError):
+            pass
+
+
+def test_the_pollyvote_is_looked_for_once_a_day_and_never_touches_the_forecast():
+    import urllib.error
+    held = inputs(); real = U.get; asked = []
+    import polls; real_polls = polls.main; polls.main = lambda argv: 0
+
+    def fake(url, tries=3):
+        if url == U.POLLYVOTE_URL:
+            asked.append(tries)
+            if not pages: raise urllib.error.HTTPError(url, 404, 'Not Found', {}, None)
+            return pages[0]
+        raise OSError('not in this test')
+    try:
+        U.get = fake; U.ECONOMY = lambda: []
+        pages = []; U.PV.clear(); U.LW.clear(); U.ECON.clear()
+        _, plain, _, _ = U.read(held, '2027-10-01', True, False)
+        assert not asked and 'pollyvote_2028' not in plain, 'looked for only on the day\'s first run'
+        _, inp, _, _ = U.read(held, '2027-10-01', True, False, economy=True)
+        assert asked == [1] and 'pollyvote_2028' not in inp, 'not published: one look, no retries, nothing held'
+        pages = [POLLYVOTE_2024]; U.PV.clear(); U.LW.clear(); U.ECON.clear()
+        _, inp, _, _ = U.read(held, '2027-10-02', True, False, economy=True)
+        _, again, _, _ = U.read(held, '2027-10-02', True, False, economy=True)
+        assert asked == [1, 1] and inp['pollyvote_2028']['share'] == [50.49, 49.51] and inp['pollyvote_2028']['read'] == '2027-10-02' and again['pollyvote_2028'] == inp['pollyvote_2028'], 'once a run, carried by every look'
+        drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed', 'pollyvote_2028', 'lichtman_wiki')}
+        assert drop(inp) == drop(U.read(held, '2027-10-02', True, False)[1]), 'nothing the forecast reads changes'
+    finally:
+        U.get = real; polls.main = real_polls; U.PV.clear(); U.LW.clear(); U.ECON.clear(); U.ECONOMY = lambda: []
+
+
+def test_the_pollyvote_record_is_its_own():
+    # the record the Research tab shows, against its replication files as kept (data/pollyvote.csv) and this site's results
+    import csv
+    P = json.load(open('data/research.json'))['pollyvote']; rows = list(csv.DictReader(open('data/pollyvote.csv')))
+    last = {int(r['year']): r for r in rows if r['days'] == '1'}
+    by = {x['year']: x for x in P['years']}
+    assert [x['year'] for x in P['years']] == [1992, 1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024] and P['n'] == 6 and (P['popular'], P['presidency']) == (5, 4)
+    for y in (2004, 2008, 2012, 2024):
+        assert abs(by[y]['forecast'] - float(last[y]['published'])) < 0.006, y
+    assert by[2012]['forecast'] == 51.02 and P['four_part_2012'] == 50.89 and by[2016]['forecast'] == 52.5 and by[2020]['forecast'] == 47.9 and by[2024]['forecast'] == 50.49
+    assert abs(P['miss'] - sum(abs(by[y]['miss']) for y in (2004, 2008, 2012, 2016, 2020, 2024)) / 6) < 0.006 and 0.7 < P['miss'] < 0.9
+    assert all(sum(1 for r in rows if r['year'] == str(y)) == 100 for y in (1992, 1996, 2000, 2004, 2008, 2012, 2024)), 'the last 100 days of each election in its files'
+    K = {k['kind']: k for k in P['kinds']}
+    assert K['pollyvote']['days100'] < min(K[k]['days100'] for k in ('markets', 'polls', 'models', 'experts')) and K['citizens']['days100'] < K['pollyvote']['days100']
+
+
 if __name__ == '__main__':
     for name, fn in sorted(globals().items()):
         if name.startswith('test_') and callable(fn):

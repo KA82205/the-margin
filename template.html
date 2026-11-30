@@ -352,6 +352,11 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .pel.lrc .rw{grid-template-columns:80px minmax(0,1fr) 64px 52px 224px;min-height:48px}
 .pel.lrc .yr small{display:block;font-size:12px;line-height:16px;color:var(--muted)}
 .pel.lrc .w{font-size:13px;line-height:18px;color:var(--ink2);padding:6px 0}.pel.lrc .w .ph{display:none}.pel.lrc .hd .w{padding:0;font-size:12px;line-height:16px}
+/* the PollyVote: each election's last forecast against the result, and each kind of forecast against the average */
+.pel.pvc .rw{grid-template-columns:80px minmax(0,1fr) 88px 52px 200px;min-height:48px}
+.pel.pvc .yr small{display:block;font-size:12px;line-height:16px;color:var(--muted)}.pel.pvc .n{text-align:right;font-variant-numeric:tabular-nums}
+.pel.pvc .w{font-size:13px;line-height:18px;color:var(--ink2);padding:6px 0}.pel.pvc .w b{font-weight:600;color:var(--ink)}.pel.pvc .hd .w{padding:0;font-size:12px;line-height:16px}
+.rtl.pvm .rw{grid-template-columns:256px minmax(0,1fr) 112px}
 /* the markets today and the market-informed runs: each one's chance as a bar split at 50%, the Democrats' share on the left */
 .mk .rw{display:grid;grid-template-columns:232px 48px minmax(0,1fr) 48px;gap:0 12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
 .mk .rw.hd{min-height:0;padding:0 0 8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
@@ -385,6 +390,8 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
   .lrp .el{grid-template-columns:44px 58px minmax(0,1fr) 58px;gap:6px 8px}.lrp .px{display:none}.lrp .k,.lrp .n{font-size:13px}
   .rtl.lrm .rw{grid-template-columns:minmax(0,1fr) auto}
   .pel.lrc .rw{grid-template-columns:60px minmax(0,1fr) 28px}.pel.lrc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.lrc .hd .w{display:none}.pel.lrc .w .ph{display:inline}
+  .pel.pvc .rw{grid-template-columns:60px minmax(0,1fr)}.pel.pvc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.pvc .hd .w{display:none}
+  .rtl.pvm .rw{grid-template-columns:minmax(0,1fr) auto}
   .mk .rw,.mk.mkx .rw{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 8px;padding:8px 0}.mk .rw .lb{grid-column:1/-1}.mk .rw.hd .lb{display:none}.mk .px{display:none}.mk .ph{display:inline}
   .rtl.mks .rw{grid-template-columns:minmax(0,1fr) auto}
   .lk .rw{grid-template-columns:22px minmax(0,1fr);gap:6px 8px}.lk .rw .st{grid-column:2}.lk .rw .hs,.lk .rw.hd .st{display:none}.lk .kn .ph{display:block}
@@ -722,6 +729,12 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 <figure class="mid"><b>How far off a typical state was, 2008 to 2024</b><div class="sub">The average gap between a state's forecast and its result, in points of the two-party vote. Shorter is better.</div><div class="rtl rt-w3 lrm" id="lrm"></div><figcaption id="lrm-cap"></figcaption></figure>
 <figure class="mid"><b>Its state forecasts, election by election</b><div class="sub">The average of its 50 state misses and toward which party, in points of the two-party vote, and the states it called wrong</div><div class="pel lrc" id="lry"></div><figcaption id="lry-cap"></figcaption></figure>
 <div class="col"><p id="p-lr3"></p></div></article>
+<article class="study" id="s-pollyvote" data-k="PollyVote"><div class="col"><h2>Does an average of forecasts beat the forecasters?</h2><p id="p-pv"></p><div class="keys" id="pv-keys"></div></div>
+<figure class="mid"><b>The PollyVote’s last forecast against the result</b><div class="sub">How far its final forecast missed the two-party vote, in points, and toward which party</div><div class="pel pvc" id="pvy"></div><figcaption id="pvy-cap"></figcaption></figure>
+<div class="col"><p id="p-pv2"></p></div>
+<figure class="mid"><b>Each kind of forecast against the average</b><div class="sub" id="pvm-sub"></div><div class="rtl rt-w3 pvm" id="pvm"></div><figcaption id="pvm-cap"></figcaption>
+<details class="more"><summary>Each election’s last forecasts, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pvm-t"></table></div></details></figure>
+<div class="col"><p id="p-pv3"></p></div></article>
 <article class="study" id="s-markets" data-k="Prediction markets"><div class="col" id="markets"><h2>Do prediction markets add anything to the forecast?</h2><p id="mk-intro"></p></div>
 <figure class="mid"><b>What the markets say today</b><div class="sub">Each source's chance for each party</div><div class="mk" id="mk-t"></div><figcaption id="mk-cap"></figcaption></figure>
 <div class="col" id="market-method"><h3>The experimental run</h3><p id="mm-p"></p></div>
@@ -1557,6 +1570,67 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
     $('lkh-lg').innerHTML = '<span><i style="background:var(--d)"></i>Democrats in power</span><span><i style="background:var(--r)"></i>Republicans in power</span><span><i style="box-shadow:inset 0 0 0 2px var(--muted)"></i>Open: the party in power lost</span><span><i style="width:16px;height:0;border-radius:0;border-top:1px dashed var(--ink2)"></i>Six false keys</span>';
     $('lkh-cap').innerHTML = 'Lichtman’s own ratings, as listed on Wikipedia: up to 1980 made after the fact, and from ' + H.first_prediction + ' the calls he made before each election. In bold, the elections the keys missed. The calls count the winner of the Electoral College' + (miss.includes(2000) ? '; in 2000 Gore, whom the keys favored, won the national vote and lost the Electoral College' : '') + '.';
     $('p-lk3').innerHTML = 'In a close year one key decides the call. In ' + list(close.map(x => String(x.year))) + ' the count was five or six, so a single key rated the other way would have changed it' + (close.length ? '; the keys called ' + (closeRight === close.length ? 'all ' + ['', '', 'two', 'three', 'four', 'five'][close.length] : ['none', 'one', 'two', 'three', 'four'][closeRight] + ' of those ' + ['', '', 'two', 'three', 'four', 'five'][close.length]) + ' right' : '') + '. Seven of the thirteen keys rest on Lichtman’s judgment, which is why they are left open here until he rates them. None of this is part of the forecast.';
+  })();
+  // ---- research: the PollyVote, a forecast made by averaging the forecasts of others (research.py, pollyvote; data/pollyvote.csv
+  // from its replication files). Every share is the party in power's share of the two-party vote, against this site's results.
+  // Its 2028 forecast, once it is published, as update.py last read it.
+  (function () { const P = (DATA.research || {}).pollyvote, el = $('s-pollyvote'); if (!P || !P.years || !P.years.length) { if (el) el.remove(); return; }
+    const f1 = v => (Math.round(v * 10) / 10).toFixed(1), f2 = v => v.toFixed(2), PARTY = {D: 'Democrats', R: 'Republicans'};
+    const word = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] || String(n);
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const real = P.years.filter(x => x.kind === 'published'), K = {}, yr = y => P.years.find(x => x.year === y); P.kinds.forEach(k => { K[k.kind] = k; });
+    const lead = x => x.forecast > 50 ? x.nominee : x.other;                          // the candidate its forecast had ahead
+    const fate = x => x.presidency ? 'won' : x.popular ? 'won the vote, lost the Electoral College' : 'lost';
+    const missed = real.filter(x => !x.presidency);
+    $('pv-keys').innerHTML = [[f1(P.miss) + ' points', 'the average miss of its last forecast, ' + real[0].year + ' to ' + real[real.length - 1].year], [P.popular + ' of ' + P.n, 'elections in which its leader won the national vote'], [P.presidency + ' of ' + P.n, 'elections in which its leader won the presidency']]
+      .map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+    $('p-pv').innerHTML = 'The PollyVote builds no model of its own. It gathers the forecasts others publish, averages them within each kind (the polls; what bettors, experts and ordinary voters expect; the statistical models), then gives each kind an equal say. Since 2020 a naive forecast, which simply expects a close race, has been one of its parts too. ' +
+      'J. Scott Armstrong, Alfred Cuzán and Randall Jones started it in 2004, and Andreas Graefe joined them in 2007. Its last forecast before each of the ' + word(P.n) + ' elections since has missed the two-party vote by ' + f1(P.miss) + ' points on average. The candidate it had ahead won the national vote ' + word(P.popular) + ' times and the presidency ' + word(P.presidency) + ': ' +
+      missed.map(x => x.popular ? esc(lead(x)) + ' in ' + x.year + ' won the vote and lost the Electoral College' : 'in ' + x.year + ' it had ' + esc(lead(x)) + ' ahead').join(', and ') + '.';
+    // each election's last forecast: the miss, to the side of the party it was too kind to
+    const top = Math.max.apply(null, P.years.map(x => Math.abs(x.miss))) * 1.3, w = x => (100 * Math.abs(x.miss) / top).toFixed(1) + '%', v = x => f1(Math.abs(x.miss));
+    const side = x => x.toward === 'D' ? 1 : x.toward === 'R' ? -1 : 0;
+    $('pvy').innerHTML = '<div class="rw hd"><span>Election</span><span class="dv"><span class="lf"><span class="r-w">← Too Republican</span><span class="r-s">← Rep.</span></span><span class="rt"><span class="r-w">Too Democratic →</span><span class="r-s">Dem. →</span></span></span><span class="n px">Forecast</span><span class="n px">Result</span><span class="w">Whom it had ahead</span></div>' +
+      P.years.map((x, i) => { const sd = side(x);
+        return '<div class="rw" data-pv="' + i + '"><span class="yr">' + x.year + '<small>' + (x.kind === 'published' ? 'published' : 'afterward') + '</small></span>' +
+          '<span class="dv" aria-label="' + v(x) + ' points too ' + (sd > 0 ? 'Democratic' : sd < 0 ? 'Republican' : 'close to neither') + '"><span class="lf">' + (sd < 0 ? '<em>' + v(x) + '</em><i style="width:' + w(x) + '"></i>' : '') + '</span><span class="rt">' + (sd > 0 ? '<i style="width:' + w(x) + '"></i><em>' + v(x) + '</em>' : sd === 0 ? '<em>' + v(x) + '</em>' : '') + '</span></span>' +
+          '<span class="n px">' + esc(x.nominee) + ' ' + f1(x.forecast) + '</span><span class="n m px">' + f1(x.result) + '</span><span class="w">' + (x.presidency ? '' : '<b>') + esc(lead(x)) + ', ' + fate(x) + (x.presidency ? '' : '</b>') + '</span></div>'; }).join('');
+    document.querySelectorAll('#pvy [data-pv]').forEach(el => { const x = P.years[+el.dataset.pv];
+      tapTip(el, () => '<b>' + x.year + ': ' + esc(x.nominee) + ' for the ' + PARTY[x.party] + ', in power, against ' + esc(x.other) + '</b><br>' + (x.kind === 'published' ? 'Its last forecast: ' : 'Worked out afterward: ') + esc(x.nominee) + ' ' + f1(x.forecast) + '% of the two-party vote<br>Result: ' + f1(x.result) + '%, a miss of ' + v(x) + ' points' + (x.toward ? ' toward the ' + PARTY[x.toward] : '') + '<br>' + esc(lead(x)) + ', whom it had ahead, ' + fate(x)); });
+    const y16 = yr(2016), y20 = yr(2020), y12 = yr(2012);
+    $('pvy-cap').innerHTML = 'The party in power’s share of the two-party vote, the forecast beside its nominee. Published: the last forecast before each election, from the PollyVote’s replication files for 2004, 2008, 2012 and 2024 (in 2024 its final update, on the morning of Election Day), and for 2016 and 2020, whose daily files are not public, as reported at the time: ' +
+      (y16 ? f1(y16.forecast) + '% for ' + esc(y16.nominee) + ' on Election Day 2016 (<a href="https://centerforpolitics.org/crystalball/?p=16091" rel="noopener">Sabato’s Crystal Ball</a>)' : '') + (y20 ? ' and ' + f1(100 - y20.forecast) + '% for ' + esc(y20.other) + ' the day before the 2020 election (<a href="https://www.christianpost.com/news/election-2020-what-do-the-final-polls-before-election-day-predict.html" rel="noopener">the Christian Post</a>)' : '') +
+      '. Afterward: worked out later by the PollyVote from the forecasts published at the time. In bold, a leader who lost the presidency. Results as everywhere on this site.';
+    // each kind of forecast against the average, in the elections whose files hold every part
+    const four = P.both, NAME = {pollyvote: 'the PollyVote', citizens: 'voters asked who will win', markets: 'the markets', polls: 'the polls', models: 'the models', experts: 'the experts'};
+    const others = ['markets', 'polls', 'models', 'experts'].map(k => K[k]).sort((a, b) => a.days100 - b.days100), rng = m => f1(Math.min.apply(null, others.map(k => k[m]))) + ' to ' + f1(Math.max.apply(null, others.map(k => k[m])));
+    const best = four.map(y => [y, P.kinds.filter(k => k.kind !== 'pollyvote' && k.by_year[String(y)]).reduce((a, b) => Math.abs(b.by_year[String(y)].miss) < Math.abs(a.by_year[String(y)].miss) ? b : a).kind]);
+    const byKind = []; best.forEach(([y, k]) => { const g = byKind.find(q => q[0] === k); if (g) g[1].push(y); else byKind.push([k, [y]]); });
+    $('p-pv2').innerHTML = 'Averaging works because the kinds of forecast miss in different directions, and the one that comes closest changes from election to election. The PollyVote’s files hold every part, day by day, for ' + word(four.length) + ' elections: ' + list(four.map(String)) + '. Over the last 100 days of those, its average missed the result by ' + f1(K.pollyvote.days100) + ' points, against ' +
+      rng('days100') + ' for ' + list(others.map(k => NAME[k.kind])) + '. On the last day it missed by ' + f1(K.pollyvote.last) + ', against ' + rng('last') + ', and the closest single kind was ' + byKind.map(([k, ys]) => NAME[k] + ' in ' + list(ys.map(String))).join(', and ') + '. ' +
+      (K.citizens ? 'Only one kind beat the average on both counts: voters asked who they expect to win, at ' + f1(K.citizens.days100) + ' over the 100 days and ' + f1(K.citizens.last) + ' on the last day. The PollyVote added them to its average in 2016.' : '');
+    $('pvm-sub').textContent = 'The average miss over the last 100 days before ' + list(four.map(String)) + ', in points of the two-party vote. Shorter is better.';
+    const LAB = {pollyvote: ['The PollyVote', 'the combined forecast'], citizens: ['Voters asked who will win', 'surveys of whom people expect to win'], markets: ['Prediction markets', 'the Iowa Electronic Markets; in 2024 also Polymarket and the Metaculus forecasting site'],
+      polls: ['Polls', 'averages of the national polls'], models: ['Models', 'published by political scientists and others'], experts: ['Experts', 'surveys of election experts']};
+    const kTop = Math.max.apply(null, P.kinds.map(k => k.days100)) * 1.15, kinds = P.kinds.slice().sort((a, b) => a.days100 - b.days100);
+    $('pvm').innerHTML = '<div class="rw hd"><span>Forecast</span><span class="gap">Average miss, last 100 days</span><span class="r">On the last day</span></div>' +
+      kinds.map(k => { const on = k.kind === 'pollyvote';
+        return '<div class="rw' + (on ? ' on' : '') + '" data-pk="' + k.kind + '"><span class="lb">' + LAB[k.kind][0] + '<small>' + LAB[k.kind][1] + '</small></span><span class="bw"><i' + (on ? ' class="on"' : '') + ' style="width:' + (100 * k.days100 / kTop).toFixed(1) + '%"></i><span>' + f1(k.days100) + '</span></span><span class="r m">' + f1(k.last) + '</span></div>'; }).join('');
+    document.querySelectorAll('#pvm [data-pk]').forEach(el => { const k = K[el.dataset.pk];
+      tapTip(el, () => '<b>' + LAB[k.kind][0] + '</b><br>Average miss over the last 100 days: ' + f2(k.days100) + ' points<br>On the last day: ' + f2(k.last) + '<br>' + four.map(y => { const b = k.by_year[String(y)]; return y + ': ' + f1(b.forecast) + '% for ' + esc(yr(y).nominee) + ', ' + f1(Math.abs(b.miss)) + ' off'; }).join('<br>')); });
+    $('pvm-cap').innerHTML = 'Each kind’s forecast for the party in power against the result, averaged over the last 100 days before each election and then over the ' + word(four.length) + ' elections. The PollyVote here is its average made the same way each year' + (y12 ? '; in 2012 the forecast it published, with index models as a fifth part, was ' + f1(y12.forecast) + '% for ' + esc(y12.nominee) + ', against ' + f1(P.four_part_2012) + '% for the four parts' : '') +
+      '. Voters asked who will win joined the PollyVote in 2016; for the years before, their figures come from surveys of the time. From the PollyVote’s replication files on the Harvard Dataverse (<a href="https://doi.org/10.7910/DVN/27967" rel="noopener">2004 to 2012</a>, <a href="https://doi.org/10.7910/DVN/POLLYVOTE2012" rel="noopener">2012 as published</a>, <a href="https://doi.org/10.7910/DVN/6XKQLA" rel="noopener">2024</a>), in the public domain (CC0).';
+    const cols = ['pollyvote', 'citizens', 'markets', 'polls', 'models', 'experts'];
+    $('pvm-t').innerHTML = '<thead><tr><th>Election</th><th>Result</th>' + cols.map(k => '<th>' + LAB[k][0] + '</th>').join('') + '</tr></thead><tbody>' +
+      four.map(y => '<tr><td>' + y + '</td><td>' + f1(yr(y).result) + '</td>' + cols.map(k => { const b = K[k] && K[k].by_year[String(y)]; return '<td>' + (b ? f1(b.forecast) : '–') + '</td>'; }).join('') + '</tr>').join('') +
+      '</tbody><tfoot><tr><td colspan="' + (cols.length + 2) + '" style="border:0;color:var(--muted);font-size:13px">The party in power’s share of the two-party vote on the last day: ' + list(four.map(y => esc(yr(y).nominee) + ' in ' + y)) + '.</td></tr></tfoot>';
+    // 2024, when nearly every part leaned the same way; and 2028, once the PollyVote publishes it
+    const p24 = P.parts_2024, y24 = yr(2024), PV28 = DATA.pollyvote_2028, D24 = esc(y24.nominee), R24 = esc(y24.other);
+    const nUp = ['polls', 'expectations', 'models', 'naive'].filter(k => p24[k] > 50).length;
+    $('p-pv3').innerHTML = 'An average cannot be right when nearly all of its parts are wrong the same way. On the morning of the 2024 election ' + word(nUp) + ' of its four parts had ' + D24 + ' ahead: the polls at ' + f1(p24.polls) + '%, the expectations at ' + f1(p24.expectations) + ' (the markets at ' + f1(p24.markets) + ' and the experts at ' + f1(p24.experts) + ', while voters asked who would win leaned to ' + R24 + ', at ' + f1(p24.citizens) + ' for ' + D24 + '), and the models at ' + f1(p24.models) + '. ' +
+      'Only the naive forecast had ' + R24 + ' ahead, narrowly, at ' + f1(p24.naive) + ' for ' + D24 + '. The average gave ' + D24 + ' ' + f1(y24.forecast) + '%; the result was ' + f1(P.result_2024) + '. ' +
+      (PV28 && PV28.names && PV28.share ? 'The PollyVote’s latest forecast of 2028' + (PV28.updated ? ', updated ' + esc(PV28.updated) : '') + ': ' + esc(PV28.names[0]) + ' ' + f1(PV28.share[0]) + '% and ' + esc(PV28.names[1]) + ' ' + f1(PV28.share[1]) + '% of the two-party vote' + (PV28.ev ? ', with ' + Math.round(PV28.ev[0]) + ' and ' + Math.round(PV28.ev[1]) + ' electoral votes' : '') + ' (<a href="https://www.pollyvote.com" rel="noopener">pollyvote.com</a>). ' :
+        'The PollyVote had not begun forecasting 2028 by November 2026; this page looks for its forecast each day and will show it here. ') + 'None of this is part of the forecast.';
   })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];

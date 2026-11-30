@@ -165,7 +165,50 @@ out['lichtman'] = {'years': lk_rows, 'n': len(lk_rows), 'right': sum(x['right'] 
                    'true': {str(i): sum(i not in x['false'] for x in lk_rows) for i in range(1, 14)}, 'open_n': len(lk_open),
                    'true_open': {str(i): sum(i not in x['false'] for x in lk_open) for i in range(1, 14)}, 'first_prediction': 1984}
 assert out['lichtman']['n'] == 19 and out['lichtman']['open_n'] == 8 and out['lichtman']['missed'] == [2000, 2024], out['lichtman']['missed']
+
+# 8 The PollyVote: a forecast made by averaging the forecasts of others (data/pollyvote.csv, from its replication files,
+# tools/make_pollyvote.py). Every share is the party in power's share of the two-party vote, scored against the results
+# here. Its last forecast in each election: as published for 2004-2024 (2016 and 2020, whose daily files are not public,
+# as reported at the time: 52.5% for Hillary Clinton on Election Day 2016, by Sabato's Crystal Ball, and 52.1% for Joe
+# Biden on November 2, 2020, the day before, by the Christian Post); 1992-2000 worked out afterward, by PollyVote, from
+# the forecasts published at the time. And each kind of forecast against the average, in the four elections where its
+# files hold every part: 2004, 2008, 2012 and 2024, the average made the same way each time (2012's published forecast,
+# with index models as a fifth part, was 51.0% where the four-part average was 50.9%).
+pv = pd.read_csv('data/pollyvote.csv')
+IN_POWER = {1992: 'R', 1996: 'D', 2000: 'D', 2004: 'R', 2008: 'R', 2012: 'D', 2016: 'D', 2020: 'R', 2024: 'D'}
+held = lambda y: float(nat2[y]) if IN_POWER[y] == 'D' else 100 - float(nat2[y])        # the party in power's share in the result
+last1 = pv[pv.days == 1].set_index('year')
+finals = {y: float(last1.published[y]) for y in (2004, 2008, 2012, 2024)}; finals.update({2016: 52.5, 2020: 47.9})
+pv_rows = []
+for y in sorted(IN_POWER):
+    f = finals.get(y, float(last1.pollyvote[y]) if y in last1.index else None); r = held(y)
+    lead = 'in' if f > 50 else 'out'; pv_won = 'in' if r > 50 else 'out'; kept = bool(took[y])
+    pv_rows.append({'year': y, 'kind': 'published' if y >= 2004 else 'afterward', 'party': IN_POWER[y], 'nominee': NOMINEES[y][0], 'other': NOMINEES[y][1],
+                    'forecast': round(f, 2), 'result': round(r, 2), 'miss': round(f - r, 2),
+                    'toward': ('D' if (f - r > 0) == (IN_POWER[y] == 'D') else 'R') if abs(f - r) >= 0.05 else None,
+                    'popular': lead == pv_won, 'presidency': (lead == 'in') == kept})
+real = [x for x in pv_rows if x['kind'] == 'published']
+BOTH = (2004, 2008, 2012, 2024); KINDS = ['pollyvote', 'citizens', 'markets', 'polls', 'models', 'experts']
+def kind_miss(k):
+    g = pv[pv.year.isin(BOTH)].dropna(subset=[k]).copy(); g['err'] = (g[k] - g.year.map(held)).abs()
+    assert sorted(g.year.unique()) == list(BOTH) and g.groupby('year').size().min() >= 95, k
+    return {'kind': k, 'last': round(float(g[g.days == 1].err.mean()), 2), 'days100': round(float(g.groupby('year').err.mean().mean()), 2),
+            'by_year': {str(y): {'forecast': round(float(gy[gy.days == 1][k].iloc[0]), 2), 'miss': round(float(gy[gy.days == 1][k].iloc[0] - held(y)), 2)} for y, gy in g.groupby('year')}}
+kinds = [kind_miss(k) for k in KINDS]
+n24 = pv[(pv.year == 2024) & (pv.days == 1)].iloc[0]
+out['pollyvote'] = {'years': pv_rows, 'n': len(real), 'miss': round(float(np.mean([abs(x['miss']) for x in real])), 2), 'popular': sum(x['popular'] for x in real), 'presidency': sum(x['presidency'] for x in real),
+                    'afterward_miss': round(float(np.mean([abs(x['miss']) for x in pv_rows if x['kind'] == 'afterward'])), 2), 'kinds': kinds, 'both': list(BOTH),
+                    'parts_2024': {k: round(float(n24[k]), 2) for k in ('polls', 'expectations', 'models', 'naive', 'markets', 'experts', 'citizens')}, 'result_2024': round(held(2024), 2),
+                    'four_part_2012': round(float(last1.pollyvote[2012]), 2)}
+P = out['pollyvote']; K = {x['kind']: x for x in kinds}
+assert P['n'] == 6 and P['popular'] == 5 and P['presidency'] == 4 and 0.7 < P['miss'] < 0.9, P
+assert [x['year'] for x in real if not x['presidency']] == [2016, 2024] and [x['year'] for x in real if not x['popular']] == [2024]
+assert all(K['pollyvote'][m] < K[k][m] for k in ('markets', 'polls', 'models', 'experts') for m in ('last', 'days100')), 'the page says the average beat each of the four kinds it was made from'
+assert all(K['citizens'][m] < K['pollyvote'][m] for m in ('last', 'days100')), 'the page says voters asked who will win did better still'
+q = P['parts_2024']                                  # the page: three of four parts had Harris ahead, the naive one and the voters leaned to Trump
+assert min(q, key=lambda k: abs(q[k] - P['result_2024'])) == 'citizens' and max(q['naive'], q['citizens']) < 50 < min(q[k] for k in ('polls', 'expectations', 'models', 'markets', 'experts'))
 json.dump(out, open('data/research.json', 'w'), indent=1)
+print('pollyvote', {k: v for k, v in P.items() if k not in ('years', 'kinds')}, [(x['year'], x['forecast'], x['result'], x['miss']) for x in pv_rows], [(x['kind'], x['last'], x['days100']) for x in kinds])
 print('lichtman', out['lichtman']['right'], 'of', out['lichtman']['n'], 'missed', out['lichtman']['missed'], 'true', out['lichtman']['true'], 'open', out['lichtman']['true_open'])
 print('tilt', [(x['year'], x['state'], x['tilt']) for x in tilt], out['tilt']['toward_rep'], out['tilt']['toward_dem'], out['tilt']['typical'])
 print('approval', {k: v for k, v in out['approval'].items() if k != 'points'})

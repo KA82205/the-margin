@@ -1969,5 +1969,288 @@
    "13": 5
   },
   "first_prediction": 1984
+ },
+ "pollyvote": {
+  "years": [
+   {
+    "year": 1992,
+    "kind": "afterward",
+    "party": "R",
+    "nominee": "Bush",
+    "other": "Clinton",
+    "forecast": 47.72,
+    "result": 46.38,
+    "miss": 1.34,
+    "toward": "R",
+    "popular": true,
+    "presidency": true
+   },
+   {
+    "year": 1996,
+    "kind": "afterward",
+    "party": "D",
+    "nominee": "Clinton",
+    "other": "Dole",
+    "forecast": 56.27,
+    "result": 54.8,
+    "miss": 1.47,
+    "toward": "D",
+    "popular": true,
+    "presidency": true
+   },
+   {
+    "year": 2000,
+    "kind": "afterward",
+    "party": "D",
+    "nominee": "Gore",
+    "other": "Bush",
+    "forecast": 51.12,
+    "result": 50.26,
+    "miss": 0.86,
+    "toward": "D",
+    "popular": true,
+    "presidency": false
+   },
+   {
+    "year": 2004,
+    "kind": "published",
+    "party": "R",
+    "nominee": "Bush",
+    "other": "Kerry",
+    "forecast": 51.51,
+    "result": 51.27,
+    "miss": 0.24,
+    "toward": "R",
+    "popular": true,
+    "presidency": true
+   },
+   {
+    "year": 2008,
+    "kind": "published",
+    "party": "R",
+    "nominee": "McCain",
+    "other": "Obama",
+    "forecast": 47.03,
+    "result": 46.23,
+    "miss": 0.8,
+    "toward": "R",
+    "popular": true,
+    "presidency": true
+   },
+   {
+    "year": 2012,
+    "kind": "published",
+    "party": "D",
+    "nominee": "Obama",
+    "other": "Romney",
+    "forecast": 51.02,
+    "result": 51.92,
+    "miss": -0.9,
+    "toward": "R",
+    "popular": true,
+    "presidency": true
+   },
+   {
+    "year": 2016,
+    "kind": "published",
+    "party": "D",
+    "nominee": "Clinton",
+    "other": "Trump",
+    "forecast": 52.5,
+    "result": 51.16,
+    "miss": 1.34,
+    "toward": "D",
+    "popular": true,
+    "presidency": false
+   },
+   {
+    "year": 2020,
+    "kind": "published",
+    "party": "R",
+    "nominee": "Trump",
+    "other": "Biden",
+    "forecast": 47.9,
+    "result": 47.73,
+    "miss": 0.17,
+    "toward": "R",
+    "popular": true,
+    "presidency": true
+   },
+   {
+    "year": 2024,
+    "kind": "published",
+    "party": "D",
+    "nominee": "Harris",
+    "other": "Trump",
+    "forecast": 50.49,
+    "result": 49.25,
+    "miss": 1.24,
+    "toward": "D",
+    "popular": false,
+    "presidency": false
+   }
+  ],
+  "n": 6,
+  "miss": 0.78,
+  "popular": 5,
+  "presidency": 4,
+  "afterward_miss": 1.22,
+  "kinds": [
+   {
+    "kind": "pollyvote",
+    "last": 0.82,
+    "days100": 0.98,
+    "by_year": {
+     "2004": {
+      "forecast": 51.51,
+      "miss": 0.24
+     },
+     "2008": {
+      "forecast": 47.03,
+      "miss": 0.8
+     },
+     "2012": {
+      "forecast": 50.89,
+      "miss": -1.02
+     },
+     "2024": {
+      "forecast": 50.49,
+      "miss": 1.24
+     }
+    }
+   },
+   {
+    "kind": "citizens",
+    "last": 0.41,
+    "days100": 0.89,
+    "by_year": {
+     "2004": {
+      "forecast": 51.76,
+      "miss": 0.49
+     },
+     "2008": {
+      "forecast": 45.26,
+      "miss": -0.97
+     },
+     "2012": {
+      "forecast": 51.83,
+      "miss": -0.09
+     },
+     "2024": {
+      "forecast": 49.14,
+      "miss": -0.11
+     }
+    }
+   },
+   {
+    "kind": "markets",
+    "last": 0.92,
+    "days100": 1.53,
+    "by_year": {
+     "2004": {
+      "forecast": 51.2,
+      "miss": -0.07
+     },
+     "2008": {
+      "forecast": 46.42,
+      "miss": 0.2
+     },
+     "2012": {
+      "forecast": 51.09,
+      "miss": -0.83
+     },
+     "2024": {
+      "forecast": 51.82,
+      "miss": 2.57
+     }
+    }
+   },
+   {
+    "kind": "polls",
+    "last": 1.01,
+    "days100": 1.79,
+    "by_year": {
+     "2004": {
+      "forecast": 50.92,
+      "miss": -0.35
+     },
+     "2008": {
+      "forecast": 47.42,
+      "miss": 1.19
+     },
+     "2012": {
+      "forecast": 50.85,
+      "miss": -1.07
+     },
+     "2024": {
+      "forecast": 50.68,
+      "miss": 1.43
+     }
+    }
+   },
+   {
+    "kind": "models",
+    "last": 1.27,
+    "days100": 1.41,
+    "by_year": {
+     "2004": {
+      "forecast": 53.78,
+      "miss": 2.51
+     },
+     "2008": {
+      "forecast": 46.93,
+      "miss": 0.7
+     },
+     "2012": {
+      "forecast": 51.16,
+      "miss": -0.76
+     },
+     "2024": {
+      "forecast": 50.35,
+      "miss": 1.1
+     }
+    }
+   },
+   {
+    "kind": "experts",
+    "last": 1.63,
+    "days100": 1.78,
+    "by_year": {
+     "2004": {
+      "forecast": 50.12,
+      "miss": -1.15
+     },
+     "2008": {
+      "forecast": 47.33,
+      "miss": 1.1
+     },
+     "2012": {
+      "forecast": 50.49,
+      "miss": -1.43
+     },
+     "2024": {
+      "forecast": 52.1,
+      "miss": 2.85
+     }
+    }
+   }
+  ],
+  "both": [
+   2004,
+   2008,
+   2012,
+   2024
+  ],
+  "parts_2024": {
+   "polls": 50.68,
+   "expectations": 51.02,
+   "models": 50.35,
+   "naive": 49.9,
+   "markets": 51.82,
+   "experts": 52.1,
+   "citizens": 49.14
+  },
+  "result_2024": 49.25,
+  "four_part_2012": 50.89
  }
 }

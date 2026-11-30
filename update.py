@@ -12,6 +12,9 @@ and, on the first run of each day and on a run started by hand, one thing the fo
                                   of Professional Forecasters, for the Research tab's primaries and economy study (misery.py).
                                   A failure keeps what is held, is a warning in the log, and is recorded in the manifest
                                   (research.economy); it never stops or changes a forecast.
+    Wikipedia and the PollyVote   Lichtman's own ratings of 2028 (lichtman.py), and the PollyVote's 2028 forecast once it is
+                                  published, for the Research tab's keys and combined-forecast studies. The same holds: a
+                                  failure keeps what is held and never touches a forecast.
 
 What it read is then compared with what the last forecast was made from (data/fingerprint.json). The forecast is run again
 when any of these is true, and otherwise the run ends with nothing saved:
@@ -34,7 +37,7 @@ been made, so it shows up once a day and not once an hour.
     python update.py --wait 240  for a run started by another site's update: look again for up to 240 seconds, since the
                                  other site's page can take a minute or two to show what it has just saved
 """
-import datetime, hashlib, json, os, re, shutil, sys, time, urllib.request, zoneinfo
+import datetime, hashlib, json, os, re, shutil, sys, time, urllib.error, urllib.request, zoneinfo
 
 NOWCAST_URL = 'https://ka82205.github.io/tipping-point/nowcast.js'
 LIVE_URL = 'https://ka82205.github.io/tipping-point/live.js'    # the polls, approval and nominees, written to Election Day (run_2028.with_live)
@@ -80,6 +83,22 @@ def keys(text):
 
 
 LICHTMAN = {'1': 'D01', '2': 'E04', '3': 'E01', '4': 'E03', '5': 'A09', '6': 'B01'}     # Lichtman's keys that Fifty-Two Keys scores from data
+# The PollyVote's forecast of 2028, for the Research tab only, looked for where its 2024 forecast was kept
+# (pollyvote.com/data/us24/pollyvote_latest.csv, the small table its home page showed). Until it is there, nothing is shown.
+POLLYVOTE_URL = 'https://www.pollyvote.com/data/us28/pollyvote_latest.csv'
+
+
+def pollyvote(text):
+    """The PollyVote's latest forecast from that table: the two candidates as it lists them (the Democrat first, as in
+    2024), their shares of the two-party vote, their electoral votes and its 'Last update' line. Nothing the forecast reads."""
+    rows = [[c.strip() for c in line.split('\t')] for line in text.replace('\r', '').split('\n') if line.strip('\t ')]
+    row = lambda key: next((r for r in rows if r[0].lower().startswith(key)), None)
+    who, pv, ec, upd = row('president'), row('popular vote'), row('electoral college'), row('last update')
+    assert who and pv and len(who) >= 3 and len(pv) >= 3 and who[1] and who[2], 'the PollyVote table is not in the shape expected'
+    share = [float(pv[1]), float(pv[2])]; ev = [float(ec[1]), float(ec[2])] if ec and len(ec) >= 3 and ec[1] and ec[2] else None
+    assert all(0 < s < 100 for s in share) and abs(sum(share) - 100) < 0.5 and (ev is None or (all(e >= 0 for e in ev) and 500 <= sum(ev) <= 538.5)), f'the PollyVote figures do not look right: {share}, {ev}'
+    return {'names': [who[1], who[2]], 'share': [round(s, 2) for s in share], 'ev': [round(e, 1) for e in ev] if ev else None,
+            'updated': upd[0].split(':', 1)[1].strip() if upd and ':' in upd[0] else None}
 
 
 def lichtman_2028(text):
@@ -153,6 +172,7 @@ COLLECT = None                                       # the tests put a stand-in 
 ECON = {}                                            # this run's reading of FRED for the Research tab: read once, whatever the number of looks
 ECONOMY = None                                       # the tests put a stand-in here, so that no test reads FRED
 LW = {}                                              # this run's reading of Lichtman's own ratings on Wikipedia (lichtman.py): once a run
+PV = {}                                              # this run's look for the PollyVote's 2028 forecast: once a run
 
 
 def read(inp, today, new_day, offline, economy=False):
@@ -231,6 +251,16 @@ def read(inp, today, new_day, offline, economy=False):
             except Exception as e:                   # noqa: BLE001  the last reading stays
                 print(f'Lichtman\'s ratings were not read from Wikipedia ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use them.')
         if 'record' in LW: inp['lichtman_wiki'] = LW['record']
+        if economy and 'tried' not in PV:            # research only: the PollyVote's 2028 forecast, once a day, from when it is published
+            PV['tried'] = True
+            try:
+                PV['reading'] = dict(pollyvote(get(POLLYVOTE_URL, tries=1)), read=today, url=POLLYVOTE_URL)
+                print('The PollyVote\'s 2028 forecast:', PV['reading']['names'], PV['reading']['share'], PV['reading']['updated'])
+            except urllib.error.HTTPError as e:      # not published yet: nothing new, and any reading held stays
+                print(f'The PollyVote has no 2028 forecast at {POLLYVOTE_URL} yet ({e.code}).')
+            except Exception as e:                   # noqa: BLE001  the last reading stays
+                print(f'The PollyVote\'s 2028 forecast was not read ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use it.')
+        if 'reading' in PV: inp['pollyvote_2028'] = PV['reading']
         try:
             if polls.main([]) != 0: raise RuntimeError('no polls in hand')
             if any(v.get('answered') for k, v in (run_2028.state_poll_file().get('sources') or {}).items() if k in ('PollResults.org', "Tipping Point's saved copy")): seen['state_polls'] = today
