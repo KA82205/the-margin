@@ -12,9 +12,14 @@ const url = process.argv[2] || 'file://' + require('path').join(__dirname, '..',
     for (const st of ['CA', 'WY', 'MA', 'OK', 'NC', 'AZ', 'DC', 'ME2', 'NE2', 'PA', 'TX', null, 'DC', 'WY']) {
       if (st === null) { await p.mouse.move(2, 2); await p.waitForTimeout(80); }
       else {
-        const el = await p.$('#map-svg [data-s="' + st + '"]') || await p.$('#chips [data-s="' + st + '"]') || await p.$('#snake [data-s="' + st + '"]');
-        await el.scrollIntoViewIfNeeded(); const bb = await el.boundingBox();
-        if (st === 'DC' || st.length > 2) { const c = await p.$('#chips [data-s="' + st + '"]'); const cb = await c.boundingBox(); await p.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); }
+        // the place as the page shows it at this size: a state on the map; the District and the districts in the column
+        // beside the map, or on a phone in the buttons under it
+        let el = null;
+        for (const sel of ['#map-svg path[data-s="' + st + '"]', '#map-svg .unit[data-s="' + st + '"]', '#chips [data-s="' + st + '"]', '#snake [data-s="' + st + '"]']) {
+          const c = await p.$(sel); if (c && await c.boundingBox() && !(st === 'DC' && sel.includes('path'))) { el = c; break; } }
+        if (!el) { bad++; console.error('FAIL: ' + st + ' is nowhere to be seen at ' + w + 'x' + h); continue; }
+        await el.scrollIntoViewIfNeeded();
+        if (st === 'DC' || st.length > 2) { const cb = await el.boundingBox(); await p.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); }
         else await el.hover({ force: true });
         await p.waitForTimeout(80);
       }

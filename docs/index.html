@@ -89,6 +89,9 @@ h1{font:500 clamp(40px,4.6vw,60px)/1.05 var(--serif);letter-spacing:-.02em;margi
 .map path{stroke:var(--bg);stroke-width:.8;cursor:pointer;transition:opacity .15s var(--ease)}
 .map path.sel{stroke:var(--ink);stroke-width:2.2}
 .map.dim path:not(.hot):not(.sel){opacity:.45}
+.map .unit{cursor:pointer;transition:opacity .15s var(--ease)}.map .unit .bx{stroke:var(--bg);stroke-width:.8}.map .unit.sel .bx{stroke:var(--ink);stroke-width:2.2}.map.dim .unit:not(.hot):not(.sel){opacity:.45}
+.map .unit text{font:500 20px var(--sans);fill:var(--ink2)}.map .unit:hover text,.map .unit.sel text{fill:var(--ink)}.map .uh{font:400 16px var(--sans);fill:var(--muted)}
+#chips{display:none}.legend .lgh{color:var(--ink2);font-weight:500}
 .snake{display:flex;height:24px;margin-top:16px;position:relative;cursor:pointer;border-radius:4px;overflow:hidden}
 .snake i{display:block;border-right:1px solid var(--card);min-width:1px}
 .snake i.sel{box-shadow:inset 0 0 0 2px var(--ink);position:relative;z-index:1}
@@ -237,6 +240,7 @@ footer .sis{align-items:baseline;margin-bottom:16px;padding-bottom:16px;border-b
   .decide{grid-template-columns:minmax(0,1fr)}.sp{position:static}
 }
 @media (max-width:640px){
+  #chips{display:flex}.map .units{display:none}
   .wide,.col,.mid{padding-left:16px;padding-right:16px}
   h2{font-size:26px;line-height:32px;margin:64px 0 24px;padding:24px 0 32px}
   .keys{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -1018,6 +1022,14 @@ const DATA = {"f":{"as_of":"2026-11-30","days_out":708,"p_dem":0.731525,"p_model
   let sel = null;
   let m = '<svg viewBox="0 0 975 610" role="img" aria-label="Map of the states shaded by the chance the Democratic nominee wins each">';
   F.states.forEach(s => { const sh = window.US_STATES[s.state]; if (sh) m += '<path data-s="' + s.state + '" d="' + sh.d + '" fill="' + COL[bin(s.p_dem)] + '"/>'; });
+  // the places too small to pick out on the map or not drawn on it: the District of Columbia, and the districts of Maine and
+  // Nebraska, which give an electoral vote each. A column of boxes on the map's right, in the Atlantic off the Southeast,
+  // where no state reaches. On a phone they would be too small to read or tap, and the buttons under the map stand in.
+  const SMALL = F.states.filter(s => !window.US_STATES[s.state] || s.state === 'DC').sort((a, b) => a.state === 'DC' ? -1 : b.state === 'DC' ? 1 : a.state.localeCompare(b.state));
+  if (SMALL.length) { const x1 = 968, z = 22, row = 30, y0 = 600 - 8 - SMALL.length * row, lab = s => s.state === 'DC' ? 'DC' : s.state.slice(0, 2) + '-' + s.state.slice(2);
+    m += '<g class="units"><text class="uh" x="' + x1 + '" y="' + (y0 - 12) + '" text-anchor="end">DC and districts</text>' + SMALL.map((s, i) => { const y = y0 + i * row;
+      return '<g class="unit" data-s="' + s.state + '"><rect x="' + (x1 - 100) + '" y="' + (y - 4) + '" width="100" height="' + (row - 2) + '" fill="transparent"/><rect class="bx" x="' + (x1 - z) + '" y="' + y + '" width="' + z + '" height="' + z + '" rx="4" fill="' + COL[bin(s.p_dem)] + '"/>' +
+        '<text x="' + (x1 - z - 8) + '" y="' + (y + 17) + '" text-anchor="end">' + lab(s) + '</text></g>'; }).join('') + '</g>'; }
   $('map-svg').innerHTML = m + '</svg>';
   // ordered by the Democratic chance, the figure the colours show, so the colours run in order from Safe D to Safe R. (By
   // projected margin they would not: a state with a wide range can have a better chance at a slightly worse margin.)
@@ -1026,7 +1038,10 @@ const DATA = {"f":{"as_of":"2026-11-30","days_out":708,"p_dem":0.731525,"p_model
   $('chips').innerHTML = F.states.filter(s => !window.US_STATES[s.state] || s.state === 'DC').map(s => '<button data-s="' + s.state + '"><i class="c' + bin(s.p_dem) + '"></i>' + esc(s.name) + '</button>').join('');
   (function () { let acc = 0; const stops = BINS.map((b, i) => { const ev = F.states.filter(s => bin(s.p_dem) === i).reduce((a, s) => a + s.ev, 0), a = acc; acc += ev; return COL[i] + ' ' + (a / 5.38).toFixed(2) + '% ' + (acc / 5.38).toFixed(2) + '%'; });
     document.documentElement.style.setProperty('--stripe', 'linear-gradient(90deg,' + stops.join(',') + ')'); })();
-  $('legend').innerHTML = BINS.map((b, i) => '<span><i class="c' + i + '"></i>' + b[1] + ' <b>' + F.states.filter(s => bin(s.p_dem) === i).reduce((a, s) => a + s.ev, 0) + '</b></span>').join('');
+  // the map's key: each rating, the range of chances it stands for (on hover), and the electoral votes rated so
+  const binRange = i => { const lo = BINS[i][0], hi = i ? BINS[i - 1][0] : 1, pc = v => Math.round(100 * v) + '%';
+    return lo >= 0.5 ? 'the Democrats’ chance ' + (i ? pc(lo) + ' to ' + pc(hi) : pc(lo) + ' or more') : hi <= 0.5 ? 'the Republicans’ chance ' + (lo < 0 ? 'over ' + pc(1 - hi) : pc(1 - hi) + ' to ' + pc(1 - lo)) : 'either side’s chance ' + pc(lo) + ' to ' + pc(hi); };
+  $('legend').innerHTML = '<span class="lgh">Electoral votes by rating</span>' + BINS.map((b, i) => '<span title="' + b[1] + ': ' + binRange(i) + '"><i class="c' + i + '"></i>' + b[1] + ' <b>' + F.states.filter(s => bin(s.p_dem) === i).reduce((a, s) => a + s.ev, 0) + '</b></span>').join('');
   const all = () => document.querySelectorAll('[data-s]');
   const NX = F.national_from_states ? { mean: F.national_from_states.mean, lo: F.national_from_states.lo, hi: F.national_from_states.hi, p_pop: F.national_from_states.p_popular }
                                      : { mean: F.national, lo: F.national_lo, hi: F.national_hi, p_pop: F.p_popular };
