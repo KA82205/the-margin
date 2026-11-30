@@ -357,6 +357,16 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .pel.pvc .yr small{display:block;font-size:12px;line-height:16px;color:var(--muted)}.pel.pvc .n{text-align:right;font-variant-numeric:tabular-nums}
 .pel.pvc .w{font-size:13px;line-height:18px;color:var(--ink2);padding:6px 0}.pel.pvc .w b{font-weight:600;color:var(--ink)}.pel.pvc .hd .w{padding:0;font-size:12px;line-height:16px}
 .rtl.pvm .rw{grid-template-columns:256px minmax(0,1fr) 112px}
+/* the stock market: each election's change from the end of July to the end of October as a bar from the middle line, in
+   the colour of the party in power and open where it lost; then the change against the president's approval in June */
+.pel.sxc .rw{grid-template-columns:64px minmax(0,1fr) 76px 224px;min-height:44px}
+.pel.sxc .n{text-align:right;font-variant-numeric:tabular-nums}.pel.sxc .rw.miss .yr{font-weight:600}
+.pel.sxc .w{font-size:13px;line-height:18px;color:var(--ink2);padding:6px 0}.pel.sxc .w b{font-weight:600;color:var(--ink)}.pel.sxc .hd .w{padding:0;font-size:12px;line-height:16px}.pel.sxc .w .ph{display:none}
+.pel.sxc .dv .lf i,.pel.sxc .dv .rt i{background:var(--c);min-width:3px}
+.pel.sxc .dv .lf i.open,.pel.sxc .dv .rt i.open{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.pel.sxc .dv .lf i.cut{-webkit-mask:linear-gradient(110deg,#000 0 12px,transparent 12px 17px,#000 17px);mask:linear-gradient(110deg,#000 0 12px,transparent 12px 17px,#000 17px)}
+.pel.sxc .dv em{font-variant-numeric:tabular-nums}
+#sxs .hit{cursor:default}#sxs .hit:hover .pt{stroke-width:3}
 /* the markets today and the market-informed runs: each one's chance as a bar split at 50%, the Democrats' share on the left */
 .mk .rw{display:grid;grid-template-columns:232px 48px minmax(0,1fr) 48px;gap:0 12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
 .mk .rw.hd{min-height:0;padding:0 0 8px;border-bottom-color:var(--line2);font-size:12px;line-height:16px;color:var(--muted)}
@@ -392,6 +402,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
   .pel.lrc .rw{grid-template-columns:60px minmax(0,1fr) 28px}.pel.lrc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.lrc .hd .w{display:none}.pel.lrc .w .ph{display:inline}
   .pel.pvc .rw{grid-template-columns:60px minmax(0,1fr)}.pel.pvc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.pvc .hd .w{display:none}
   .rtl.pvm .rw{grid-template-columns:minmax(0,1fr) auto}
+  .pel.sxc .rw{grid-template-columns:44px minmax(0,1fr)}.pel.sxc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.sxc .hd .w{display:none}.pel.sxc .w .ph{display:inline}
   .mk .rw,.mk.mkx .rw{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 8px;padding:8px 0}.mk .rw .lb{grid-column:1/-1}.mk .rw.hd .lb{display:none}.mk .px{display:none}.mk .ph{display:inline}
   .rtl.mks .rw{grid-template-columns:minmax(0,1fr) auto}
   .lk .rw{grid-template-columns:22px minmax(0,1fr);gap:6px 8px}.lk .rw .st{grid-column:2}.lk .rw .hs,.lk .rw.hd .st{display:none}.lk .kn .ph{display:block}
@@ -735,6 +746,12 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 <figure class="mid"><b>Each kind of forecast against the average</b><div class="sub" id="pvm-sub"></div><div class="rtl rt-w3 pvm" id="pvm"></div><figcaption id="pvm-cap"></figcaption>
 <details class="more"><summary>Each election’s last forecasts, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="pvm-t"></table></div></details></figure>
 <div class="col"><p id="p-pv3"></p></div></article>
+<article class="study" id="s-stocks" data-k="Stock market"><div class="col"><h2>Does the stock market call the election?</h2><p id="p-sx"></p><div class="keys" id="sx-keys"></div></div>
+<figure class="mid"><b>The S&amp;P 500 from the end of July to the end of October</b><div class="sub">Its change in each election year, and what became of the party in the White House</div><div class="pel sxc" id="sxy"></div><div class="legend" id="sxy-lg"></div><figcaption id="sxy-cap"></figcaption></figure>
+<div class="col"><p id="p-sx2"></p><p id="p-sx2b"></p></div>
+<figure class="mid"><b>Stocks against the president’s approval</b><div class="sub">Each election: the president’s net approval in June, and the S&amp;P 500’s change from the end of July to the end of October</div><div id="sxs"></div><div class="legend" id="sxs-lg"></div><figcaption id="sxs-cap"></figcaption>
+<details class="more"><summary>The closes, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="sx-t"></table></div></details></figure>
+<div class="col"><p id="p-sx3"></p></div></article>
 <article class="study" id="s-markets" data-k="Prediction markets"><div class="col" id="markets"><h2>Do prediction markets add anything to the forecast?</h2><p id="mk-intro"></p></div>
 <figure class="mid"><b>What the markets say today</b><div class="sub">Each source's chance for each party</div><div class="mk" id="mk-t"></div><figcaption id="mk-cap"></figcaption></figure>
 <div class="col" id="market-method"><h3>The experimental run</h3><p id="mm-p"></p></div>
@@ -1631,6 +1648,77 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       'Only the naive forecast had ' + R24 + ' ahead, narrowly, at ' + f1(p24.naive) + ' for ' + D24 + '. The average gave ' + D24 + ' ' + f1(y24.forecast) + '%; the result was ' + f1(P.result_2024) + '. ' +
       (PV28 && PV28.names && PV28.share ? 'The PollyVote’s latest forecast of 2028' + (PV28.updated ? ', updated ' + esc(PV28.updated) : '') + ': ' + esc(PV28.names[0]) + ' ' + f1(PV28.share[0]) + '% and ' + esc(PV28.names[1]) + ' ' + f1(PV28.share[1]) + '% of the two-party vote' + (PV28.ev ? ', with ' + Math.round(PV28.ev[0]) + ' and ' + Math.round(PV28.ev[1]) + ' electoral votes' : '') + ' (<a href="https://www.pollyvote.com" rel="noopener">pollyvote.com</a>). ' :
         'The PollyVote had not begun forecasting 2028 by November 2026; this page looks for its forecast each day and will show it here. ') + 'None of this is part of the forecast.';
+  })();
+  // ---- research: the stock market (research.py, stocks; data/stocks.csv). Sam Stovall's rule: if the S&P 500 rises from the
+  // end of July to the end of October, the party in the White House keeps it. Each election against the winner of the
+  // Electoral College, and beside the president's net approval in June, read the same way: above zero for his party.
+  (function () { const S = (DATA.research || {}).stocks, el = $('s-stocks'); if (!S || !S.years || !S.years.length) { if (el) el.remove(); return; }
+    const Y = S.years, A = (DATA.research || {}).approval, PARTY = {D: 'Democrats', R: 'Republicans'}, col = p => p === 'D' ? 'var(--d)' : 'var(--r)';
+    const word = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], yrs = a => list(a.map(String));
+    const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);                                          // net approval, signed
+    const ab = v => (Math.abs(v) < 0.1 ? Math.abs(v).toFixed(2) : Math.abs(v).toFixed(1)) + '%', pc = v => (v > 0 ? '+' : v < 0 ? '−' : '') + ab(v);
+    const close = v => v >= 1000 ? v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : v.toFixed(2);
+    const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric'});
+    const fate = x => x.kept ? esc(x.nominee) + ' kept it' : x.popular ? esc(x.nominee) + ' won the vote, lost to ' + esc(x.other) : esc(x.nominee) + ' lost to ' + esc(x.other);
+    const first = Y[0].year, last = Y[Y.length - 1].year, CAP = 12, cut = Y.filter(x => Math.abs(x.change) > CAP), split = Y.filter(x => x.kept !== x.popular).map(x => x.year);
+    $('sx-keys').innerHTML = [[S.right + ' of ' + S.n, 'elections called since ' + first], [S.agree.right + ' of ' + S.agree.n, 'called when stocks and the president’s approval in June pointed the same way'],
+      [S.split.stocks.length + ' to ' + S.split.approval.length, 'stocks against approval, in the ' + word(S.split.n) + ' elections where the two disagreed']].map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+    $('p-sx').innerHTML = 'A rule of thumb on Wall Street, tracked by Sam Stovall of CFRA Research: if the S&amp;P 500 rises from the end of July to the end of October, the party in the White House keeps it; if the index falls, that party loses. ' +
+      'Since ' + first + ' the rule has called the winner in ' + S.right + ' of ' + S.n + ' elections, missing in ' + yrs(S.missed) + '. Stovall himself has said he doubts the pattern is <a href="https://www.cbsnews.com/news/election-2024-stock-market-prediction-trump-kamala-harris-stovall" rel="noopener">statistically significant</a>.';
+    // each election's change as a bar from the middle line: right where the index rose, left where it fell; the colour of
+    // the party in power, open where that party lost; the rule's misses in bold
+    const w = v => (78 * Math.min(Math.abs(v), CAP) / CAP).toFixed(1) + '%';
+    $('sxy').innerHTML = '<div class="rw hd"><span>Election</span><span class="dv"><span class="lf"><span class="r-w">← Stocks fell</span><span class="r-s">← Fell</span></span><span class="rt"><span class="r-w">Stocks rose →</span><span class="r-s">Rose →</span></span></span><span class="n px">June approval</span><span class="w">The party in power</span></div>' +
+      Y.map((x, i) => { const up = x.change > 0, bar = '<i class="' + (x.kept ? '' : 'open') + (Math.abs(x.change) > CAP ? ' cut' : '') + '" style="--c:' + col(x.party) + ';width:' + w(x.change) + '"></i>', lab = '<em>' + pc(x.change) + '</em>';
+        return '<div class="rw' + (x.stocks_right ? '' : ' miss') + '" data-sx="' + i + '"><span class="yr">' + x.year + '</span><span class="dv" aria-label="' + (up ? 'Rose ' : 'Fell ') + ab(x.change) + '"><span class="lf">' + (up ? '' : lab + bar) + '</span><span class="rt">' + (up ? bar + lab : '') + '</span></span>' +
+          '<span class="n m px">' + sg(x.net) + '</span><span class="w">' + (x.stocks_right ? fate(x) : '<b>' + fate(x) + '</b>') + '<span class="ph"> · approval ' + sg(x.net) + '</span></span></div>'; }).join('');
+    const tip = x => '<b>' + x.year + ': ' + esc(x.nominee) + ' for the ' + PARTY[x.party] + ', in power, against ' + esc(x.other) + '</b><br>S&amp;P 500: ' + close(x.july[1]) + ' on ' + day(x.july[0]) + ', ' + close(x.october[1]) + ' on ' + day(x.october[0]) + ' (' + pc(x.change) + ')' +
+      '<br>Net approval in June: ' + sg(x.net) + '<br>' + (x.kept ? esc(x.nominee) + ' kept the White House for the ' + PARTY[x.party] : x.popular ? esc(x.nominee) + ' won the national vote and lost the Electoral College to ' + esc(x.other) :
+        esc(x.other) + ' won the White House for the ' + PARTY[x.party === 'D' ? 'R' : 'D']) + (x.stocks_right ? '' : '. The rule missed');
+    document.querySelectorAll('#sxy [data-sx]').forEach(el => tapTip(el, () => tip(Y[+el.dataset.sx])));
+    const legend = '<span><i style="background:var(--d)"></i>Democrats in power</span><span><i style="background:var(--r)"></i>Republicans in power</span><span><i style="box-shadow:inset 0 0 0 2px var(--muted)"></i>Open: the party in power lost</span>';
+    $('sxy-lg').innerHTML = legend;
+    $('sxy-cap').innerHTML = 'Closes on the last trading day of July and of October, from S&amp;P Dow Jones Indices as Yahoo Finance publishes them; before March 1957, the index’s 90-stock forerunner. ' +
+      (cut.length ? list(cut.map(x => x.year + '’s ' + (x.change < 0 ? 'fall' : 'rise') + ' of ' + ab(x.change))) + ' is drawn cut short. ' : '') + 'In bold, the elections the rule missed. The calls count the winner of the Electoral College, as everywhere on this site' +
+      (split.length ? '; in ' + yrs(split) + ' the party in power won the national vote and lost the Electoral College' : '') + '.';
+    const flat = Y.filter(x => S.flat.includes(x.year));
+    if (flat.length) $('p-sx2').innerHTML = cap(word(flat.length)) + ' of the calls hung on almost nothing: the index ended October ' + list(flat.map((x, j) => ab(x.change) + (x.change < 0 ? ' below' : ' above') + (j ? '' : ' July') + ' in ' + x.year)) + '. ' +
+      (flat.every(x => (x.change > 0) === x.kept) ? 'The rule was right ' + (flat.length === 2 ? 'both times' : 'each time') + ', but a single day’s trading often moves the index further than that.' : 'A single day’s trading often moves the index further than that.');
+    else $('p-sx2').remove();
+    $('p-sx2b').innerHTML = 'The market and the president’s standing in June usually point the same way. Read like the rule, net approval above zero for his party and below zero against it, approval alone called ' + S.approval_right + ' of ' + S.n + '. ' +
+      'In the ' + word(S.agree.n) + ' elections where the two pointed the same way, ' + (S.agree.right === S.agree.n ? 'they were right every time' : 'they were right ' + word(S.agree.right) + ' times') + '. In the ' + word(S.split.n) + ' where they disagreed, stocks were right ' + word(S.split.stocks.length) + ' times (' + yrs(S.split.stocks) + ') and approval ' + word(S.split.approval.length) + ' (' + yrs(S.split.approval) + ').';
+    // the change against approval: a point an election, the quadrants where the two agreed shaded; a fall beyond the scale is
+    // drawn at its edge as a triangle with its figure beside it
+    const UU = S.up_under, held = UU.filter(x => x.kept), lost = UU.filter(x => !x.kept), ux = a => list(a.map(x => x.year + ' (' + sg(x.net) + ')'));
+    const drawSc = narrow => { const W = narrow ? 360 : 800, H = narrow ? 360 : 440, L = narrow ? 38 : 52, R = narrow ? 10 : 18, T = 16, B = narrow ? 36 : 42, x0 = -45, x1 = 65, y0 = -12, y1 = 12;
+      const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Yp = v => T + (y1 - Math.max(y0, Math.min(y1, v))) / (y1 - y0) * (H - T - B), r = narrow ? 5 : 6;
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Each election from ' + first + ' to ' + last + ': the president’s net approval in June against the S&amp;P 500’s change from July to October. Where the two pointed the same way they were right ' + S.agree.right + ' times in ' + S.agree.n + '.">';
+      s += '<rect x="' + X(0) + '" y="' + T + '" width="' + (X(x1) - X(0)) + '" height="' + (Yp(0) - T) + '" fill="var(--raised)"/><rect x="' + L + '" y="' + Yp(0) + '" width="' + (X(0) - L) + '" height="' + (H - B - Yp(0)) + '" fill="var(--raised)"/>';
+      for (let v = y0; v <= y1; v += 4) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '" stroke="' + (v === 0 ? 'var(--ink2)' : 'var(--line)') + '"/><text class="ax" x="' + (L - 6) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%</text>';
+      for (let v = -30; v <= 60; v += narrow ? 30 : 15) s += '<line y1="' + T + '" y2="' + (H - B) + '" x1="' + X(v) + '" x2="' + X(v) + '" stroke="' + (v === 0 ? 'var(--ink2)' : 'var(--line)') + '"/><text class="ax" x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '</text>';
+      s += '<text class="ax" x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + (narrow ? 'Net approval in June' : 'Net approval in June, points') + '</text>';
+      if (!narrow) s += '<text class="ax" x="' + (X(x1) - 8) + '" y="' + (T + 16) + '" text-anchor="end">Both for the party in power</text><text class="ax" x="' + (L + 8) + '" y="' + (Yp(y0) - 36) + '">Both against it</text>' +
+        '<text class="ax" x="' + (L + 8) + '" y="' + (T + 16) + '">Stocks for it, approval against</text><text class="ax" x="' + (X(x1) - 8) + '" y="' + (Yp(y0) - 8) + '" text-anchor="end">Approval for it, stocks against</text>';
+      const LEFT = {2004: 1};                                                         // labels set to the left of a crowded point
+      Y.forEach((x, i) => { const cx = X(x.net), off = x.change < y0, cy = off ? Yp(y0) - 7 : Yp(x.change), c = col(x.party), fill = x.kept ? c : 'var(--bg)';
+        const mark = off ? '<path class="pt" d="M' + (cx - r - 1) + ' ' + (cy - r + 1) + 'L' + (cx + r + 1) + ' ' + (cy - r + 1) + 'L' + cx + ' ' + (cy + r + 2) + 'Z" fill="' + fill + '" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/>' :
+          '<circle class="pt" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="' + (x.kept ? 'var(--bg)' : c) + '" stroke-width="2"/>';
+        const show = !narrow || !x.stocks_right || off, lf = LEFT[x.year], txt = '’' + String(x.year).slice(2) + (off ? ', ' + pc(x.change) : '');
+        s += '<g class="hit" data-sx="' + i + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 8) + '" fill="transparent"/>' + mark +
+          (show ? '<text class="' + (x.stocks_right ? 'ax' : 'axb') + '" x="' + (cx + (lf ? -(r + 4) : r + 4)) + '" y="' + (cy + 4) + '"' + (lf ? ' text-anchor="end"' : '') + '>' + txt + '</text>' : '') + '</g>'; });
+      $('sxs').innerHTML = s + '</svg>';
+      document.querySelectorAll('#sxs [data-sx]').forEach(g => { const html = () => tip(Y[+g.dataset.sx]); hover(g, html); g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tipShow(e, html()); }); }); };
+    let scNarrow = innerWidth < 640; drawSc(scNarrow);
+    window.addEventListener('resize', () => { if ((innerWidth < 640) !== scNarrow) { scNarrow = !scNarrow; drawSc(scNarrow); } });
+    $('sxs-lg').innerHTML = legend;
+    $('sxs-cap').innerHTML = 'Shaded: the two pointed the same way. In bold, the elections the rule missed' + (cut.length ? '; ' + list(cut.map(x => x.year + '’s ' + (x.change < 0 ? 'fall' : 'rise'))) + ' is marked at the edge' : '') + '. Gallup’s net approval in June of the election year, from Alan Abramowitz’s data, extended to 2020 and 2024, as in the approval study above.';
+    $('sx-t').innerHTML = '<thead><tr><th>Election</th><th>The party in power</th><th class="n">End of July</th><th class="n">End of October</th><th class="n">Change</th><th class="n">June approval</th><th>Result</th></tr></thead><tbody>' +
+      Y.map(x => '<tr><td>' + x.year + '</td><td>' + esc(x.nominee) + ' (' + x.party + ')</td><td class="n">' + close(x.july[1]) + '<br><small>' + day(x.july[0]) + '</small></td><td class="n">' + close(x.october[1]) + '<br><small>' + day(x.october[0]) + '</small></td><td class="n">' + pc(x.change) + '</td><td class="n">' + sg(x.net) + '</td><td>' + (x.stocks_right ? fate(x) : '<b>' + fate(x) + '</b>') + '</td></tr>').join('') + '</tbody>';
+    $('p-sx3').innerHTML = 'Every miss came in one of those disagreements, with the president’s standing pointing the other way. Stocks rose while the president was under water ' + word(UU.length) + ' times. ' +
+      (held.length && lost.length ? 'His party held on when he was close to even, in ' + ux(held) + ', and lost each time he was further down: ' + ux(lost) + '. ' : '') +
+      (A && A.even_at != null ? 'That fits the approval study above, where a party has broken even with its president about ' + Math.abs(Math.round(A.even_at)) + ' points under water. ' : '') +
+      'A record of ' + S.n + ' elections is short, and three months is a short window for a market that moves on interest rates, earnings and the world at large; in some years it may be reacting to the campaign rather than foretelling it. None of this is part of the forecast.';
   })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];

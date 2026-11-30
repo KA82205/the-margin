@@ -207,7 +207,36 @@ assert all(K['pollyvote'][m] < K[k][m] for k in ('markets', 'polls', 'models', '
 assert all(K['citizens'][m] < K['pollyvote'][m] for m in ('last', 'days100')), 'the page says voters asked who will win did better still'
 q = P['parts_2024']                                  # the page: three of four parts had Harris ahead, the naive one and the voters leaned to Trump
 assert min(q, key=lambda k: abs(q[k] - P['result_2024'])) == 'citizens' and max(q['naive'], q['citizens']) < 50 < min(q[k] for k in ('polls', 'expectations', 'models', 'markets', 'experts'))
+
+# 9 The stock market. Sam Stovall's rule (CFRA Research): if the S&P 500 rises from the end of July to the end of October,
+# the party in the White House keeps it; if it falls, that party loses. data/stocks.csv holds the closes on the last trading
+# day of July and of October in each election year (S&P Dow Jones Indices, as Yahoo Finance publishes them; before March 1957
+# the index's 90-stock forerunner). Scored against the winner of the Electoral College, as everywhere on this site, and set
+# beside the president's net approval in June from the approval study's table, read the same way: above zero for his party.
+sx = pd.read_csv('data/stocks.csv').merge(t[['year', 'juneapp', 'incvote', 'deminc']], on='year', how='left')
+assert sx.juneapp.notna().all() and list(sx.year) == list(range(1948, 2025, 4)), 'every election from 1948 has its closes and its June approval'
+kept_ = {**took, 1948: 1}; nom_ = {**NOMINEES, 1948: ('Truman', 'Dewey')}
+sx_rows = []
+for r in sx.itertuples():
+    y = int(r.year); ch = 100 * (r.october_close / r.july_close - 1); kept = bool(kept_[y]); up = ch > 0; app = r.juneapp > 0
+    sx_rows.append({'year': y, 'party': 'D' if r.deminc else 'R', 'nominee': nom_[y][0], 'other': nom_[y][1],
+                    'july': [r.july_date, round(float(r.july_close), 2)], 'october': [r.october_date, round(float(r.october_close), 2)],
+                    'change': round(float(ch), 2), 'net': int(r.juneapp), 'kept': kept, 'popular': bool(r.incvote > 50),
+                    'stocks_right': up == kept, 'approval_right': app == kept, 'agree': up == app})
+agree = [x for x in sx_rows if x['agree']]; split = [x for x in sx_rows if not x['agree']]
+out['stocks'] = {'years': sx_rows, 'n': len(sx_rows), 'right': sum(x['stocks_right'] for x in sx_rows), 'missed': [x['year'] for x in sx_rows if not x['stocks_right']],
+                 'approval_right': sum(x['approval_right'] for x in sx_rows), 'agree': {'n': len(agree), 'right': sum(x['stocks_right'] for x in agree)},
+                 'split': {'n': len(split), 'stocks': [x['year'] for x in split if x['stocks_right']], 'approval': [x['year'] for x in split if x['approval_right']]},
+                 'up_under': [{'year': x['year'], 'net': x['net'], 'kept': x['kept']} for x in sx_rows if x['change'] > 0 and x['net'] < 0],
+                 'flat': [x['year'] for x in sx_rows if abs(x['change']) < 0.25]}
+S_ = out['stocks']                                     # what the page says, checked
+assert S_['n'] == 20 and S_['right'] == 16 and S_['missed'] == [1956, 1968, 1980, 2024] and S_['approval_right'] == 14, S_['missed']
+assert S_['agree'] == {'n': 10, 'right': 10} and S_['split']['stocks'] == [1948, 1960, 1976, 2000, 2004, 2016] and S_['split']['approval'] == S_['missed']
+assert [x['year'] for x in S_['up_under'] if x['kept']] == [1948, 2004] and max(x['net'] for x in S_['up_under'] if not x['kept']) < min(x['net'] for x in S_['up_under'] if x['kept'])
+assert S_['flat'] == [2000, 2020] and all(not x['kept'] for x in sx_rows if x['year'] in S_['flat']) and [x['year'] for x in sx_rows if x['kept'] != x['popular']] == [2000, 2016]
+assert [round(x['change'], 1) for x in sx_rows if x['year'] in (1956, 2024)] == [-7.7, 3.3], 'as CFRA reported them'
 json.dump(out, open('data/research.json', 'w'), indent=1)
+print('stocks', {k: v for k, v in S_.items() if k != 'years'}, [(x['year'], x['change'], x['net'], x['kept']) for x in sx_rows])
 print('pollyvote', {k: v for k, v in P.items() if k not in ('years', 'kinds')}, [(x['year'], x['forecast'], x['result'], x['miss']) for x in pv_rows], [(x['kind'], x['last'], x['days100']) for x in kinds])
 print('lichtman', out['lichtman']['right'], 'of', out['lichtman']['n'], 'missed', out['lichtman']['missed'], 'true', out['lichtman']['true'], 'open', out['lichtman']['true_open'])
 print('tilt', [(x['year'], x['state'], x['tilt']) for x in tilt], out['tilt']['toward_rep'], out['tilt']['toward_dem'], out['tilt']['typical'])

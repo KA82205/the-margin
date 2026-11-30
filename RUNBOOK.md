@@ -285,7 +285,9 @@ authors' published methods and are not adjusted.
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
                       published: python tests/test_output_checks.py; the presidential page's "What changed": python
                       tests/test_changes.py and node tests/changed_cases.js; the primaries and economy study: python
-                      tests/test_misery.py and node tests/misery_cases.js)
+                      tests/test_misery.py and node tests/misery_cases.js; the Research tab's PollyVote and stock market
+                      studies, after python research.py and python make_page.py: node tests/browser_pollyvote.js and
+                      node tests/browser_stocks.js)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
     fifty-two-keys    python -m pytest tests
     tipping-point     python pipeline/tests/test_runs.py && python pipeline/tests/test_civiqs.py
