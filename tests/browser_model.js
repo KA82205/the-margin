@@ -30,8 +30,9 @@ for (const [p, r] of [[0.692275, 0.3023], [0.4975, 0.4975], [0.5, 0.49], [0.004,
     if (Math.abs(E.party_in_office_share - (100 - I.approval_model)) > 1e-9) fail('the equation shown is not the one the forecast ran');
     if (!m.calc.includes(E.intercept.toFixed(3)) || !m.calc.includes(E.approval.toFixed(4)) || !m.calc.includes(E.first_term.toFixed(3))) fail('coefficients not shown');
     await p.goto('file://' + path.join(root, 'docs/index.html') + '#research'); await p.waitForTimeout(600);
-    const r = await p.evaluate(() => ({ mm: document.querySelectorAll('#s-markets #mm-t tr').length, ms: document.querySelectorAll('#s-markets #ms-t tr').length, why: (document.querySelector('#mm-why') || {}).textContent || '' }));
-    if (r.mm < 2 || r.ms < 2 || r.why.length < 100) fail('markets study incomplete in Research ' + JSON.stringify(r));
+    const r = await p.evaluate(() => ({ mk: document.querySelectorAll('#s-markets #mk-t .rw:not(.hd):not(.gp)').length, mm: document.querySelectorAll('#s-markets #mm-t .rw:not(.hd)').length, ms: document.querySelectorAll('#s-markets #ms-t tr').length,
+      msr: document.querySelectorAll('#s-markets #ms-r .rw:not(.hd)').length, why: (document.querySelector('#mm-why') || {}).textContent || '' }));
+    if (r.mk < 2 || r.mm < 2 || r.ms < 2 || r.msr !== r.ms - 1 || r.why.length < 100) fail('markets study incomplete in Research ' + JSON.stringify(r));
     if (errs.length) fail(errs.join('; '));
   }
   console.log('ok (headline chances add to 100 with the tie kept in the data; the calculation and the equation match the forecast; markets only in Research)');
