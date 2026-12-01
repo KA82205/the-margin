@@ -226,5 +226,124 @@
     708
    ]
   }
+ },
+ {
+  "date": "2026-12-01",
+  "since": "2026-11-30",
+  "shown": [
+   73,
+   69
+  ],
+  "chance": [
+   73.49,
+   68.77
+  ],
+  "national": [
+   52.36,
+   51.91
+  ],
+  "ev_median": [
+   306,
+   298
+  ],
+  "parts": [
+   {
+    "key": "approval",
+    "name": "Presidential approval",
+    "d": -0.02298
+   },
+   {
+    "key": "models",
+    "name": "Tipping Point's models",
+    "d": -0.02483
+   }
+  ],
+  "other": 0.0,
+  "method": 2e-05,
+  "approval": [
+   -33.4,
+   -30.5
+  ],
+  "polls": [
+   28,
+   28
+  ],
+  "state_polls": [
+   1,
+   1
+  ],
+  "reasons": {
+   "approval": {
+    "net": [
+     -33.4,
+     -30.5
+    ],
+    "approve": [
+     31.6,
+     33.2
+    ],
+    "disapprove": [
+     65.0,
+     63.7
+    ],
+    "added": [],
+    "renewed": [
+     {
+      "pollster": "YouGov",
+      "end": "2026-11-30",
+      "approve": 37.0,
+      "disapprove": 60.0
+     }
+    ],
+    "aged": [],
+    "left": [],
+    "window": [
+     "2026-11-01",
+     "2026-12-01"
+    ],
+    "window_days": 30,
+    "revised": [],
+    "pooled": [
+     false,
+     false
+    ],
+    "official_wait": [
+     null,
+     null
+    ]
+   },
+   "state_approval": {
+    "source": [
+     "Civiqs",
+     "Civiqs"
+    ],
+    "as_of": [
+     "2026-11-28",
+     "2026-11-30"
+    ]
+   },
+   "models": {
+    "enns": [
+     52.456,
+     51.969
+    ],
+    "desart": [
+     49.846,
+     49.846
+    ],
+    "combined": [
+     51.14,
+     50.896
+    ],
+    "sources": {
+     "enns": "site run",
+     "desart": "site run"
+    }
+   },
+   "days": [
+    708,
+    707
+   ]
+  }
  }
 ]
