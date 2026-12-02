@@ -7,9 +7,9 @@
  "forecast": {
   "as_of": "2026-12-02",
   "file": "api/forecast.json",
-  "hash": "e1f35346b297c2c7",
-  "last_kept": "2026-12-02T0550Z.json",
-  "kept": 15
+  "hash": "27c9cfb1a458f832",
+  "last_kept": "2026-12-02T0613Z.json",
+  "kept": 16
  },
  "units": {
   "shares": "Democratic share of the two-party vote, in percent (0 to 100)",
@@ -40,7 +40,7 @@
   },
   "tipping_point": {
    "as_of": "2026-12-02",
-   "generated_at": "2026-12-02T05:48:27Z",
+   "generated_at": "2026-12-02T06:11:44Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -51,15 +51,15 @@
     "desart": "site run"
    },
    "models": {
-    "enns": 51.497,
+    "enns": 51.334,
     "desart": 49.846
    },
-   "combined": 50.661,
-   "hash": "d6d74f8467560658"
+   "combined": 50.579,
+   "hash": "5d2641921c67bd47"
   },
   "tipping_point_live": {
    "as_of": "2026-12-02",
-   "generated_at": "2026-12-02T05:22:20Z",
+   "generated_at": "2026-12-02T06:11:44Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -70,14 +70,14 @@
     }
    },
    "polls": 28,
-   "hash": "bc15177b1134ab43"
+   "hash": "e13acae1e2c77f25"
   }
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-02T05:50Z",
- "commit": "45f2248f78d4",
- "markets_read": "2026-12-02T05:49Z",
+ "made": "2026-12-02T06:13Z",
+ "commit": "e7861ce7f03e",
+ "markets_read": "2026-12-02T06:12Z",
  "markets": {
   "counts": {
    "Polymarket": 51,
