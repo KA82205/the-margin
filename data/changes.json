@@ -355,11 +355,11 @@
   ],
   "chance": [
    68.77,
-   62.12
+   62.02
   ],
   "national": [
    51.91,
-   51.38
+   51.37
   ],
   "ev_median": [
    298,
@@ -369,12 +369,12 @@
    {
     "key": "approval",
     "name": "Presidential approval",
-    "d": -0.03876
+    "d": -0.03873
    },
    {
     "key": "models",
     "name": "Tipping Point's models",
-    "d": -0.02705
+    "d": -0.02818
    }
   ],
   "other": 0.0,
@@ -496,10 +496,21 @@
      "adjusted"
     ]
    },
+   "economy": {
+    "through": [
+     "2026-09",
+     "2026-10"
+    ],
+    "revised": false,
+    "weight": [
+     0.55,
+     0.55
+    ]
+   },
    "models": {
     "enns": [
      51.969,
-     51.515
+     51.497
     ],
     "desart": [
      49.846,
@@ -507,7 +518,7 @@
     ],
     "combined": [
      50.896,
-     50.67
+     50.661
     ],
     "sources": {
      "enns": "site run",
