@@ -80,6 +80,14 @@ const cases = [
     [/What moved it: the president’s net approval falling from −31\.2 to −31\.6, which moved both models the forecast averages: its own approval equation \(\+0\.8 points\) and Tipping Point’s \(\+0\.5 points\); and one day fewer until the election \(\+0\.1 points\)\./]],
   ['the long-range model moves too: kept apart', day({parts: [{key: 'approval', d: 0.004}, {key: 'models', d: 0.003}]}, {models: {enns: [52.14, 52.235], desart: [49.846, 50.1], sources: {}}}),
     [/\(\+0\.4 points\) and Tipping Point’s models, which the forecast averages in, moving toward the Democrats \(\+0\.3 points\)\./], [/which moved both models/]],
+  // Tipping Point changes how its approval average reads polls of voters: the polls it brings in are not new polls.
+  ['Tipping Point counts polls of voters again, with a note in the method log', day({shown: [69, 62], chance: [68.5, 61.7], parts: [{key: 'approval', d: -0.04}, {key: 'models', d: -0.028}]},
+    {approval: A({net: [-30.8, -26.1], added: [poll('Morning Consult', '2026-11-29', 38.6, 57.7), poll('Emerson College', '2026-11-16', 34.9, 54.6)], voters: ['left out', 'adjusted']}),
+     models: {enns: [52.0, 51.5], desart: [49.846, 49.846]}, method: ['The approval figure this forecast reads from Tipping Point now counts polls of registered and likely voters too, adjusted to all adults, where before only polls of all adults counted. Details follow.']}),
+    [/fell from 69% to 62%/, /the method changed/i, /The approval figure this forecast reads from Tipping Point now counts polls of registered and likely voters too, adjusted to all adults, where before only polls of all adults counted/],
+    [/new approval poll/i, /came in/, /Details follow/]],
+  ['Tipping Point counts polls of voters again, with no note', day({}, {approval: A({net: [-30.8, -26.1], added: [poll('Morning Consult', '2026-11-29', 38.6, 57.7)], voters: ['left out', 'adjusted']})}),
+    [/Tipping Point’s approval average now counts polls of registered and likely voters adjusted to all adults, where before it counted only polls of all adults/], [/new approval poll/i, /came in/]],
 ];
 let bad = 0;
 for (const [name, C, must, no = []] of cases) {

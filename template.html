@@ -896,11 +896,18 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       if (A.pooled && A.pooled[1] && !A.pooled[0]) why.push('the approval average moved to the official window, which began ' + md(A.window[0]) + ': every poll in it counts, by its size alone');
       if (A.pooled && A.pooled[0] && !A.pooled[1]) why.push('the approval average went back to its trailing window of ' + A.window_days + ' days');
       if (ow[1] && !ow[0]) why.push('the official approval window has opened, but the average keeps its trailing window until ' + ow[1].needed + ' pollsters have polled in it (' + ow[1].pollsters + ' so far)');
-      if (ins.length) why.push(count(ins.length, 'new approval poll') + ' came in: ' + some(ins, poll));
-      if (ren.length) why.push(list(ren.map(q => q.pollster)) + (ren.length === 1 ? ' published a newer poll, which replaced its older one' : ' published newer polls, which replaced their older ones'));
-      if (aged.length) why.push((ins.length || ren.length ? '' : 'no new approval poll came in, but ') + some(aged, poll) + ' aged out of the ' + A.window_days + '-day average');
-      if (left.length) why.push(some(left, poll) + (left.length === 1 ? ' was' : ' were') + ' taken out of the average');
-      if (rev.length) why.push(list(rev.map(q => q.pollster)) + (rev.length === 1 ? '’s figures were' : ' figures were') + ' revised');
+      // Tipping Point changed how its average reads polls of voters: the polls that came in or left are that change, not
+      // new polls, so they are not listed; the method log says what changed, or this line does when it has no entry.
+      const VOTERS = { adjusted: 'polls of registered and likely voters adjusted to all adults', 'left out': 'only polls of all adults', 'as asked': 'polls of registered and likely voters as they were asked' };
+      const meth = A.voters && A.voters[0] !== A.voters[1];
+      if (meth && !R.method) why.push('Tipping Point’s approval average now counts ' + VOTERS[A.voters[1]] + ', where before it counted ' + VOTERS[A.voters[0]]);
+      if (!meth) {
+        if (ins.length) why.push(count(ins.length, 'new approval poll') + ' came in: ' + some(ins, poll));
+        if (ren.length) why.push(list(ren.map(q => q.pollster)) + (ren.length === 1 ? ' published a newer poll, which replaced its older one' : ' published newer polls, which replaced their older ones'));
+        if (aged.length) why.push((ins.length || ren.length ? '' : 'no new approval poll came in, but ') + some(aged, poll) + ' aged out of the ' + A.window_days + '-day average');
+        if (left.length) why.push(some(left, poll) + (left.length === 1 ? ' was' : ' were') + ' taken out of the average');
+        if (rev.length) why.push(list(rev.map(q => q.pollster)) + (rev.length === 1 ? '’s figures were' : ' figures were') + ' revised');
+      }
     }
     if (R.june_approval) why.push(R.june_approval[0] == null ? 'June is complete, so from today the forecast’s approval equation uses June’s net approval (' + sgn(R.june_approval[1]) + ')'
                                                           : 'June’s net approval was revised from ' + sgn(R.june_approval[0]) + ' to ' + sgn(R.june_approval[1]));
@@ -1252,7 +1259,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       const inc = E.party_in_office_share, dem = 100 - inc;
       parts[2].more = '<p class="eq">Incumbent party\'s predicted two-party share = ' + E.intercept.toFixed(3) + ' + ' + E.approval.toFixed(4) + ' × net approval + ' + E.first_term.toFixed(3) + ' × first term</p>' +
         '<p>Net approval is the share who approve of the president minus the share who disapprove. All else equal, ten points more net approval gives the president\'s party ' + (10 * E.approval).toFixed(2) + ' more points of the two-party vote. A party finishing its first consecutive term in the White House gets ' + E.first_term.toFixed(2) + ' points more: voters have tended to give a party a second term more readily than a third. The first term is the party\'s, not the president\'s: Republicans hold the White House now, and Donald Trump\'s two terms were not consecutive, so 2028 ends the Republicans\' first consecutive term and the indicator is 1.</p>' +
-        '<p><b>With today\'s figures.</b> Net approval ' + E.net_approval.toFixed(1) + (I.june_approval != null ? ' (the June 2028 average)' : ' (today\'s average, standing in for June 2028)') + ', first term ' + E.term1 + ': ' + E.intercept.toFixed(3) + ' + ' + E.approval.toFixed(4) + ' × (' + E.net_approval.toFixed(1) + ') + ' + E.first_term.toFixed(3) + ' × ' + E.term1 + ' = ' + sh(inc) + ' for the Republicans, so ' + sh(dem) + ' for the Democrats, a margin of ' + m2(dem) + '.</p>' +
+        '<p><b>With today\'s figures.</b> Net approval ' + E.net_approval.toFixed(1) + (I.june_approval != null ? ' (the June 2028 average, among all adults)' : ' (today\'s average among all adults, standing in for June 2028)') + ', first term ' + E.term1 + ': ' + E.intercept.toFixed(3) + ' + ' + E.approval.toFixed(4) + ' × (' + E.net_approval.toFixed(1) + ') + ' + E.first_term.toFixed(3) + ' × ' + E.term1 + ' = ' + sh(inc) + ' for the Republicans, so ' + sh(dem) + ' for the Democrats, a margin of ' + m2(dem) + '.</p>' +
         '<details class="more"><summary>Where the equation comes from, and its limits</summary><div>' +
         '<p>Abramowitz\'s Time for Change model forecasts the party in office\'s share of the vote from three things: the president\'s net approval at the end of June, economic growth in the second quarter of the election year, and whether the party is seeking a third consecutive term or more. The Margin keeps the first and the last and leaves out growth: the 2020 figure, from the pandemic shutdown, is far outside anything the equation was fitted on and would have dominated the fit. The equation here is fitted afresh, by ordinary least squares, on the ' + E.elections + ' presidential elections from ' + E.first + ' to ' + E.last + ', with June approval for 2020 and 2024 from Gallup. It is not Abramowitz\'s published equation and it is not his forecast. His own forecasts are published at <a href="https://centerforpolitics.org/crystalball/" rel="noopener">Sabato\'s Crystal Ball</a>.</p>' +
         '<p>The forecast uses an equation fitted on every past election. The back-tests do not: to forecast an election, they fit it only on the elections before that one, as it would have been in that year.</p>' +

@@ -115,6 +115,24 @@ def test_approval_polls_in_replaced_revised_and_the_official_window():
     assert A['official_wait'] == [None, {'pollsters': 4, 'needed': 10}]
 
 
+def test_tipping_point_counting_polls_of_voters_again_is_a_change_of_method():
+    """When Tipping Point changes how its approval average reads polls of voters, the polls that come in are that change:
+    the day's reasons say so, from Tipping Point's own figures, beside the note in the method log."""
+    note = {'date': '2026-12-02', 'what': 'The approval figure this forecast reads from Tipping Point now counts polls of voters. More.'}
+    X = two({}, {'net': -26.1, 'polls': [POLL('YouGov', '2026-11-23', 33, 63), POLL('Ipsos', '2026-11-16', 32, 66), POLL('Morning Consult', '2026-11-29', 38.6, 57.7)]},
+            methods=[note])
+    X['onc']['approval']['populations'] = ['a']
+    X['nc']['approval'].update(populations=None, gaps={'rv': {'approve': 2.42, 'disapprove': -0.65, 'polls': 134}})
+    r = R.reasons('2026-12-01', '2026-12-02', X)
+    assert r['approval']['voters'] == ['left out', 'adjusted'] and r['approval']['net'] == [-31.2, -26.1] and r['method'] == [note['what']]
+    # the switch is seen even on a day nothing else in the average moved
+    X = two(methods=[]); X['onc']['approval']['populations'] = ['a']; X['nc']['approval'].update(populations=None, gaps={'rv': {'approve': 2.4, 'disapprove': -0.7, 'polls': 130}})
+    assert R.reasons('2026-12-01', '2026-12-02', X)['approval']['voters'] == ['left out', 'adjusted']
+    # the same reading on both days is no change
+    X = two({}, {'net': -30.0}); [X[k]['approval'].update(populations=None, gaps={'rv': {'approve': 2.4, 'disapprove': -0.7, 'polls': 130}}) for k in ('onc', 'nc')]
+    assert 'voters' not in R.reasons('2026-12-02', '2026-12-03', X)['approval']
+
+
 def test_june_approval_once_june_is_a_fact():
     june = [{'d': f'2028-06-{d:02d}', 'a': 40.0, 'dis': 52.0} for d in range(1, 31)]
     r = R.reasons('2028-07-07', '2028-07-08', two({'june': june}, {'june': june}))
