@@ -262,11 +262,13 @@ official forecast is made only for what the forecast reads; a move in prediction
 | The sites' messages to each other under GitHub's newer API version | 04:57, 04:59 and 05:06: Tipping Point and Fifty-Two Keys told The Margin, which ran each time |
 | The official method published and kept | `docs/archive/`, with the settings of each forecast |
 
-[ops.html](https://ka82205.github.io/the-margin/ops.html) reads GitHub's record live. For each site: the last good check, the last saved update, the last run GitHub's
-schedule started, the last run the outside clock or a heartbeat started, the last deployment of the public site, failures,
-and whether a check is overdue. For The Margin also the last official forecast kept, the last reading of the markets, the last
-notification from a sister site, and what was read from each source. A request that was accepted is not counted as an
-update: the page reads runs, commits and deployments, each on its own.
+A monitor checks all three sites every hour on GitHub's machines (`ops/monitor.py`; RUNBOOK.md, Monitoring): whether their
+checks start and how each ended, read step by step; whether their sources answer and how fresh their figures are; whether
+every file they publish is there and adds up; whether each site is deployed and answers; and the dates ahead. What needs a
+look becomes one GitHub issue, closed when it clears; a dead-man's switch at healthchecks.io notices if the monitor itself
+stops. [ops.html](https://ka82205.github.io/the-margin/ops.html) shows its latest report, and below it GitHub's record of
+runs read live. A request that was accepted is not counted as an update: runs, commits and deployments are read each on
+its own.
 
 The outside clock is in place (`RUNBOOK.md`): three jobs at cron-job.org ask each site for its hourly check, Tipping Point
 at minute 12, Fifty-Two Keys at 22, The Margin at 42, with a token that can only start runs. GitHub's own schedules stay
