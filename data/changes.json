@@ -345,5 +345,182 @@
     707
    ]
   }
+ },
+ {
+  "date": "2026-12-02",
+  "since": "2026-12-01",
+  "shown": [
+   69,
+   62
+  ],
+  "chance": [
+   68.77,
+   62.12
+  ],
+  "national": [
+   51.91,
+   51.38
+  ],
+  "ev_median": [
+   298,
+   287
+  ],
+  "parts": [
+   {
+    "key": "approval",
+    "name": "Presidential approval",
+    "d": -0.03876
+   },
+   {
+    "key": "models",
+    "name": "Tipping Point's models",
+    "d": -0.02705
+   }
+  ],
+  "other": 0.0,
+  "method": -2e-05,
+  "approval": [
+   -30.5,
+   -26.2
+  ],
+  "polls": [
+   28,
+   28
+  ],
+  "state_polls": [
+   1,
+   1
+  ],
+  "reasons": {
+   "approval": {
+    "net": [
+     -30.5,
+     -26.2
+    ],
+    "approve": [
+     33.2,
+     34.7
+    ],
+    "disapprove": [
+     63.7,
+     60.9
+    ],
+    "added": [
+     {
+      "pollster": "ActiVote",
+      "end": "2026-11-30",
+      "approve": 33.484912030075186,
+      "disapprove": 59.744630827067674
+     },
+     {
+      "pollster": "Morning Consult",
+      "end": "2026-11-29",
+      "approve": 38.58491203007519,
+      "disapprove": 57.64463082706767
+     },
+     {
+      "pollster": "Echelon Insights",
+      "end": "2026-11-16",
+      "approve": 32.045328696741855,
+      "disapprove": 64.00067249373434
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-11-16",
+      "approve": 34.884912030075185,
+      "disapprove": 54.744630827067674
+     },
+     {
+      "pollster": "RMG Research",
+      "end": "2026-11-16",
+      "approve": 36.58491203007519,
+      "disapprove": 58.64463082706767
+     },
+     {
+      "pollster": "The Rainey Center",
+      "end": "2026-11-12",
+      "approve": 35.045328696741855,
+      "disapprove": 61.000672493734335
+     },
+     {
+      "pollster": "Global Strategy Group",
+      "end": "2026-11-08",
+      "approve": 33.045328696741855,
+      "disapprove": 64.00067249373434
+     },
+     {
+      "pollster": "Tavern Research",
+      "end": "2026-11-04",
+      "approve": 33.045328696741855,
+      "disapprove": 62.000672493734335
+     },
+     {
+      "pollster": "J.L. Partners",
+      "end": "2026-11-03",
+      "approve": 36.58491203007519,
+      "disapprove": 52.64463082706767
+     },
+     {
+      "pollster": "John Zogby Strategies",
+      "end": "2026-11-02",
+      "approve": 39.045328696741855,
+      "disapprove": 56.000672493734335
+     }
+    ],
+    "renewed": [],
+    "aged": [
+     {
+      "pollster": "Focaldata",
+      "end": "2026-11-01",
+      "approve": 32.71,
+      "disapprove": 61.4
+     }
+    ],
+    "left": [],
+    "window": [
+     "2026-11-02",
+     "2026-12-02"
+    ],
+    "window_days": 30,
+    "revised": [],
+    "pooled": [
+     false,
+     false
+    ],
+    "official_wait": [
+     null,
+     null
+    ],
+    "voters": [
+     "left out",
+     "adjusted"
+    ]
+   },
+   "models": {
+    "enns": [
+     51.969,
+     51.515
+    ],
+    "desart": [
+     49.846,
+     49.846
+    ],
+    "combined": [
+     50.896,
+     50.67
+    ],
+    "sources": {
+     "enns": "site run",
+     "desart": "site run"
+    }
+   },
+   "method": [
+    "The approval figure this forecast reads from Tipping Point now counts polls of registered and likely voters too, adjusted to all adults, where before only polls of all adults counted. The figure stays one of all adults because the approval equation was fitted on Gallup's June approval, a poll of all adults; but counting only polls that report all adults had left a handful of pollsters, which read lower for Trump than the others. Each voter poll is now adjusted by the gap between voters and all adults in polls that report both. On the day's inputs this moved net approval from about -31 to -26 and took about 7 points off the Democratic chance."
+   ],
+   "days": [
+    707,
+    706
+   ]
+  }
  }
 ]
