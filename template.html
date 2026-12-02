@@ -896,11 +896,11 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       if (A.pooled && A.pooled[1] && !A.pooled[0]) why.push('the approval average moved to the official window, which began ' + md(A.window[0]) + ': every poll in it counts, by its size alone');
       if (A.pooled && A.pooled[0] && !A.pooled[1]) why.push('the approval average went back to its trailing window of ' + A.window_days + ' days');
       if (ow[1] && !ow[0]) why.push('the official approval window has opened, but the average keeps its trailing window until ' + ow[1].needed + ' pollsters have polled in it (' + ow[1].pollsters + ' so far)');
-      // Tipping Point changed how its average reads polls of voters: the polls that came in or left are that change, not
-      // new polls, so they are not listed; the method log says what changed, or this line does when it has no entry.
-      const VOTERS = { adjusted: 'polls of registered and likely voters adjusted to all adults', 'left out': 'only polls of all adults', 'as asked': 'polls of registered and likely voters as they were asked' };
-      const meth = A.voters && A.voters[0] !== A.voters[1];
-      if (meth && !R.method) why.push('Tipping Point’s approval average now counts ' + VOTERS[A.voters[1]] + ', where before it counted ' + VOTERS[A.voters[0]]);
+      // Tipping Point changed which polls its average reads: the polls that came in or left are that change, not new
+      // polls, so they are not listed; the method log says what changed, or this line does when it has no entry.
+      const BASIS = { paper: 'the surveys the paper’s own approval figures come from', adjusted: 'every pollster, with polls of registered and likely voters adjusted to all adults', 'left out': 'only polls of all adults', 'as asked': 'every poll as it was asked' };
+      const meth = A.basis && A.basis[0] !== A.basis[1];
+      if (meth && !R.method) why.push('Tipping Point’s approval average now counts ' + BASIS[A.basis[1]] + ', where before it counted ' + BASIS[A.basis[0]]);
       if (!meth) {
         if (ins.length) why.push(count(ins.length, 'new approval poll') + ' came in: ' + some(ins, poll));
         if (ren.length) why.push(list(ren.map(q => q.pollster)) + (ren.length === 1 ? ' published a newer poll, which replaced its older one' : ' published newer polls, which replaced their older ones'));

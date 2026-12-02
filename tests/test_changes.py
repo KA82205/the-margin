@@ -124,13 +124,16 @@ def test_tipping_point_counting_polls_of_voters_again_is_a_change_of_method():
     X['onc']['approval']['populations'] = ['a']
     X['nc']['approval'].update(populations=None, gaps={'rv': {'approve': 2.42, 'disapprove': -0.65, 'polls': 134}})
     r = R.reasons('2026-12-01', '2026-12-02', X)
-    assert r['approval']['voters'] == ['left out', 'adjusted'] and r['approval']['net'] == [-31.2, -26.1] and r['method'] == [note['what']]
+    assert r['approval']['basis'] == ['left out', 'adjusted'] and r['approval']['net'] == [-31.2, -26.1] and r['method'] == [note['what']]
     # the switch is seen even on a day nothing else in the average moved
     X = two(methods=[]); X['onc']['approval']['populations'] = ['a']; X['nc']['approval'].update(populations=None, gaps={'rv': {'approve': 2.4, 'disapprove': -0.7, 'polls': 130}})
-    assert R.reasons('2026-12-01', '2026-12-02', X)['approval']['voters'] == ['left out', 'adjusted']
+    assert R.reasons('2026-12-01', '2026-12-02', X)['approval']['basis'] == ['left out', 'adjusted']
+    # the paper's own sources, from every poll of all adults
+    X = two(methods=[]); X['onc']['approval']['populations'] = ['a']; X['nc']['approval'].update(populations=['a'], basis='paper', sources=['Verasight', 'YouGov'])
+    assert R.reasons('2026-12-01', '2026-12-02', X)['approval']['basis'] == ['left out', 'paper']
     # the same reading on both days is no change
     X = two({}, {'net': -30.0}); [X[k]['approval'].update(populations=None, gaps={'rv': {'approve': 2.4, 'disapprove': -0.7, 'polls': 130}}) for k in ('onc', 'nc')]
-    assert 'voters' not in R.reasons('2026-12-02', '2026-12-03', X)['approval']
+    assert 'basis' not in R.reasons('2026-12-02', '2026-12-03', X)['approval']
 
 
 def test_june_approval_once_june_is_a_fact():

@@ -430,18 +430,18 @@ def reasons(since, date, X=None):
     revised = [{'pollster': q.get('pollster'), 'end': q.get('date'), 'approve': [old_by[ak(q)].get('approve'), q.get('approve')], 'disapprove': [old_by[ak(q)].get('disapprove'), q.get('disapprove')]}
                for q in na.get('polls') or [] if ak(q) in old_by and (old_by[ak(q)].get('approve'), old_by[ak(q)].get('disapprove')) != (q.get('approve'), q.get('disapprove'))]
     waiting = lambda a: (a.get('official_wait') or {}).get('pollsters')
-    # How Tipping Point's average reads polls of registered and likely voters: adjusted to all adults (it reports the
-    # gaps it takes off), left out (only polls of all adults), or as they were asked. When this changes, the polls that
-    # come in or leave are the change of method, not new polls.
-    voters = lambda a: 'adjusted' if a.get('gaps') else 'left out' if a.get('populations') == ['a'] else 'as asked'
+    # Which polls Tipping Point's average reads: the surveys the paper's own approval figures come from ('paper'), every
+    # pollster with polls of voters adjusted to all adults ('adjusted'), only polls of all adults ('left out'), or every
+    # poll as asked. When this changes, the polls that come in or leave are the change of method, not new polls.
+    basis = lambda a: 'paper' if a.get('basis') == 'paper' else 'adjusted' if a.get('gaps') else 'left out' if a.get('populations') == ['a'] else 'as asked'
     if (oi.get('net_approval') != ni.get('net_approval') or added or renewed or dropped or revised or oa.get('pooled') != na.get('pooled')
-            or waiting(oa) != waiting(na) or (oa and na and voters(oa) != voters(na))):
+            or waiting(oa) != waiting(na) or (oa and na and basis(oa) != basis(na))):
         R['approval'] = {'net': [oi.get('net_approval'), ni.get('net_approval')], 'approve': [oa.get('approve'), na.get('approve')], 'disapprove': [oa.get('disapprove'), na.get('disapprove')],
                          'added': added, 'renewed': renewed, 'aged': [q for q in dropped if win[0] and q['end'] < win[0]], 'left': [q for q in dropped if not (win[0] and q['end'] < win[0])],
                          'window': win, 'window_days': (pd.Timestamp(win[1]) - pd.Timestamp(win[0])).days if all(win) else None,
                          'revised': revised, 'pooled': [bool(oa.get('pooled')), bool(na.get('pooled'))],
                          'official_wait': [oa.get('official_wait'), na.get('official_wait')]}
-        if oa and na and voters(oa) != voters(na): R['approval']['voters'] = [voters(oa), voters(na)]
+        if oa and na and basis(oa) != basis(na): R['approval']['basis'] = [basis(oa), basis(na)]
     jo, jn = june_approval(onc, since), june_approval(nc, date)
     if jo != jn: R['june_approval'] = [jo, jn]
     osd, nsd = oa.get('state_data') or {}, na.get('state_data') or {}
