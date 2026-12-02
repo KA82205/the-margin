@@ -351,37 +351,37 @@
   "since": "2026-12-01",
   "shown": [
    69,
-   61
+   64
   ],
   "chance": [
    68.77,
-   61.33
+   63.72
   ],
   "national": [
    51.91,
-   51.32
+   51.5
   ],
   "ev_median": [
    298,
-   287
+   289
   ],
   "parts": [
    {
     "key": "approval",
     "name": "Presidential approval",
-    "d": -0.03534
+    "d": -0.0232
    },
    {
     "key": "models",
     "name": "Tipping Point's models",
-    "d": -0.03842
+    "d": -0.02699
    }
   ],
   "other": 0.0,
   "method": -2e-05,
   "approval": [
    -30.5,
-   -26.6
+   -27.9
   ],
   "polls": [
    28,
@@ -395,26 +395,62 @@
    "approval": {
     "net": [
      -30.5,
-     -26.6
+     -27.9
     ],
     "approve": [
      33.2,
-     35.2
+     34.7
     ],
     "disapprove": [
      63.7,
-     61.8
+     62.6
     ],
-    "added": [],
-    "renewed": [],
-    "aged": [
+    "added": [
      {
-      "pollster": "Focaldata",
-      "end": "2026-11-01",
-      "approve": 32.71,
-      "disapprove": 61.4
+      "pollster": "YouGov",
+      "end": "2026-11-23",
+      "approve": 33.0,
+      "disapprove": 63.0
+     },
+     {
+      "pollster": "YouGov",
+      "end": "2026-11-16",
+      "approve": 34.0,
+      "disapprove": 63.0
+     },
+     {
+      "pollster": "YouGov",
+      "end": "2026-11-11",
+      "approve": 32.0,
+      "disapprove": 63.0
+     },
+     {
+      "pollster": "YouGov",
+      "end": "2026-10-23",
+      "approve": 39.0,
+      "disapprove": 61.0
+     },
+     {
+      "pollster": "YouGov",
+      "end": "2026-10-20",
+      "approve": 35.0,
+      "disapprove": 65.0
+     },
+     {
+      "pollster": "Verasight",
+      "end": "2026-10-19",
+      "approve": 34.0,
+      "disapprove": 62.0
+     },
+     {
+      "pollster": "AP-NORC",
+      "end": "2026-10-12",
+      "approve": 35.0,
+      "disapprove": 64.0
      }
     ],
+    "renewed": [],
+    "aged": [],
     "left": [
      {
       "pollster": "American Research Group",
@@ -427,17 +463,31 @@
       "end": "2026-11-16",
       "approve": 32.0,
       "disapprove": 66.0
+     },
+     {
+      "pollster": "Focaldata",
+      "end": "2026-11-01",
+      "approve": 32.71,
+      "disapprove": 61.4
      }
     ],
     "window": [
-     "2026-11-02",
+     "2026-10-03",
      "2026-12-02"
     ],
-    "window_days": 30,
+    "window_days": 60,
     "revised": [],
     "pooled": [
      false,
+     true
+    ],
+    "official": [
+     false,
      false
+    ],
+    "span": [
+     30,
+     60
     ],
     "official_wait": [
      null,
@@ -472,7 +522,7 @@
    "models": {
     "enns": [
      51.969,
-     51.338
+     51.505
     ],
     "desart": [
      49.846,
@@ -480,7 +530,7 @@
     ],
     "combined": [
      50.896,
-     50.581
+     50.664
     ],
     "sources": {
      "enns": "site run",
