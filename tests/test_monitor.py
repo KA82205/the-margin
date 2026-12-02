@@ -453,6 +453,14 @@ def main():
     ctx, st, inc = go(w, state, issues=False)
     check('the-margin/large-move' not in inc, 'the same move after new national polls: not an error')
 
+    # the monitor started as the workflow starts it: as a script, from the top of the repository
+    import subprocess, tempfile
+    d = tempfile.mkdtemp(); r = subprocess.run([sys.executable, 'ops/monitor.py', '--state', d, '--gate', 'hand'], capture_output=True, text=True, cwd=ROOT)
+    check(r.returncode == 0 and 'a run is due' in r.stdout, f'started as a script: {r.stdout[-200:]} {r.stderr[-400:]}')
+    json.dump({'checked_at': z(dt.datetime.now(UTC))}, open(os.path.join(d, 'state.json'), 'w'))
+    r = subprocess.run([sys.executable, 'ops/monitor.py', '--state', d, '--gate', 'workflow_run'], capture_output=True, text=True, cwd=ROOT)
+    check(r.returncode == 0 and 'too soon' in r.stdout, f'a second run within 40 minutes of the last, after a presidential check: too soon ({r.stdout[-120:]})')
+
     print('FAIL: ' + '\n  '.join(bad) if bad else 'OK: the monitor (clock, runs, sources, files, jobs, deployments, tokens, milestones, the freeze, archives, notifications)')
     sys.exit(1 if bad else 0)
 

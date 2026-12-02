@@ -8,7 +8,7 @@ GitHub's public record of runs); what it keeps between runs is on the branch `op
     state.json    what it must remember: incidents, runs already read, files of the archives, its own tries
 
 What it checks: ops/runs.py (runs, the outside clock, deployments, the sites answering), ops/sites.py (every file the sites
-publish: shape, sense, dates, sources), ops/calendar.py (dates ahead, Lichtman, Norpoth). What it does about a finding:
+publish: shape, sense, dates, sources), ops/dates.py (dates ahead, Lichtman, Norpoth). What it does about a finding:
 ops/recover.py (puts right what it safely can) and ops/incidents.py (notifies through GitHub issues, once, and says when
 it clears). The dead-man's switch: each run ends by telling healthchecks.io that it ran (the HEALTHCHECK_URL secret), so a
 monitor that stops running is noticed by a service outside GitHub. RUNBOOK.md, Monitoring, says what each finding means.
@@ -21,13 +21,15 @@ It never changes a forecast, a method, a model's data or an archive, and never p
 """
 import argparse, datetime as dt, hashlib, json, os, sys, traceback
 
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-from ops import calendar, incidents, recover, runs, sites                                  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:] = [p for p in sys.path if os.path.abspath(p or '.') != HERE]     # run as a script, ops/ itself must not hide Python's own modules
+sys.path.insert(0, os.path.dirname(HERE))
+from ops import dates, incidents, recover, runs, sites                                     # noqa: E402
 from ops.base import NAMES, RANK, SITES, UTC, Ctx, Finding, iso, say_time, when             # noqa: E402
 from ops.web import Web                                                                     # noqa: E402
 
 STEPS = [runs.main_workflows, runs.margin_jobs, runs.workflow_states, runs.pages, sites.tipping, sites.keys, sites.margin,
-         sites.archives, calendar.lichtman, calendar.milestones, runs.inactivity]
+         sites.archives, dates.lichtman, dates.milestones, runs.inactivity]
 SAVE_EVERY_H = 2          # status.json is saved when something changes, and at least this often
 GATE_MIN = {'workflow_run': 40, 'schedule': 20, 'clock': 10, 'hand': 0}
 

@@ -112,7 +112,7 @@ data or an archive.
 | The method | The frozen method's numbers (40,000 simulated elections, the seed, the approval allowance of 15) and its settings; a large move in the forecast with no new input behind it |
 | Archives | Every kept forecast in the three archives, by its content: a file changed or removed is reported until it is restored |
 | Outside sources | Wikipedia's table of Lichtman's predictions, once a day; primarymodel.com once a day from January 2028 |
-| Dates ahead | Each milestone through December 2028 (`ops/calendar.py`): upcoming, watched, done or late |
+| Dates ahead | Each milestone through December 2028 (`ops/dates.py`): upcoming, watched, done or late |
 | Itself | Checks that could not run, its own tests, GitHub's allowance of requests, GitHub's notices that something will be withdrawn |
 
 **Severity.** ACTION: something is broken or overdue and a site is, or soon will be, worse for it. WATCH: worth knowing,

@@ -6,9 +6,11 @@ Also here, the two outside sources the monitor reads itself, once a day:
     Wikipedia's table of Lichtman's predictions   is a 2028 row published, and has The Margin shown it within two days?
     primarymodel.com (from January 2028)          has Norpoth published his 2028 call, and has it been entered?
 """
-import datetime as dt, json, re, sys
+import datetime as dt, os, json, re, sys
 from .base import OWNER, Finding, day, raw, repo_url, say_day, site_file
 from .web import Failed
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # the repository: output_checks.py, lichtman.py
 
 D = dt.date
 
@@ -222,7 +224,7 @@ def lichtman(ctx):
     shown two days after it first appeared is reported (The Margin shows a row once it has read it on two days)."""
     rec = ctx.seen('lichtman') or {}
     if daily(ctx, 'lichtman'):
-        sys.path.insert(0, '.')
+        sys.path.insert(0, ROOT)
         try:
             import lichtman as LI
             page = ctx.web.json(LI.URL, fresh=False)['parse']; got = LI.ratings(page['text'])

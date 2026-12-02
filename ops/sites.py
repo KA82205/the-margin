@@ -3,10 +3,12 @@
 The last time a source was read is kept apart from the date of the newest figure it holds: an economic series published
 monthly is up to date with a figure two months old, and a feed read this hour can still hold nothing newer than last week.
 """
-import datetime as dt, json, math, re, sys
+import datetime as dt, os, json, math, re, sys
 from .base import OWNER, SITES, Finding, day, hours, iso, months_between, raw, repo_url, say_age, say_day, site_file, when
 from .runs import js_object
 from .web import Failed
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # the repository: output_checks.py, lichtman.py
 
 MARGIN = 'the-margin'; TP = 'tipping-point'; FTK = 'fifty-two-keys'
 HEALTH = {   # job: (component, how often it runs)
@@ -49,7 +51,7 @@ def margin(ctx):
     man = ctx.data.get('served', {}).get(MARGIN) or _get(ctx, site_file(MARGIN, 'api/manifest.json'), 'api/manifest.json', MARGIN, 'Presidential forecast')
     F = _get(ctx, site_file(MARGIN, 'api/forecast.json'), 'api/forecast.json', MARGIN, 'Presidential forecast')
     inp = _get(ctx, raw(MARGIN, 'data/inputs.json'), 'data/inputs.json', MARGIN, 'Presidential forecast')
-    sys.path.insert(0, '.')
+    sys.path.insert(0, ROOT)
     try:
         import output_checks as OC
     except ImportError:
