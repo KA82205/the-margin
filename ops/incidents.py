@@ -70,7 +70,8 @@ class Issues:
 
 
 def title(f):
-    return f'[{f.severity}] {NAMES.get(f.site, f.site)}: {f.component}: {f.summary}'[:200]
+    site = NAMES.get(f.site, f.site)
+    return (f'[{f.severity}] {site}: ' + ('' if f.component == site else f'{f.component}: ') + f.summary)[:200]
 
 
 def body(f, inc):
