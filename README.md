@@ -348,7 +348,7 @@ it finally stood or left out, and the results above should be read with that in 
 | June approval, 1948-2016 | The Economist, `abramowitz_data.csv`; 2020 and 2024 from Gallup |
 | Regions | The Economist, `state_region_crosswalk.csv` |
 | Expert ratings | Cook Political Report ratings 1988-2020 and Sabato's Crystal Ball ratings 2004-2024, from public course data (`cpr_ratings.csv`, `sabato_crystal_ball_ratings.csv`) |
-| 2028 national head-to-head polls, state forecasts and approval | Tipping Point Nowcast, read every hour (approval is its average among all adults over the last 30 days, from the surveys the approval model's paper takes its own figures from: YouGov, Verasight, AP-NORC and Gallup). It reads its polls from VoteHub and PollResults.org, both CC BY 4.0 |
+| 2028 national head-to-head polls, state forecasts and approval | Tipping Point Nowcast, read every hour (approval is its average among all adults, every poll of the last 60 days counted by its sample size as the approval model's paper pools its own window, from the surveys that paper takes its own figures from: YouGov, Verasight, AP-NORC and Gallup). It reads its polls from VoteHub and PollResults.org, both CC BY 4.0 |
 | 2028 state polls | PollResults.org (The New York Times's poll data, CC BY 4.0), read every hour; VoteHub's list of poll types is watched (`polls.py`) |
 | Fifty-Two Keys count (shown, not used) | That site's feed, `keys.json`, read every hour |
 | Polling averages for the timeline, 1972-2016 | FiveThirtyEight `data/polls/pres_pollaverages_1968-2016.csv` (`data/timeline.csv`) |

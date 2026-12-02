@@ -893,15 +893,26 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
     if (A.net && (has('approval') || has('models'))) {                                                    // the approval average
       const poll = q => q.pollster + '’s survey (' + Math.round(q.approve) + '% approve, ' + Math.round(q.disapprove) + '% disapprove, conducted to ' + md(q.end) + ')';
       const ins = A.added || [], ren = A.renewed || [], aged = A.aged || [], left = A.left || [], rev = A.revised || [], ow = A.official_wait || [];
-      if (A.pooled && A.pooled[1] && !A.pooled[0]) why.push('the approval average moved to the official window, which began ' + md(A.window[0]) + ': every poll in it counts, by its size alone');
-      if (A.pooled && A.pooled[0] && !A.pooled[1]) why.push('the approval average went back to its trailing window of ' + A.window_days + ' days');
+      // Whether each day's average was on the official window. Records from before December 2, 2026 do not say: then a
+      // change of pooling could only be the official window opening or closing.
+      const OFF = A.official || (A.pooled || [false, false]).map(Boolean);
+      if (A.pooled && A.pooled[1] && !A.pooled[0] && OFF[1]) why.push('the approval average moved to the official window, which began ' + md(A.window[0]) + ': every poll in it counts, by its size alone');
+      if (A.pooled && A.pooled[0] && !A.pooled[1] && OFF[0]) why.push('the approval average went back to its trailing window of ' + A.window_days + ' days');
       if (ow[1] && !ow[0]) why.push('the official approval window has opened, but the average keeps its trailing window until ' + ow[1].needed + ' pollsters have polled in it (' + ow[1].pollsters + ' so far)');
       // Tipping Point changed which polls its average reads: the polls that came in or left are that change, not new
       // polls, so they are not listed; the method log says what changed, or this line does when it has no entry.
       const BASIS = { paper: 'the surveys the paper’s own approval figures come from', adjusted: 'every pollster, with polls of registered and likely voters adjusted to all adults', 'left out': 'only polls of all adults', 'as asked': 'every poll as it was asked' };
       const meth = A.basis && A.basis[0] !== A.basis[1];
+      // Tipping Point changed how it weighs the polls of its trailing window, outside the official one: the polls that
+      // come in or leave with it are that change too.
+      const repool = !!(A.pooled && A.pooled[0] !== A.pooled[1] && !OFF[0] && !OFF[1]);
       if (meth && !R.method) why.push('Tipping Point’s approval average now counts ' + BASIS[A.basis[1]] + ', where before it counted ' + BASIS[A.basis[0]]);
-      if (!meth) {
+      if (repool && !R.method) why.push(A.pooled[1]
+        ? 'Tipping Point’s approval average now pools every poll of the last ' + A.window_days + ' days, each by its size alone, as the paper behind its approval model pools its own window' +
+          (A.span && A.span[0] ? ', where before it took each pollster’s latest poll of the last ' + A.span[0] + ' days, newer polls counting more' : '')
+        : 'Tipping Point’s approval average now takes each pollster’s latest poll of the last ' + A.window_days + ' days, newer polls counting more' +
+          (A.span && A.span[0] ? ', where before it pooled every poll of the last ' + A.span[0] + ' days by its size' : ''));
+      if (!meth && !repool) {
         if (ins.length) why.push(count(ins.length, 'new approval poll') + ' came in: ' + some(ins, poll));
         if (ren.length) why.push(list(ren.map(q => q.pollster)) + (ren.length === 1 ? ' published a newer poll, which replaced its older one' : ' published newer polls, which replaced their older ones'));
         if (aged.length) why.push((ins.length || ren.length ? '' : 'no new approval poll came in, but ') + some(aged, poll) + ' aged out of the ' + A.window_days + '-day average');

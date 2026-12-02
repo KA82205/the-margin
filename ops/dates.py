@@ -132,7 +132,7 @@ def m_june(ctx):
     if ctx.today >= D(2028, 6, 25):
         sev = 'ACTION' if ctx.today >= D(2028, 7, 5) else 'WATCH'
         ctx.add(Finding('milestone/june-approval', sev, 'tipping-point', 'Approval', f"June 2028 approval: {len(june)} days in the series and the official window not in use",
-                        link=site_file('tipping-point', 'live.js'), cause="Fewer than two of the paper's surveys have a June poll yet.", working='The trailing 30-day average stands in.',
+                        link=site_file('tipping-point', 'live.js'), cause="Fewer than two of the paper's surveys have a June poll yet.", working='The trailing 60-day average, pooled the same way, stands in.',
                         fix='Usually nothing: it switches once two of the surveys have June polls.'))
         return 'late' if sev == 'ACTION' else 'watched', 'waiting for June polls'
     return 'watched', f"{len(june)} June days so far"

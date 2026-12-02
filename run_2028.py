@@ -430,6 +430,7 @@ def reasons(since, date, X=None):
     revised = [{'pollster': q.get('pollster'), 'end': q.get('date'), 'approve': [old_by[ak(q)].get('approve'), q.get('approve')], 'disapprove': [old_by[ak(q)].get('disapprove'), q.get('disapprove')]}
                for q in na.get('polls') or [] if ak(q) in old_by and (old_by[ak(q)].get('approve'), old_by[ak(q)].get('disapprove')) != (q.get('approve'), q.get('disapprove'))]
     waiting = lambda a: (a.get('official_wait') or {}).get('pollsters')
+    span = lambda a: (pd.Timestamp(a['window'][1]) - pd.Timestamp(a['window'][0])).days if a and all(a.get('window') or [None, None]) else None
     # Which polls Tipping Point's average reads: the surveys the paper's own approval figures come from ('paper'), every
     # pollster with polls of voters adjusted to all adults ('adjusted'), only polls of all adults ('left out'), or every
     # poll as asked. When this changes, the polls that come in or leave are the change of method, not new polls.
@@ -440,6 +441,8 @@ def reasons(since, date, X=None):
                          'added': added, 'renewed': renewed, 'aged': [q for q in dropped if win[0] and q['end'] < win[0]], 'left': [q for q in dropped if not (win[0] and q['end'] < win[0])],
                          'window': win, 'window_days': (pd.Timestamp(win[1]) - pd.Timestamp(win[0])).days if all(win) else None,
                          'revised': revised, 'pooled': [bool(oa.get('pooled')), bool(na.get('pooled'))],
+                         # whether each day's average was on the paper's official window, and how many days each covered
+                         'official': [onc.get('mode') == 'official', nc.get('mode') == 'official'], 'span': [span(oa), span(na)],
                          'official_wait': [oa.get('official_wait'), na.get('official_wait')]}
         if oa and na and basis(oa) != basis(na): R['approval']['basis'] = [basis(oa), basis(na)]
     jo, jn = june_approval(onc, since), june_approval(nc, date)

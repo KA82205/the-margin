@@ -88,6 +88,16 @@ const cases = [
     [/new approval poll/i, /came in/, /Details follow/]],
   ['Tipping Point counts polls of voters again, with no note', day({}, {approval: A({net: [-30.8, -26.1], added: [poll('Morning Consult', '2026-11-29', 38.6, 57.7)], basis: ['left out', 'adjusted']})}),
     [/Tipping Point’s approval average now counts every pollster, with polls of registered and likely voters adjusted to all adults, where before it counted only polls of all adults/], [/new approval poll/i, /came in/]],
+  // Tipping Point pools the polls of its trailing window, as the paper pools its own: not the official window opening.
+  ['Tipping Point pools its trailing window, with no note', day({}, {approval: A({net: [-26.6, -27.9], added: [poll('YouGov', '2026-10-23', 39, 57)], pooled: [false, true],
+     official: [false, false], window: ['2026-10-03', '2026-12-02'], window_days: 60, span: [30, 60]})}),
+    [/Tipping Point’s approval average now pools every poll of the last 60 days, each by its size alone, as the paper behind its approval model pools its own window, where before it took each pollster’s latest poll of the last 30 days, newer polls counting more\./],
+    [/official window/, /came in/, /new approval poll/i]],
+  ['Tipping Point pools its trailing window, with a note in the method log', day({}, {approval: A({net: [-26.6, -27.9], added: [poll('YouGov', '2026-10-23', 39, 57)], pooled: [false, true],
+     official: [false, false], window: ['2026-10-03', '2026-12-02'], window_days: 60, span: [30, 60]}), method: ['Tipping Point now pools its approval polls. Details follow.']}),
+    [/the method changed/i, /Tipping Point now pools its approval polls/], [/official window/, /came in/, /Details follow/, /pools every poll of the last 60 days/]],
+  ['the official window opens, on a record that says so', day({}, {approval: A({pooled: [false, true], official: [false, true], window: ['2028-06-01', '2028-06-20'], window_days: 19, span: [60, 19]})}),
+    [/The approval average moved to the official window, which began June 1: every poll in it counts, by its size alone\./], [/pools every poll of the last/]],
   ['Tipping Point follows the paper’s own sources, with no note', day({}, {approval: A({net: [-30.8, -26.6], left: [poll('Ipsos', '2026-11-16', 32, 66)], basis: ['left out', 'paper']})}),
     [/Tipping Point’s approval average now counts the surveys the paper’s own approval figures come from, where before it counted only polls of all adults/], [/taken out/, /new approval poll/i]],
 ];

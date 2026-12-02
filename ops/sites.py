@@ -194,7 +194,8 @@ def _method(ctx, man, inp):
         ctx.remember('margin_settings_changed', iso(ctx.now))
     if s: ctx.remember('margin_settings', s)
     ch = ctx.seen('margin_settings_changed')
-    if ch and (ctx.age_h(ch) or 99) < 72:
+    age = ctx.age_h(ch) if ch else None
+    if age is not None and age < 72:          # from the run that sees the change (an age of 0 counts)
         ctx.add(Finding(f'{MARGIN}/method-settings', 'WATCH', MARGIN, 'Method', f'The model\'s settings changed ({say_age(ctx.age_h(ch))} ago)', since=ch,
                         link=repo_url(MARGIN, '/blob/main/data/methods.json'), cause='A change to model.py\'s settings; allowed only to fix a fault, with a line in data/methods.json.',
                         fix='Check that data/methods.json has a line for it.', you='A look: was it meant?'))
@@ -483,14 +484,19 @@ def check_nowcast(N):
 
 
 def _tp_method(ctx, N):
-    m = {'simulations': (N.get('summary') or {}).get('simulations'), 'basis': (N.get('approval') or {}).get('basis'),
-         'sources': (N.get('approval') or {}).get('paper_sources')}
+    A = N.get('approval') or {}
+    # How the Nowcast is made: the simulations, which surveys the approval average reads, whether it pools every poll by
+    # its size (as the paper pools its window) and how many days its trailing window covers. Only what both runs recorded
+    # is compared, so a field added here later is not taken for a change.
+    m = {'simulations': (N.get('summary') or {}).get('simulations'), 'basis': A.get('basis'), 'sources': A.get('paper_sources'),
+         'pooled': A.get('pooled'), 'days': A.get('trend_days')}
     was = ctx.seen('tp_method')
-    if was and was != m:
+    if was and any(k in was and was[k] != v for k, v in m.items()):
         ctx.remember('tp_method_changed', {'at': iso(ctx.now), 'was': was, 'now': m})
     ctx.remember('tp_method', m)
     ch = ctx.seen('tp_method_changed')
-    if ch and (ctx.age_h(ch['at']) or 99) < 72:
+    age = ctx.age_h(ch['at']) if ch else None
+    if age is not None and age < 72:          # from the run that sees the change (an age of 0 counts)
         ctx.add(Finding(f'{TP}/method', 'WATCH', TP, 'Nowcast (the two academic models)', f"How the Nowcast is made changed: {ch['was']} to {ch['now']}"[:240], since=ch['at'],
                         link=repo_url(TP, '/commits/main'), cause='A change to the code or the settings (pipeline/config.json).', you='A look: was it meant?'))
 

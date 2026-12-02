@@ -72,7 +72,7 @@ def test_a_split_from_another_day_is_not_given_as_the_reason():
 
 
 def day(net=-31.2, polls=None, window=('2026-10-30', '2026-11-29'), pooled=False, wait=None, june=None, state=('Civiqs', '2026-11-26'), econ=('2026-09', {'AL': -0.17}, 0.55),
-        h2h=None, people=('A Person',), tickets=None, vp=(2.3, False), sources=None, enns=52.14, desart=49.85, final=None):
+        h2h=None, people=('A Person',), tickets=None, vp=(2.3, False), sources=None, enns=52.14, desart=49.85, final=None, mode='nowcast'):
     """One day's inputs as reasons() reads them: The Margin's inputs and Tipping Point's Nowcast, made up."""
     nc = {'approval': {'approve': 32.5, 'disapprove': 32.5 - net, 'window': list(window), 'pooled': pooled, 'official_wait': wait, 'june': june or [],
                        'polls': polls if polls is not None else [POLL('YouGov', '2026-11-23', 33, 63), POLL('Ipsos', '2026-11-16', 32, 66)],
@@ -82,7 +82,7 @@ def day(net=-31.2, polls=None, window=('2026-10-30', '2026-11-29'), pooled=False
                   'window': ['2026-06-02', '2026-11-29'], 'people': [{'name': x} for x in people]},
           'tickets': tickets or {'dem': {}, 'rep': {}}, 'sitting_vp': 'JD Vance', 'vp': {'gap': vp[0], 'applied': vp[1], 'kind': 'approval'},
           'live': {'academic': {'fixed': bool(sources), 'sources': sources or {'enns': 'site run', 'desart': 'site run'}}}, 'desart_final': final,
-          'models': {'enns': {'demPopular': enns}, 'desart': {'demPopular': desart}, 'polls': {'avg': 50.1}}, 'summary': {'demPopular': (enns + desart) / 2}}
+          'models': {'enns': {'demPopular': enns}, 'desart': {'demPopular': desart}, 'polls': {'avg': 50.1}}, 'summary': {'demPopular': (enns + desart) / 2}, 'mode': mode}
     return {'net_approval': net}, nc
 
 
@@ -109,8 +109,11 @@ def test_approval_polls_in_replaced_revised_and_the_official_window():
     A = R.reasons('2026-11-28', '2026-11-29', two(old, new))['approval']
     assert [q['pollster'] for q in A['added']] == ['Gallup'] and [q['pollster'] for q in A['renewed']] == ['YouGov'] and A['aged'] == [] and A['left'] == []
     assert A['revised'] == [{'pollster': 'Ipsos', 'end': '2026-11-16', 'approve': [32, 33], 'disapprove': [66, 65]}]
-    A = R.reasons('2028-06-19', '2028-06-20', two({}, {'pooled': True, 'window': ('2028-06-01', '2028-06-20')}))['approval']
-    assert A['pooled'] == [False, True] and A['window'] == ['2028-06-01', '2028-06-20']
+    A = R.reasons('2028-06-19', '2028-06-20', two({}, {'pooled': True, 'window': ('2028-06-01', '2028-06-20'), 'mode': 'official'}))['approval']
+    assert A['pooled'] == [False, True] and A['window'] == ['2028-06-01', '2028-06-20'] and A['official'] == [False, True]
+    # Tipping Point pools its trailing window as the paper pools its own (December 2, 2026): not the official window.
+    A = R.reasons('2026-12-01', '2026-12-02', two({'window': ('2026-11-01', '2026-12-01')}, {'pooled': True, 'window': ('2026-10-03', '2026-12-02')}))['approval']
+    assert A['pooled'] == [False, True] and A['official'] == [False, False] and A['span'] == [30, 60] and A['window_days'] == 60
     A = R.reasons('2028-05-31', '2028-06-01', two({}, {'wait': {'pollsters': 4, 'needed': 10}}))['approval']
     assert A['official_wait'] == [None, {'pollsters': 4, 'needed': 10}]
 

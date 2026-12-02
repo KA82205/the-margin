@@ -476,6 +476,16 @@ def main():
     ctx, st, inc = go(w, state, issues=False)
     check('the-margin/large-move' not in inc, 'the same move after new national polls: not an error')
 
+    # how the Nowcast is made: a field the monitor did not record before is not a change; a real change is a WATCH
+    from ops import sites
+    from ops.base import Ctx
+    N = {'summary': {'simulations': 20000}, 'approval': {'basis': 'paper', 'paper_sources': ['YouGov'], 'pooled': True, 'trend_days': 60}}
+    c = Ctx(now=T0, web=None, state={'seen': {'tp_method': {'simulations': 20000, 'basis': 'paper', 'sources': ['YouGov']}}})
+    sites._tp_method(c, N)
+    check(not c.findings and c.seen('tp_method')['pooled'] is True, f'the method fingerprint gains a field: no finding ({[f.key for f in c.findings]})')
+    sites._tp_method(c, dict(N, approval=dict(N['approval'], pooled=False, trend_days=30)))
+    check([f.key for f in c.findings] == ['tipping-point/method'] and c.findings[0].severity == 'WATCH', 'the approval average stops pooling: WATCH, not a notice')
+
     # the monitor started as the workflow starts it: as a script, from the top of the repository
     import subprocess, tempfile
     d = tempfile.mkdtemp(); r = subprocess.run([sys.executable, 'ops/monitor.py', '--state', d, '--gate', 'hand'], capture_output=True, text=True, cwd=ROOT)
