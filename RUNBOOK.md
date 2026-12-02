@@ -2,7 +2,8 @@
 
 This covers The Margin, Fifty-Two Keys and Tipping Point. Nothing here needs a computer of yours to be on, and nothing in
 the normal course needs anyone to run a script. One thing is done by hand, every few weeks, in a browser: saving a page
-from Civiqs and uploading it (see "What is done by hand").
+from Civiqs and uploading it (see "What is done by hand"). A monitor watches all three every hour and opens a GitHub issue
+when something needs a look (see "Monitoring").
 
 ## What runs, and what starts it
 
@@ -23,10 +24,10 @@ of message go to The Margin: `upstream-updated`, when one of the other two has p
 which only means "check now". Every run of the other two sends The Margin a heartbeat if it has not started a run for 50
 minutes. A message that arrives when nothing has changed ends as a run with nothing new.
 
-[ops.html](https://ka82205.github.io/the-margin/ops.html) reads GitHub's record live. For each site: the last good check, the last saved update, the last run
-GitHub's own schedule started, the last run an outside clock or a heartbeat started, failures in the last day, whether a
-check is overdue (none for three hours), and the last twelve runs with what started each. For The Margin it also shows what
-was last read from each source and when.
+[ops.html](https://ka82205.github.io/the-margin/ops.html) shows the monitor's latest report (see "Monitoring"): what needs a look, what is to be done by hand,
+each part of each site with its last good check, last data read, last forecast and next update, every source with its
+last good read and its newest figure, the dates ahead, and what cleared in the last thirty days. Below that it reads
+GitHub's record live: each site's last runs and what started each.
 
 **GitHub decides when a scheduled run starts.** A schedule is a request, not a promise. Before November 25, 2026 Tipping
 Point asked for runs at 06:17 and 11:17 UTC and GitHub started them seven to ten hours late, every day. After the hourly
@@ -90,6 +91,136 @@ and write, everything else "No access". Copy the token from GitHub's page straig
 job, after the word `Bearer` and a space. Use each job's test run: the answer should be `200`.
 
 **To stop it:** delete the three jobs, then delete the token on GitHub.
+
+## Monitoring
+
+The monitor is `ops/monitor.py`, run by the workflow `Monitor` (`.github/workflows/monitor.yml`) in this repository. It
+runs on GitHub's machines after each of The Margin's hourly checks, which the outside clock starts, at most once every 40
+minutes; GitHub's own schedule (minute 52) is a second way in. It needs no computer of yours and no chat. It reads the
+three sites as the public does, and GitHub's public record of their runs, and keeps what it must remember on the branch
+`ops` of this repository (`state.json`; `status.json` is its report, which the dashboard reads and any program can:
+<https://raw.githubusercontent.com/KA82205/the-margin/ops/status.json>). It never changes a forecast, a method, a model's
+data or an archive.
+
+| Area | What it checks |
+|---|---|
+| The hourly checks | Each site's last 40 runs, read step by step with their warnings, so a run listed as passed whose update step failed counts as failed. Whether a check has started in the last three hours; whether the outside clock started one; how the latest ended; runs that hang; messages to The Margin that were refused, and why |
+| The Margin's other jobs | The seven health files (`api/health/`), each against how often its job runs and where the election calendar stands; jobs that have stopped being started |
+| The sites | Each answers; each serves what its repository holds (a deployment that did not go through); no workflow is switched off; no repository nears GitHub's 60 days without activity |
+| What each site publishes | The Margin: the manifest, the forecast, the Senate, House and governor files (`output_checks.py`: every chance, interval, total and race), `data/inputs.json` (when each source was last read), the archive. Fifty-Two Keys: `keys.json` (all 52 keys, the count, the run-ahead, held keys, D01, the survey, the economic series, the August 1, 2028 deadline), its update log, its nomination reading. Tipping Point: the live feed, the Nowcast (states, electoral votes, both models, approval, the economy, Civiqs), the watch for the authors' forecasts, and what each run's log says of each source |
+| Freshness | The last good read of each source, kept apart from the date of the newest figure it holds (a monthly series is up to date with a figure two months old) |
+| The method | The frozen method's numbers (40,000 simulated elections, the seed, the approval allowance of 15) and its settings; a large move in the forecast with no new input behind it |
+| Archives | Every kept forecast in the three archives, by its content: a file changed or removed is reported until it is restored |
+| Outside sources | Wikipedia's table of Lichtman's predictions, once a day; primarymodel.com once a day from January 2028 |
+| Dates ahead | Each milestone through December 2028 (`ops/calendar.py`): upcoming, watched, done or late |
+| Itself | Checks that could not run, its own tests, GitHub's allowance of requests, GitHub's notices that something will be withdrawn |
+
+**Severity.** ACTION: something is broken or overdue and a site is, or soon will be, worse for it. WATCH: worth knowing,
+nothing broken yet. Both appear on the dashboard at once.
+
+**Notifications.** Each finding that lasts becomes one GitHub issue in this repository, assigned to you and labelled
+`monitor` and `ACTION` or `WATCH`. GitHub e-mails it and its app shows it. The issue says the site and the part, what
+failed, when it began, the link, the likely cause, whether anything is being done about it, what still works, the simplest
+fix, and whether you need to do anything. After that: one comment if it gets worse or better, its text kept up to date
+without a notification, and one comment when it clears, with the issue closed (after two runs without it, so a flicker does
+not open and close it). If it comes back within a day the same issue is reopened. Most findings wait before notifying (a
+failed check 90 minutes, a job's failure two hours, a held key six hours), so a failure that passes by itself is never
+notified; the dashboard lists it among what cleared. Closing an issue by hand means "seen": it is not notified again unless
+it gets worse. For an archived file that was changed on purpose, closing the issue accepts the change.
+
+To have the e-mails: GitHub, your picture, Settings, Notifications: "Participating, @mentions and custom" with Email ticked
+(the default). The repository is public, so the issues are too; they hold no secret and nothing personal.
+
+**What it puts right by itself**, in this repository (its token reaches no other): a job that has stopped being started is
+started; the hourly check is started if none has for three hours; GitHub Pages is asked to publish again when the site is
+behind its repository; a workflow GitHub switched off for inactivity is switched back on (never one switched off by hand).
+Each at most three times a day, two and then four hours apart, never while the job is running or waiting. Tipping Point
+and Fifty-Two Keys put themselves right: each hourly check retries what failed in the last; Tipping Point deploys again
+when its site is behind its repository, and Fifty-Two Keys asks GitHub Pages to build again; their messages to The Margin
+are tried twice and say GitHub's answer when they fail.
+
+### The dead-man's switch (once, ten minutes)
+
+Everything above runs on GitHub. If GitHub Actions stopped, or the monitor itself stopped running, nothing on GitHub could
+say so. A free check at healthchecks.io, which is not GitHub, does: each monitor run tells it that it ran, and it e-mails
+you when it has not heard for three hours.
+
+1. Sign up at <https://healthchecks.io> (the free Hobbyist plan: 20 checks, no card).
+2. Add Check. Name: `the-margin monitor`. Schedule: Simple, Period 1 hour, Grace Time 2 hours. Save.
+3. On the check's page, copy its ping URL (it starts `https://hc-ping.com/`). It is a secret: anyone with it can tell the
+   check that the monitor ran.
+4. GitHub, the-margin, Settings, Secrets and variables, Actions, New repository secret. Name `HEALTHCHECK_URL`, value the
+   ping URL. Nowhere else: not a file, a commit, an e-mail or a chat.
+5. Integrations on healthchecks.io: e-mail to your address is on from the start. Its phone app or another channel can be added.
+
+The next monitor run tells it, and the check turns green. If the monitor stops with an error it says so at once (the check
+turns red). Healthchecks.io deletes an account with no log-in for a year, after a warning e-mail, so log in once a year; the
+dashboard reminds you in October 2027 and October 2028. Until the secret is saved, the dashboard lists the switch under
+"To do by hand".
+
+### Optional: an outside clock for the monitor
+
+The monitor runs after The Margin's hourly check, so if that workflow stopped being started the monitor would wait for
+GitHub's schedule (the dead-man's switch would notice). A fourth job at cron-job.org makes it independent: clone The
+Margin's job, then change the URL to `https://api.github.com/repos/KA82205/the-margin/actions/workflows/monitor.yml/dispatches`,
+the body to `{"ref":"main","inputs":{"source":"clock"}}` and the minute to 52. The headers and the token stay as they are:
+the clock's token already covers this repository.
+
+### What each finding means
+
+Each finding has a key, shown in its issue's last line and on the dashboard. `<site>` is `the-margin`, `tipping-point` or
+`fifty-two-keys`.
+
+| Key | Severity | What it means | What to do |
+|---|---|---|---|
+| `all/clock`, `<site>/clock` | ACTION | The outside clock has not started a check for three hours, at all three sites or at one | cron-job.org, the job's history: 401, the clock's token was refused (make a new one, "The outside clock"); a job switched off, switch it on |
+| `<site>/no-run` | ACTION | No check of any kind has started for three hours | As above; the monitor starts The Margin's itself. By hand: the repository, Actions, the workflow, Run workflow |
+| `<site>/run-failed` | ACTION | The latest check failed and it has lasted (listed as failed, or listed as passed with its update step failed) | The issue says why. A test that failed needs a fix to the code (ask in a chat with the run's link). For the rest, "When a run ends as failed" |
+| `<site>/stuck` | WATCH | A run has been going for more than 50 minutes | Nothing: its time limit ends it |
+| `<site>/dispatch` | ACTION if refused, else WATCH | Messages to The Margin did not go through | Refused (401 or 403): replace `DISPATCH_TOKEN` ("Secrets"). Otherwise nothing: The Margin's own hourly check finds every change |
+| `the-margin/<job>` | ACTION (WATCH for the after-election jobs' "not added yet" for six weeks, and for the FEC within two days) | A job's health file says its last run failed | The Senate, House and governor sections above list each error |
+| `the-margin/<job>/overdue` | ACTION | A job has had no good run past its `overdue_after` day | The monitor starts it; if it lasts, its runs say why |
+| `the-margin/<job>/not-started`, `the-margin/<job>/run-failed` | ACTION | One of the jobs after the hourly check was not started, or failed outside the forecast (getting the code, saving) | The monitor starts it; usually passing |
+| `<site>/disabled/<workflow>` | ACTION | A workflow is switched off | Actions, the workflow, Enable workflow (the monitor does it for The Margin when GitHub switched it off) |
+| `<site>/down` | ACTION | The site does not answer | Usually GitHub Pages (githubstatus.com); if it lasts, Settings, Pages |
+| `<site>/behind` | ACTION | The site shows an older file than its repository holds: a deployment did not go through | Usually nothing: each site deploys again at its next check. By hand: Run workflow with check unticked |
+| `<site>/served-unread`, `<site>/file/<file>` | ACTION | A published file is missing, cut short or not valid | If it lasts, run the site's workflow by hand; its log says why |
+| `the-margin/forecast-date`, `fifty-two-keys/date`, `tipping-point/live-date`, `tipping-point/nowcast-date` | ACTION | A site's figures are dated older than yesterday (the Nowcast is not checked once it is fixed on purpose, from August 6, 2028; the live feed is, through Election Day) | The site's hourly check is failing or not starting: see its runs |
+| `the-margin/forecast-invalid`, `the-margin/<office>-invalid`, `fifty-two-keys/invalid`, `tipping-point/nowcast-invalid`, `tipping-point/live-invalid` | ACTION | A published file does not add up (a chance outside 0 to 1, a total off, a race, state or key missing) | Should have been stopped before publishing: ask for a look in a chat |
+| `the-margin/read/<source>` | ACTION (state polls, Tipping Point's Nowcast and live feed); WATCH (betting odds, the keys feed, markets, the Research tab's figures) | The Margin has not read the source well for longer than its rule allows | Usually passes; the hourly run's warnings name the source |
+| `the-margin/tp-behind` | ACTION | The Margin's forecast uses a different national figure from the one Tipping Point publishes | Run The Margin's Forecast by hand; its log says why it did not run |
+| `the-margin/markets/<provider>` | WATCH | A prediction market provider was not read for a day (the others were) | Nothing unless it lasts for days |
+| `the-margin/lichtman-not-shown`, `the-margin/read/lichtman` | ACTION, WATCH | Lichtman's 2028 row is on Wikipedia and not shown two days on; or the table was not read | `lichtman.py` may need the table's new layout (ask in a chat) |
+| `the-margin/norpoth`, `the-margin/norpoth-unread` | ACTION, WATCH | primarymodel.com appears to show the 2028 call, not entered yet; or the site could not be read | Enter the call ("Once, in early 2028"), or say it in a chat |
+| `the-margin/method-frozen`, `the-margin/method-settings`, `tipping-point/method` | ACTION, WATCH, WATCH | The frozen method's numbers changed; or the model's settings, or how the Nowcast is made | Confirm it was meant and recorded in `data/methods.json`; if not, revert the commit |
+| `the-margin/large-move` | WATCH | The chance moved ten points or more in a day with no new input recorded | A look at the last two archived forecasts |
+| `<site>/archive-changed/<folder>`, `the-margin/archive-mismatch` | ACTION, WATCH | A kept forecast was changed or removed; or the manifest and the archive disagree | Restore the file from the commit before (or close the issue if it was meant) |
+| `fifty-two-keys/held` | WATCH | A key is held: its evidence is late or two sources disagree | Usually nothing ("Exceptions") |
+| `fifty-two-keys/d01` | WATCH from January 10, 2027; ACTION from February 1 | D01 is not final after the new Congress met | Usually fills in during January; then ask for a look |
+| `fifty-two-keys/survey`, `fifty-two-keys/releases` | WATCH | The forecasters' survey is overdue; an economic series runs further behind than usual | Nothing unless it lasts for months |
+| `fifty-two-keys/read/<source>`, `fifty-two-keys/nominations-read` | ACTION (the nominations: WATCH before 2028) | Approval polls, the economic series or the nomination sources not read for days | The run fails once a day and names it ("When a run ends as failed") |
+| `fifty-two-keys/deadline`, `fifty-two-keys/not-closed` | WATCH, ACTION | The closing date changed; or the count did not close on August 1, 2028 | Confirm; run the workflow by hand |
+| `all/votehub-old` | WATCH (ACTION from May 15 to July 31, 2028) | VoteHub's approval feed has no poll newer than ten days, though it was read | Compare with VoteHub's site; June 2028 approval is scored from it by Fifty-Two Keys |
+| `tipping-point/civiqs` | WATCH at 28 days, ACTION at 35 | The Civiqs copy is getting old | Upload a new page ("Every few weeks: the Civiqs page") |
+| `tipping-point/economy-old` | WATCH at four months behind, ACTION at five | The state economic indexes have not moved on | Check whether the Philadelphia Fed has published; the run log says why it was not read |
+| `tipping-point/h2h-stale`, `tipping-point/h2h-old`, `tipping-point/source/<source>` | WATCH | The 2028 polls came from the last good copy, or none is recent; a source without a good read for a day | Usually passes |
+| `tipping-point/watcher` | WATCH | The watch for the authors' forecasts has not looked for two days | Usually passes |
+| `tipping-point/authors/<model>` | ACTION | The authors' own 2028 forecast appears to be out (PS: Political Science & Politics, 2028 and "forecast" in its title) and is not in | Hand the article over in a chat; it goes in with `pipeline/put_in.py` |
+| `tipping-point/publication/<id>` | WATCH | Another publication by the authors mentions 2028 | A look: if it is not the forecast, nothing to do |
+| `milestone/<name>` | ACTION or WATCH | A date passed without what should have happened by it (the long-range model's freeze, New Hampshire's results, the nominees, June approval, the final forecast) | The issue says what is missing |
+| `<site>/inactive` | WATCH | No commit for 45 days: GitHub switches off scheduled workflows at 60 | Any commit resets it |
+| `monitor/checks`, `monitor/tests`, `monitor/api-sunset`, `monitor/api-budget` | WATCH | The monitor could not run a check, its own tests failed, GitHub will withdraw something it reads, or few requests are left | The monitor needs a small fix (ask in a chat with the run's link) |
+
+To try the monitor without notifying or saving anything: Actions, Monitor, Run workflow, tick "Look only". To stop it:
+Actions, Monitor, the three dots, Disable workflow.
+
+**Limits of the free services.** GitHub Actions is free for public repositories, but GitHub starts scheduled runs late or
+not at all, switches off scheduled workflows after 60 days without a commit, allows each repository's workflows 1,000
+requests to its API an hour (the monitor uses 30 to 100 a run) and a run six hours at most (the monitor stops at 15
+minutes). GitHub Pages builds a site from a branch about ten times an hour at most and serves 100 GB a month. cron-job.org
+switches a job off after 25 failures in a row. healthchecks.io's free plan has 20 checks and 100 log entries each, and
+deletes an account with no log-in for a year. None of them has a contract; the monitor reports each one it can see failing,
+and the dead-man's switch covers GitHub itself.
 
 ## The Senate jobs (The Margin)
 
@@ -279,7 +410,8 @@ authors' published methods and are not adjusted.
 
 ## Checking that everything still works
 
-    the-margin        python -m pytest tests && node tests/test_page.js && node tests/browser_hover.js && node tests/browser_page.js
+    the-margin        python tests/test_monitor.py (the monitor, against simulated failures)
+                      python -m pytest tests && node tests/test_page.js && node tests/browser_hover.js && node tests/browser_page.js
                       (the Senate, each on its own: python tests/test_senate_live.py, test_after_election.py,
                       test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is

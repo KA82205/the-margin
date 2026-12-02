@@ -1,0 +1,105 @@
+name: Monitor
+# Watches all three sites (The Margin, Tipping Point, Fifty-Two Keys) through the 2028 election: whether their checks are
+# being started and how each ended, whether their sources answer and how fresh their figures are, whether every file they
+# publish is there and makes sense, whether each site is deployed and answers, and the dates ahead (ops/monitor.py). What
+# needs a look becomes a GitHub issue in this repository, once, closed when it clears; the dashboard is docs/ops.html.
+# It keeps its state on the branch `ops` and never touches a forecast. RUNBOOK.md, Monitoring, says what each finding
+# means and what to do.
+run-name: "${{ inputs.source == 'clock' && 'Monitor: outside clock' || github.event_name == 'schedule' && 'Monitor: schedule' || github.event_name == 'workflow_run' && 'Monitor: after a presidential check' || 'Monitor: by hand' }}"
+
+on:
+  # After each run of the presidential forecast, which the outside clock starts every hour. A run that comes within 40
+  # minutes of the last ends at once (the gate below).
+  workflow_run:
+    workflows: [Forecast]
+    types: [completed]
+    branches: [main]
+  # A second way in, in case the presidential runs stop: GitHub starts scheduled runs late and seldom, so this is only a
+  # fallback, and so is an outside clock pointed at this workflow (RUNBOOK.md, Monitoring). The dead-man's switch
+  # (healthchecks.io) notices if no run happens at all.
+  schedule:
+    - cron: "52 * * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Who asked for this run (an outside clock sends: clock)"
+        required: false
+        default: "hand"
+      dry_run:
+        description: "Look only: no issue, no recovery, nothing saved"
+        type: boolean
+        default: false
+      test_notice:
+        description: "Send a test notification (an issue that the next runs close)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write        # the branch ops, where the monitor keeps its state and the dashboard's status
+  issues: write          # the notifications
+  actions: write         # to start a stalled job of this repository, or switch back on a workflow GitHub switched off
+  pages: write           # to ask GitHub Pages to publish again when a deployment did not go through
+  checks: read
+  deployments: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # The monitor's state and status live on their own branch, so that saving them never gets in the way of a forecast
+      # being saved on main. The first run starts the branch.
+      - name: Get the monitor's state
+        run: |
+          if git fetch -q origin ops:ops 2>/dev/null; then
+            git worktree add -q ops-state ops
+          else
+            git worktree add -q --detach ops-state
+            cd ops-state && git checkout -q --orphan ops && git rm -rqf . >/dev/null 2>&1 || true
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Is a run due?
+        id: gate
+        run: python ops/monitor.py --state ops-state --gate "${{ github.event_name == 'workflow_run' && 'workflow_run' || github.event_name == 'schedule' && 'schedule' || inputs.source == 'clock' && 'clock' || 'hand' }}"
+
+      # The monitor's own tests, on a world made up in the test: if they fail, the monitor still runs and reports it.
+      - name: The monitor's own tests
+        id: tests
+        if: steps.gate.outputs.go == 'true'
+        continue-on-error: true
+        run: python tests/test_monitor.py
+
+      - name: Check the three sites
+        id: run
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}      # optional: the dead-man's switch (RUNBOOK.md, Monitoring)
+          MONITOR_TESTS: ${{ steps.tests.outcome }}
+          MONITOR_TEST_NOTICE: ${{ inputs.test_notice == true && 'true' || 'false' }}
+        run: python ops/monitor.py --state ops-state ${{ inputs.dry_run == true && '--dry-run' || '' }}
+
+      # Saved when something changed, and at least every two hours, so the branch gains a dozen small commits a day at most.
+      - name: Save the state and the dashboard's status
+        if: steps.run.outputs.save == 'true' && inputs.dry_run != true
+        run: |
+          cd ops-state
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Monitor $(TZ=America/New_York date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git push -q origin ops && exit 0; sleep 5; git pull -q --rebase origin ops || true; done
+          echo "::warning::The monitor's state could not be saved this time; the next run saves it."

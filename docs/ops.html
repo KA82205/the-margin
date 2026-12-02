@@ -1,71 +1,97 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Margin: how the three sites have been running</title>
+<title>The Margin: how the three sites are running</title>
+<meta name="robots" content="noindex">
 <style>
-:root{--bg:#fff;--ink:#111827;--ink2:#4b5565;--muted:#6b7487;--line:rgba(17,24,39,.12);--ok:#2f5fb3;--warn:#c8402f}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0d14;--ink:#eef0f5;--ink2:#a3a9b8;--muted:#7a8296;--line:rgba(238,240,245,.14);--ok:#6f9be8;--warn:#e8776a}}
+:root{--bg:#fff;--ink:#111827;--ink2:#4b5565;--muted:#6b7487;--line:rgba(17,24,39,.12);--soft:rgba(17,24,39,.04);--ok:#2f5fb3;--warn:#c8402f;--watch:#9a5b06}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d14;--ink:#eef0f5;--ink2:#a3a9b8;--muted:#7a8296;--line:rgba(238,240,245,.14);--soft:rgba(238,240,245,.05);--ok:#6f9be8;--warn:#e8776a;--watch:#e0a54a}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:920px;margin:0 auto;padding:32px 16px 64px}h1{font:600 28px/36px Georgia,serif;margin:0 0 8px}h2{font:600 18px/24px inherit;margin:40px 0 4px}
-p{color:var(--ink2);margin:0 0 12px;max-width:70ch}a{color:inherit}.fine{font-size:14px;line-height:20px;color:var(--muted)}
+main{max-width:1040px;margin:0 auto;padding:32px 16px 64px}h1{font:600 28px/36px Georgia,serif;margin:0 0 8px}h2{font:600 18px/24px inherit;margin:40px 0 8px}h3{font:600 16px/22px inherit;margin:24px 0 6px}
+p{color:var(--ink2);margin:0 0 12px;max-width:72ch}a{color:inherit}.fine{font-size:14px;line-height:20px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:12px 0}.cards strong{display:block;font:500 20px/28px inherit}.cards span{font-size:13px;line-height:18px;color:var(--muted);display:block}
-table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:400}
-.scroll{overflow-x:auto}.bad{color:var(--warn);font-weight:500}.good{color:var(--ok);font-weight:500}
-@media (max-width:640px){.cards{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:400;white-space:nowrap}
+td.n{white-space:nowrap}.scroll{overflow-x:auto}.bad,.ACTION{color:var(--warn);font-weight:500}.good,.OK{color:var(--ok);font-weight:500}.WATCH{color:var(--watch);font-weight:500}
+.banner{border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0;background:var(--soft)}.banner strong{font:600 22px/30px inherit;display:block}
+.inc{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:14px 0}.inc.ACTION{border-color:var(--warn)}.inc.WATCH{border-color:var(--watch)}.inc>div:first-child{font-weight:500;color:var(--ink)}
+.inc dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:6px 0 0;font-size:14px;line-height:20px}.inc dt{color:var(--muted)}.inc dd{margin:0;color:var(--ink2);overflow-wrap:anywhere}
+details{margin:8px 0}summary{cursor:pointer;color:var(--ink2)}
+@media (max-width:640px){.cards{grid-template-columns:1fr 1fr}.inc dl{grid-template-columns:1fr}.inc dt{margin-top:4px}.scroll table{min-width:760px}}
 </style></head><body><main>
 <p class="fine"><a href="./">The Margin</a></p>
-<h1>How the three sites have been running</h1>
-<p>Read live from GitHub's public record of runs each time this page is opened. Each run is listed by what started it: GitHub's own schedule, the outside clock, a sister site, or a person. A check that finds nothing new is still a good check: it just saves nothing, so "last check" and "last time something new was saved" are different times.</p>
-<p class="fine" id="note"></p>
-<div id="fresh"></div>
-<div id="out"></div>
-<p class="fine">GitHub allows a visitor about sixty readings an hour and this page makes about twelve. If the tables are empty, wait and reload.</p>
+<h1>How the three sites are running</h1>
+<p>A monitor checks all three sites every hour, on GitHub's machines: whether their checks start and how each ended, whether their sources answer and how fresh their figures are, whether every file they publish is there and adds up, whether each site is deployed and answers, and the dates ahead. What needs a look is notified once, as an issue in The Margin's repository, and closed when it clears. RUNBOOK.md, Monitoring, says what each finding means.</p>
+<div id="status"><p class="fine">Reading the monitor's latest report…</p></div>
+<div id="live"></div>
+<p class="fine">The monitor's report: <a href="https://raw.githubusercontent.com/KA82205/the-margin/ops/status.json" rel="noopener">status.json</a> (branch ops). GitHub allows a visitor about sixty readings an hour and the lower part of this page makes about twelve; if its tables are empty, wait and reload.</p>
 </main>
 <script>
 (function () {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const T = x => { if (!x) return null; let s = String(x); if (/^\d{4}-\d\d-\d\d$/.test(s)) s += 'T12:00:00-05:00'; else if (/T\d{4}Z$/.test(s)) s = s.slice(0, 13) + ':' + s.slice(13, 15) + 'Z'; const d = new Date(s); return isNaN(d) ? null : d; };
+  const when = x => { const d = T(x); return d ? d.toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : (x ? esc(x) : '—'); };
+  const day = x => { const d = T(x); return d ? d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : (x ? esc(x) : '—'); };
+  const ago = x => { const d = T(x); if (!d) return ''; const m = Math.round((Date.now() - d) / 60000); if (m < -1) return 'in ' + (m > -90 ? -m + ' min' : Math.round(-m / 60) + ' h'); return m < 90 ? Math.max(m, 0) + ' min ago' : m < 2880 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+  const at = x => {
+    if (!x) return '—';
+    if (/^\d{4}-\d\d-\d\d$/.test(String(x))) {                       // a day, not a time: shown as the day, with how many days ago
+      const n = Math.round((new Date().setHours(12, 0, 0, 0) - new Date(x + 'T12:00:00').getTime()) / 864e5);
+      return day(x) + ' <span class="fine">(' + (n < 0 ? 'in ' + -n + ' days' : n === 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago') + ')</span>';
+    }
+    return when(x) + (ago(x) ? ' <span class="fine">(' + ago(x) + ')</span>' : '');
+  };
+  const H = s => '<span class="' + esc(s) + '">' + ({OK: 'OK', WATCH: 'Watch', ACTION: 'Needs a look'}[s] || esc(s)) + '</span>';
+  const NAMES = {'the-margin': 'The Margin', 'tipping-point': 'Tipping Point', 'fifty-two-keys': 'Fifty-Two Keys', all: 'All three', monitor: 'The monitor'};
+  const out = document.getElementById('status');
+  fetch('https://raw.githubusercontent.com/KA82205/the-margin/ops/status.json?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('not there yet (' + r.status + ')'); return r.json(); }).then(S => {
+    const inc = S.incidents || [], act = inc.filter(i => i.severity === 'ACTION'), wat = inc.filter(i => i.severity === 'WATCH');
+    const stale = (Date.now() - T(S.checked_at)) / 36e5 > 3;
+    let h = '<div class="banner"><strong class="' + (stale ? 'ACTION' : S.health) + '">' + (stale ? 'The monitor has not reported for ' + Math.round((Date.now() - T(S.checked_at)) / 36e5) + ' hours' : act.length ? act.length + ' thing' + (act.length > 1 ? 's need' : ' needs') + ' a look' : wat.length ? 'Working; ' + wat.length + ' thing' + (wat.length > 1 ? 's' : '') + ' to watch' : 'All clear') + '</strong>' +
+      '<span class="fine">Checked ' + at(S.checked_at) + ' · ' + (S.monitor && S.monitor.run ? '<a href="' + esc(S.monitor.run) + '" rel="noopener">that run</a> · ' : '') + '<a href="https://github.com/KA82205/the-margin/actions/workflows/monitor.yml" rel="noopener">every run</a> · <a href="https://github.com/KA82205/the-margin/issues?q=label%3Amonitor" rel="noopener">notifications</a>' +
+      ' · dead-man\'s switch ' + (S.monitor && S.monitor.deadman ? 'on' : '<span class="WATCH">not set up</span>') + '. The report is saved when something changes and at least every two hours.</span></div>';
+    const block = i => '<div class="inc ' + esc(i.severity) + '"><div>' + H(i.severity) + ' · ' + esc(NAMES[i.site] || i.site) + ' · ' + esc(i.component) + ': ' + esc(i.summary) + '</div><dl>' +
+      '<dt>Began</dt><dd>' + at(i.since || i.first_seen) + '</dd>' + (i.cause ? '<dt>Likely cause</dt><dd>' + esc(i.cause) + '</dd>' : '') + (i.recovery ? '<dt>Recovery</dt><dd>' + esc(i.recovery) + '</dd>' : '') +
+      (i.working ? '<dt>Still working</dt><dd>' + esc(i.working) + '</dd>' : '') + (i.fix ? '<dt>Simplest fix</dt><dd>' + esc(i.fix) + '</dd>' : '') + '<dt>You</dt><dd>' + esc(i.you) + '</dd>' +
+      (i.link ? '<dt>Link</dt><dd><a href="' + esc(i.link) + '" rel="noopener">' + esc(i.link.replace(/^https:\/\//, '').slice(0, 80)) + '</a></dd>' : '') +
+      '<dt>Notified</dt><dd>' + (i.issue_url ? '<a href="' + esc(i.issue_url) + '" rel="noopener">issue #' + esc(i.issue) + '</a>' + (i.acknowledged ? ' (closed by hand: seen)' : '') : i.notify === false ? 'shown here only' : 'not yet: waits to see whether it passes by itself') + '</dd></dl></div>';
+    h += '<h2>Needs a look, and to watch</h2>' + (inc.length ? inc.map(block).join('') : '<p class="fine">Nothing open.</p>');
+    const man = S.manual || [];
+    h += '<h2>To do by hand</h2>' + (man.length ? '<div class="scroll"><table><tr><th>What</th><th>When</th><th>Why</th><th>How</th></tr>' + man.map(m => '<tr><td>' + H(m.severity || 'OK').replace(/>[^<]*</, '>' + (m.severity === 'ACTION' ? 'Now' : m.severity === 'WATCH' ? 'Soon' : 'Later') + '<') + ' ' + esc(m.what) + '</td><td class="n">' + (m.due ? day(m.due) : '') + '</td><td>' + esc(m.why || '') + '</td><td>' + esc(m.how || '') + '</td></tr>').join('') + '</table></div>' : '<p class="fine">Nothing.</p>');
+    h += '<h2>The three sites</h2>';
+    for (const [k, site] of Object.entries(S.sites || {})) {
+      h += '<h3><a href="' + esc(site.url) + '" rel="noopener">' + esc(site.name) + '</a> · ' + H(site.health) + '</h3><div class="scroll"><table><tr><th>Part</th><th>Health</th><th>Last good check</th><th>Last data read</th><th>Last forecast or update</th><th>Next</th></tr>' +
+        site.components.map(c => '<tr><td>' + (c.link ? '<a href="' + esc(c.link) + '" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + (c.value ? '<br><span class="fine">' + esc(c.value) + '</span>' : '') + (c.name === 'Deployment' ? '<br><span class="fine">deployed ' + (c.deployed ? when(c.deployed) + (c.state ? ', ' + esc(c.state) : '') : 'unknown') + '</span>' : '') + '</td><td>' + H(c.health) + '</td><td class="n">' + at(c.last_check) +
+          '</td><td class="n">' + at(c.last_retrieval) + '</td><td class="n">' + at(c.last_forecast) + (c.as_of ? '<br><span class="fine">dated ' + day(c.as_of) + '</span>' : '') + '</td><td>' + (c.next ? at(c.next) : esc(c.next_note || '')) + '</td></tr>').join('') + '</table></div>';
+    }
+    h += '<h2>Sources</h2><p class="fine">When each source was last read well, and the newest figure it held: a monthly series is up to date with a figure two months old, and a feed read this hour can hold nothing newer than last week.</p><div class="scroll"><table><tr><th>Site</th><th>Source</th><th>Last read well</th><th>Newest figure</th><th>Rule</th><th>Health</th></tr>' +
+      (S.sources || []).map(s => '<tr><td class="n">' + esc(NAMES[s.site] || s.site) + '</td><td>' + esc(s.name) + (s.note ? '<br><span class="fine">' + esc(s.note) + '</span>' : '') + '</td><td class="n">' + at(s.last_read) + '</td><td>' + esc(typeof s.latest === 'object' && s.latest ? Object.entries(s.latest).map(e => e.join(' ')).join(', ') : s.latest || '—') + '</td><td>' + esc(s.rule || '') + '</td><td>' + H(s.health) + '</td></tr>').join('') + '</table></div>';
+    const ms = S.milestones || [], STATE = {upcoming: 'Ahead', watched: 'Watched now', done: 'Done', late: 'Late', reminder: 'Reminder', unknown: 'Unknown'};
+    h += '<h2>Dates ahead</h2><div class="scroll"><table><tr><th>Date</th><th>Site</th><th>What</th><th>State</th></tr>' +
+      ms.map(m => '<tr><td class="n">' + day(m.date) + '</td><td class="n">' + esc(NAMES[m.site] || m.site) + '</td><td>' + esc(m.what) + (m.note ? '<br><span class="fine">' + esc(m.note) + '</span>' : '') + '</td><td class="' + (m.state === 'late' ? 'ACTION' : m.state === 'done' ? 'OK' : '') + '">' + esc(STATE[m.state] || m.state) + '</td></tr>').join('') + '</table></div>';
+    const rec = S.recovered || [];
+    h += '<h2>Cleared in the last thirty days</h2>' + (rec.length ? '<div class="scroll"><table><tr><th>Cleared</th><th>Site</th><th>What it was</th><th>Lasted</th><th>Notified</th></tr>' + rec.map(r => '<tr><td class="n">' + when(r.recovered) + '</td><td class="n">' + esc(NAMES[r.site] || r.site) + '</td><td>' + H(r.severity) + ' ' + esc(r.component) + ': ' + esc(r.summary) + '</td><td class="n">' + (T(r.since) ? Math.max(1, Math.round((T(r.recovered) - T(r.since)) / 6e4)) + ' min' : '') + '</td><td>' + (r.issue > 0 ? '<a href="https://github.com/KA82205/the-margin/issues/' + esc(r.issue) + '" rel="noopener">#' + esc(r.issue) + '</a>' : r.notified ? 'yes' : 'no: it passed by itself') + '</td></tr>').join('') + '</table></div>' : '<p class="fine">Nothing.</p>');
+    out.innerHTML = h;
+  }).catch(e => { out.innerHTML = '<div class="banner"><strong class="WATCH">The monitor\'s report could not be read</strong><span class="fine">' + esc(e.message) + '. Its runs: <a href="https://github.com/KA82205/the-margin/actions/workflows/monitor.yml" rel="noopener">Monitor</a>.</span></div>'; });
+
+  // Straight from GitHub's record, read as this page opens (what the page showed before the monitor)
   const SITES = [['the-margin', 'The Margin', /^Forecast /], ['fifty-two-keys', 'Fifty-Two Keys', /^Update /], ['tipping-point', 'Tipping Point', /^Data update /]];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const when = t => new Date(t).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
-  const ago = t => { if (!t) return 'not yet'; const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 90 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' hours ago' : Math.round(m / 1440) + ' days ago'; };
-  const hours = t => t ? (Date.now() - new Date(t)) / 3600e3 : Infinity;
-  // what started a run: the workflows name each run for it (older runs are told by their event)
-  const kind = r => /outside clock/.test(r.display_title) ? 'outside clock' : /heartbeat/.test(r.display_title) ? 'heartbeat from a sister site' : r.event === 'schedule' ? "GitHub's schedule" : r.event === 'repository_dispatch' ? 'told by a sister site' : r.event === 'push' ? 'a push' : 'by hand';
+  const kind = r => /outside clock/.test(r.display_title) ? 'outside clock' : /monitor/i.test(r.display_title) ? 'the monitor' : /heartbeat/.test(r.display_title) ? 'heartbeat from a sister site' : r.event === 'schedule' ? "GitHub's schedule" : r.event === 'repository_dispatch' ? 'told by a sister site' : r.event === 'push' ? 'a push' : 'by hand';
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error('GitHub answered ' + r.status); return r.json(); });
-  document.getElementById('note').textContent = 'Read at ' + when(new Date()) + ', your time. Overdue means no finished check for three hours.';
   const card = (v, label, cls) => '<div><strong class="' + (cls || '') + '">' + v + '</strong><span>' + label + '</span></div>';
+  const live = document.getElementById('live'); live.innerHTML = '<h2>Straight from GitHub, as this page opened</h2><p class="fine">Each site\'s last hundred runs of its hourly check, read live. A check that finds nothing new is still a good check: it just saves nothing.</p>';
   SITES.forEach(([repo, name, saved]) => {
-    const box = document.createElement('section'); box.innerHTML = '<h2>' + name + '</h2><p class="fine">Reading…</p>'; document.getElementById('out').appendChild(box);
-    const pages = get('https://api.github.com/repos/KA82205/' + repo + '/deployments?environment=github-pages&per_page=1').then(d => d.length ? get(d[0].statuses_url + '?per_page=1').then(st => ({ at: (st[0] || d[0]).created_at, state: (st[0] || {}).state || 'started' })) : null).catch(() => null);
-    Promise.all([get('https://api.github.com/repos/KA82205/' + repo + '/actions/workflows/update.yml/runs?per_page=100'), get('https://api.github.com/repos/KA82205/' + repo + '/commits?per_page=30'), pages]).then(([j, commits, dep]) => {
-      const runs = j.workflow_runs || [], day = 864e5, now = Date.now(), last = f => runs.find(f), done = r => r.status === 'completed';
-      const ok = last(r => r.conclusion === 'success'), sched = last(r => r.event === 'schedule'), clock = last(r => kind(r) === 'outside clock'), beat = last(r => kind(r) === 'heartbeat from a sister site'), told = last(r => kind(r) === 'told by a sister site');
-      const upd = commits.find(c => saved.test(c.commit.message)), failed = runs.filter(r => now - new Date(r.created_at) < 7 * day && r.conclusion === 'failure');
-      const in24 = runs.filter(r => r.event === 'schedule' && now - new Date(r.created_at) < day).length, clock24 = runs.filter(r => kind(r) === 'outside clock' && now - new Date(r.created_at) < day).length;
-      const overdue = hours(ok && ok.updated_at) > 3;
-      box.innerHTML = '<h2>' + name + (overdue ? ' <span class="bad">· overdue</span>' : '') + '</h2><div class="cards">' +
-        card(ok ? ago(ok.updated_at) : 'never', 'last check of its sources that finished without a fault' + (ok ? ' (' + kind(ok) + ')' : ''), overdue ? 'bad' : 'good') +
-        card(upd ? ago(upd.commit.committer.date) : 'not among the last 30 commits', 'last time a check found something new and saved it' + (repo === 'the-margin' ? ' (this can be the market comparison alone; the last official forecast is in the box above)' : '') + (upd ? ': ' + esc(upd.commit.message.split('\n')[0].replace(/^[A-Za-z ]+\d{4}-\d\d-\d\d \d\d:\d\d:? ?/, '') || 'a new day') : '')) +
-        card(sched ? ago(sched.created_at) : 'not yet', "last run GitHub's own schedule started · " + in24 + ' in the last 24 hours', in24 ? 'good' : 'bad') +
-        card(clock ? ago(clock.created_at) : 'not set up', 'last run started by the outside clock · ' + clock24 + ' in the last 24 hours' + (beat ? ' · last heartbeat from a sister site ' + ago(beat.created_at) : ''), clock ? 'good' : '') +
-        card(dep ? ago(dep.at) : 'unknown', 'last time the public site was deployed' + (dep ? ' (' + esc(dep.state) + ')' : ''), dep && dep.state === 'success' ? 'good' : dep ? 'bad' : '') +
-        (repo === 'the-margin' ? card(told ? ago(told.created_at) : 'none among the last 100 runs', 'last time a sister site told it something new was out') : '') + '</div>' +
-        (failed.length ? '<p class="bad">' + failed.length + ' run' + (failed.length > 1 ? 's' : '') + ' ended as failed in the last 7 days: ' + failed.slice(0, 5).map(r => '<a href="' + esc(r.html_url) + '" rel="noopener">' + when(r.created_at) + '</a>').join(', ') + '. A failed run means a figure was held back or a source was out of reach; the site keeps its last good figures.</p>' : '<p class="fine">No run ended as failed in the last 7 days.</p>') +
-        '<div class="scroll"><table><tr><th>Started</th><th>Started by</th><th>Ended</th><th>Record</th></tr>' + runs.slice(0, 10).map(r => '<tr><td>' + when(r.created_at) + '</td><td>' + kind(r) + '</td><td class="' + (r.conclusion === 'failure' ? 'bad' : '') + '">' + esc(r.conclusion || r.status) + '</td><td><a href="' + esc(r.html_url) + '" rel="noopener">open</a></td></tr>').join('') + '</table></div>' +
-        '<p class="fine" style="margin-top:8px"><a href="https://github.com/KA82205/' + repo + '/actions" rel="noopener">The whole record</a></p>';
-    }).catch(e => { box.innerHTML = '<h2>' + name + '</h2><p class="fine">Could not be read just now (' + esc(e.message) + ').</p>'; });
+    const box = document.createElement('section'); box.innerHTML = '<h3>' + name + '</h3><p class="fine">Reading…</p>'; live.appendChild(box);
+    Promise.all([get('https://api.github.com/repos/KA82205/' + repo + '/actions/workflows/update.yml/runs?per_page=100'), get('https://api.github.com/repos/KA82205/' + repo + '/commits?per_page=30')]).then(([j, commits]) => {
+      const runs = j.workflow_runs || [], day1 = 864e5, now = Date.now(), last = f => runs.find(f);
+      const ok = last(r => r.conclusion === 'success'), clock = last(r => kind(r) === 'outside clock'), sched = last(r => r.event === 'schedule');
+      const upd = commits.find(c => saved.test(c.commit.message)), failed = runs.filter(r => now - new Date(r.created_at) < 7 * day1 && r.conclusion === 'failure');
+      const clock24 = runs.filter(r => kind(r) === 'outside clock' && now - new Date(r.created_at) < day1).length;
+      box.innerHTML = '<h3>' + name + '</h3><div class="cards">' + card(ok ? ago(ok.updated_at) : 'never', 'last run listed as passed (' + (ok ? kind(ok) : '') + ')') +
+        card(upd ? ago(upd.commit.committer.date) : 'not among the last 30 commits', 'last time a check saved something new') +
+        card(clock ? ago(clock.created_at) : 'none', 'last run the outside clock started · ' + clock24 + ' in the last day', clock ? 'good' : 'bad') +
+        card(sched ? ago(sched.created_at) : 'none lately', "last run GitHub's own schedule started (a fallback)") + '</div>' +
+        (failed.length ? '<p class="bad">' + failed.length + ' run' + (failed.length > 1 ? 's' : '') + ' listed as failed in the last 7 days: ' + failed.slice(0, 5).map(r => '<a href="' + esc(r.html_url) + '" rel="noopener">' + when(r.created_at) + '</a>').join(', ') + '.</p>' : '<p class="fine">No run listed as failed in the last 7 days.</p>') +
+        '<details><summary>The last ten runs</summary><div class="scroll"><table><tr><th>Started</th><th>Started by</th><th>Ended</th><th>Record</th></tr>' + runs.slice(0, 10).map(r => '<tr><td>' + when(r.created_at) + '</td><td>' + kind(r) + '</td><td class="' + (r.conclusion === 'failure' ? 'bad' : '') + '">' + esc(r.conclusion || r.status) + '</td><td><a href="' + esc(r.html_url) + '" rel="noopener">open</a></td></tr>').join('') + '</table></div></details>';
+    }).catch(e => { box.innerHTML = '<h3>' + name + '</h3><p class="fine">Could not be read just now (' + esc(e.message) + ').</p>'; });
   });
-  // how fresh the sources are, as The Margin last read them
-  // the one input kept up by hand: the copy of Civiqs's state approval in Tipping Point, with its date
-  const civiqs = fetch('https://raw.githubusercontent.com/KA82205/tipping-point/main/pipeline/config.json', {cache: 'no-store'}).then(r => r.json()).then(c => (c.approval || {}).state_csv_as_of || null).catch(() => null);
-  Promise.all([fetch('api/manifest.json', {cache: 'no-store'}).then(r => r.json()), fetch('archive/index.json', {cache: 'no-store'}).then(r => r.json()).catch(() => []), civiqs]).then(([m, ix, cq]) => {
-    const days = cq ? Math.floor((Date.now() - Date.parse(cq + 'T12:00:00Z')) / 864e5) : null;
-    const u = m.upstream || {}, tp = u.tipping_point || {}, k = u.fifty_two_keys || {}, list = Array.isArray(ix) ? ix : (ix.forecasts || []), kept = list[list.length - 1], mk = m.markets || {};
-    const down = Object.keys(mk.failed || {}), n = Object.values(mk.counts || {}).reduce((a, b) => a + b, 0);
-    document.getElementById('fresh').innerHTML = '<h2>What The Margin last read, and what it last made</h2><div class="cards">' +
-      card(kept ? ago(kept.made) : 'unknown', 'last official forecast that differed from the one before and was kept' + (kept ? ': ' + esc((kept.why || []).join(', ')) : ''), 'good') +
-      card(esc(m.forecast.as_of), 'the day of the forecast on the page') +
-      card(esc(String(tp.as_of || '').slice(0, 10) || 'unknown'), "Tipping Point's Nowcast: the day it was made" + (tp.frozen ? ' (fixed on purpose)' : '')) +
-      card(m.markets_read ? ago(m.markets_read.replace('Z', ':00Z')) : 'not yet', 'last reading of the prediction markets that was kept, for comparison only (they are read on every check and kept when a price has moved): ' + n + ' markets' + (down.length ? '; not read: ' + esc(down.join(', ')) : ''), down.length ? 'bad' : '') +
-      card(cq ? esc(cq) : 'unknown', "state approval in Tipping Point (Civiqs): the day the copy runs through" + (days === null ? '' : ', ' + (days <= 0 ? 'today' : days + (days === 1 ? ' day' : ' days') + ' ago') + '. Kept up by hand: <a href="https://github.com/KA82205/tipping-point/tree/main/pipeline/inbox" rel="noopener">save the page and upload it</a>' + (days > 35 ? '. More than five weeks old: time for a new copy' : '')), days !== null && days > 35 ? 'bad' : '') +
-      card(esc(k.date || 'unknown'), 'Fifty-Two Keys feed, a sister site; not used in the forecast') + card(esc(m.made || ''), 'when this record was written (UTC)') + '</div>'; }).catch(() => {});
 })();
 </script></body></html>

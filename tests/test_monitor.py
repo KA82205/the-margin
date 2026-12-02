@@ -1,0 +1,461 @@
+"""The monitor (ops/), against a world made up in this file: the three sites' files as they were on December 2, 2026
+(tests/fixtures/monitor_world.json.gz) and GitHub's record of runs, made up around a chosen hour. Nothing is read from
+the network and nothing is written outside a scratch folder. Each case breaks one thing and checks what the monitor makes
+of it, and that it notifies once, at the right time, and says when it clears:
+
+    a healthy hour                         nothing to report, nothing notified
+    the outside clock stops                at all three sites (one incident), or at one
+    a check fails                          listed as failed, or listed as passed with its update step failed; a failure that
+                                           passes within the hour is never notified; one that lasts is, once
+    a source fails or goes stale           The Margin's state polls, Fifty-Two Keys' polls, Civiqs at 28 and 35 days
+    a file is malformed                    keys.json not JSON, the Nowcast short of states
+    a job fails under a green parent       the Senate forecast's health file says it failed
+    a deployment does not go through       the site behind its repository; the monitor asks Pages to publish again, and no
+                                           more than its limits allow
+    a token is refused                     a sister site's message to The Margin answered 401; the FEC key missing
+    a milestone arrives                    the long-range model's freeze, D01, the authors' forecast
+    Tipping Point freezes on purpose       not a failure; its live feed still has to keep up, and The Margin with it
+    an archived forecast is rewritten      reported until restored
+    an issue closed by hand                counted as seen, notified again only if it gets worse
+
+    python tests/test_monitor.py
+"""
+import copy, datetime as dt, gzip, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT); os.chdir(ROOT)
+from ops import monitor, incidents
+from ops.web import Web
+from ops.base import UTC, ET
+
+WORLD = json.load(gzip.open(os.path.join(HERE, 'fixtures', 'monitor_world.json.gz'), 'rt', encoding='utf-8'))
+G = 'https://ka82205.github.io/'; R = 'https://raw.githubusercontent.com/KA82205/'
+CLOCK = {'tipping-point': 12, 'fifty-two-keys': 22, 'the-margin': 42}
+NODE = 'Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4.'
+
+
+def t(s):
+    return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+
+
+def z(x):
+    return x.astimezone(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+class World:
+    """The three sites at one hour: their files (editable) and their runs on GitHub (made up hour by hour)."""
+    def __init__(self, now):
+        self.now = now; self.pages = copy.deepcopy(WORLD['pages']); self.calls = []; self.issues = {}; self.comments = {}
+        self.runs = {r: [] for r in CLOCK}; self.jobs = {}; self.notes = {}; self.logs = {}; self.trees = {}; self.commits = {}
+        self.fresh(now)
+        for repo in CLOCK: self.hourly(repo)
+        self.margin_jobs = {w: [{'id': 900 + i, 'created_at': z(now - dt.timedelta(minutes=20)), 'status': 'completed', 'conclusion': 'success', 'html_url': 'u'}]
+                            for i, w in enumerate(('senate.yml', 'house.yml', 'governor.yml'))}
+        self.margin_jobs.update({w: [{'id': 950 + i, 'created_at': z(now - dt.timedelta(hours=h)), 'status': 'completed', 'conclusion': 'success', 'html_url': 'u'}]
+                                 for i, (w, h) in enumerate((('senate-money.yml', 20), ('senate-after.yml', 30), ('house-after.yml', 30), ('governor-after.yml', 30)))})
+        for repo, path, files in (('the-margin', 'docs/archive', {'2026-11-25T1756Z.json': 'a1', '2026-11-26T0102Z.json': 'a2'}), ('the-margin', 'docs/archive/upstream', {'nowcast-x.js.gz': 'u1'}),
+                                  ('tipping-point', 'docs/record', {'2026-11-25T175204Z.json': 'r1'}), ('fifty-two-keys', 'archive', {'2026-11-22T185400Z.json': 'k1'})):
+            self.trees[(repo, path)] = dict(files)
+
+    # ------------------------------------------------------------------------------------------- files, kept fresh
+    def js(self, url):
+        s = self.pages[url]; return json.loads(s[s.index('{'):s.rindex('}') + 1])
+
+    def put_js(self, url, obj, var):
+        self.pages[url] = f'window.{var} = ' + json.dumps(obj) + ';\n'
+
+    def get(self, url):
+        return json.loads(self.pages[url])
+
+    def put(self, url, obj):
+        self.pages[url] = json.dumps(obj)
+
+    def fresh(self, now):
+        """Every date that should move with the day set to the day of `now` (Eastern)."""
+        today = now.astimezone(ET).date(); d = str(today); stamp = z(now - dt.timedelta(minutes=30))
+        man = self.get(G + 'the-margin/api/manifest.json'); man['forecast']['as_of'] = d; man['made'] = stamp[:16] + 'Z'
+        self.put(G + 'the-margin/api/manifest.json', man); self.put(R + 'the-margin/main/docs/api/manifest.json', man)
+        for f in ('forecast', 'senate', 'house', 'governor'):
+            x = self.get(G + f'the-margin/api/{f}.json'); x['as_of'] = d; self.put(G + f'the-margin/api/{f}.json', x)
+        inp = self.get(R + 'the-margin/main/data/inputs.json'); inp['as_of'] = d
+        inp['read'] = {k: (stamp[:16] + 'Z' if k == 'markets' else d) for k in inp['read']}; inp['lichtman_wiki']['read'] = d
+        self.put(R + 'the-margin/main/data/inputs.json', inp)
+        for job in ('senate-forecast', 'house-forecast', 'governor-forecast', 'senate-money', 'senate-after', 'house-after', 'governor-after'):
+            u = G + f'the-margin/api/health/{job}.json'; h = self.get(u); grace = 1 if job.endswith('forecast') else 2 if job == 'senate-money' else 8
+            h.update(last_run=d, last_success=d, overdue_after=str(today + dt.timedelta(days=grace)), ok=True, error=None, failing_since=None); self.put(u, h)
+        k = self.get(G + 'fifty-two-keys/keys.json'); k['date'] = d
+        k['horizon']['days_to_close'] = (dt.date(2028, 8, 1) - today).days
+        self.put(G + 'fifty-two-keys/keys.json', k); self.put(R + 'fifty-two-keys/main/docs/keys.json', k)
+        u = self.get(R + 'fifty-two-keys/main/data/update_log.json'); u['read_on'] = {'economy': d, 'polls': d}; self.put(R + 'fifty-two-keys/main/data/update_log.json', u)
+        a = self.get(R + 'fifty-two-keys/main/data/approval_polls.json'); a['fetched'] = d
+        a['polls'][-1]['end'] = str(today - dt.timedelta(days=2)); self.put(R + 'fifty-two-keys/main/data/approval_polls.json', a)
+        p = self.get(R + 'fifty-two-keys/main/data/primaries.json'); p['checked'] = d; self.put(R + 'fifty-two-keys/main/data/primaries.json', p)
+        L = self.js(G + 'tipping-point/live.js'); L['as_of'] = d; L['generated_at'] = stamp
+        self.put_js(G + 'tipping-point/live.js', L, 'LIVE'); self.put_js(R + 'tipping-point/main/docs/live.js', L, 'LIVE')
+        N = self.js(G + 'tipping-point/nowcast.js'); N['as_of'] = d; N['generated_at'] = stamp
+        N['approval']['state_data']['as_of'] = str(today - dt.timedelta(days=2))
+        N['economy']['through'] = f'{(today.replace(day=1) - dt.timedelta(days=40)):%Y-%m}'
+        self.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+        w = self.get(G + 'tipping-point/watch.json'); w['looked'] = d; self.put(G + 'tipping-point/watch.json', w)
+        self.commits = {r: z(now - dt.timedelta(hours=2)) for r in CLOCK}
+
+    # --------------------------------------------------------------------------------------------- runs, hour by hour
+    def hourly(self, repo, hours=30):
+        """A clock run every hour for the last `hours` hours, each a good check that found nothing new."""
+        self.runs[repo] = []
+        base = self.now.replace(minute=CLOCK[repo], second=4, microsecond=0)
+        if base > self.now: base -= dt.timedelta(hours=1)
+        for h in range(hours):
+            self.add_run(repo, base - dt.timedelta(hours=h))
+
+    def advance(self, hours, manual=()):
+        """Move the clock on: each site not in `manual` gets its clock runs for the hours passed, and The Margin's hourly
+        jobs run after them."""
+        old = self.now; self.now = old + dt.timedelta(hours=hours)
+        for repo in CLOCK:
+            if repo in manual: continue
+            x = old.replace(minute=CLOCK[repo], second=4, microsecond=0)
+            while x <= self.now:
+                if x > old: self.add_run(repo, x)
+                x += dt.timedelta(hours=1)
+        for w in ('senate.yml', 'house.yml', 'governor.yml'): self.margin_jobs[w][0]['created_at'] = z(self.now - dt.timedelta(minutes=20))
+        self.commits = {r: z(self.now - dt.timedelta(hours=2)) for r in CLOCK}
+
+    def add_run(self, repo, when, result='nothing new', kind='clock', note=None, step=None):
+        rid = int(when.timestamp()) * 10 + len(repo)
+        title = {'clock': 'Check: outside clock', 'schedule': 'Check: schedule', 'told': 'Told by another site'}[kind]
+        run = {'id': rid, 'created_at': z(when), 'updated_at': z(when + dt.timedelta(minutes=2)), 'run_started_at': z(when), 'status': 'completed',
+               'conclusion': 'failure' if result == 'failed' else 'success', 'display_title': title,
+               'event': {'clock': 'workflow_dispatch', 'schedule': 'schedule', 'told': 'repository_dispatch'}[kind], 'html_url': f'https://github.com/KA82205/{repo}/actions/runs/{rid}'}
+        self.runs[repo] = sorted(self.runs[repo] + [run], key=lambda r: r['created_at'], reverse=True)
+        a, b = when + dt.timedelta(seconds=40), when + dt.timedelta(seconds=90)
+        upd = {'tipping-point': 'Fetch latest polls and economic data, run the model if anything is new'}.get(repo, 'Read the sources')
+        steps = [{'name': 'Tests', 'conclusion': 'failure' if step == 'Tests' else 'success', 'started_at': z(when), 'completed_at': z(a)},
+                 {'name': upd, 'conclusion': 'failure' if result == 'failed attempt' and step != 'Tests' else ('skipped' if step == 'Tests' else 'success'), 'started_at': z(a), 'completed_at': z(b)},
+                 {'name': "Look for a new publication by the models' authors", 'conclusion': 'success', 'started_at': z(b), 'completed_at': z(b + dt.timedelta(seconds=3))},
+                 {'name': 'Save', 'conclusion': 'success' if result == 'saved' else 'skipped', 'started_at': z(b), 'completed_at': z(b)}]
+        self.jobs[rid] = [{'id': rid + 1, 'name': 'update', 'steps': steps}]
+        self.notes[rid + 1] = [{'annotation_level': 'warning', 'message': NODE}] + ([{'annotation_level': 'warning', 'message': note}] if note else [])
+        if result == 'failed attempt' and not note:
+            self.notes[rid + 1].append({'annotation_level': 'warning', 'message': 'The run failed this hour; the page shows the last good figures. The next hourly run tries again.'})
+        stamp = lambda x: x.strftime('%Y-%m-%dT%H:%M:%S.0000000Z')
+        self.logs[rid + 1] = '\n'.join([f'{stamp(when)} WARNING: could not read OHPHCI from FRED (HTTP Error 500); a line from a test, outside the step',
+                                        f'{stamp(a)} The state economic indexes are not read from FRED at this hour (Wednesday 01:13 Eastern); the last good read is used.',
+                                        f'{stamp(a)} Nothing new since the published Nowcast was made: the models are not run again.',
+                                        f'{stamp(b)} Authors\' publications: the authors\' publications were already looked for today'])
+        return run
+
+    # ------------------------------------------------------------------------------------------------- GitHub's API
+    def api(self, method, path, body):
+        self.calls.append((method, path, body))
+        p = path.split('?')[0]; q = path.split('?')[1] if '?' in path else ''
+        m = re.match(r'/repos/KA82205/([\w-]+)/(.*)', p)
+        repo, rest = m.group(1), m.group(2)
+        if rest == 'actions/workflows/update.yml/runs' and 'status=' not in q:
+            return 200, {'workflow_runs': self.runs[repo][:40]}
+        if re.match(r'actions/workflows/[\w.-]+/runs', rest) and 'status=' in q:
+            return 200, {'total_count': 0, 'workflow_runs': []}
+        m2 = re.match(r'actions/workflows/([\w.-]+)/runs', rest)
+        if m2: return 200, {'workflow_runs': self.margin_jobs.get(m2.group(1), [])}
+        m2 = re.match(r'actions/runs/(\d+)/jobs', rest)
+        if m2: return 200, {'jobs': self.jobs.get(int(m2.group(1)), [])}
+        m2 = re.match(r'check-runs/(\d+)/annotations', rest)
+        if m2: return 200, self.notes.get(int(m2.group(1)), [])
+        if rest == 'actions/workflows':
+            files = {'the-margin': ['update.yml', 'senate.yml', 'house.yml', 'governor.yml', 'senate-money.yml', 'monitor.yml'], 'tipping-point': ['update.yml'], 'fifty-two-keys': ['update.yml']}[repo]
+            return 200, {'workflows': [{'name': f, 'path': f'.github/workflows/{f}', 'state': getattr(self, 'states', {}).get((repo, f), 'active'), 'html_url': 'u'} for f in files]}
+        if rest == 'deployments':
+            return 200, [{'statuses_url': f'https://api.github.com/repos/KA82205/{repo}/deployments/1/statuses', 'created_at': self.commits[repo]}]
+        if rest == 'deployments/1/statuses':
+            return 200, [{'state': getattr(self, 'deploy_state', {}).get(repo, 'success'), 'created_at': self.commits[repo]}]
+        if rest == 'commits':
+            return 200, [{'commit': {'committer': {'date': self.commits[repo]}}}]
+        m2 = re.match(r'git/trees/main:(.+)', rest)
+        if m2: return 200, {'tree': [{'path': f, 'sha': s, 'type': 'blob'} for f, s in self.trees.get((repo, m2.group(1)), {}).items()]}
+        if rest == 'issues' and method == 'GET':
+            return 200, [{'number': n, 'body': i['body']} for n, i in self.issues.items() if i['state'] == 'open' and 'monitor' in i['labels']]
+        if rest == 'issues' and method == 'POST':
+            n = len(self.issues) + 1; self.issues[n] = dict(body, state='open'); return 201, {'number': n}
+        m2 = re.match(r'issues/(\d+)$', rest)
+        if m2 and method == 'PATCH': self.issues[int(m2.group(1))].update(body); return 200, {}
+        m2 = re.match(r'issues/(\d+)/comments', rest)
+        if m2: self.comments.setdefault(int(m2.group(1)), []).append(body['body']); return 201, {}
+        if rest == 'labels' and method == 'GET': return 200, []
+        if rest == 'labels': return 201, {}
+        if rest.endswith('/dispatches') or rest == 'pages/builds' or rest.endswith('/enable'): return 204, None
+        return 404, {'message': f'not in this world: {path}'}
+
+
+class FakeWeb(Web):
+    def __init__(self, world):
+        super().__init__(token='x', sleep=lambda s: None, clock=lambda: 0); self.w = world
+
+    def request(self, url, method='GET', body=None, headers=None, follow=True):
+        self.calls += 1
+        if url.startswith('https://api.github.com'):
+            path = url[len('https://api.github.com'):]
+            if path.endswith('/logs'):
+                jid = int(path.split('/')[-2]); return 200, self.w.logs.get(jid, '').encode(), {}
+            status, obj = self.w.api(method, path, body)
+            return status, (json.dumps(obj).encode() if obj is not None else b''), {'X-RateLimit-Remaining': '900'}
+        u = url.split('?monitor=')[0].split('&monitor=')[0]
+        if u in self.w.pages: return 200, self.w.pages[u].encode(), {}
+        if 'wikipedia.org' in url or 'primarymodel.com' in url or 'hc-ping' in url:
+            return 503, b'not in this world', {}
+        return 404, b'Not Found', {}
+
+
+def go(w, state, issues=True):
+    web = FakeWeb(w)
+    iss = incidents.Issues(web) if issues else None
+    ctx, st, save = monitor.run(web, state, w.now, iss, deadman=True)
+    return ctx, st, {d['key']: d for d in st['incidents']}
+
+
+def later(w, hours, manual=()):
+    w.advance(hours, manual)
+
+
+def main():
+    bad = []; check = lambda ok, msg: ok or bad.append(msg)
+    T0 = t('2026-12-02T07:00:00Z'); TPM = ('tipping-point',)
+
+    # a healthy hour
+    w = World(T0); state = {}
+    ctx, st, inc = go(w, state)
+    check(st['health'] == 'OK' and not inc, f'a healthy hour: nothing to report, found {list(inc)} {ctx.errors}')
+    check(not w.issues and not ctx.errors, 'a healthy hour: nothing notified, every check ran')
+    check(any(s['name'].startswith('Approval polls (VoteHub') for s in st['sources']) and st['milestones'], 'the dashboard has sources and milestones')
+    check(all(c.get('last_check') for s in st['sites'].values() for c in s['components'] if c['name'] == 'Hourly check'), 'each hourly check has a last good check')
+
+    # the outside clock stops at all three sites; GitHub's schedule still starts runs
+    w = World(T0)
+    for repo in CLOCK:
+        w.runs[repo] = [r for r in w.runs[repo] if t(r['created_at']) < T0 - dt.timedelta(hours=4)]
+        w.add_run(repo, T0 - dt.timedelta(minutes=50), kind='schedule')
+    ctx, st, inc = go(w, {})
+    check('all/clock' in inc and inc['all/clock']['severity'] == 'ACTION' and not any(k.endswith('/clock') and k != 'all/clock' for k in inc),
+          f'the clock stops everywhere: one incident for all three sites, not three ({list(inc)})')
+    check(not any(k.endswith('/no-run') for k in inc), 'runs started by the schedule: no site is without a run')
+    check(len(w.issues) == 1 and 'cron-job.org' in list(w.issues.values())[0]['body'], 'notified at once, naming cron-job.org')
+    # ... at one site only
+    w = World(T0); w.runs['tipping-point'] = [r for r in w.runs['tipping-point'] if t(r['created_at']) < T0 - dt.timedelta(hours=4)]
+    ctx, st, inc = go(w, {})
+    check('tipping-point/clock' in inc and 'tipping-point/no-run' in inc and 'all/clock' not in inc, f'the clock stops at one site: {list(inc)}')
+
+    # a check fails, listed as failed (a test), and is notified only once it lasts
+    w = World(T0); state = {}
+    w.add_run('tipping-point', T0 - dt.timedelta(minutes=5), result='failed', step='Tests', note='Process completed with exit code 1.')
+    ctx, st, inc = go(w, state)
+    f = inc.get('tipping-point/run-failed') or {}
+    check(f.get('severity') == 'ACTION' and 'test' in f.get('cause', '').lower() and not w.issues, f'a failed test: ACTION on the dashboard, not yet notified: {f.get("summary")} / {w.issues}')
+    later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48), result='failed', step='Tests')
+    later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48), result='failed', step='Tests')
+    ctx, st, inc = go(w, state)
+    check(len(w.issues) == 1 and '[ACTION] Tipping Point' in w.issues[1]['title'] and 'KA82205' in w.issues[1]['assignees'],
+          f'still failing two hours on: one issue, assigned ({[i["title"] for i in w.issues.values()]})')
+    for field in ('Site:', 'Component:', 'Severity:', 'Began:', 'Link:', 'Likely cause:', 'Recovery:', 'Still working:', 'Simplest fix:', 'Do you need to do anything?'):
+        check(field in w.issues[1]['body'], f'the issue says {field}')
+    later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48), result='failed', step='Tests')
+    go(w, state)
+    check(len(w.issues) == 1 and not w.comments, 'the same failure an hour later: no second issue, no comment')
+    # it passes: closed after two runs without it, with one comment
+    later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48))
+    go(w, state)
+    check(w.issues[1]['state'] == 'open', 'one good run: not closed yet (a flicker does not open and close it)')
+    later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48))
+    ctx, st, inc = go(w, state)
+    check(w.issues[1]['state'] == 'closed' and len(w.comments.get(1, [])) == 1 and 'Cleared' in w.comments[1][0], f'two good runs: closed with one comment ({w.comments})')
+    check(any(r['key'] == 'tipping-point/run-failed' and r['notified'] for r in st['recovered']), 'the dashboard lists it as recovered')
+
+    # a failure listed as passed (the update step failed), that passes within the hour: never notified
+    w = World(T0); state = {}
+    w.add_run('fifty-two-keys', T0 - dt.timedelta(minutes=5), result='failed attempt')
+    ctx, st, inc = go(w, state)
+    check(inc.get('fifty-two-keys/run-failed', {}).get('severity') == 'ACTION' and 'passed' in inc['fifty-two-keys/run-failed']['summary'],
+          'a run listed as passed with its update step failed is a failed check')
+    later(w, 1, ('fifty-two-keys',)); w.add_run('fifty-two-keys', w.now - dt.timedelta(minutes=38))
+    ctx, st, inc = go(w, state)
+    check('fifty-two-keys/run-failed' not in inc and not w.issues and any(r['key'] == 'fifty-two-keys/run-failed' and not r['notified'] for r in st['recovered']),
+          'it passed the next hour: never notified, listed as recovered')
+
+    # a source fails: The Margin's state polls not read for three days; Fifty-Two Keys' polls for three
+    w = World(T0); inp = w.get(R + 'the-margin/main/data/inputs.json'); inp['read']['state_polls'] = '2026-11-29'; w.put(R + 'the-margin/main/data/inputs.json', inp)
+    u = w.get(R + 'fifty-two-keys/main/data/update_log.json'); u['read_on']['polls'] = '2026-11-28'; w.put(R + 'fifty-two-keys/main/data/update_log.json', u)
+    ctx, st, inc = go(w, {})
+    check(inc.get('the-margin/read/state_polls', {}).get('severity') == 'ACTION' and inc.get('fifty-two-keys/read/polls', {}).get('severity') == 'ACTION', f'stale sources: {list(inc)}')
+    check(any(s['name'].startswith('State polls') and s['health'] == 'ACTION' for s in st['sources']), 'the dashboard marks the source')
+    # comparison-only data two days old: WATCH, not ACTION
+    w = World(T0); inp = w.get(R + 'the-margin/main/data/inputs.json'); inp['read']['odds'] = '2026-11-28'; w.put(R + 'the-margin/main/data/inputs.json', inp)
+    ctx, st, inc = go(w, {})
+    check(inc.get('the-margin/read/odds', {}).get('severity') == 'WATCH', 'comparison-only data three days old: WATCH')
+
+    # Civiqs: 28 days WATCH, 35 days ACTION, and the issue says so once
+    w = World(T0); state = {}
+    N = w.js(G + 'tipping-point/nowcast.js'); N['approval']['state_data']['as_of'] = '2026-11-03'; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    ctx, st, inc = go(w, state)
+    check(inc.get('tipping-point/civiqs', {}).get('severity') == 'WATCH' and len(w.issues) == 1 and 'Yes' in inc['tipping-point/civiqs']['you'], 'Civiqs at 29 days: WATCH, notified, asks for the upload')
+    N['approval']['state_data']['as_of'] = '2026-10-27'; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST'); later(w, 1); w.fresh(w.now)
+    N = w.js(G + 'tipping-point/nowcast.js'); N['approval']['state_data']['as_of'] = '2026-10-27'; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    ctx, st, inc = go(w, state)
+    check(inc.get('tipping-point/civiqs', {}).get('severity') == 'ACTION' and len(w.issues) == 1 and any('Worse' in c for c in w.comments.get(1, [])), 'at 36 days: ACTION, the same issue, one comment')
+    check(any(m['what'].startswith('Upload a new Civiqs') for m in st['manual']), 'the dashboard lists the upload as a manual action')
+
+    # malformed files
+    w = World(T0); w.pages[G + 'fifty-two-keys/keys.json'] = '{"as_of": "December 2, 2026", "keys": 52,'
+    ctx, st, inc = go(w, {})
+    check(any(k.startswith('fifty-two-keys/') and v['severity'] == 'ACTION' and ('could not be read' in v['summary']) for k, v in inc.items()), f'keys.json cut short: {list(inc)}')
+    w = World(T0); N = w.js(G + 'tipping-point/nowcast.js'); N['states'] = N['states'][:50]; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    ctx, st, inc = go(w, {})
+    check(inc.get('tipping-point/nowcast-invalid', {}).get('severity') == 'ACTION' and '56' in inc['tipping-point/nowcast-invalid']['summary'], 'the Nowcast short of states')
+    w = World(T0); K = w.get(G + 'fifty-two-keys/keys.json'); K['calls'].pop('B07'); w.put(G + 'fifty-two-keys/keys.json', K)
+    ctx, st, inc = go(w, {})
+    check('fifty-two-keys/invalid' in inc, 'a key missing from keys.json')
+    w = World(T0); F = w.get(G + 'the-margin/api/forecast.json'); F['p_rep'] = F['p_rep'] + 0.2; w.put(G + 'the-margin/api/forecast.json', F)
+    ctx, st, inc = go(w, {})
+    check('the-margin/forecast-invalid' in inc, 'chances of a win, a loss and a tie that do not add up')
+
+    # a job fails under a green parent: the Senate forecast's health file says so; notified only once it lasts
+    w = World(T0); state = {}
+    H = w.get(G + 'the-margin/api/health/senate-forecast.json'); H.update(ok=False, failing_since='2026-12-02', error='What was read does not look right: 12 races'); w.put(G + 'the-margin/api/health/senate-forecast.json', H)
+    ctx, st, inc = go(w, state)
+    check(inc.get('the-margin/senate-forecast', {}).get('severity') == 'ACTION' and not w.issues, 'the Senate job failed under a green run: ACTION, not notified yet')
+    later(w, 2.5); go(w, state)
+    check(len(w.issues) == 1 and 'Senate forecast' in w.issues[1]['title'], 'two and a half hours on: notified')
+    # an after-election job saying "not added yet" for weeks: lifecycle, not a stopped job
+    w = World(t('2027-01-20T15:00:00Z'))
+    H = w.get(G + 'the-margin/api/health/house-after.json'); H.update(ok=False, failing_since='2026-12-28', last_run='2027-01-18', last_success='2026-12-21', overdue_after='2026-12-29',
+                                                                error='2026: not added yet: 190 contested districts without a share'); w.put(G + 'the-margin/api/health/house-after.json', H)
+    ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('the-margin/house-after', {}).get('severity') == 'WATCH' and 'the-margin/house-after/overdue' not in inc,
+          f'"not added yet" three weeks on: WATCH, and not called overdue while it runs every week ({[k for k in inc if "house" in k]})')
+    # overdue: started by the monitor, within its limits
+    w = World(T0); state = {}
+    H = w.get(G + 'the-margin/api/health/senate-money.json'); H.update(overdue_after='2026-11-30', last_success='2026-11-28'); w.put(G + 'the-margin/api/health/senate-money.json', H)
+    ctx, st, inc = go(w, state)
+    disp = [c for c in w.calls if c[0] == 'POST' and 'senate-money.yml/dispatches' in c[1]]
+    check(inc.get('the-margin/senate-money/overdue', {}).get('severity') == 'ACTION' and len(disp) == 1 and 'started' in inc['the-margin/senate-money/overdue']['recovery'],
+          f'an overdue job: ACTION, and the monitor starts it ({len(disp)})')
+    later(w, 1); go(w, state)
+    check(len([c for c in w.calls if c[0] == 'POST' and 'senate-money.yml/dispatches' in c[1]]) == 1, 'an hour later: not started again (the pause is two hours)')
+    for h in (1, 4, 4, 4): later(w, h); go(w, state)
+    check(len([c for c in w.calls if c[0] == 'POST' and 'senate-money.yml/dispatches' in c[1]]) == 3, 'no more than three tries in a day')
+
+    # a deployment that did not go through: The Margin is asked to publish again
+    w = World(T0); state = {}
+    man = w.get(G + 'the-margin/api/manifest.json'); man['made'] = '2026-12-01T22:00Z'; w.put(G + 'the-margin/api/manifest.json', man); w.deploy_state = {'the-margin': 'failure'}
+    ctx, st, inc = go(w, state)
+    builds = [c for c in w.calls if c[0] == 'POST' and c[1].endswith('pages/builds')]
+    check(inc.get('the-margin/behind', {}).get('severity') == 'ACTION' and len(builds) == 1, f'the site behind its repository: ACTION and one new build ({len(builds)})')
+    w = World(T0); L = w.js(G + 'tipping-point/live.js'); L['generated_at'] = '2026-12-01T20:00:00Z'; w.put_js(G + 'tipping-point/live.js', L, 'LIVE')
+    ctx, st, inc = go(w, {})
+    check('tipping-point/behind' in inc and not [c for c in w.calls if c[0] == 'POST' and 'tipping-point' in c[1]], 'Tipping Point behind: reported; the monitor does not reach into its repository')
+    w = World(T0); w.pages.pop(G + 'fifty-two-keys/')
+    ctx, st, inc = go(w, {})
+    check(inc.get('fifty-two-keys/down', {}).get('severity') == 'ACTION', 'a site that does not answer')
+
+    # tokens refused
+    w = World(T0); w.add_run('fifty-two-keys', T0 - dt.timedelta(minutes=30), note='The Margin could not be told (HTTP 401); its hourly check will pick the change up.')
+    ctx, st, inc = go(w, {})
+    f = inc.get('fifty-two-keys/dispatch') or {}
+    check(f.get('severity') == 'ACTION' and 'DISPATCH_TOKEN' in f.get('fix', '') and len(w.issues) == 1, f'a message refused with 401: ACTION naming DISPATCH_TOKEN ({f.get("summary")})')
+    w = World(T0); H = w.get(G + 'the-margin/api/health/senate-money.json'); H.update(ok=False, failing_since='2026-12-02', error='FEC_API_KEY is not set'); w.put(G + 'the-margin/api/health/senate-money.json', H)
+    ctx, st, inc = go(w, {})
+    check(inc.get('the-margin/senate-money', {}).get('severity') == 'ACTION' and 'FEC_API_KEY' in inc['the-margin/senate-money']['fix'], 'the FEC key missing: ACTION, says which secret')
+
+    # milestones
+    w = World(t('2027-11-13T15:00:00Z')); ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('milestone/desart-freeze', {}).get('severity') == 'ACTION', 'November 13, 2027 without the long-range model fixed: ACTION')
+    N = w.js(G + 'tipping-point/nowcast.js'); N['desart_final'] = {'frozen': True}; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    ctx, st, inc = go(w, {}, issues=False)
+    check('milestone/desart-freeze' not in inc and any(m['state'] == 'done' and 'long-range' in m['what'] for m in ctx.milestones), 'fixed: the milestone is done')
+    w = World(t('2027-01-15T15:00:00Z')); ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('fifty-two-keys/d01', {}).get('severity') == 'WATCH', 'January 15, 2027, D01 not final: WATCH')
+    w = World(t('2027-02-02T15:00:00Z')); ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('fifty-two-keys/d01', {}).get('severity') == 'ACTION', 'February 2, 2027, D01 not final: ACTION')
+    w = World(T0); W_ = w.get(G + 'tipping-point/watch.json')
+    W_['found'] = [{'model': 'the long-range model', 'title': 'A Long-Range State-Level Forecast of the 2028 Presidential Election', 'authors': ['DeSart'], 'published': '2027-11-20',
+                    'where': 'PS: Political Science & Politics', 'url': 'https://doi.org/10.1017/x'},
+                   {'model': 'the approval-and-economy model', 'title': 'Public opinion in 2028 and beyond', 'authors': ['Enns'], 'published': '2027-03-01', 'where': 'Some Journal', 'url': 'https://doi.org/10.1/y'}]
+    w.put(G + 'tipping-point/watch.json', W_)
+    ctx, st, inc = go(w, {})
+    check(inc.get('tipping-point/authors/desart', {}).get('severity') == 'ACTION' and any(k.startswith('tipping-point/publication/') and v['severity'] == 'WATCH' for k, v in inc.items()),
+          f'the authors\' forecast found: ACTION to put it in; another paper: WATCH only ({list(inc)})')
+    L = w.js(G + 'tipping-point/live.js'); L['academic']['sources']['desart'] = "authors' forecast"; w.put_js(G + 'tipping-point/live.js', L, 'LIVE')
+    ctx, st, inc = go(w, {})
+    check('tipping-point/authors/desart' not in inc, 'once put in: cleared')
+
+    # Lichtman's 2028 row on Wikipedia, not shown on The Margin two days on; Norpoth's call on primarymodel.com
+    w = World(T0); inp = w.get(R + 'the-margin/main/data/inputs.json')
+    inp['lichtman_wiki'] = {'seen': {'row': {'keys': {'1': False}}, 'since': '2026-11-29'}, 'read': '2026-12-02', 'revision': 1, 'shown': None}; w.put(R + 'the-margin/main/data/inputs.json', inp)
+    ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('the-margin/lichtman-not-shown', {}).get('severity') == 'ACTION', "Lichtman's row on Wikipedia for three days and not shown: ACTION")
+    w = World(t('2028-01-20T15:00:00Z')); w.pages['https://primarymodel.com/'] = '<html><body><h1>The Primary Model</h1><p>Forecast for 2028: the Republican nominee is 75% certain to win the presidency.</p></body></html>'
+    ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('the-margin/norpoth', {}).get('severity') == 'ACTION' and any('Norpoth' in m['what'] for m in st['manual']), "Norpoth's 2028 call published and not entered: ACTION, and a manual action")
+    w.pages[R + 'the-margin/main/misery.py'] = 'PRIMARY_MODEL_NEXT = {2028: True}\n'
+    ctx, st, inc = go(w, {}, issues=False)
+    check('the-margin/norpoth' not in inc and any(m['state'] == 'done' and 'Norpoth' in m['what'] for m in ctx.milestones), 'entered: done')
+
+    # Tipping Point freezes on purpose (August 6, 2028); The Margin carries on
+    F0 = t('2028-08-10T15:00:00Z'); w = World(F0)
+    for url, var in ((G + 'tipping-point/live.js', 'LIVE'), (R + 'tipping-point/main/docs/live.js', 'LIVE')):
+        L = w.js(url); L['academic'] = {'fixed': True, 'since': '2028-08-06', 'updated': None, 'sources': {'enns': "authors' forecast", 'desart': "authors' forecast"}}; w.put_js(url, L, var)
+    N = w.js(G + 'tipping-point/nowcast.js'); N['as_of'] = '2028-08-06'; N['desart_final'] = {'frozen': True}; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    K = w.get(G + 'fifty-two-keys/keys.json'); K['count']['closed'] = True; w.put(G + 'fifty-two-keys/keys.json', K); w.put(R + 'fifty-two-keys/main/docs/keys.json', K)
+    ctx, st, inc = go(w, {}, issues=False)
+    check('tipping-point/nowcast-date' not in inc and 'milestone/tp-freeze' not in inc and any(m['state'] == 'done' and 'final forecast' in m['what'] for m in ctx.milestones),
+          f'the academic forecast fixed on purpose: not a failure ({[k for k in inc if k.startswith("tipping")]})')
+    check(not any(k.startswith('the-margin/') and v['severity'] == 'ACTION' for k, v in inc.items()), f'The Margin carries on: {[k for k in inc if k.startswith("the-margin")]}')
+    L = w.js(G + 'tipping-point/live.js'); L['as_of'] = '2028-08-07'; w.put_js(G + 'tipping-point/live.js', L, 'LIVE')
+    inp = w.get(R + 'the-margin/main/data/inputs.json'); inp['read']['live'] = '2028-08-07'; w.put(R + 'the-margin/main/data/inputs.json', inp)
+    ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('tipping-point/live-date', {}).get('severity') == 'ACTION' and 'the-margin/read/live' not in inc,
+          f'its live feed stops after the freeze: ACTION, reported once, at Tipping Point ({[k for k in inc]})')
+
+    # an archived forecast rewritten: reported until restored
+    w = World(T0); state = {}
+    go(w, state)
+    w.trees[('the-margin', 'docs/archive')]['2026-11-25T1756Z.json'] = 'changed'
+    ctx, st, inc = go(w, state)
+    check(inc.get('the-margin/archive-changed/docs/archive', {}).get('severity') == 'ACTION', 'an archived forecast changed: ACTION')
+    later(w, 1); ctx, st, inc = go(w, state)
+    check('the-margin/archive-changed/docs/archive' in inc, 'still changed an hour later: still reported')
+    w.trees[('the-margin', 'docs/archive')]['2026-11-25T1756Z.json'] = 'a1'; later(w, 1); ctx, st, inc = go(w, state)
+    check('the-margin/archive-changed/docs/archive' not in inc, 'restored: cleared')
+
+    # an issue closed by hand: seen; notified again only if it gets worse
+    w = World(T0); state = {}
+    N = w.js(G + 'tipping-point/nowcast.js'); N['approval']['state_data']['as_of'] = '2026-11-03'; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    go(w, state); w.issues[1]['state'] = 'closed'
+    later(w, 1); w.fresh(w.now); N = w.js(G + 'tipping-point/nowcast.js'); N['approval']['state_data']['as_of'] = '2026-11-03'; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
+    go(w, state)
+    check(len(w.issues) == 1 and not w.comments and state['incidents']['open']['tipping-point/civiqs']['acknowledged'], 'closed by hand: no new issue, no comment')
+    N['approval']['state_data']['as_of'] = '2026-10-20'; w.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST'); later(w, 1); go(w, state)
+    check(len(w.issues) == 2 and '[ACTION]' in w.issues[2]['title'], 'worse than when it was closed: a new issue')
+
+    # the workflow of a site switched off by GitHub
+    w = World(T0); w.states = {('the-margin', 'senate.yml'): 'disabled_inactivity'}
+    ctx, st, inc = go(w, {})
+    check(inc.get('the-margin/disabled/senate.yml', {}).get('severity') == 'ACTION' and any(c[1].endswith('senate.yml/enable') for c in w.calls), 'a workflow switched off for inactivity: switched back on')
+    w = World(T0); w.states = {('the-margin', 'senate.yml'): 'disabled_manually'}
+    ctx, st, inc = go(w, {})
+    check('the-margin/disabled/senate.yml' in inc and not any(c[1].endswith('/enable') for c in w.calls), 'switched off by hand: reported, left off')
+
+    # a large move with a changed input is not an error; one without is looked into
+    w = World(T0); idx = w.get(G + 'the-margin/archive/index.json')
+    for e in idx: e['made'] = '2026-11-28T12:00Z'
+    w.put(G + 'the-margin/archive/index.json', idx)
+    state = {'seen': {'margin_p_hist': [[z(T0 - dt.timedelta(hours=24)), 0.30]]}}
+    ctx, st, inc = go(w, state, issues=False)
+    check('the-margin/large-move' in inc, f'a 30-point move with nothing new in the archive: WATCH ({list(inc)})')
+    idx = w.get(G + 'the-margin/archive/index.json'); idx.append({'made': z(T0 - dt.timedelta(hours=2))[:16] + 'Z', 'why': ['national polls'], 'file': 'x.json'}); w.put(G + 'the-margin/archive/index.json', idx)
+    man = w.get(G + 'the-margin/api/manifest.json'); man['forecast']['kept'] = len(idx); man['forecast']['last_kept'] = 'x.json'; w.put(G + 'the-margin/api/manifest.json', man)
+    state = {'seen': {'margin_p_hist': [[z(T0 - dt.timedelta(hours=24)), 0.30]]}}
+    ctx, st, inc = go(w, state, issues=False)
+    check('the-margin/large-move' not in inc, 'the same move after new national polls: not an error')
+
+    print('FAIL: ' + '\n  '.join(bad) if bad else 'OK: the monitor (clock, runs, sources, files, jobs, deployments, tokens, milestones, the freeze, archives, notifications)')
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()
