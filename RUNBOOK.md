@@ -2,8 +2,8 @@
 
 This covers The Margin, Fifty-Two Keys and Tipping Point. Nothing here needs a computer of yours to be on, and nothing in
 the normal course needs anyone to run a script. One thing is done by hand, every few weeks, in a browser: saving a page
-from Civiqs and uploading it (see "What is done by hand"). A monitor watches all three every hour and opens a GitHub issue
-when something needs a look (see "Monitoring").
+from Civiqs and uploading it (see "What is done by hand"). A monitor watches all three every hour, puts right what it can,
+and e-mails only what it cannot (see "Monitoring").
 
 ## What runs, and what starts it
 
@@ -118,18 +118,21 @@ data or an archive.
 **Severity.** ACTION: something is broken or overdue and a site is, or soon will be, worse for it. WATCH: worth knowing,
 nothing broken yet. Both appear on the dashboard at once.
 
-**Notifications.** Each finding that lasts becomes one GitHub issue in this repository, assigned to you and labelled
-`monitor` and `ACTION` or `WATCH`. GitHub e-mails it and its app shows it. The issue says the site and the part, what
-failed, when it began, the link, the likely cause, whether anything is being done about it, what still works, the simplest
-fix, and whether you need to do anything. After that: one comment if it gets worse or better, its text kept up to date
-without a notification, and one comment when it clears, with the issue closed (after two runs without it, so a flicker does
-not open and close it). If it comes back within a day the same issue is reopened. Most findings wait before notifying (a
-failed check 90 minutes, a job's failure two hours, a held key six hours), so a failure that passes by itself is never
-notified; the dashboard lists it among what cleared. Closing an issue by hand means "seen": it is not notified again unless
-it gets worse. For an archived file that was changed on purpose, closing the issue accepts the change.
+**Nothing here is a task.** The monitor opens its notifications and closes them itself; nobody has to open, answer or close
+anything. It notifies only what matters to a person: something broken that has lasted past its own wait and was not put
+right by itself (ACTION), and the one reminder of something only a person can do (the Civiqs page, WATCH at 28 days). Every
+other WATCH, which needs nobody, is shown on the dashboard only.
 
-To have the e-mails: GitHub, your picture, Settings, Notifications: "Participating, @mentions and custom" with Email ticked
-(the default). The repository is public, so the issues are too; they hold no secret and nothing personal.
+**Notifications.** A notification is one GitHub issue in this repository, labelled `monitor` and `ACTION` or `WATCH`, that
+mentions the owner (KA82205), so GitHub e-mails it and its app shows it. It says the site and the part, what failed, when it
+began, the link, the likely cause, whether anything is being done about it, what still works, the simplest fix, and
+whether anyone needs to do anything. After that: one comment if it gets worse or better, its text kept up to date without
+a notification, and one comment when it clears, with the issue closed (after two runs without it, so a flicker does not
+open and close it). If it comes back within a day the same issue is reopened. Each finding waits before notifying (a failed
+check 90 minutes, a job's failure two hours), so a failure that passes by itself is never notified; the dashboard lists it
+among what cleared. Closing an issue by hand is allowed and means "seen": it is not notified again unless it gets worse.
+For an archived file that was changed on purpose, closing the issue accepts the change. The repository is public, so the
+issues are too; they hold no secret and nothing personal.
 
 **What it puts right by itself**, in this repository (its token reaches no other): a job that has stopped being started is
 started; the hourly check is started if none has for three hours; GitHub Pages is asked to publish again when the site is
@@ -139,32 +142,19 @@ and Fifty-Two Keys put themselves right: each hourly check retries what failed i
 when its site is behind its repository, and Fifty-Two Keys asks GitHub Pages to build again; their messages to The Margin
 are tried twice and say GitHub's answer when they fail.
 
-### The dead-man's switch (once, ten minutes)
+### Who watches the monitor
 
-Everything above runs on GitHub. If GitHub Actions stopped, or the monitor itself stopped running, nothing on GitHub could
-say so. A free check at healthchecks.io, which is not GitHub, does: each monitor run tells it that it ran, and it e-mails
-you when it has not heard for three hours.
+The sites watch it as it watches them. Every hourly run of Tipping Point and of Fifty-Two Keys reads the monitor's report
+(`status.json` on the branch `ops`); if it is more than three hours old they wake the monitor (with the same DISPATCH_TOKEN
+they use to tell The Margin of a change). If it is seven hours old, Tipping Point's run is marked failed at 7 a.m., 1 p.m.
+and 7 p.m. Eastern, so GitHub e-mails. A monitor run that cannot finish is marked failed at those hours too. Nothing needs
+setting up.
 
-1. Sign up at <https://healthchecks.io> (the free Hobbyist plan: 20 checks, no card).
-2. Add Check. Name: `the-margin monitor`. Schedule: Simple, Period 1 hour, Grace Time 2 hours. Save.
-3. On the check's page, copy its ping URL (it starts `https://hc-ping.com/`). It is a secret: anyone with it can tell the
-   check that the monitor ran.
-4. GitHub, the-margin, Settings, Secrets and variables, Actions, New repository secret. Name `HEALTHCHECK_URL`, value the
-   ping URL. Nowhere else: not a file, a commit, an e-mail or a chat.
-5. Integrations on healthchecks.io: e-mail to your address is on from the start. Its phone app or another channel can be added.
-
-The next monitor run tells it, and the check turns green. If the monitor stops with an error it says so at once (the check
-turns red). Healthchecks.io deletes an account with no log-in for a year, after a warning e-mail, so log in once a year; the
-dashboard reminds you in October 2027 and October 2028. Until the secret is saved, the dashboard lists the switch under
-"To do by hand".
-
-### Optional: an outside clock for the monitor
-
-The monitor runs after The Margin's hourly check, so if that workflow stopped being started the monitor would wait for
-GitHub's schedule (the dead-man's switch would notice). A fourth job at cron-job.org makes it independent: clone The
-Margin's job, then change the URL to `https://api.github.com/repos/KA82205/the-margin/actions/workflows/monitor.yml/dispatches`,
-the body to `{"ref":"main","inputs":{"source":"clock"}}` and the minute to 52. The headers and the token stay as they are:
-the clock's token already covers this repository.
+The one thing this cannot notice is GitHub Actions stopping altogether, since all of it runs there; GitHub announces such
+outages (githubstatus.com), and when it comes back the monitor reports whatever is still wrong. An alarm outside GitHub is
+possible but not needed: a free check at healthchecks.io (Period 1 hour, Grace Time 2 hours), its ping URL saved as the
+`HEALTHCHECK_URL` secret here; each monitor run then tells it that it ran. Healthchecks.io deletes accounts with no log-in
+for a year.
 
 ### What each finding means
 
@@ -209,7 +199,7 @@ Each finding has a key, shown in its issue's last line and on the dashboard. `<s
 | `tipping-point/publication/<id>` | WATCH | Another publication by the authors mentions 2028 | A look: if it is not the forecast, nothing to do |
 | `milestone/<name>` | ACTION or WATCH | A date passed without what should have happened by it (the long-range model's freeze, New Hampshire's results, the nominees, June approval, the final forecast) | The issue says what is missing |
 | `<site>/inactive` | WATCH | No commit for 45 days: GitHub switches off scheduled workflows at 60 | Any commit resets it |
-| `monitor/checks`, `monitor/tests`, `monitor/api-sunset`, `monitor/api-budget` | WATCH | The monitor could not run a check, its own tests failed, GitHub will withdraw something it reads, or few requests are left | The monitor needs a small fix (ask in a chat with the run's link) |
+| `monitor/checks`, `monitor/tests`, `monitor/api-sunset`, `monitor/api-budget` | WATCH (the first two ACTION once they last a day) | The monitor could not run a check, its own tests failed, GitHub will withdraw something it reads, or few requests are left | The monitor needs a small fix (ask in a chat with the run's link) |
 
 To try the monitor without notifying or saving anything: Actions, Monitor, Run workflow, tick "Look only". To stop it:
 Actions, Monitor, the three dots, Disable workflow.
@@ -220,7 +210,7 @@ requests to its API an hour (the monitor uses 30 to 100 a run) and a run six hou
 minutes). GitHub Pages builds a site from a branch about ten times an hour at most and serves 100 GB a month. cron-job.org
 switches a job off after 25 failures in a row. healthchecks.io's free plan has 20 checks and 100 log entries each, and
 deletes an account with no log-in for a year. None of them has a contract; the monitor reports each one it can see failing,
-and the dead-man's switch covers GitHub itself.
+and the sister sites watch the monitor; a total GitHub outage is the one thing none of it can see.
 
 ## The Senate jobs (The Margin)
 

@@ -5,7 +5,7 @@ name: Monitor
 # needs a look becomes a GitHub issue in this repository, once, closed when it clears; the dashboard is docs/ops.html.
 # It keeps its state on the branch `ops` and never touches a forecast. RUNBOOK.md, Monitoring, says what each finding
 # means and what to do.
-run-name: "${{ inputs.source == 'clock' && 'Monitor: outside clock' || github.event_name == 'schedule' && 'Monitor: schedule' || github.event_name == 'workflow_run' && 'Monitor: after a presidential check' || 'Monitor: by hand' }}"
+run-name: "${{ inputs.source == 'clock' && 'Monitor: outside clock' || github.event_name == 'schedule' && 'Monitor: schedule' || github.event_name == 'workflow_run' && 'Monitor: after a presidential check' || github.event_name == 'repository_dispatch' && 'Monitor: woken by a sister site' || 'Monitor: by hand' }}"
 
 on:
   # After each run of the presidential forecast, which the outside clock starts every hour. A run that comes within 40
@@ -14,9 +14,11 @@ on:
     workflows: [Forecast]
     types: [completed]
     branches: [main]
-  # A second way in, in case the presidential runs stop: GitHub starts scheduled runs late and seldom, so this is only a
-  # fallback, and so is an outside clock pointed at this workflow (RUNBOOK.md, Monitoring). The dead-man's switch
-  # (healthchecks.io) notices if no run happens at all.
+  # Woken by Tipping Point or Fifty-Two Keys when its report is more than three hours old: they watch the monitor as it
+  # watches them. Tipping Point also says so by e-mail if the monitor stays quiet for seven hours.
+  repository_dispatch:
+    types: [monitor]
+  # A further way in: GitHub starts scheduled runs late and seldom, so this is only a fallback.
   schedule:
     - cron: "52 * * * *"
   workflow_dispatch:
@@ -72,7 +74,7 @@ jobs:
 
       - name: Is a run due?
         id: gate
-        run: python ops/monitor.py --state ops-state --gate "${{ github.event_name == 'workflow_run' && 'workflow_run' || github.event_name == 'schedule' && 'schedule' || inputs.source == 'clock' && 'clock' || 'hand' }}"
+        run: python ops/monitor.py --state ops-state --gate "${{ github.event_name == 'workflow_run' && 'workflow_run' || github.event_name == 'schedule' && 'schedule' || github.event_name == 'repository_dispatch' && 'told' || inputs.source == 'clock' && 'clock' || 'hand' }}"
 
       # The monitor's own tests, on a world made up in the test: if they fail, the monitor still runs and reports it.
       - name: The monitor's own tests
@@ -84,12 +86,25 @@ jobs:
       - name: Check the three sites
         id: run
         if: steps.gate.outputs.go == 'true'
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}      # optional: the dead-man's switch (RUNBOOK.md, Monitoring)
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}      # optional, not needed: an outside alarm (RUNBOOK.md, Monitoring)
           MONITOR_TESTS: ${{ steps.tests.outcome }}
           MONITOR_TEST_NOTICE: ${{ inputs.test_notice == true && 'true' || 'false' }}
         run: python ops/monitor.py --state ops-state ${{ inputs.dry_run == true && '--dry-run' || '' }}
+
+      # A monitor that cannot finish is marked failed at 7 a.m., 1 p.m. and 7 p.m. Eastern only, like the sites' own runs, so
+      # that a fault that lasts reaches GitHub's e-mail three times a day, and a passing one not at all.
+      - name: Flag a monitor run that could not finish
+        if: steps.run.outcome == 'failure'
+        run: |
+          hour=$(TZ=America/New_York date +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$hour" = "07" ] || [ "$hour" = "13" ] || [ "$hour" = "19" ]; then
+            echo "::error::The monitor could not finish; the step above shows why. Its next run tries again."
+            exit 1
+          fi
+          echo "::warning::The monitor could not finish this time; the next run tries again."
 
       # Saved when something changed, and at least every two hours, so the branch gains a dozen small commits a day at most.
       - name: Save the state and the dashboard's status

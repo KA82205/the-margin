@@ -117,6 +117,7 @@ class World:
                 if x > old: self.add_run(repo, x)
                 x += dt.timedelta(hours=1)
         for w in ('senate.yml', 'house.yml', 'governor.yml'): self.margin_jobs[w][0]['created_at'] = z(self.now - dt.timedelta(minutes=20))
+        for w, h in (('senate-money.yml', 10), ('senate-after.yml', 30), ('house-after.yml', 30), ('governor-after.yml', 30)): self.margin_jobs[w][0]['created_at'] = z(self.now - dt.timedelta(hours=h))
         self.commits = {r: z(self.now - dt.timedelta(hours=2)) for r in CLOCK}
 
     def add_run(self, repo, when, result='nothing new', kind='clock', note=None, step=None):
@@ -250,8 +251,8 @@ def main():
     later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48), result='failed', step='Tests')
     later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48), result='failed', step='Tests')
     ctx, st, inc = go(w, state)
-    check(len(w.issues) == 1 and '[ACTION] Tipping Point' in w.issues[1]['title'] and 'KA82205' in w.issues[1]['assignees'],
-          f'still failing two hours on: one issue, assigned ({[i["title"] for i in w.issues.values()]})')
+    check(len(w.issues) == 1 and '[ACTION] Tipping Point' in w.issues[1]['title'] and '@KA82205' in w.issues[1]['body'] and 'assignees' not in w.issues[1],
+          f'still failing two hours on: one issue, for information (a mention, not an assignment) ({[i["title"] for i in w.issues.values()]})')
     for field in ('Site:', 'Component:', 'Severity:', 'Began:', 'Link:', 'Likely cause:', 'Recovery:', 'Still working:', 'Simplest fix:', 'Do you need to do anything?'):
         check(field in w.issues[1]['body'], f'the issue says {field}')
     later(w, 1, TPM); w.add_run('tipping-point', w.now - dt.timedelta(minutes=48), result='failed', step='Tests')
@@ -287,6 +288,28 @@ def main():
     w = World(T0); inp = w.get(R + 'the-margin/main/data/inputs.json'); inp['read']['odds'] = '2026-11-28'; w.put(R + 'the-margin/main/data/inputs.json', inp)
     ctx, st, inc = go(w, {})
     check(inc.get('the-margin/read/odds', {}).get('severity') == 'WATCH', 'comparison-only data three days old: WATCH')
+
+    # what needs nobody is never e-mailed: a market not read for days, a key held for a day (shown on the dashboard only)
+    def troubles(w):
+        man = w.get(G + 'the-margin/api/manifest.json'); man['markets'] = {'failed': {'Kalshi': 'HTTP 503'}, 'counts': {'Polymarket': 3, 'Kalshi': 0}}
+        w.put(G + 'the-margin/api/manifest.json', man); w.put(R + 'the-margin/main/docs/api/manifest.json', man)
+        K = w.get(G + 'fifty-two-keys/keys.json'); st_ = K['calls']['B07']['status']
+        if st_ != 'held':
+            K['calls']['B07'].update(status='held', value=None); K['chances']['B07'] = 0.4; K['count']['held'] = K['count'].get('held', 0) + 1; K['count'][st_] -= 1
+        w.put(G + 'fifty-two-keys/keys.json', K); w.put(R + 'fifty-two-keys/main/docs/keys.json', K)
+    w = World(T0); state = {}; troubles(w); go(w, state)
+    for h in (13, 13, 13, 13):
+        later(w, h); w.fresh(w.now); troubles(w); ctx, st, inc = go(w, state)
+    check('the-margin/markets/Kalshi' in inc and 'fifty-two-keys/held' in inc and not w.issues,
+          f'a market down two days and a held key: on the dashboard, never e-mailed ({[i["title"] for i in w.issues.values()]}; {list(inc)})')
+    # a fault of the monitor's own: shown at once, e-mailed only once it has lasted a day
+    w = World(T0); state = {}
+    K = w.get(G + 'fifty-two-keys/keys.json'); K['calls'] = list(K['calls'].items()); w.put(G + 'fifty-two-keys/keys.json', K)
+    ctx, st, inc = go(w, state)
+    check(inc.get('monitor/checks', {}).get('severity') == 'WATCH' and not w.issues and len(ctx.errors) == 1, f'a check that could not run: WATCH, not e-mailed ({ctx.errors})')
+    later(w, 25); K = w.get(G + 'fifty-two-keys/keys.json'); K['calls'] = list(K['calls']) if isinstance(K['calls'], dict) else K['calls']; w.put(G + 'fifty-two-keys/keys.json', K)
+    ctx, st, inc = go(w, state)
+    check(inc.get('monitor/checks', {}).get('severity') == 'ACTION' and len(w.issues) == 1, f'still failing a day later: ACTION, e-mailed once ({len(w.issues)})')
 
     # Civiqs: 28 days WATCH, 35 days ACTION, and the issue says so once
     w = World(T0); state = {}

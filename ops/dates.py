@@ -178,7 +178,7 @@ def m_reminder(text):
 MILESTONES = [
     ('2026-12-22', 'the-margin', "The 2026 Senate, House and governor results go into the models (seven weeks after the election)", m_results(2026)),
     ('2027-01-10', 'fifty-two-keys', 'D01 (House seats) becomes final once the new Congress\'s members are listed', m_d01),
-    ('2027-10-15', 'monitor', 'Log in to healthchecks.io once: it deletes accounts with no log-in for a year', m_reminder('a yearly log-in keeps the dead-man\'s switch')),
+    ('2027-10-15', 'monitor', 'Log in to healthchecks.io once: it deletes accounts with no log-in for a year', m_reminder('a yearly log-in keeps the outside alarm')),
     ('2027-11-02', 'the-margin', 'Kentucky, Louisiana and Mississippi elect governors', lambda ctx: ('upcoming' if ctx.today < D(2027, 11, 2) else 'done', 'in the governor forecast')),
     ('2027-11-07', 'tipping-point', "Tipping Point fixes the long-range model on October 2027's polls; it joins The Margin's national number", m_desart_freeze),
     ('2027-11-15', 'tipping-point', "Jay DeSart's own 2028 forecast (expected about a year before the election)", m_author('desart', D(2027, 9, 1), 'November 2027')),
@@ -192,7 +192,7 @@ MILESTONES = [
     ('2028-07-30', 'tipping-point', "Enns and colleagues' own 2028 forecast (about 100 days before the election)", m_author('enns', D(2028, 7, 1), 'late July 2028')),
     ('2028-08-01', 'fifty-two-keys', "Fifty-Two Keys' count closes on the figures published by this day", m_close),
     ('2028-08-06', 'tipping-point', "Tipping Point posts its final forecast and fixes it; its live feed keeps supplying The Margin", m_freeze),
-    ('2028-10-15', 'monitor', 'Log in to healthchecks.io once more (a year after the last)', m_reminder('a yearly log-in keeps the dead-man\'s switch')),
+    ('2028-10-15', 'monitor', 'Log in to healthchecks.io once more (a year after the last)', m_reminder('a yearly log-in keeps the outside alarm')),
     ('2028-11-07', 'all', 'Election Day: The Margin keeps updating through it', m_election),
     ('2028-12-26', 'the-margin', 'The 2028 results go into the Senate, House and governor models', m_results(2028)),
 ]
@@ -200,14 +200,15 @@ MILESTONES = [
 
 def milestones(ctx):
     for date, site, what, check in MILESTONES:
+        if 'healthchecks' in what and not ctx.data.get('deadman'): continue        # only if the optional outside alarm is used
         try:
             state, note = check(ctx)
         except Exception as e:                           # noqa: BLE001  one milestone never stops the rest
             state, note = 'unknown', f'could not be checked ({type(e).__name__})'
         ctx.milestones.append({'date': date, 'site': site, 'what': what, 'state': state, 'note': note})
     for date, site, what, check in MILESTONES:
-        if check.__name__ == 'check' and 'healthchecks' in what and D.fromisoformat(date) <= ctx.today <= D.fromisoformat(date) + dt.timedelta(days=45):
-            ctx.manual.append({'what': 'Log in to healthchecks.io', 'severity': 'WATCH', 'due': date, 'why': 'Free accounts with no log-in for a year are deleted, which would end the dead-man\'s switch.',
+        if check.__name__ == 'check' and 'healthchecks' in what and ctx.data.get('deadman') and D.fromisoformat(date) <= ctx.today <= D.fromisoformat(date) + dt.timedelta(days=45):
+            ctx.manual.append({'what': 'Log in to healthchecks.io', 'severity': 'WATCH', 'due': date, 'why': 'Free accounts with no log-in for a year are deleted, which would end the outside alarm.',
                                'how': 'Open healthchecks.io and sign in; nothing else.'})
 
 

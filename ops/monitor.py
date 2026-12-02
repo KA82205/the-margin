@@ -10,8 +10,10 @@ GitHub's public record of runs); what it keeps between runs is on the branch `op
 What it checks: ops/runs.py (runs, the outside clock, deployments, the sites answering), ops/sites.py (every file the sites
 publish: shape, sense, dates, sources), ops/dates.py (dates ahead, Lichtman, Norpoth). What it does about a finding:
 ops/recover.py (puts right what it safely can) and ops/incidents.py (notifies through GitHub issues, once, and says when
-it clears). The dead-man's switch: each run ends by telling healthchecks.io that it ran (the HEALTHCHECK_URL secret), so a
-monitor that stops running is noticed by a service outside GitHub. RUNBOOK.md, Monitoring, says what each finding means.
+it clears). Who watches the monitor: Tipping Point's and Fifty-Two Keys' hourly runs read its report, wake it when it has
+been quiet for three hours, and after seven Tipping Point's run is marked failed three times a day, so that GitHub e-mails.
+An outside alarm is optional (the HEALTHCHECK_URL secret, healthchecks.io): only it would notice GitHub Actions stopping
+altogether. RUNBOOK.md, Monitoring, says what each finding means.
 
     python ops/monitor.py --state DIR              one run: DIR/state.json in, DIR/state.json and DIR/status.json out
     python ops/monitor.py --state DIR --dry-run    the same, with no issue, no recovery and no ping (to try it)
@@ -31,13 +33,14 @@ from ops.web import Web                                                         
 STEPS = [runs.main_workflows, runs.margin_jobs, runs.workflow_states, runs.pages, sites.tipping, sites.keys, sites.margin,
          sites.archives, dates.lichtman, dates.milestones, runs.inactivity]
 SAVE_EVERY_H = 2          # status.json is saved when something changes, and at least this often
-GATE_MIN = {'workflow_run': 40, 'schedule': 20, 'clock': 10, 'hand': 0}
+GATE_MIN = {'workflow_run': 40, 'schedule': 20, 'told': 30, 'clock': 10, 'hand': 0}
 
 
 def run(web, state, now=None, issues=None, dry=False, deadman=False, tests_ok=True):
     """One pass over everything. Returns (ctx, status, whether to save)."""
     now = now or dt.datetime.now(UTC)
     ctx = Ctx(now=now, web=web, state=state)
+    ctx.data['deadman'] = deadman
     for step in STEPS:
         try:
             step(ctx)
@@ -48,7 +51,7 @@ def run(web, state, now=None, issues=None, dry=False, deadman=False, tests_ok=Tr
     if os.environ.get('MONITOR_TEST_NOTICE') == 'true':          # started by hand to try the notifications: closed by the next runs
         ctx.add(Finding('monitor/test', 'WATCH', 'monitor', 'The monitor', 'A test notification: the monitor can open, update and close issues',
                         cause='Asked for by hand (Run workflow, "Send a test notification").', working='Everything: this is only a test.',
-                        fix='Nothing. The next two runs close it.', you='Nothing: if this reached you by e-mail or in the GitHub app, notifications work.'))
+                        fix='Nothing. The next two runs close it.', you='Nothing: if this reached you by e-mail or in the GitHub app, notifications work.', ask=True))
     done = recover.act(ctx, dry=dry)
     done += incidents.process(ctx, issues)
     st = status(ctx, done)
@@ -62,13 +65,16 @@ def run(web, state, now=None, issues=None, dry=False, deadman=False, tests_ok=Tr
 
 def _self(ctx, deadman, tests_ok):
     """The monitor's own health: checks that could not run, its own tests, GitHub's allowance and notices."""
-    if ctx.errors:
-        ctx.add(Finding('monitor/checks', 'WATCH', 'monitor', 'The monitor', f'{len(ctx.errors)} of its checks could not run: ' + '; '.join(e[:80] for e in ctx.errors[:3]),
+    lasting = lambda key: (ctx.age_h((((ctx.state.get('incidents') or {}).get('open') or {}).get(key) or {}).get('first_seen')) or 0) >= 24
+    if ctx.errors:                                                 # a fault of the monitor's own that lasts a day needs fixing: ACTION
+        ctx.add(Finding('monitor/checks', 'ACTION' if lasting('monitor/checks') else 'WATCH', 'monitor', 'The monitor', f'{len(ctx.errors)} of its checks could not run: ' + '; '.join(e[:80] for e in ctx.errors[:3]),
                         detail='\n'.join(ctx.errors[:10]), notify_after=6 * 60, link='https://github.com/KA82205/the-margin/actions/workflows/monitor.yml',
                         cause='A file changed shape in a way the monitor does not know, or GitHub did not answer.', working='Every other check ran.',
-                        fix='The run log shows the error. The monitor needs a small fix (ask for it in a chat with the run\'s link).'))
+                        fix='The run log shows the error. The monitor needs a small fix (ask for it in a chat with the run\'s link).',
+                        you='Only if it lasts a day: then ask for the fix in a chat with the run\'s link.'))
     if not tests_ok:
-        ctx.add(Finding('monitor/tests', 'WATCH', 'monitor', 'The monitor', "The monitor's own tests failed", notify_after=6 * 60,
+        ctx.add(Finding('monitor/tests', 'ACTION' if lasting('monitor/tests') else 'WATCH', 'monitor', 'The monitor', "The monitor's own tests failed", notify_after=6 * 60,
+                        you='Only if it lasts a day: then ask for the fix in a chat with the run\'s link.',
                         link='https://github.com/KA82205/the-margin/actions/workflows/monitor.yml', cause='The monitor\'s code and what it checks no longer agree.',
                         working='The monitor still ran its checks.', fix='Open the run: the failing test names itself.'))
     if ctx.web.sunset:
@@ -77,11 +83,7 @@ def _self(ctx, deadman, tests_ok):
     if ctx.web.api_left is not None and ctx.web.api_left < 150:
         ctx.add(Finding('monitor/api-budget', 'WATCH', 'monitor', 'GitHub API', f'Only {ctx.web.api_left} of GitHub\'s hourly requests are left', notify=False,
                         cause='This repository\'s workflows share 1,000 requests an hour.', working='Checks that cannot read skip a run.'))
-    if not deadman:
-        ctx.manual.append({'what': "Set up the dead-man's switch (once)", 'severity': 'WATCH',
-                           'why': 'If GitHub Actions or this monitor stopped altogether, nothing on GitHub could say so. A free check at healthchecks.io e-mails you when the monitor goes quiet.',
-                           'how': 'RUNBOOK.md, Monitoring, The dead-man\'s switch: make a free healthchecks.io account and one check, and save its ping URL as the HEALTHCHECK_URL secret here.'})
-    ctx.data['deadman'] = deadman
+    ctx.data['deadman'] = deadman          # optional: an outside alarm at healthchecks.io, if HEALTHCHECK_URL is ever saved
 
 
 def status(ctx, done):
@@ -148,7 +150,7 @@ def due(state, gate, now):
 
 
 def ping(web, url, ok, text):
-    """The dead-man's switch: tell healthchecks.io the monitor ran (or that it failed). The address is a secret and is
+    """The optional outside alarm: tell healthchecks.io the monitor ran (or that it failed). The address is a secret and is
     never printed."""
     if not url: return 'not set up'
     try:
@@ -183,7 +185,9 @@ def main(argv=None):
         ctx, st, save = run(web, state, now, issues, dry=a.dry_run, deadman=bool(os.environ.get('HEALTHCHECK_URL')),
                             tests_ok=os.environ.get('MONITOR_TESTS', 'success') == 'success')
     except Exception:                                             # noqa: BLE001
-        traceback.print_exc(); print('Dead-man\'s switch:', ping(web, hc, False, 'the monitor stopped with an error')); return 1
+        traceback.print_exc()
+        if hc: print('Outside alarm:', ping(web, hc, False, 'the monitor stopped with an error'))
+        return 1
     for path, obj in ((sp, state), (out, st)):
         tmp = path + '.tmp'; json.dump(obj, open(tmp, 'w'), indent=1, sort_keys=False); os.replace(tmp, path)
     _output('save', 'true' if save else 'false')
@@ -194,7 +198,7 @@ def main(argv=None):
     for e in ctx.errors: print('  check error:', e[:300])
     if ctx.log: print('  notes:', *ctx.log[-8:], sep='\n    ')
     text = f"{st['health']}: " + '; '.join(f"{d['severity']} {d['site']}: {d['summary'][:80]}" for d in st['incidents'][:5])
-    print('Dead-man\'s switch:', ping(web, hc, True, text if st['incidents'] else 'OK: nothing open'))
+    if hc: print('Outside alarm:', ping(web, hc, True, text if st['incidents'] else 'OK: nothing open'))
     return 0
 
 

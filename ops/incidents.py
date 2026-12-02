@@ -1,8 +1,10 @@
 """Incidents and the notifications about them.
 
-A finding that turns up run after run is one incident, known by its key. An incident is notified once, as a GitHub issue
-in the-margin, when it has lasted long enough to matter (each finding says how long: a check that failed once and passed
-an hour later is never notified). GitHub e-mails the issue, and shows it in its app. After that:
+A finding that turns up run after run is one incident, known by its key. Nothing here is a task for anyone: the monitor
+opens and closes its issues itself. An incident is notified only when it matters to a person: something broken that has
+lasted past its own wait and was not put right by itself (ACTION), or a reminder of the few things only a person can do
+(the Civiqs page). Everything else, every WATCH that needs nobody, is shown on the dashboard only. A notification is one
+GitHub issue in the-margin, which mentions the owner so that GitHub e-mails it and shows it in its app. After that:
     it gets worse (WATCH to ACTION)    one comment
     it gets better (ACTION to WATCH)   one comment
     its details change                 the issue's text is brought up to date, without a notification
@@ -57,7 +59,7 @@ class Issues:
     def create(self, title, body, sev):
         self._labels()
         if self.dry: self.log.append(f'would open: {title}'); return -1
-        i = self.web.gh(f'{self.base}/issues', 'POST', {'title': title[:250], 'body': body, 'labels': ['monitor', sev], 'assignees': [OWNER]})
+        i = self.web.gh(f'{self.base}/issues', 'POST', {'title': title[:250], 'body': body, 'labels': ['monitor', sev]})
         return i['number']
 
     def comment(self, n, text):
@@ -82,8 +84,8 @@ def body(f, inc):
              f'Still working: {f.working or "everything else"}', f'Simplest fix: {f.fix or "see RUNBOOK.md"}', f'Do you need to do anything? {f.you}']
     if f.detail:
         lines += ['', 'Detail:', '```', f.detail[:1500], '```']
-    lines += ['', f'Kept up to date by the monitor, which closes this issue when the problem clears. All three sites at a glance: {DASHBOARD}',
-              MARK.format(f.key)]
+    lines += ['', f'For your information, @{OWNER}: the monitor keeps this up to date and closes it itself when it clears; nothing needs doing unless the line above says so. '
+                  f'All three sites at a glance: {DASHBOARD}', MARK.format(f.key)]
     return '\n'.join(lines)
 
 
@@ -107,7 +109,7 @@ def process(ctx, issues=None):
         if live is not None and inc.get('issue') and inc.get('notified') and not inc.get('reopen') and key not in live and not inc.get('acknowledged'):
             inc['acknowledged'], inc['ack_severity'] = True, inc['notified']; done.append(f'{key}: closed by hand; counted as seen')
         start = min(when(inc['since']) or now, when(inc['first_seen']))
-        due = f.notify and (now - start).total_seconds() / 60 >= f.notify_after
+        due = f.notify and (f.severity == 'ACTION' or f.ask) and (now - start).total_seconds() / 60 >= f.notify_after
         f_body = body(f, inc)
         if not due:
             continue

@@ -521,7 +521,7 @@ def _civiqs(ctx, N):
         ctx.add(Finding(f'{TP}/civiqs', sev, TP, 'State approval (Civiqs)', f'The Civiqs state approval copy is {old} days old (through {say_day(as_of)})', since=as_of,
                         link='https://github.com/KA82205/tipping-point/tree/main/pipeline/inbox', cause='It is kept up by hand: Civiqs turns automatic reads away.',
                         working='The models use the copy held; nothing breaks as it ages, the state gaps just grow older.', fix=how,
-                        you='Yes: save the Civiqs page and upload it (two minutes).'))
+                        you='Yes: save the Civiqs page and upload it (two minutes).', ask=True))
 
 
 AUTHOR_MODEL = {'the long-range model': 'desart', 'the approval-and-economy model': 'enns'}

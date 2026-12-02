@@ -303,8 +303,8 @@ official forecast is made only for what the forecast reads; a move in prediction
 A monitor checks all three sites every hour on GitHub's machines (`ops/monitor.py`; RUNBOOK.md, Monitoring): whether their
 checks start and how each ended, read step by step; whether their sources answer and how fresh their figures are; whether
 every file they publish is there and adds up; whether each site is deployed and answers; and the dates ahead. What needs a
-look becomes one GitHub issue, closed when it clears; a dead-man's switch at healthchecks.io notices if the monitor itself
-stops. [ops.html](https://ka82205.github.io/the-margin/ops.html) shows its latest report, and below it GitHub's record of
+look becomes one GitHub issue, closed when it clears; Tipping Point and Fifty-Two Keys watch the monitor in turn and wake it
+if it goes quiet. [ops.html](https://ka82205.github.io/the-margin/ops.html) shows its latest report, and below it GitHub's record of
 runs read live. A request that was accepted is not counted as an update: runs, commits and deployments are read each on
 its own.
 

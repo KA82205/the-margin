@@ -117,6 +117,7 @@ class Finding:
     you: str = 'Nothing for now. The monitor keeps watching and says when it clears.'
     notify_after: int = 0           # minutes from `since` (or first seen) before a notification goes out
     notify: bool = True             # False: shown on the dashboard only
+    ask: bool = False               # a reminder of something only a person can do: notified even as WATCH
     recovery: str = ''
 
     def as_dict(self):
