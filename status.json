@@ -1,15 +1,17 @@
 {
  "schema": 1,
- "checked_at": "2026-12-02T07:17:15Z",
- "checked": "Dec 2, 2026, 2:17 AM ET",
+ "checked_at": "2026-12-02T07:18:07Z",
+ "checked": "Dec 2, 2026, 2:18 AM ET",
  "health": "OK",
  "monitor": {
-  "run": "https://github.com/KA82205/the-margin/actions/runs/46831393685",
-  "api_calls": 126,
-  "api_left": 4727,
+  "run": "https://github.com/KA82205/the-margin/actions/runs/46831508055",
+  "api_calls": 128,
+  "api_left": 4988,
   "errors": [],
   "deadman": false,
-  "done": [],
+  "done": [
+   "monitor/test: cleared, issue closed"
+  ],
   "notes": [],
   "deprecated_actions": [
    "fifty-two-keys",
@@ -42,7 +44,7 @@
      "site": "the-margin",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-02T07:17:15Z",
+     "last_check": "2026-12-02T07:18:07Z",
      "deployed": "2026-12-02T07:17:36Z",
      "state": "success",
      "behind": false,
@@ -179,7 +181,7 @@
      "site": "tipping-point",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-02T07:17:15Z",
+     "last_check": "2026-12-02T07:18:07Z",
      "deployed": "2026-12-02T07:16:00Z",
      "state": "success",
      "behind": false,
@@ -234,7 +236,7 @@
      "site": "fifty-two-keys",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-02T07:17:15Z",
+     "last_check": "2026-12-02T07:18:07Z",
      "deployed": "2026-12-02T07:12:57Z",
      "state": "success",
      "behind": false,
@@ -258,7 +260,20 @@
   "health": "OK"
  },
  "incidents": [],
- "recovered": [],
+ "recovered": [
+  {
+   "key": "monitor/test",
+   "severity": "WATCH",
+   "site": "monitor",
+   "component": "The monitor",
+   "summary": "A test notification: the monitor can open, update and close issues",
+   "since": "2026-12-02T07:15:47Z",
+   "first_seen": "2026-12-02T07:15:47Z",
+   "recovered": "2026-12-02T07:18:07Z",
+   "issue": 1,
+   "notified": true
+  }
+ ],
  "manual": [
   {
    "what": "Set up the dead-man's switch (once)",
