@@ -360,7 +360,7 @@ def _votehub(ctx):
     ctx.source('all', 'Approval polls (VoteHub feed)', last_read=v.get('fetched'), latest=v.get('newest') and f"newest poll ended {v['newest']}", rule='a new poll within ten days', health=sev)
     if sev != 'OK':
         ctx.add(Finding('all/votehub-old', sev, 'all', 'Approval polls (VoteHub)', f"VoteHub's newest approval poll ended {say_day(v.get('newest'))} ({o} days ago), though the feed was read {say_day(v.get('fetched'))}",
-                        since=v.get('newest'), link='https://api.votehub.com/polls?poll_type=approval&subject=donald-trump', notify_after=2 * 24 * 60 if not june else 0,
+                        link='https://api.votehub.com/polls?poll_type=approval&subject=donald-trump', notify_after=3 * 24 * 60 if not june else 0,
                         cause='VoteHub has not added polls (it is kept up by hand by its owners), or its feed changed.',
                         working="Tipping Point also reads PollResults.org, so its approval average keeps up; Fifty-Two Keys reads only VoteHub, which matters for June 2028's approval key.",
                         fix='Compare with VoteHub\'s own site; if VoteHub has stopped, a second feed for Fifty-Two Keys would need adding (ask in a chat).',
