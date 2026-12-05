@@ -811,9 +811,12 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
   // ---- top. The chance is the share of simulated elections each side wins outright; an even split of the electoral
   // votes is shown on its own and given to neither.
   const p = F.p_dem, pr = F.p_rep != null ? F.p_rep : 1 - p, tie = F.p_tie || 0;
-  // The headline shows each party's chance of winning outright, out of the simulations that do not end 269 to 269, so the
-  // two add to 100. This is presentation only: every other figure on the site, and the data, keep the tie in.
-  const hd = Math.round(100 * p / (p + pr)), hr = 100 - hd, lead = hd >= hr ? 'Democrats' : 'Republicans', q = Math.max(hd, hr) / 100;
+  // The chance of winning the presidency, wherever the page gives it as one figure (the headline, the nation's panel and
+  // readout under the map, the daily chart, What changed, the Senate and House tabs): each party's chance of winning
+  // outright, out of the simulations that do not end 269 to 269, so the two add to 100. This is presentation only: the
+  // data, the archive and the tables beside the markets keep the tie in, and say so.
+  const PD = p / (p + pr);
+  const hd = Math.round(100 * PD), hr = 100 - hd, lead = hd >= hr ? 'Democrats' : 'Republicans', q = Math.max(hd, hr) / 100;
   const word = q >= 0.9 ? 'are strong favorites' : q >= 0.75 ? 'are favored' : q >= 0.6 ? 'are modest favorites' : q >= 0.55 ? 'have a slight edge' : null;
   const tieTxt = tie < 0.0005 ? 'under 0.1%' : (100 * tie).toFixed(1) + '%';
   $('headline').textContent = word ? lead + ' ' + word + ' to win the White House in 2028' : 'The 2028 race for the White House is a toss-up';
@@ -1063,7 +1066,7 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
   const all = () => document.querySelectorAll('[data-s]');
   const NX = F.national_from_states ? { mean: F.national_from_states.mean, lo: F.national_from_states.lo, hi: F.national_from_states.hi, p_pop: F.national_from_states.p_popular }
                                      : { mean: F.national, lo: F.national_lo, hi: F.national_hi, p_pop: F.p_popular };
-  const nationPanel = () => { const a = ahead(F.p_dem);
+  const nationPanel = () => { const a = ahead(PD);
     return '<h4>The nation</h4><div class="ev">538 electoral votes · 270 to win</div>' +
       '<div class="big ' + (a.side === 'even' ? 'even' : a.side) + '">' + a.pct + '%<small>' + (a.side === 'even' ? 'each' : 'for the ' + a.who) + '</small></div>' +
       '<dl><dt>Projected national margin</dt><dd class="' + cls(NX.mean) + '">' + mg(NX.mean) + '</dd><dt>80% prediction interval</dt><dd>' + mg(NX.hi) + ' to ' + mg(NX.lo) + '</dd>' +
@@ -1082,7 +1085,7 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
       '<p>The projection is the average of two starting points: the national number plus this state\'s lean, and the Tipping Point model. State polls will pull it from there once there are any.</p>' +
       '<p><a href="#states/' + s.state + '">Full profile of ' + esc(s.name) + '</a></p>'; };
   // three lines of fixed height, the same for every place, so nothing around the readout moves when its text changes
-  const ro = st => { if (!st) { $('ro').innerHTML = '<b>The nation</b><span>538 electoral votes · ' + bothTxt(F.p_dem) + '</span><span>Projected <i class="' + cls(NX.mean) + '">' + mg(NX.mean) + '</i> nationally · range ' + mg(NX.hi) + ' to ' + mg(NX.lo) + '</span>'; return; }
+  const ro = st => { if (!st) { $('ro').innerHTML = '<b>The nation</b><span>538 electoral votes · ' + bothTxt(PD) + '</span><span>Projected <i class="' + cls(NX.mean) + '">' + mg(NX.mean) + '</i> nationally · range ' + mg(NX.hi) + ' to ' + mg(NX.lo) + '</span>'; return; }
     const s = ST[st]; $('ro').innerHTML = '<b>' + esc(s.name) + '</b><span>' + s.ev + (s.ev === 1 ? ' electoral vote' : ' electoral votes') + ' · ' + bothTxt(s.p_dem) + '</span><span>Projected <i class="' + cls(s.mean) + '">' + mg(s.mean) + '</i> · range ' + rangeOf(s) + '</span>'; };
   const pick = st => { sel = st && st !== sel ? st : null; paint(); ro(sel); document.querySelectorAll('[data-r]').forEach(el => el.classList.toggle('on', el.dataset.r === sel)); };
   all().forEach(el => { hover(el, () => tipS(ST[el.dataset.s])); el.addEventListener('click', () => pick(el.dataset.s));
@@ -1144,7 +1147,7 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
       '<b>They are not part of the official forecast.</b> Today they price ' + priced + ' of the 56 states and districts as well as the national race. A market\'s figure is a price, not a count of simulated elections, and thin markets can sit far from where money would put them.';
     const spread = p => p.spread != null ? ', ' + Math.max(1, Math.round(100 * p.spread)) + (Math.round(100 * p.spread) <= 1 ? ' cent' : ' cents') + ' between bid and ask' : '';
     const link = p => p.url ? '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.provider) + '</a>' : esc(p.provider);
-    const rows = [['The Margin, official forecast', [F.p_dem, F.p_rep], 'The share of all simulated elections each party wins outright; 269 to 269 in ' + pc(F.p_tie || 0, 1), true]];
+    const rows = [['The Margin, official forecast', [F.p_dem, F.p_rep], 'The share of all simulated elections each party wins outright; 269 to 269 in ' + pc(F.p_tie || 0, 1) + '. The headline leaves those out: ' + hd + '% to ' + hr + '%', true]];
     const own = p => p.dem != null || p.rep != null ? [p.dem != null ? p.dem : 1 - p.rep, p.rep != null ? p.rep : 1 - p.dem] : [p.p, 1 - p.p];      // as the market lists them
     (us.providers || []).forEach(p => rows.push([link(p), own(p), depth(p) + spread(p)]));
     const EL = DATA.odds_listed;
@@ -1175,7 +1178,7 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
     $('mm-t').innerHTML = mkHd('Run', '<span class="n px">Dem. EV</span><span class="n px">National</span><span class="n px">Kept</span>') +
       ways.map((w, i) => mkRow([w[0], [w[1].p_dem, w[1].p_rep], w[2] + '<span class="ph"> · ' + Math.round(w[1].ev_median) + ' electoral votes · ' + mg(w[1].national) + (w[1].effective != null ? ' · ' + pc(w[1].effective) + ' kept' : '') + '</span>', w[3]], '<span class="n px">' + Math.round(w[1].ev_median) + '</span><span class="n px ' + cls(w[1].national) + '">' + mg(w[1].national) + '</span><span class="n px">' + (w[1].effective != null ? pc(w[1].effective) : '–') + '</span>').replace('<div class="rw', '<div data-mw="' + i + '" class="rw')).join('');
     document.querySelectorAll('#mm-t [data-mw]').forEach(el => { const w = ways[+el.dataset.mw], x = w[1];
-      tapTip(el, () => '<b>' + w[0] + '</b>, ' + w[2] + '<br>Democrats ' + pc(x.p_dem) + ', Republicans ' + pc(x.p_rep) + '<br>Democratic electoral votes, the median: ' + Math.round(x.ev_median) + '<br>National vote: ' + mg(x.national) + (x.effective != null ? '<br>Simulated elections effectively kept: ' + pc(x.effective) : '')); });
+      tapTip(el, () => '<b>' + w[0] + '</b>, ' + w[2] + '<br>Of all simulated elections: Democrats ' + pc(x.p_dem, 1) + ', Republicans ' + pc(x.p_rep, 1) + '<br>Democratic electoral votes, the median: ' + Math.round(x.ev_median) + '<br>National vote: ' + mg(x.national) + (x.effective != null ? '<br>Simulated elections effectively kept: ' + pc(x.effective) : '')); });
     $('mm-cap').textContent = 'Experimental and not validated: there is no record of such markets long enough to test this on. The rows are kept with every forecast so that they can be scored against the result in 2028.';
   })();
 
@@ -1773,8 +1776,8 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
     $('toc').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) $(b.dataset.go).scrollIntoView({behavior: 'smooth', block: 'start'}); }); })();
   // ---- forecast history: the forecast published at the end of each day, joined by a smooth curve for reading. The curve is
   // a monotone cubic (Steffen's method): it passes through every recorded value and never rises above or falls below the two
-  // days it joins, so it adds no peak, trough or forecast of its own. The values are the archived shares of all simulated
-  // elections, ties included, exactly as kept; the headline above sets ties aside.
+  // days it joins, so it adds no peak, trough or forecast of its own. The values are each day's archived shares, shown as the
+  // headline shows them: each party's outright wins out of the simulations that do not end 269 to 269.
   function monoPath(P) {
     const n = P.length; if (!n) return ''; if (n === 1) return 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
     const h = [], d = [], m = new Array(n), sg = v => v > 0 ? 1 : v < 0 ? -1 : 0;
@@ -2199,7 +2202,7 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
       $('sn-wh-sub').textContent = 'The Senate races are simulated inside the presidential forecast\'s own simulated elections, so the two move together.';
       $('sn-wh').innerHTML = [[snPct(sm.p_dem_control_if_dem_president), 'Democrats control the Senate if they win the White House'], [snPct(sm.p_dem_control_if_rep_president), 'Democrats control the Senate if Republicans win the White House'],
         [snPct(sm.p_dem_both), 'chance Democrats win both; Republicans ' + snPct(sm.p_rep_both)]].map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
-      $('sn-wh-cap').textContent = 'A state\'s Senate race moves about half a point with each point its presidential vote moves in the same election, as in 2020 and 2024. The presidential chance used is the Presidency tab\'s ' + in100(sm.p_dem_president) + ' for the Democrats.'; }
+      $('sn-wh-cap').textContent = 'A state\'s Senate race moves about half a point with each point its presidential vote moves in the same election, as in 2020 and 2024. The presidential chance used is the Presidency tab\'s ' + in100(PD) + ' for the Democrats.'; }
     // the chance over time, once there is more than one day
     if (S.history.length > 1) { $('sn-hist-f').hidden = false; const Hs = S.history, w = 760, h = 160, x = i => 40 + i * (w - 56) / (Hs.length - 1), y = v => 12 + (1 - v) * (h - 36);
       let g = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Chance Democrats control the Senate, day by day">';
@@ -2405,7 +2408,7 @@ const DATA = {"f":{"as_of":"2026-12-04","days_out":704,"p_dem":0.633325,"p_model
       $('hs-wh-sub').textContent = 'The districts are simulated inside the presidential forecast\'s own simulated elections, so the two move together.';
       $('hs-wh').innerHTML = [[snPct(sm.p_dem_majority_if_dem_president), 'Democrats win the House if they win the White House'], [snPct(sm.p_dem_majority_if_rep_president), 'Democrats win the House if Republicans win the White House'],
         [snPct(sm.p_dem_both), 'chance Democrats win both; Republicans ' + snPct(sm.p_rep_both)]].map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
-      $('hs-wh-cap').textContent = 'A district moves about half a point with each point its state\'s presidential vote moves in the same simulated election, as the Senate races do. The presidential chance used is the Presidency tab\'s ' + in100(sm.p_dem_president) + ' for the Democrats.'; }
+      $('hs-wh-cap').textContent = 'A district moves about half a point with each point its state\'s presidential vote moves in the same simulated election, as the Senate races do. The presidential chance used is the Presidency tab\'s ' + in100(PD) + ' for the Democrats.'; }
     // the chance over time, once there is more than one day
     if (H.history.length > 1) { $('hs-hist-f').hidden = false; const Hs = H.history, w = 760, h = 160, x = i => 40 + i * (w - 56) / (Hs.length - 1), y = v => 12 + (1 - v) * (h - 36);
       let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Chance Democrats win the House, day by day">';
