@@ -3,10 +3,13 @@ const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'template.html'), 'utf8');
 const a = src.indexOf('  function standText('), b = src.indexOf('\n  }\n', a) + 4;
 const standText = new Function(src.slice(a, b) + '; return standText;')();
-const F0 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'forecast_2028.json')));
+// The cases are written on a copy of the forecast file as it stood on December 6, 2026, not on the file the last run left:
+// these tests run before every forecast, and a figure that moves with the news must never be able to fail them and so hold
+// the forecast back.
+const F0 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'forecast_2026-12-06.json')));
 const day = o => Object.assign({}, F0, o);
 const cases = [
-  ['today', day({days_out: 712, p_tie: 0.0054}), 70, 30, [/^Two years out and with no nominees yet, the Democratic candidate has a 70% chance of winning and the Republican a 30% chance\./, /0\.5% of simulated elections/, /lean, not a call\.$/]],
+  ['December 6, 2026, at 70%', day({days_out: 712, p_tie: 0.0054}), 70, 30, [/^Two years out and with no nominees yet, the Democratic candidate has a 70% chance of winning and the Republican a 30% chance\./, /0\.5% of simulated elections/, /lean, not a call\.$/]],
   ['a year and a half', day({days_out: 520}), 58, 42, [/^A year and a half out and with no nominees yet/, /lean, not a call/]],
   ['toss-up', day({days_out: 400}), 52, 48, [/^About a year out/, /close to even\.$/]],
   ['Republicans favored', day({days_out: 200}), 22, 78, [/^7 months out/, /The Democrats still win about one simulated election in five\.$/]],

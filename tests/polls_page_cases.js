@@ -4,7 +4,10 @@ const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'template.html'), 'utf8');
 const grab = name => { const a = src.indexOf('  function ' + name + '('), b = src.indexOf('\n  }\n', a) + 4; return src.slice(a, b); };
 const fns = new Function(grab('pollWhy') + grab('pollsIntro') + grab('pollsNote') + '; return {pollWhy, pollsIntro, pollsNote};')();
-const F0 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'forecast_2028.json')));
+// The cases are written on a copy of the forecast file as it stood on December 6, 2026, not on the file the last run left:
+// these tests run before every forecast, and a figure that moves with the news must never be able to fail them and so hold
+// the forecast back.
+const F0 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'forecast_2026-12-06.json')));
 // the rules as polls.py states them, so the test does not depend on a forecast file written after a change to the rules
 const py = fs.readFileSync(path.join(__dirname, '..', 'polls.py'), 'utf8'), block = py.slice(py.indexOf('RULES = ['), py.indexOf(']\n', py.indexOf('RULES = [')));
 const RULES = [...block.matchAll(/\('\w+', (['"])(.*?)\1\)/g)].map(m => m[2].replace(/\\'/g, "'"));
@@ -21,7 +24,7 @@ want('reason missing', W({place: 'NC', usable: false}, F0).text, [/no reason rec
 want('no weight known (older file)', W({place: 'US', usable: true}, F0).text, [/^Counted in the national average$/]);
 const I = (o, t = {}) => Object.assign({}, F0, t, {inputs: Object.assign({}, F0.inputs, o)});
 const nat = n => Array.from({length: n}, () => ({place: 'US', usable: true}));
-want('today', fns.pollsIntro(F0, nat(28), [{usable: true, share_of_average: 0}, {usable: false}]), [/28 polls of the national race and 2 polls of single states/, /hypothetical/, /2\.6%/, /0 carry weight, 1 meets the rules but is too old to count and 1 is set aside/]);
+want('December 6, 2026', fns.pollsIntro(F0, nat(28), [{usable: true, share_of_average: 0}, {usable: false}]), [/28 polls of the national race and 2 polls of single states/, /hypothetical/, /count for 2\.7% of the national vote estimate today/, /0 carry weight, 1 meets the rules but is too old to count and 1 is set aside/]);
 want('nominees known, polls dominant', fns.pollsIntro(I({poll_share: 0.58}, {nominees_known: true, nominees: ['Gretchen Whitmer', 'JD Vance']}), nat(40), [{usable: true, share_of_average: 0.3}, {usable: true, share_of_average: 0.2}]),
   [/Both nominees are known \(Gretchen Whitmer and JD Vance\)/, /58% of the national vote estimate today, most of it/, /2 carry weight/], [/hypothetical/, /too old/]);
 want('no polls at all', fns.pollsIntro(I({poll_share: 0}), [], []), [/No poll of the 2028 general election is in hand yet/], [/count for/]);

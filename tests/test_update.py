@@ -129,7 +129,7 @@ def test_a_kept_forecast_says_what_it_was_made_from():
     import gzip, hashlib
     text = open('data/nowcast.js').read(); nc = U.parse(text)
     v = U.nowcast_version(text, nc)
-    assert v['hash'] == hashlib.sha256(text.encode()).hexdigest()[:16] and v['as_of'] == nc['as_of'] and set(v['models']) >= {'enns', 'desart'} and v['frozen'] is False
+    assert v['hash'] == hashlib.sha256(text.encode()).hexdigest()[:16] and v['as_of'] == nc['as_of'] and set(v['models']) >= {'enns', 'desart'} and v['frozen'] is bool((nc.get('desart_final') or {}).get('frozen'))
     assert U.nowcast_version(text + ' ', nc)['hash'] != v['hash']
     feed = {'as_of': 'November 25, 2026', 'date': '2026-11-25', 'party_in_office': 'R', 'keys': 52, 'engine': '2026.11b', 'format': 2, 'likely': {'in_favor': 27, 'index': 0.42}, 'mean': 0.394, 'sd': 0.132,
             'count': {'settled': 8, 'unresolved': 44, 'provisional': 0, 'held': 0, 'closed': False}, 'calls': {'D01': {'status': 'settled', 'value': False, 'final': True}},
