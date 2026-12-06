@@ -486,6 +486,16 @@ def main():
     sites._tp_method(c, dict(N, approval=dict(N['approval'], pooled=False, trend_days=30)))
     check([f.key for f in c.findings] == ['tipping-point/method'] and c.findings[0].severity == 'WATCH', 'the approval average stops pooling: WATCH, not a notice')
 
+    # a failed test step: the test's own line, not a warning the tests print on purpose
+    from ops import runs as RN
+    ts = lambda s: s                                                        # a line of the step's log, as _window gives it
+    check(RN.test_failure([ts('The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay.'),
+                           ts('ok test_the_record_keeps_the_reasons'), ts('FAIL today: missing /2\\.6%/'), ts('  28 polls of the national race')]) == ['FAIL today: missing /2\\.6%/'],
+          'a failed test step is named by its FAIL line')
+    check(RN.test_failure([ts('Traceback (most recent call last):'), ts('  File "tests/test_update.py", line 132, in <module>'),
+                           ts("    assert v['frozen'] is False"), ts('AssertionError')]) == ['AssertionError'], 'or by the last line of its traceback')
+    check(RN.test_failure([ts('ok all')]) == [], 'and by nothing when the log says nothing')
+
     # the monitor started as the workflow starts it: as a script, from the top of the repository
     import subprocess, tempfile
     d = tempfile.mkdtemp(); r = subprocess.run([sys.executable, 'ops/monitor.py', '--state', d, '--gate', 'hand'], capture_output=True, text=True, cwd=ROOT)

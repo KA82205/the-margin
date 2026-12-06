@@ -70,12 +70,35 @@ def classify(web, repo, run, log=False):
         result = 'saved' if saved else 'nothing new'
     rec = {'id': run['id'], 'started': run.get('created_at'), 'ended': run.get('updated_at'), 'kind': kind(run), 'conclusion': c,
            'result': result, 'step': failed_step, 'notes': notes[:8], 'deprecated': deprecated, 'deploy': deploy, 'url': run.get('html_url')}
+    # A run stopped by a failed test: the test's own words, from the step's log. The step's warnings are no guide here, since
+    # tests print the warnings of the failures they act out on purpose.
+    if result in ('failed', 'failed attempt') and failed_step and TEST_STEP.search(failed_step):
+        job = next((j for j in jobs if any(s.get('name') == failed_step for s in j.get('steps') or [])), None)
+        try:
+            lines = _window(web.gh_log(f'/repos/{OWNER}/{repo}/actions/jobs/{job["id"]}/logs').splitlines(), steps[failed_step]) if job else []
+        except Failed:
+            lines = []
+        rec['fail'] = test_failure(lines)
     if log and repo == 'tipping-point':
         try:
             rec['sources'] = tp_sources(web, jobs, steps)
         except Failed as e:
             rec['sources'] = {'_': f'the run log could not be read ({e.status})'}
     return rec
+
+
+TEST_STEP = re.compile(r'test|^Check the locked model', re.I)
+
+
+def test_failure(lines):
+    """What a failed test step says of its failure: its FAIL lines, or else the last line of the last Python traceback."""
+    out = [l.strip() for l in lines if re.match(r'\s*FAIL', l)]
+    if not out:
+        tb = [i for i, l in enumerate(lines) if l.lstrip().startswith('Traceback (most recent call last)')]
+        if tb:
+            last = next((l for l in reversed(lines[tb[-1]:]) if re.match(r'\s*[\w.]*(Error|Exception|Exit)\b', l)), None)
+            if last: out = [last.strip()]
+    return [l[:300] for l in out[:3]]
 
 
 # ------------------------------------------------------------------------------------- Tipping Point's sources, from its log
@@ -191,6 +214,7 @@ def main_workflows(ctx):
         if real and real[0]['result'] in ('failed', 'failed attempt'):
             r0 = real[0]; first = real[streak - 1]
             msgs = [m for l, m in r0.get('notes') or [] if l in ('failure', 'warning') and not DISPATCH.search(m)]
+            if r0.get('fail'): msgs = ['a test failed: ' + r0['fail'][0]] + r0['fail'][1:] + msgs
             step = r0.get('step') or ''
             cause, fix, you = _failure_cause(repo, step, msgs)
             listed = 'listed as failed' if r0['result'] == 'failed' else ('listed as passed, but its step "' + step + '" failed' if step else 'listed as passed, but its update step failed')
