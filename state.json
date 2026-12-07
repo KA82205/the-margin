@@ -1,6 +1,24 @@
 {
  "runs": {
   "the-margin": {
+   "47902285552": {
+    "id": 47902285552,
+    "started": "2026-12-07T19:42:04Z",
+    "ended": "2026-12-07T19:43:41Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
+     ]
+    ],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/47902285552"
+   },
    "47893724347": {
     "id": 47893724347,
     "started": "2026-12-07T18:42:04Z",
@@ -709,27 +727,23 @@
     "deprecated": true,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/47650745842"
-   },
-   "47650028100": {
-    "id": 47650028100,
-    "started": "2026-12-06T12:34:25Z",
-    "ended": "2026-12-06T12:35:24Z",
-    "kind": "schedule",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Tests",
-    "notes": [
-     [
-      "warning",
-      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
-     ]
-    ],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/47650028100"
    }
   },
   "tipping-point": {
+   "47899504196": {
+    "id": 47899504196,
+    "started": "2026-12-07T19:12:04Z",
+    "ended": "2026-12-07T19:16:08Z",
+    "kind": "hand",
+    "conclusion": "startup_failure",
+    "result": "failed",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/47899504196",
+    "sources": {}
+   },
    "47887793682": {
     "id": 47887793682,
     "started": "2026-12-07T18:12:04Z",
@@ -1587,28 +1601,6 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
-   },
-   "47626635284": {
-    "id": 47626635284,
-    "started": "2026-12-06T08:12:04Z",
-    "ended": "2026-12-06T08:13:25Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/47626635284",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
    }
   },
   "fifty-two-keys": {
@@ -2118,19 +2110,6 @@
     "deprecated": true,
     "deploy": null,
     "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47627510101"
-   },
-   "47622514273": {
-    "id": 47622514273,
-    "started": "2026-12-06T07:22:03Z",
-    "ended": "2026-12-06T07:24:21Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47622514273"
    }
   }
  },
@@ -2258,6 +2237,10 @@
    [
     "2026-12-07T18:44:09Z",
     0.63295
+   ],
+   [
+    "2026-12-07T19:51:37Z",
+    0.63295
    ]
   ],
   "margin_p": 0.63295,
@@ -2362,7 +2345,23 @@
   }
  },
  "incidents": {
-  "open": {},
+  "open": {
+   "tipping-point/run-failed": {
+    "first_seen": "2026-12-07T19:51:37Z",
+    "issue": null,
+    "reopen": false,
+    "notified": null,
+    "acknowledged": false,
+    "severity": "ACTION",
+    "site": "tipping-point",
+    "component": "Hourly check",
+    "summary": "The latest check failed (listed as failed)",
+    "last_seen": "2026-12-07T19:51:37Z",
+    "absent": 0,
+    "link": "https://github.com/KA82205/tipping-point/actions/runs/47899504196",
+    "since": "2026-12-07T19:12:04Z"
+   }
+  },
   "recovered": [
    {
     "key": "monitor/test",
@@ -2390,7 +2389,7 @@
    }
   ]
  },
- "checked_at": "2026-12-07T18:44:09Z",
- "saved_at": "2026-12-07T18:44:09Z",
- "saved_digest": "8b26cd3d19edaf95"
+ "checked_at": "2026-12-07T19:51:37Z",
+ "saved_at": "2026-12-07T19:51:37Z",
+ "saved_digest": "c3211bcff5061770"
 }
