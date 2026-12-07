@@ -1,6 +1,78 @@
 {
  "runs": {
   "the-margin": {
+   "47857271841": {
+    "id": 47857271841,
+    "started": "2026-12-07T15:42:04Z",
+    "ended": "2026-12-07T15:44:02Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
+     ]
+    ],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/47857271841"
+   },
+   "47851460489": {
+    "id": 47851460489,
+    "started": "2026-12-07T15:13:48Z",
+    "ended": "2026-12-07T15:16:09Z",
+    "kind": "told",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
+     ]
+    ],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/47851460489"
+   },
+   "47845013450": {
+    "id": 47845013450,
+    "started": "2026-12-07T14:42:04Z",
+    "ended": "2026-12-07T14:44:03Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
+     ]
+    ],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/47845013450"
+   },
+   "47838671911": {
+    "id": 47838671911,
+    "started": "2026-12-07T14:10:14Z",
+    "ended": "2026-12-07T14:11:50Z",
+    "kind": "schedule",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
+     ]
+    ],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/47838671911"
+   },
    "47833407925": {
     "id": 47833407925,
     "started": "2026-12-07T13:42:03Z",
@@ -655,81 +727,53 @@
     "deprecated": true,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/47634507123"
-   },
-   "47629233525": {
-    "id": 47629233525,
-    "started": "2026-12-06T08:42:04Z",
-    "ended": "2026-12-06T08:43:21Z",
-    "kind": "clock",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Tests",
-    "notes": [
-     [
-      "warning",
-      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
-     ]
-    ],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/47629233525"
-   },
-   "47624145466": {
-    "id": 47624145466,
-    "started": "2026-12-06T07:42:04Z",
-    "ended": "2026-12-06T07:43:20Z",
-    "kind": "clock",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Tests",
-    "notes": [
-     [
-      "warning",
-      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
-     ]
-    ],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/47624145466"
-   },
-   "47619214647": {
-    "id": 47619214647,
-    "started": "2026-12-06T06:42:03Z",
-    "ended": "2026-12-06T06:43:20Z",
-    "kind": "clock",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Tests",
-    "notes": [
-     [
-      "warning",
-      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
-     ]
-    ],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/47619214647"
-   },
-   "47614325323": {
-    "id": 47614325323,
-    "started": "2026-12-06T05:42:03Z",
-    "ended": "2026-12-06T05:43:09Z",
-    "kind": "clock",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Tests",
-    "notes": [
-     [
-      "warning",
-      "The economic figures for the Research tab were not read (RuntimeError: FRED did not answer); the last ones stay. The forecast does not use them."
-     ]
-    ],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/47614325323"
    }
   },
   "tipping-point": {
+   "47851101346": {
+    "id": 47851101346,
+    "started": "2026-12-07T15:12:04Z",
+    "ended": "2026-12-07T15:13:46Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": true,
+    "deploy": "success",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/47851101346",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
+   "47839039784": {
+    "id": 47839039784,
+    "started": "2026-12-07T14:12:04Z",
+    "ended": "2026-12-07T14:13:31Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": true,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/47839039784",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "47827961402": {
     "id": 47827961402,
     "started": "2026-12-07T13:12:04Z",
@@ -1565,53 +1609,35 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "ok"
     }
-   },
-   "47607015900": {
-    "id": 47607015900,
-    "started": "2026-12-06T04:12:04Z",
-    "ended": "2026-12-06T04:13:38Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/47607015900",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "ok"
-    }
-   },
-   "47602024509": {
-    "id": 47602024509,
-    "started": "2026-12-06T03:12:03Z",
-    "ended": "2026-12-06T03:13:15Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/47602024509",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "ok"
-    }
    }
   },
   "fifty-two-keys": {
+   "47853176037": {
+    "id": 47853176037,
+    "started": "2026-12-07T15:22:04Z",
+    "ended": "2026-12-07T15:24:23Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47853176037"
+   },
+   "47841029705": {
+    "id": 47841029705,
+    "started": "2026-12-07T14:22:03Z",
+    "ended": "2026-12-07T14:24:03Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": true,
+    "deploy": null,
+    "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47841029705"
+   },
    "47829776747": {
     "id": 47829776747,
     "started": "2026-12-07T13:22:04Z",
@@ -2105,54 +2131,28 @@
     "deprecated": true,
     "deploy": null,
     "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47607861239"
-   },
-   "47602880893": {
-    "id": 47602880893,
-    "started": "2026-12-06T03:22:03Z",
-    "ended": "2026-12-06T03:23:55Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47602880893"
-   },
-   "47597850065": {
-    "id": 47597850065,
-    "started": "2026-12-06T02:22:03Z",
-    "ended": "2026-12-06T02:23:57Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/fifty-two-keys/actions/runs/47597850065"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-07T13:12:04Z"
+    "ok": "2026-12-07T15:12:04Z"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-07T13:12:04Z"
+    "ok": "2026-12-07T15:12:04Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-07T13:12:04Z"
+    "ok": "2026-12-07T15:12:04Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-07T13:12:04Z"
+    "ok": "2026-12-07T15:12:04Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-07T13:12:04Z"
+    "ok": "2026-12-07T15:12:04Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-07T13:12:04Z",
+    "ok": "2026-12-07T15:12:04Z",
     "fail": "2026-12-04T11:12:04Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -2179,10 +2179,6 @@
    "n": 1055
   },
   "margin_p_hist": [
-   [
-    "2026-12-05T13:52:42Z",
-    0.6333
-   ],
    [
     "2026-12-05T16:43:58Z",
     0.6333
@@ -2262,9 +2258,13 @@
    [
     "2026-12-07T13:44:08Z",
     0.633075
+   ],
+   [
+    "2026-12-07T15:44:16Z",
+    0.63295
    ]
   ],
-  "margin_p": 0.633075,
+  "margin_p": 0.63295,
   "margin_settings": "8425df477e07",
   "daily": {
    "lichtman": "2026-12-07"
@@ -2394,7 +2394,7 @@
    }
   ]
  },
- "checked_at": "2026-12-07T13:44:08Z",
- "saved_at": "2026-12-07T13:44:08Z",
+ "checked_at": "2026-12-07T15:44:16Z",
+ "saved_at": "2026-12-07T15:44:16Z",
  "saved_digest": "8b26cd3d19edaf95"
 }
