@@ -7,7 +7,7 @@
  "forecast": {
   "as_of": "2026-12-08",
   "file": "api/forecast.json",
-  "hash": "3b51aeb7231aa74d",
+  "hash": "3ba43dd6224d3ff0",
   "last_kept": "2026-12-07T0058Z.json",
   "kept": 20
  },
@@ -40,7 +40,7 @@
   },
   "tipping_point": {
    "as_of": "2026-12-08",
-   "generated_at": "2026-12-08T14:13:55Z",
+   "generated_at": "2026-12-08T14:38:57Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -51,15 +51,15 @@
     "desart": "site run"
    },
    "models": {
-    "enns": 51.503,
-    "desart": 49.846
+    "enns": 51.495,
+    "desart": 49.874
    },
-   "combined": 50.664,
-   "hash": "e5aec45251868a27"
+   "combined": 50.674,
+   "hash": "331169a917a4aeee"
   },
   "tipping_point_live": {
    "as_of": "2026-12-08",
-   "generated_at": "2026-12-08T05:14:13Z",
+   "generated_at": "2026-12-08T14:38:57Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -69,15 +69,15 @@
      "desart": "site run"
     }
    },
-   "polls": 28,
-   "hash": "31fe277183636dfc"
+   "polls": 29,
+   "hash": "5c5e848b1f5c0e78"
   }
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-08T14:16Z",
- "commit": "1f9278de70f7",
- "markets_read": "2026-12-08T14:15Z",
+ "made": "2026-12-08T14:41Z",
+ "commit": "b13396b7d424",
+ "markets_read": "2026-12-08T14:40Z",
  "markets": {
   "counts": {
    "Polymarket": 51,
