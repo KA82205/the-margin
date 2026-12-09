@@ -42,7 +42,8 @@ import datetime, hashlib, json, os, re, shutil, sys, time, urllib.error, urllib.
 NOWCAST_URL = 'https://ka82205.github.io/tipping-point/nowcast.js'
 LIVE_URL = 'https://ka82205.github.io/tipping-point/live.js'    # the polls, approval and nominees, written to Election Day (run_2028.with_live)
 ODDS_URL = 'https://electionbettingodds.com/PresidentialParty2028.html'
-KEYS_URL = 'https://ka82205.github.io/fifty-two-keys/keys.json'
+KEYS_URLS = ('https://ka82205.github.io/misery-and-momentum/keys.json',   # Misery and Momentum's feed of the keys
+             'https://ka82205.github.io/fifty-two-keys/keys.json')          # its address until the repository was renamed, December 2026
 ET = zoneinfo.ZoneInfo('America/New_York')
 ODDS_STEP = 0.01                                    # the odds count as new once they stand this far from the price in use
 STALE = {'nowcast': 1, 'state_polls': 2, 'live': 2}   # days since the last good read at which the day's first run reports it. For 'live' the
@@ -60,6 +61,15 @@ def get(url, tries=3):
         except Exception:                            # noqa: BLE001  a second and third try before giving up
             if attempt == tries - 1: raise
             time.sleep(5 * (attempt + 1))
+
+
+def get_first(urls):
+    """The first of the addresses that answers, each tried as get() tries; the last one's failure if none does."""
+    for i, url in enumerate(urls):
+        try:
+            return get(url)
+        except Exception:                            # noqa: BLE001  the next address
+            if i == len(urls) - 1: raise
 
 
 def odds(html):
@@ -221,7 +231,7 @@ def read(inp, today, new_day, offline, economy=False):
             print(f'Prediction markets were not read ({type(e).__name__}: {str(e)[:100]}); they are shown for comparison only and the forecast does not use them.')
         feed = None
         try:
-            feed = get(KEYS_URL)
+            feed = get_first(KEYS_URLS)
             inp['keys'], inp['keys_sd'], inp['keys_mean'], inp['keys_note'] = keys(feed); seen['keys'] = today
             up = dict(inp.get('upstream') or {}); up['fifty_two_keys'], inp['keys_dist'] = keys_version(feed); inp['upstream'] = up
         except Exception as e:                       # noqa: BLE001  keep the last count
