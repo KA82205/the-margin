@@ -18,8 +18,8 @@ SITES = {
                    'title': 'The Margin'},
     'tipping-point': {'name': 'Tipping Point', 'url': 'https://ka82205.github.io/tipping-point/', 'workflow': 'update.yml', 'clock': 12,
                       'title': 'Tipping Point'},
-    'fifty-two-keys': {'name': 'Fifty-Two Keys', 'url': 'https://ka82205.github.io/fifty-two-keys/', 'workflow': 'update.yml', 'clock': 22,
-                       'title': 'Fifty-Two Keys'},
+    'fifty-two-keys': {'name': 'Misery and Momentum', 'url': 'https://ka82205.github.io/fifty-two-keys/', 'workflow': 'update.yml', 'clock': 22,
+                       'title': 'Misery and Momentum'},
 }
 NAMES = dict({k: v['name'] for k, v in SITES.items()}, all='All three sites', monitor='The monitor')
 

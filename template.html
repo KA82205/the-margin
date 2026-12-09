@@ -765,7 +765,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 <div class="col"><h3>Why prediction markets get no weight in the official forecast</h3><p id="mm-why"></p><p class="try" id="mm-why2"></p></div></article>
 </section>
 </main>
-<footer><div class="wide sis"><b>Sister sites</b><span><a href="https://ka82205.github.io/fifty-two-keys/">Fifty-Two Keys</a> · a keys model of presidential elections</span><span><a href="https://ka82205.github.io/tipping-point/">Tipping Point</a> · a nowcast from two academic models</span></div><div class="wide"><span id="asof"></span><span>{{TITLE}}</span><span><a href="ops.html">How the sites have been running</a></span><span id="foot-contact"></span></div></footer>
+<footer><div class="wide sis"><b>Sister sites</b><span><a href="https://ka82205.github.io/fifty-two-keys/">Misery and Momentum</a> · a call from the primaries and the economy, with fifty-two keys</span><span><a href="https://ka82205.github.io/tipping-point/">Tipping Point</a> · a nowcast from two academic models</span></div><div class="wide"><span id="asof"></span><span>{{TITLE}}</span><span><a href="ops.html">How the sites have been running</a></span><span id="foot-contact"></span></div></footer>
 <script>
 /*SHAPES*/
 /*DATA*/
@@ -1559,7 +1559,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       '</tbody><tfoot><tr><td colspan="5" style="border:0;color:var(--muted);font-size:13px">A call that missed is in bold. * Won the Electoral College and lost the national vote.</td></tr></tfoot>';
   })();
   // ---- research: Lichtman's 13 keys. His own ratings of 1952 to 2024 as Wikipedia lists them (research.py, lichtman), and
-  // for 2028 the six keys Fifty-Two Keys scores from published data, as its feed gave them at the last reading (update.py).
+  // for 2028 the six keys Misery and Momentum (formerly Fifty-Two Keys) scores from published data, as its feed gave them at the last reading (update.py).
   // The seven judgment keys are his own calls: they are left open, with how often each has held.
   (function () { const H = (DATA.research || {}).lichtman, L28 = DATA.lichtman_2028, el = $('s-keys'); if (!H || !H.years || !H.years.length) { if (el) el.remove(); return; }
     const Y = 2028, PARTY = {D: 'Democrats', R: 'Republicans'}, col = p => p === 'D' ? 'var(--d)' : 'var(--r)';
@@ -1589,18 +1589,18 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       return '<div class="rw" data-lk="' + n + '"><span class="no">' + n + '</span><span class="kn">' + K[0] + '<small>' + K[1] + '</small><small class="ph">' + hist(n) + '</small></span>' +
         (s ? '<span class="st"><span><b>' + s.label + '</b> <small>' + s.sub + '</small></span>' + bar(s.p) + lsay + '</span>' :
           n > 6 && l !== null ? '<span class="st"><span><b>' + TF(l) + '</b> <small>Lichtman’s rating</small></span>' + bar(l ? 1 : 0) + '</span>' :
-          '<span class="st op">' + (n <= 6 ? 'Not read yet' : 'Not rated yet') + '<small>' + (n <= 6 ? 'from Fifty-Two Keys' : 'Lichtman’s judgment') + '</small>' + (n <= 6 ? lsay : '') + '</span>') +
+          '<span class="st op">' + (n <= 6 ? 'Not read yet' : 'Not rated yet') + '<small>' + (n <= 6 ? 'from Misery and Momentum' : 'Lichtman’s judgment') + '</small>' + (n <= 6 ? lsay : '') + '</span>') +
         '<span class="hs">' + H.true[String(n)] + ' of ' + H.n + '</span></div>'; };
     const done = [1, 2, 3, 4, 5, 6].map(n => [n, st(n)]).filter(q => q[1]), settledF = done.filter(q => q[1].label === 'False').map(q => q[0]), leanF = done.filter(q => q[1].label === 'Leans false').map(q => q[0]);
     $('lk').innerHTML = '<div class="rw hd"><span></span><span>Key</span><span class="st">' + Y + (who ? ', for the ' + who : '') + '</span><span class="hs">True since 1952</span></div>' +
       '<div class="rw gp">Scored from published data</div>' + [1, 2, 3, 4, 5, 6].map(row).join('') + '<div class="rw gp">Lichtman’s own judgment</div>' + [7, 8, 9, 10, 11, 12, 13].map(row).join('');
     document.querySelectorAll('#lk [data-lk]').forEach(el => { const n = +el.dataset.lk, K = KEYS[n - 1], s = st(n);
-      tapTip(el, () => '<b>Key ' + n + ': ' + K[0] + '</b><br>' + K[1] + '<br>' + Y + ': ' + (s ? s.label + ', ' + s.sub + ' (Fifty-Two Keys). ' + K[2] : lic(n) !== null ? '' : n <= 6 ? 'not read yet' : 'not rated yet; this key is Lichtman’s own judgment') +
+      tapTip(el, () => '<b>Key ' + n + ': ' + K[0] + '</b><br>' + K[1] + '<br>' + Y + ': ' + (s ? s.label + ', ' + s.sub + ' (Misery and Momentum). ' + K[2] : lic(n) !== null ? '' : n <= 6 ? 'not read yet' : 'not rated yet; this key is Lichtman’s own judgment') +
         (lic(n) !== null ? (s ? '<br>' : '') + 'Lichtman’s rating: ' + TF(lic(n)) : '') +
         '<br>Since 1952: true in ' + H.true[String(n)] + ' of ' + H.n + ' elections, and in ' + H.true_open[String(n)] + ' of the ' + H.open_n + ' without the sitting president running'); });
     $('lk-sub').textContent = who ? 'The ' + who + ' hold the White House, so the keys are read for them: a key that holds favors the ' + who + ', a false one the ' + other + '.' : 'A key that holds favors the party in power.';
     $('lk-lg').innerHTML = who ? '<span><i style="background:' + col(inP) + '"></i>Chance it holds, which favors the ' + who + '</span><span><i style="background:' + col(inP === 'D' ? 'R' : 'D') + '"></i>Chance it is false, which favors the ' + other + '</span>' : '';
-    $('lk-cap').innerHTML = (L28 ? Y + ': the six keys <a href="' + esc(L28.page || 'https://ka82205.github.io/fifty-two-keys/') + '" rel="noopener">Fifty-Two Keys</a> scores from published data, as its feed gave them on ' + esc(L28.as_of) + '. Its chances are, for the nomination and third-party keys, how often they have held in past elections, and for the two economy keys, its run of the economy ahead to June ' + Y + '. ' : '') +
+    $('lk-cap').innerHTML = (L28 ? Y + ': the six keys <a href="' + esc(L28.page || 'https://ka82205.github.io/fifty-two-keys/') + '" rel="noopener">Misery and Momentum</a> scores from published data, as its feed gave them on ' + esc(L28.as_of) + '. Its chances are, for the nomination and third-party keys, how often they have held in past elections, and for the two economy keys, its run of the economy ahead to June ' + Y + '. ' : '') +
       'Since 1952: Lichtman’s own ratings of each election, as listed on Wikipedia’s <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House" rel="noopener">“The Keys to the White House”</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>). His ratings of ' + Y + ' are read from its table of his predictions once a day and shown once they have stood unchanged for a day' +
       (nLic ? '; these were read on ' + esc(longDate(DATA.lichtman_wiki.read)) : '; it has none yet') + '. The keys are worded here in short.';
     // the record: false keys at each election, a column each in the colour of the party in power, open where it lost
@@ -1611,13 +1611,13 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       'Read with his rule against the winner of the Electoral College, his own ratings call ' + H.right + ' of the ' + H.n + ' elections from ' + R[0].year + ' to ' + R[R.length - 1].year + ', missing ' + list(miss.map(String)) + '.' + (miss.includes(2000) ? ' Lichtman counts 2000 as a hit: until 2016 he said the keys called the national vote, which Al Gore won.' : '');
     if (who && LW && LW.complete) {
       $('p-lk2').innerHTML = 'Lichtman has rated all thirteen keys for ' + Y + ': ' + word(LW.false) + (LW.false === 1 ? ' is' : ' are') + ' false, so by his rule the keys call it ' + (LW.false >= 6 ? 'against the ' + who : 'for the ' + who) + (LW.predicted ? ', and he predicts ' + esc(LW.predicted) + ' will win' : '') + '. ' +
-        'Beside his ratings, the six keys Fifty-Two Keys scores from published data go on updating until each is settled.';
+        'Beside his ratings, the six keys Misery and Momentum scores from published data go on updating until each is settled.';
     } else if (who && done.length) {
       const why = n => n === 1 ? 'after the ' + (Y - 2) + ' midterm they hold fewer House seats than after ' + (Y - 6) : n === 3 ? 'the sitting president will not be on the ballot' : 'the ' + KEYS[n - 1][0].toLowerCase() + ' key is false';
       const open = done.filter(q => q[1].label !== 'True' && q[1].label !== 'False'), named = {2: 'the nomination key', 4: 'the third-party key', 5: 'the short-term economy', 6: 'the long-term economy'};
       const proj = settledF.length + leanF.length, need = 6 - proj, nW = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][n] || String(n);
       $('p-lk2').innerHTML = 'For ' + Y + ' the ' + who + ' hold the White House, so the keys are read for them. ' + (settledF.length ? (settledF.length === 1 ? 'One is already false: ' : ['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][settledF.length] + ' are already false: ') + list(settledF.map(why)) + '. ' : 'None is settled yet. ') +
-        (open.length ? '<a href="' + esc(L28.page || 'https://ka82205.github.io/fifty-two-keys/') + '" rel="noopener">Fifty-Two Keys</a>, which scores ' + (open.length === 4 ? 'four more' : open.length + ' more') + ' from published data, gives ' + list(open.map(q => (named[q[0]] || 'key ' + q[0]) + ' ' + (q === open[0] ? 'a ' + pc(q[1].p) + ' chance of holding' : pc(q[1].p)))) + '. ' : '') +
+        (open.length ? '<a href="' + esc(L28.page || 'https://ka82205.github.io/fifty-two-keys/') + '" rel="noopener">Misery and Momentum</a>, which scores ' + (open.length === 4 ? 'four more' : open.length + ' more') + ' from published data, gives ' + list(open.map(q => (named[q[0]] || 'key ' + q[0]) + ' ' + (q === open[0] ? 'a ' + pc(q[1].p) + ' chance of holding' : pc(q[1].p)))) + '. ' : '') +
         (need <= 0 ? 'With those landing the way they lean, ' + proj + ' keys would be false: enough under Lichtman’s rule to call it against the ' + who + ' whatever the judgment keys say.' :
           need > 7 ? 'Even with all seven judgment keys false, the count would stay under six.' :
           'If ' + (open.length ? 'those land the way they lean' : 'nothing else changes') + ', ' + nW(proj) + ' key' + (proj === 1 ? '' : 's') + ' would be false, so ' + nW(need) + ' false among the seven judgment keys would make six, the point at which Lichtman’s rule calls a loss for the party in power; with ' + nW(need - 1) + ' or fewer against them, the keys would call it for the ' + who + '.') +

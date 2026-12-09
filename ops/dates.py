@@ -27,7 +27,7 @@ def _sources(ctx):
     return ((L.get('academic') or {}).get('sources')) or N.get('model_sources') or {}
 
 
-NORPOTH_FILES = (('the-margin', 'misery.py'), ('fifty-two-keys', 'economy_rules.py'))     # where the 2028 call is entered: The Margin's study, and Fifty-Two Keys' forecast
+NORPOTH_FILES = (('the-margin', 'misery.py'), ('fifty-two-keys', 'economy_rules.py'))     # where the 2028 call is entered: The Margin's study, and Misery and Momentum's forecast
 
 
 def _norpoth_entered(ctx):
@@ -126,10 +126,10 @@ def m_nominees(ctx):
     if ctx.today < D(2028, 3, 1): return 'upcoming', ''
     if ctx.today >= D(2028, 8, 31):
         ctx.add(Finding('milestone/nominees', 'ACTION', 'all', 'Nominations', 'After both conventions the nominees are not set on every site',
-                        detail=f"Tipping Point tickets named: {named}; Fifty-Two Keys E04 to E07 settled: {settled}", link=site_file('tipping-point', 'live.js'),
+                        detail=f"Tipping Point tickets named: {named}; Misery and Momentum's E04 to E07 settled: {settled}", link=site_file('tipping-point', 'live.js'),
                         cause='The nominee reader (Wikipedia, The Green Papers) has not caught up, or a source changed shape.', you='Yes: ask for a look in a chat.'))
         return 'late', 'not set yet'
-    return 'watched', f"Tipping Point names both: {'yes' if named else 'no'}; Fifty-Two Keys nomination keys settled: {'yes' if settled else 'no'}"
+    return 'watched', f"Tipping Point names both: {'yes' if named else 'no'}; Misery and Momentum nomination keys settled: {'yes' if settled else 'no'}"
 
 
 def m_june(ctx):
@@ -198,7 +198,7 @@ MILESTONES = [
     ('2028-06-01', 'all', "June 2028 approval: Tipping Point's official window; The Margin's approval allowance closes after ten June days", m_june),
     ('2028-06-15', 'all', 'Both parties\' nominees known (a majority of pledged delegates); both sites name them', m_nominees),
     ('2028-07-30', 'tipping-point', "Enns and colleagues' own 2028 forecast (about 100 days before the election)", m_author('enns', D(2028, 7, 1), 'late July 2028')),
-    ('2028-08-01', 'fifty-two-keys', "Fifty-Two Keys' count closes on the figures published by this day", m_close),
+    ('2028-08-01', 'fifty-two-keys', "Misery and Momentum: the keys' count closes on the figures published by this day", m_close),
     ('2028-08-06', 'tipping-point', "Tipping Point posts its final forecast and fixes it; its live feed keeps supplying The Margin", m_freeze),
     ('2028-10-15', 'monitor', 'Log in to healthchecks.io once more (a year after the last)', m_reminder('a yearly log-in keeps the outside alarm')),
     ('2028-11-07', 'all', 'Election Day: The Margin keeps updating through it', m_election),
@@ -252,7 +252,7 @@ NORPOTH = 'https://primarymodel.com/'
 
 
 def norpoth(ctx):
-    """From January 2028, primarymodel.com once a day, until the call is entered in misery.py and in Fifty-Two Keys' economy_rules.py."""
+    """From January 2028, primarymodel.com once a day, until the call is entered in misery.py and in Misery and Momentum's economy_rules.py (the fifty-two-keys repository)."""
     rec = ctx.seen('norpoth') or {}
     if daily(ctx, 'norpoth'):
         try:
@@ -267,7 +267,7 @@ def norpoth(ctx):
                            'how': "Set PRIMARY_MODEL_NEXT = {2028: True} in the-margin/misery.py and in fifty-two-keys/economy_rules.py if it favors the party in power's nominee, False if the challengers', and commit both (RUNBOOK.md). Or say it in a chat."})
         ctx.add(Finding('the-margin/norpoth', 'ACTION', 'the-margin', 'Research data', "primarymodel.com appears to show Norpoth's 2028 call, and it is not entered yet",
                         detail=rec['found'], since=rec.get('first'), link=NORPOTH, cause='Published; it is entered by hand (one line in each of two files).',
-                        working="The Margin: its Research tab only. Fifty-Two Keys: its call stays provisional, and a call for the party in power cannot be confirmed, until it is in.",
+                        working="The Margin: its Research tab only. Misery and Momentum: its call stays provisional, and a call for the party in power cannot be confirmed, until it is in.",
                         fix="Set PRIMARY_MODEL_NEXT in the-margin/misery.py and fifty-two-keys/economy_rules.py (RUNBOOK.md, Once, in early 2028).", you='Yes: one line in each, or say the call in a chat.'))
         return 'a 2028 call appears to be out: ' + rec['found'][:80]
     if rec.get('failed_on') and rec.get('failed_on') == str(ctx.today) and ctx.days_old(rec.get('read')) and ctx.days_old(rec.get('read')) > 3:

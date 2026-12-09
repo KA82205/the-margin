@@ -229,7 +229,7 @@ def _margin_reads(ctx, inp, man):
         ('live', "Tipping Point's live feed (national polls, approval, nominees)", 'Tipping Point upstream', 1, 'ACTION', False),
         ('nowcast', "Tipping Point's Nowcast", 'Tipping Point upstream', 1, 'ACTION', False),
         ('odds', 'Betting odds (electionbettingodds.com)', 'Comparisons', 2, 'WATCH', True),
-        ('keys', 'Fifty-Two Keys feed', 'Comparisons', 2, 'WATCH', True),
+        ('keys', 'Misery and Momentum keys feed', 'Comparisons', 2, 'WATCH', True),
         ('markets', 'Prediction markets', 'Prediction markets (comparison only)', 2, 'WATCH', True),
         ('economy', 'Economic figures for the Research tab (FRED, the forecasters\' survey)', 'Research data', 2, 'WATCH', True),
     ]
@@ -364,8 +364,8 @@ def _votehub(ctx):
         ctx.add(Finding('all/votehub-old', sev, 'all', 'Approval polls (VoteHub)', f"VoteHub's newest approval poll ended {say_day(v.get('newest'))} ({o} days ago), though the feed was read {say_day(v.get('fetched'))}",
                         link='https://api.votehub.com/polls?poll_type=approval&subject=donald-trump', notify_after=3 * 24 * 60 if not june else 0,
                         cause='VoteHub has not added polls (it is kept up by hand by its owners), or its feed changed.',
-                        working="Tipping Point also reads PollResults.org, so its approval average keeps up; Fifty-Two Keys reads only VoteHub, which matters for June 2028's approval key.",
-                        fix='Compare with VoteHub\'s own site; if VoteHub has stopped, a second feed for Fifty-Two Keys would need adding (ask in a chat).',
+                        working="Tipping Point also reads PollResults.org, so its approval average keeps up; Misery and Momentum reads only VoteHub, which matters for June 2028's approval key.",
+                        fix='Compare with VoteHub\'s own site; if VoteHub has stopped, a second feed for Misery and Momentum would need adding (ask in a chat).',
                         you='Nothing yet.' if not june else 'Yes: June approval is scored now; ask for a look in a chat.'))
 
 

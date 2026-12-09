@@ -363,10 +363,10 @@ which marks it once it is more than five weeks old.
 
 ### Once, in early 2028: the Primary Model's call
 
-The Research tab's "Can the primaries and the economy call it together?" and Fifty-Two Keys' forecast (the same call,
-since December 2026) need Helmut Norpoth's Primary Model forecast for 2028, which he publishes after the early primaries
+The Research tab's "Can the primaries and the economy call it together?" and Misery and Momentum's forecast (the same
+call, since December 2026; the site was called Fifty-Two Keys, and its repository still is) need Helmut Norpoth's Primary Model forecast for 2028, which he publishes after the early primaries
 (primarymodel.com). The operations check reads primarymodel.com daily from January 2028 and asks for it once it appears;
-until it is entered the study says the model has made no call, and Fifty-Two Keys' call stays provisional. When it is
+until it is entered the study says the model has made no call, and Misery and Momentum's call stays provisional. When it is
 out, set the line `PRIMARY_MODEL_NEXT = {2028: None}` in both `the-margin/misery.py` and `fifty-two-keys/economy_rules.py`
 to `True` if it favors the Republicans' nominee (the party in power) or `False` if it favors the Democrats', and commit
 both. The next run of each site shows it. Nothing in The Margin's forecast depends on it.
