@@ -27,13 +27,21 @@ def _sources(ctx):
     return ((L.get('academic') or {}).get('sources')) or N.get('model_sources') or {}
 
 
+NORPOTH_FILES = (('the-margin', 'misery.py'), ('fifty-two-keys', 'economy_rules.py'))     # where the 2028 call is entered: The Margin's study, and Fifty-Two Keys' forecast
+
+
 def _norpoth_entered(ctx):
-    try:
-        t = ctx.web.text(raw('the-margin', 'misery.py'))
-    except Failed:
-        return None
-    m = re.search(r'PRIMARY_MODEL_NEXT\s*=\s*\{\s*2028\s*:\s*(None|True|False)\s*\}', t)
-    return None if not m else (None if m.group(1) == 'None' else m.group(1) == 'True')
+    """Norpoth's 2028 call as entered in both files, or None until both have it (and say the same)."""
+    said = []
+    for repo, path in NORPOTH_FILES:
+        try:
+            t = ctx.web.text(raw(repo, path))
+        except Failed:
+            return None
+        m = re.search(r'PRIMARY_MODEL_NEXT\s*=\s*\{\s*2028\s*:\s*(None|True|False)\s*\}', t)
+        if not m or m.group(1) == 'None': return None
+        said.append(m.group(1) == 'True')
+    return said[0] if len(set(said)) == 1 else None
 
 
 def m_midterm(ctx):
@@ -244,7 +252,7 @@ NORPOTH = 'https://primarymodel.com/'
 
 
 def norpoth(ctx):
-    """From January 2028, primarymodel.com once a day, until the call is entered in misery.py."""
+    """From January 2028, primarymodel.com once a day, until the call is entered in misery.py and in Fifty-Two Keys' economy_rules.py."""
     rec = ctx.seen('norpoth') or {}
     if daily(ctx, 'norpoth'):
         try:
@@ -256,10 +264,11 @@ def norpoth(ctx):
         ctx.remember('norpoth', rec)
     if rec.get('found'):
         ctx.manual.append({'what': "Enter Norpoth's 2028 Primary Model call", 'severity': 'ACTION', 'why': rec['found'],
-                           'how': "Set PRIMARY_MODEL_NEXT = {2028: True} in the-margin/misery.py if it favors the party in power's nominee, False if the challengers', and commit (RUNBOOK.md). Or say it in a chat."})
+                           'how': "Set PRIMARY_MODEL_NEXT = {2028: True} in the-margin/misery.py and in fifty-two-keys/economy_rules.py if it favors the party in power's nominee, False if the challengers', and commit both (RUNBOOK.md). Or say it in a chat."})
         ctx.add(Finding('the-margin/norpoth', 'ACTION', 'the-margin', 'Research data', "primarymodel.com appears to show Norpoth's 2028 call, and it is not entered yet",
-                        detail=rec['found'], since=rec.get('first'), link=NORPOTH, cause='Published; it is entered by hand (one line).', working='Research tab only; the forecast does not use it.',
-                        fix="Set PRIMARY_MODEL_NEXT in misery.py (RUNBOOK.md, Once, in early 2028).", you='Yes: one line, or say the call in a chat.'))
+                        detail=rec['found'], since=rec.get('first'), link=NORPOTH, cause='Published; it is entered by hand (one line in each of two files).',
+                        working="The Margin: its Research tab only. Fifty-Two Keys: its call stays provisional, and a call for the party in power cannot be confirmed, until it is in.",
+                        fix="Set PRIMARY_MODEL_NEXT in the-margin/misery.py and fifty-two-keys/economy_rules.py (RUNBOOK.md, Once, in early 2028).", you='Yes: one line in each, or say the call in a chat.'))
         return 'a 2028 call appears to be out: ' + rec['found'][:80]
     if rec.get('failed_on') and rec.get('failed_on') == str(ctx.today) and ctx.days_old(rec.get('read')) and ctx.days_old(rec.get('read')) > 3:
         ctx.add(Finding('the-margin/norpoth-unread', 'WATCH', 'the-margin', 'Research data', f"primarymodel.com has not been read since {say_day(rec.get('read'))}", link=NORPOTH,

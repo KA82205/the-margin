@@ -416,7 +416,13 @@ def main():
     check(inc.get('the-margin/norpoth', {}).get('severity') == 'ACTION' and any('Norpoth' in m['what'] for m in st['manual']), "Norpoth's 2028 call published and not entered: ACTION, and a manual action")
     w.pages[R + 'the-margin/main/misery.py'] = 'PRIMARY_MODEL_NEXT = {2028: True}\n'
     ctx, st, inc = go(w, {}, issues=False)
-    check('the-margin/norpoth' not in inc and any(m['state'] == 'done' and 'Norpoth' in m['what'] for m in ctx.milestones), 'entered: done')
+    check(inc.get('the-margin/norpoth', {}).get('severity') == 'ACTION', "entered on The Margin only: Fifty-Two Keys' forecast still needs it, so it is still asked for")
+    w.pages[R + 'fifty-two-keys/main/economy_rules.py'] = 'PRIMARY_MODEL_NEXT = {2028: False}\n'
+    ctx, st, inc = go(w, {}, issues=False)
+    check(inc.get('the-margin/norpoth', {}).get('severity') == 'ACTION', 'the two files say different things: still asked for')
+    w.pages[R + 'fifty-two-keys/main/economy_rules.py'] = 'PRIMARY_MODEL_NEXT = {2028: True}\n'
+    ctx, st, inc = go(w, {}, issues=False)
+    check('the-margin/norpoth' not in inc and any(m['state'] == 'done' and 'Norpoth' in m['what'] for m in ctx.milestones), 'entered in both: done')
 
     # Tipping Point freezes on purpose (August 6, 2028); The Margin carries on
     F0 = t('2028-08-10T15:00:00Z'); w = World(F0)

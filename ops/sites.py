@@ -274,7 +274,8 @@ def keys(ctx):
     link = repo_url(FTK, '/actions/workflows/update.yml')
     date = K.get('date'); old = ctx.days_old(date)
     ctx.comp(FTK, 'Keys and the 2028 run-ahead', last_forecast=date, link=link, next_note='each hourly check that finds something new, and the first of each day',
-             value=f"Republicans win in {100 * K['above_half']:.0f}% of runs" if chance(K.get('above_half')) else None)
+             value=(lambda f: f"The call: the {({'D': 'Democrats', 'R': 'Republicans'}).get(f.get('call'), 'none yet')}, {f.get('status')}; the keys: {f.get('band') or 'not read'}"
+                    if f else (f"Republicans win in {100 * K['above_half']:.0f}% of runs" if chance(K.get('above_half')) else None))(K.get('forecast')))
     if old is None or old > 1:
         ctx.add(Finding(f'{FTK}/date', 'ACTION', FTK, 'Keys and the 2028 run-ahead', f'keys.json is dated {say_day(date)}, older than yesterday', since=date, link=link,
                         cause='The first check of each day always goes through; none has since.', working='The page shows the last count, with its date.',
