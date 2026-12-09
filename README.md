@@ -90,7 +90,7 @@ Units: the scripts work in points of the two-party vote share. The page shows ev
 twice that (a typical state miss of 1.8 points of share is 3.7 points of margin).
 
 The Fifty-Two Keys count (`keys`, `keys_mean`, `keys_sd` in `data/inputs.json`) is read from that site's own feed,
-`https://ka82205.github.io/fifty-two-keys/keys.json`, and shown on the page beside the forecast. It is not used in it.
+`https://ka82205.github.io/misery-and-momentum/keys.json`, and shown on the page beside the forecast. It is not used in it.
 
 **The June 2028 approval reading.** The approval equation wants net approval in June of the election year. The Margin
 finds it for itself in the Nowcast's daily approval series: from July 8, 2028, once at least ten June days are there, their

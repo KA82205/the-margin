@@ -43,7 +43,7 @@ NOWCAST_URL = 'https://ka82205.github.io/tipping-point/nowcast.js'
 LIVE_URL = 'https://ka82205.github.io/tipping-point/live.js'    # the polls, approval and nominees, written to Election Day (run_2028.with_live)
 ODDS_URL = 'https://electionbettingodds.com/PresidentialParty2028.html'
 KEYS_URLS = ('https://ka82205.github.io/misery-and-momentum/keys.json',   # Misery and Momentum's feed of the keys
-             'https://ka82205.github.io/fifty-two-keys/keys.json')          # its address until the repository was renamed, December 2026
+             'https://ka82205.github.io/fifty-two-keys/keys.json')          # its address until the repository was renamed, December 9, 2026
 ET = zoneinfo.ZoneInfo('America/New_York')
 ODDS_STEP = 0.01                                    # the odds count as new once they stand this far from the price in use
 STALE = {'nowcast': 1, 'state_polls': 2, 'live': 2}   # days since the last good read at which the day's first run reports it. For 'live' the

@@ -18,13 +18,13 @@ SITES = {
                    'title': 'The Margin'},
     'tipping-point': {'name': 'Tipping Point', 'url': 'https://ka82205.github.io/tipping-point/', 'workflow': 'update.yml', 'clock': 12,
                       'title': 'Tipping Point'},
-    'fifty-two-keys': {'name': 'Misery and Momentum', 'url': 'https://ka82205.github.io/fifty-two-keys/', 'workflow': 'update.yml', 'clock': 22,
+    'fifty-two-keys': {'name': 'Misery and Momentum', 'url': 'https://ka82205.github.io/misery-and-momentum/', 'repo': 'misery-and-momentum', 'workflow': 'update.yml', 'clock': 22,
                        'title': 'Misery and Momentum'},
 }
 NAMES = dict({k: v['name'] for k, v in SITES.items()}, all='All three sites', monitor='The monitor')
-# Misery and Momentum's repository is renamed from fifty-two-keys to misery-and-momentum (December 2026), which moves its site
-# to ka82205.github.io/misery-and-momentum/. The site keeps the key 'fifty-two-keys' everywhere: in findings, in the monitor's
-# state and in what the sites send each other. settle() reads which name GitHub knows at the start of each pass.
+# Misery and Momentum's repository was renamed from fifty-two-keys to misery-and-momentum on December 9, 2026, which moved its
+# site to ka82205.github.io/misery-and-momentum/. The site keeps the key 'fifty-two-keys' everywhere: in findings, in the
+# monitor's state and in what the sites send each other. settle() checks the name GitHub knows at the start of each pass.
 MOVES = {'fifty-two-keys': 'misery-and-momentum'}
 
 

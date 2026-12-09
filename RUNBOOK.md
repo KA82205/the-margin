@@ -1,6 +1,6 @@
 # Keeping the three sites running
 
-This covers The Margin, Fifty-Two Keys and Tipping Point. Nothing here needs a computer of yours to be on, and nothing in
+This covers The Margin, Misery and Momentum and Tipping Point. Nothing here needs a computer of yours to be on, and nothing in
 the normal course needs anyone to run a script. One thing is done by hand, every few weeks, in a browser: saving a page
 from Civiqs and uploading it (see "What is done by hand"). A monitor watches all three every hour, puts right what it can,
 and e-mails only what it cannot (see "Monitoring").
@@ -10,16 +10,16 @@ and e-mails only what it cannot (see "Monitoring").
 | Site | Workflow | What it reads | What starts it |
 |---|---|---|---|
 | Tipping Point | `Update data and deploy site` | approval polls, national polls, the economy (FRED), state approval | the outside clock (minute 12 of each hour), GitHub's schedule (minute 17, often late), a `heartbeat`, a push (which is how a Civiqs page uploaded by hand is taken in), a run started by hand |
-| Fifty-Two Keys | `Update` | approval polls and polls naming a third candidate on every run; the economy (FRED), the forecasters' survey and, in the January after an election, the list of members of Congress, when a release could be out and on the day's first run | the outside clock (minute 22), GitHub's schedule (minute 7, often late), a `heartbeat`, a run started by hand |
-| The Margin | `Forecast` | the Tipping Point Nowcast (its models, national polls, approval) and state polls. Prediction markets and the Fifty-Two Keys count are read for comparison only, and FRED and the Survey of Professional Forecasters once a day for the Research tab's primaries and economy study | a notification from either of the other two, the outside clock (minute 42), GitHub's schedule (minute 37, often late), a `heartbeat`, a run started by hand |
+| Misery and Momentum | `Update` | approval polls and polls naming a third candidate on every run; the economy (FRED), the forecasters' survey and, in the January after an election, the list of members of Congress, when a release could be out and on the day's first run | the outside clock (minute 22), GitHub's schedule (minute 7, often late), a `heartbeat`, a run started by hand |
+| The Margin | `Forecast` | the Tipping Point Nowcast (its models, national polls, approval) and state polls. Prediction markets and Misery and Momentum's keys count are read for comparison only, and FRED and the Survey of Professional Forecasters once a day for the Research tab's primaries and economy study | a notification from either of the other two, the outside clock (minute 42), GitHub's schedule (minute 37, often late), a `heartbeat`, a run started by hand |
 
 Each run reads its sources, compares them with what the last result was made from, and stops there if nothing differs. Only
 a run that found something new recalculates, saves, archives and deploys. The first run of each day always goes through.
-For The Margin, "new" means something its forecast reads: a new Fifty-Two Keys count does not start one; a move in prediction
+For The Margin, "new" means something its forecast reads: a new keys count from Misery and Momentum does not start one; a move in prediction
 markets refreshes the comparison and the price record without a new official forecast; and if either cannot be read the
 run does not fail.
 
-The order is one-way: Tipping Point and Fifty-Two Keys never read The Margin, and The Margin never notifies anyone. Two kinds
+The order is one-way: Tipping Point and Misery and Momentum never read The Margin, and The Margin never notifies anyone. Two kinds
 of message go to The Margin: `upstream-updated`, when one of the other two has published something new, and `heartbeat`,
 which only means "check now". Every run of the other two sends The Margin a heartbeat if it has not started a run for 50
 minutes. A message that arrives when nothing has changed ends as a run with nothing new.
@@ -39,10 +39,13 @@ does not rest on GitHub's schedule: an outside clock asks for it.
 Set up on November 25, 2026 at [cron-job.org](https://cron-job.org) (free). Three jobs, one a site, each asking GitHub once
 an hour for that site's ordinary check: read the sources, stop if nothing is new. It cannot force a forecast.
 
-| | Tipping Point | Fifty-Two Keys | The Margin |
+| | Tipping Point | Misery and Momentum | The Margin |
 |---|---|---|---|
 | Every hour, at minute | 12 | 22 | 42 |
-| URL | `https://api.github.com/repos/KA82205/tipping-point/actions/workflows/update.yml/dispatches` | `https://api.github.com/repos/KA82205/fifty-two-keys/actions/workflows/update.yml/dispatches` | `https://api.github.com/repos/KA82205/the-margin/actions/workflows/update.yml/dispatches` |
+| URL | `https://api.github.com/repos/KA82205/tipping-point/actions/workflows/update.yml/dispatches` | `https://api.github.com/repos/KA82205/misery-and-momentum/actions/workflows/update.yml/dispatches` | `https://api.github.com/repos/KA82205/the-margin/actions/workflows/update.yml/dispatches` |
+
+Misery and Momentum's repository was named `fifty-two-keys` until December 9, 2026. Its job's URL has to name
+`misery-and-momentum`: GitHub forwards the old name when something reads, but not reliably when a request starts a run.
 
 The same for all three:
 
@@ -61,14 +64,14 @@ A run the clock starts is listed as "Check: outside clock", and [ops.html](https
 shows the last one for each site. An accepted request is not an update: ops.html reads runs, saved updates and deployments
 each on its own.
 
-**The order of the minutes matters a little.** Tipping Point (12) and Fifty-Two Keys (22) check before The Margin (42), so
+**The order of the minutes matters a little.** Tipping Point (12) and Misery and Momentum (22) check before The Margin (42), so
 whatever they publish in an hour is there for The Margin to read in the same hour. They also tell The Margin directly when
 they publish, so nothing waits for minute 42.
 
 **GitHub's API version.** GitHub's REST API is versioned by date. The version these sites first used, `2022-11-28`, is
 supported "for at least 24 months" after its successor `2026-03-10` came out in March 2026, so it can be withdrawn from
 about March 2028, in the middle of the primaries. The three jobs name `2026-03-10`, and so do the messages Tipping Point
-and Fifty-Two Keys send The Margin (`.github/workflows/update.yml` in each). When GitHub announces a version after
+and Misery and Momentum send The Margin (`.github/workflows/update.yml` in each). When GitHub announces a version after
 `2026-03-10`, the same two-year clock starts for it: change the header in the three jobs and in those two files.
 ops.html reads GitHub without naming a version, which GitHub answers with its oldest supported one; it uses only fields
 that have not changed.
@@ -107,7 +110,7 @@ data or an archive.
 | The hourly checks | Each site's last 40 runs, read step by step with their warnings, so a run listed as passed whose update step failed counts as failed. Whether a check has started in the last three hours; whether the outside clock started one; how the latest ended; runs that hang; messages to The Margin that were refused, and why |
 | The Margin's other jobs | The seven health files (`api/health/`), each against how often its job runs and where the election calendar stands; jobs that have stopped being started |
 | The sites | Each answers; each serves what its repository holds (a deployment that did not go through); no workflow is switched off; no repository nears GitHub's 60 days without activity |
-| What each site publishes | The Margin: the manifest, the forecast, the Senate, House and governor files (`output_checks.py`: every chance, interval, total and race), `data/inputs.json` (when each source was last read), the archive. Fifty-Two Keys: `keys.json` (all 52 keys, the count, the run-ahead, held keys, D01, the survey, the economic series, the August 1, 2028 deadline), its update log, its nomination reading. Tipping Point: the live feed, the Nowcast (states, electoral votes, both models, approval, the economy, Civiqs), the watch for the authors' forecasts, and what each run's log says of each source |
+| What each site publishes | The Margin: the manifest, the forecast, the Senate, House and governor files (`output_checks.py`: every chance, interval, total and race), `data/inputs.json` (when each source was last read), the archive. Misery and Momentum: `keys.json` (all 52 keys, the count, the run-ahead, held keys, D01, the survey, the economic series, the August 1, 2028 deadline), its update log, its nomination reading. Tipping Point: the live feed, the Nowcast (states, electoral votes, both models, approval, the economy, Civiqs), the watch for the authors' forecasts, and what each run's log says of each source |
 | Freshness | The last good read of each source, kept apart from the date of the newest figure it holds (a monthly series is up to date with a figure two months old) |
 | The method | The frozen method's numbers (40,000 simulated elections, the seed, the approval allowance of 15) and its settings; a large move in the forecast with no new input behind it |
 | Archives | Every kept forecast in the three archives, by its content: a file changed or removed is reported until it is restored |
@@ -138,13 +141,13 @@ issues are too; they hold no secret and nothing personal.
 started; the hourly check is started if none has for three hours; GitHub Pages is asked to publish again when the site is
 behind its repository; a workflow GitHub switched off for inactivity is switched back on (never one switched off by hand).
 Each at most three times a day, two and then four hours apart, never while the job is running or waiting. Tipping Point
-and Fifty-Two Keys put themselves right: each hourly check retries what failed in the last; Tipping Point deploys again
-when its site is behind its repository, and Fifty-Two Keys asks GitHub Pages to build again; their messages to The Margin
+and Misery and Momentum put themselves right: each hourly check retries what failed in the last; Tipping Point deploys again
+when its site is behind its repository, and Misery and Momentum asks GitHub Pages to build again; their messages to The Margin
 are tried twice and say GitHub's answer when they fail.
 
 ### Who watches the monitor
 
-The sites watch it as it watches them. Every hourly run of Tipping Point and of Fifty-Two Keys reads the monitor's report
+The sites watch it as it watches them. Every hourly run of Tipping Point and of Misery and Momentum reads the monitor's report
 (`status.json` on the branch `ops`); if it is more than three hours old they wake the monitor (with the same DISPATCH_TOKEN
 they use to tell The Margin of a change). If it is seven hours old, Tipping Point's run is marked failed at 7 a.m., 1 p.m.
 and 7 p.m. Eastern, so GitHub e-mails. A monitor run that cannot finish is marked failed at those hours too. Nothing needs
@@ -159,7 +162,7 @@ for a year.
 ### What each finding means
 
 Each finding has a key, shown in its issue's last line and on the dashboard. `<site>` is `the-margin`, `tipping-point` or
-`fifty-two-keys`.
+`fifty-two-keys` (Misery and Momentum, whose repository is `misery-and-momentum`).
 
 | Key | Severity | What it means | What to do |
 |---|---|---|---|
@@ -190,7 +193,7 @@ Each finding has a key, shown in its issue's last line and on the dashboard. `<s
 | `fifty-two-keys/survey`, `fifty-two-keys/releases` | WATCH | The forecasters' survey is overdue; an economic series runs further behind than usual | Nothing unless it lasts for months |
 | `fifty-two-keys/read/<source>`, `fifty-two-keys/nominations-read` | ACTION (the nominations: WATCH before 2028) | Approval polls, the economic series or the nomination sources not read for days | The run fails once a day and names it ("When a run ends as failed") |
 | `fifty-two-keys/deadline`, `fifty-two-keys/not-closed` | WATCH, ACTION | The closing date changed; or the count did not close on August 1, 2028 | Confirm; run the workflow by hand |
-| `all/votehub-old` | WATCH (ACTION from May 15 to July 31, 2028) | VoteHub's approval feed has no poll newer than ten days, though it was read | Compare with VoteHub's site; June 2028 approval is scored from it by Fifty-Two Keys |
+| `all/votehub-old` | WATCH (ACTION from May 15 to July 31, 2028) | VoteHub's approval feed has no poll newer than ten days, though it was read | Compare with VoteHub's site; June 2028 approval is scored from it by Misery and Momentum's keys |
 | `tipping-point/civiqs` | WATCH at 28 days, ACTION at 35 | The Civiqs copy is getting old | Upload a new page ("Every few weeks: the Civiqs page") |
 | `tipping-point/economy-old` | WATCH at four months behind, ACTION at five | The state economic indexes have not moved on | Check whether the Philadelphia Fed has published; the run log says why it was not read |
 | `tipping-point/h2h-stale`, `tipping-point/h2h-old`, `tipping-point/source/<source>` | WATCH | The 2028 polls came from the last good copy, or none is recent; a source without a good read for a day | Usually passes |
@@ -290,11 +293,11 @@ Four secrets, all optional, set under each repository's Settings, Secrets and va
 a commit, a message or a chat. The outside clock's token (above) is not a secret of any repository: it lives only in the
 scheduling service.
 
-**`FRED_API_KEY`** (Fifty-Two Keys; Tipping Point if it has one). A free key from fred.stlouisfed.org, My Account, API
+**`FRED_API_KEY`** (Misery and Momentum; Tipping Point if it has one). A free key from fred.stlouisfed.org, My Account, API
 Keys. Without it FRED's download links do not answer GitHub's servers and the economic figures are not refreshed; the run
 says so and ends as failed.
 
-**`DISPATCH_TOKEN`** (Fifty-Two Keys and Tipping Point). Lets a site tell The Margin the moment it has published something
+**`DISPATCH_TOKEN`** (Misery and Momentum and Tipping Point). Lets a site tell The Margin the moment it has published something
 new, and wake it when it has gone quiet. It is saved in both repositories and both have used it: Fifty-Two Keys at 19:01 UTC
 and Tipping Point at 21:48 UTC on November 25, 2026. It is a fine-grained token with no expiry, limited to `the-margin`,
 Contents: Read and write.
@@ -303,7 +306,7 @@ If it is ever revoked the two sites carry on, their logs say "No DISPATCH_TOKEN 
 told, and The Margin finds their changes at its own next run. To replace it: GitHub, Settings, Developer settings,
 Fine-grained tokens, Generate new token; Only select repositories, `the-margin`; Repository permissions, Contents: Read and
 write; then save it as `DISPATCH_TOKEN` under Settings, Secrets and
-variables, Actions in `tipping-point` and in `fifty-two-keys`, and delete the old token.
+variables, Actions in `tipping-point` and in `misery-and-momentum`, and delete the old token.
 
 Without the token nothing breaks. The Margin's own scheduled run is the fallback.
 
@@ -311,7 +314,7 @@ Without the token nothing breaks. The Margin's own scheduled run is the fallback
 the Senate tab and not used in the forecast. Without it the money job stops, its health file says `FEC_API_KEY is not
 set`, and the Senate tab keeps the last totals.
 
-**`BLS_API_KEY`** (Fifty-Two Keys). Not needed. The second-source check asks the Bureau of Labor Statistics without a key,
+**`BLS_API_KEY`** (Misery and Momentum). Not needed. The second-source check asks the Bureau of Labor Statistics without a key,
 which allows a few requests a day from each address; GitHub's servers share addresses, so on some days the Bureau may
 answer that the allowance is used up. Then a held figure simply stays held until the next run. A free key from
 bls.gov/developers, saved under this name, removes that limit.
@@ -364,17 +367,17 @@ which marks it once it is more than five weeks old.
 ### Once, in early 2028: the Primary Model's call
 
 The Research tab's "Can the primaries and the economy call it together?" and Misery and Momentum's forecast (the same
-call, since December 2026; the site was called Fifty-Two Keys, and its repository still is) need Helmut Norpoth's Primary Model forecast for 2028, which he publishes after the early primaries
+call, since December 2026; the site was called Fifty-Two Keys until then, and its repository is now `misery-and-momentum`) need Helmut Norpoth's Primary Model forecast for 2028, which he publishes after the early primaries
 (primarymodel.com). The operations check reads primarymodel.com daily from January 2028 and asks for it once it appears;
 until it is entered the study says the model has made no call, and Misery and Momentum's call keeps following the economy. When it is
-out, set the line `PRIMARY_MODEL_NEXT = {2028: None}` in both `the-margin/misery.py` and `fifty-two-keys/economy_rules.py`
+out, set the line `PRIMARY_MODEL_NEXT = {2028: None}` in both `the-margin/misery.py` and `misery-and-momentum/economy_rules.py`
 to `True` if it favors the Republicans' nominee (the party in power) or `False` if it favors the Democrats', and commit
 both. The next run of each site shows it. Nothing in The Margin's forecast depends on it.
 
 ### Once, on November 1, 2028: Misery and Momentum's official call
 
 At noon Eastern on Wednesday, November 1, 2028, a week before Election Day, Misery and Momentum's call becomes the official
-2028 call: the first hourly update after that moment writes it to `fifty-two-keys/data/official_call_2028.json`, once,
+2028 call: the first hourly update after that moment writes it to `misery-and-momentum/data/official_call_2028.json`, once,
 and nothing changes it after. Nothing to do. If the file is still missing on November 2 the operations check raises an
 ACTION; starting the update (or any run that reaches `forecast.py`) writes it.
 
@@ -382,12 +385,12 @@ ACTION; starting the update (or any run that reaches `forecast.py`) writes it.
 
 | What | How you will know | What to do |
 |---|---|---|
-| Two sources contradict each other on a nomination key (E04 to E07), or the nominee is replaced after a convention | The Fifty-Two Keys page shows the key as held with the reason; from 2028 the run fails once a day while it lasts | Usually nothing: the next run looks again, and New Hampshire's own count settles a dispute about New Hampshire when its site answers. If it does not clear, put the figure in by hand with its source (`data/outlook.json` for E04, `data/nh_primaries.csv` for New Hampshire); the entry is compared with the sources. A source that has simply not been updated holds nothing |
-| A large, real move in an economic series on a day its publisher cannot be reached | The Fifty-Two Keys run fails once a day and names the series | Usually nothing: the next run asks the publisher again. To let it in after a look, start the workflow by hand with the series in the `trust` box |
+| Two sources contradict each other on a nomination key (E04 to E07), or the nominee is replaced after a convention | Misery and Momentum's keys feed shows the key as held with the reason; from 2028 the run fails once a day while it lasts | Usually nothing: the next run looks again, and New Hampshire's own count settles a dispute about New Hampshire when its site answers. If it does not clear, put the figure in by hand with its source (`data/outlook.json` for E04, `data/nh_primaries.csv` for New Hampshire); the entry is compared with the sources. A source that has simply not been updated holds nothing |
+| A large, real move in an economic series on a day its publisher cannot be reached | Misery and Momentum's run fails once a day and names the series | Usually nothing: the next run asks the publisher again. To let it in after a look, start the workflow by hand with the series in the `trust` box |
 | The authors of Tipping Point's models publish a 2028 forecast | Tipping Point's run carries a warning naming the article; `docs/watch.json` lists it | `python pipeline/put_in.py`, as Tipping Point's readme says |
 | A token lapses, or GitHub withdraws an API version | GitHub e-mails you; the scheduling service e-mails when its jobs fail | See "The outside clock" above |
 
-The "Source samples" workflow in `the-margin` and the "Nomination sources check" workflow in `fifty-two-keys` are started by
+The "Source samples" workflow in `the-margin` and the "Nomination sources check" workflow in `misery-and-momentum` are started by
 hand and change nothing: the first fetches a sample from each outside source onto a side branch, the second prints what the
 nomination reader makes of the live pages for 2016, 2020, 2024 and 2028. Use them if a source seems to have changed shape.
 
@@ -404,7 +407,7 @@ If a fault has to be fixed: change the code, add a line to `data/methods.json` s
 `python status.py` and `python update.py --force`. The archive keeps every earlier forecast as it was, the page marks the
 day on its history chart, and the next check publishes a forecast whose reason reads "the method".
 
-Fifty-Two Keys' rules are locked (`locked_keys.csv`, `tests/test_model.py`). Tipping Point's two models follow their
+The keys' rules in `misery-and-momentum` are locked (`locked_keys.csv`, `tests/test_model.py`). Tipping Point's two models follow their
 authors' published methods and are not adjusted.
 
 ## Checking that everything still works
@@ -420,11 +423,11 @@ authors' published methods and are not adjusted.
                       studies, after python research.py and python make_page.py: node tests/browser_pollyvote.js and
                       node tests/browser_stocks.js)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
-    fifty-two-keys    python -m pytest tests
+    misery-and-momentum python -m pytest tests
     tipping-point     python pipeline/tests/test_runs.py && python pipeline/tests/test_civiqs.py
 
 Each workflow runs its repository's tests before it reads anything, and stops if one fails.
 
 Every forecast The Margin has kept is in `docs/archive/` with the versions of the other two sites it was made from; the
-Nowcast file itself is in `docs/archive/upstream/`. Fifty-Two Keys keeps its runs in `archive/` and its calls in
+Nowcast file itself is in `docs/archive/upstream/`. Misery and Momentum keeps its runs in `archive/` and its calls in
 `data/key_calls.csv`; Tipping Point keeps its runs in `docs/record/`. None of these is ever rewritten.
