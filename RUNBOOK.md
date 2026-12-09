@@ -366,10 +366,17 @@ which marks it once it is more than five weeks old.
 The Research tab's "Can the primaries and the economy call it together?" and Misery and Momentum's forecast (the same
 call, since December 2026; the site was called Fifty-Two Keys, and its repository still is) need Helmut Norpoth's Primary Model forecast for 2028, which he publishes after the early primaries
 (primarymodel.com). The operations check reads primarymodel.com daily from January 2028 and asks for it once it appears;
-until it is entered the study says the model has made no call, and Misery and Momentum's call stays provisional. When it is
+until it is entered the study says the model has made no call, and Misery and Momentum's call keeps following the economy. When it is
 out, set the line `PRIMARY_MODEL_NEXT = {2028: None}` in both `the-margin/misery.py` and `fifty-two-keys/economy_rules.py`
 to `True` if it favors the Republicans' nominee (the party in power) or `False` if it favors the Democrats', and commit
 both. The next run of each site shows it. Nothing in The Margin's forecast depends on it.
+
+### Once, on November 1, 2028: Misery and Momentum's official call
+
+At noon Eastern on Wednesday, November 1, 2028, a week before Election Day, Misery and Momentum's call becomes the official
+2028 call: the first hourly update after that moment writes it to `fifty-two-keys/data/official_call_2028.json`, once,
+and nothing changes it after. Nothing to do. If the file is still missing on November 2 the operations check raises an
+ACTION; starting the update (or any run that reaches `forecast.py`) writes it.
 
 ### Exceptions, each of which announces itself
 

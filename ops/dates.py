@@ -152,6 +152,25 @@ def m_close(ctx):
     return ('upcoming' if ctx.today < D(2028, 8, 1) else 'late'), f"{(ctx.data.get('keys') or {}).get('horizon', {}).get('days_to_close', '?')} days to go"
 
 
+def m_official(ctx):
+    """Misery and Momentum locks its official 2028 call at the first update after noon Eastern on November 1, 2028
+    (fifty-two-keys/forecast.py writes data/official_call_2028.json once)."""
+    if ctx.today < D(2028, 11, 1): return 'upcoming', 'noon Eastern, November 1, 2028'
+    try:
+        o = ctx.web.json(raw('fifty-two-keys', 'data/official_call_2028.json'))
+    except Failed:
+        o = None
+    if o and o.get('call'): return 'done', 'the official call: the ' + ('Democrats' if o['call'] == 'D' else 'Republicans')
+    if ctx.today >= D(2028, 11, 2):
+        ctx.add(Finding('milestone/official-call', 'ACTION', 'fifty-two-keys', 'Forecast', "Misery and Momentum's official 2028 call was due at noon Eastern on November 1, 2028 and is not locked",
+                        since='2028-11-01', link=repo_url('fifty-two-keys', '/actions/workflows/update.yml'),
+                        cause='No update has run since the moment, or the runs since then failed before the forecast step.',
+                        working='The site still shows the call as it stands; only the lock is missing.',
+                        fix='The next update that runs through forecast.py locks it (data/official_call_2028.json).', you='Yes: start the update, or ask in a chat.'))
+        return 'late', 'not locked yet'
+    return 'watched', 'locked by the first update after noon Eastern'
+
+
 def m_freeze(ctx):
     if ctx.data.get('tp_frozen'): return 'done', 'the academic forecast is fixed; the live feed keeps updating'
     if ctx.today < D(2028, 8, 6): return 'upcoming', ''
@@ -201,6 +220,7 @@ MILESTONES = [
     ('2028-08-01', 'fifty-two-keys', "Misery and Momentum: the keys' count closes on the figures published by this day", m_close),
     ('2028-08-06', 'tipping-point', "Tipping Point posts its final forecast and fixes it; its live feed keeps supplying The Margin", m_freeze),
     ('2028-10-15', 'monitor', 'Log in to healthchecks.io once more (a year after the last)', m_reminder('a yearly log-in keeps the outside alarm')),
+    ('2028-11-01', 'fifty-two-keys', "Misery and Momentum makes its official 2028 call (noon Eastern) and locks it", m_official),
     ('2028-11-07', 'all', 'Election Day: The Margin keeps updating through it', m_election),
     ('2028-12-26', 'the-margin', 'The 2028 results go into the Senate, House and governor models', m_results(2028)),
 ]
@@ -267,7 +287,7 @@ def norpoth(ctx):
                            'how': "Set PRIMARY_MODEL_NEXT = {2028: True} in the-margin/misery.py and in fifty-two-keys/economy_rules.py if it favors the party in power's nominee, False if the challengers', and commit both (RUNBOOK.md). Or say it in a chat."})
         ctx.add(Finding('the-margin/norpoth', 'ACTION', 'the-margin', 'Research data', "primarymodel.com appears to show Norpoth's 2028 call, and it is not entered yet",
                         detail=rec['found'], since=rec.get('first'), link=NORPOTH, cause='Published; it is entered by hand (one line in each of two files).',
-                        working="The Margin: its Research tab only. Misery and Momentum: its call stays provisional, and a call for the party in power cannot be confirmed, until it is in.",
+                        working="The Margin: its Research tab only. Misery and Momentum: its call keeps following the economy, and a call for the party in power cannot be confirmed, until it is in.",
                         fix="Set PRIMARY_MODEL_NEXT in the-margin/misery.py and fifty-two-keys/economy_rules.py (RUNBOOK.md, Once, in early 2028).", you='Yes: one line in each, or say the call in a chat.'))
         return 'a 2028 call appears to be out: ' + rec['found'][:80]
     if rec.get('failed_on') and rec.get('failed_on') == str(ctx.today) and ctx.days_old(rec.get('read')) and ctx.days_old(rec.get('read')) > 3:
