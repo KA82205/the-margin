@@ -26,7 +26,7 @@ import argparse, datetime as dt, hashlib, json, os, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:] = [p for p in sys.path if os.path.abspath(p or '.') != HERE]     # run as a script, ops/ itself must not hide Python's own modules
 sys.path.insert(0, os.path.dirname(HERE))
-from ops import dates, incidents, recover, runs, sites                                     # noqa: E402
+from ops import base, dates, incidents, recover, runs, sites                               # noqa: E402
 from ops.base import NAMES, RANK, SITES, UTC, Ctx, Finding, iso, say_time, when             # noqa: E402
 from ops.web import Web                                                                     # noqa: E402
 
@@ -41,6 +41,10 @@ def run(web, state, now=None, issues=None, dry=False, deadman=False, tests_ok=Tr
     now = now or dt.datetime.now(UTC)
     ctx = Ctx(now=now, web=web, state=state)
     ctx.data['deadman'] = deadman
+    try:
+        base.settle(web)                                          # which name each renamed repository has on GitHub
+    except Exception as e:                                        # noqa: BLE001
+        ctx.errors.append(f'base.settle: {type(e).__name__}: {e}')
     for step in STEPS:
         try:
             step(ctx)

@@ -4,7 +4,7 @@ The last time a source was read is kept apart from the date of the newest figure
 monthly is up to date with a figure two months old, and a feed read this hour can still hold nothing newer than last week.
 """
 import datetime as dt, os, json, math, re, sys
-from .base import OWNER, SITES, Finding, day, hours, iso, months_between, raw, repo_url, say_age, say_day, site_file, when
+from .base import OWNER, SITES, Finding, day, gh_repo, hours, iso, months_between, raw, repo_url, say_age, say_day, site_file, when
 from .runs import js_object
 from .web import Failed
 
@@ -597,7 +597,7 @@ def archives(ctx):
     known = ctx.state.setdefault('archives', {})
     for repo, path, skip in ARCHIVES:
         try:
-            tree = ctx.web.gh(f'/repos/{OWNER}/{repo}/git/trees/main:{path}')
+            tree = ctx.web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/git/trees/main:{path}')
         except Failed as e:
             ctx.note(f'{repo}/{path}: not listed ({e})'); continue
         now = {t['path']: t['sha'] for t in tree.get('tree') or [] if t.get('type') == 'blob' and t['path'] not in skip}

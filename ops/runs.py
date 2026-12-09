@@ -10,7 +10,7 @@ and only call the run failed three times a day. So each run is read step by step
     cancelled        stopped, by a time limit or by a newer run in the queue
 """
 import datetime as dt, json, re
-from .base import OWNER, SITES, Finding, hours, iso, repo_url, say_age, say_time, site_file, raw, when, ET
+from .base import OWNER, SITES, Finding, gh_repo, hours, iso, repo_url, say_age, say_time, site_file, raw, when, ET
 from .web import Failed
 
 HIDDEN = re.compile(r'failed this hour|step failed on this run|could not be made this time', re.I)
@@ -41,7 +41,7 @@ KIND_WORDS = {'clock': 'the outside clock', 'monitor': 'the monitor', 'heartbeat
 def classify(web, repo, run, log=False):
     """One completed run, step by step: its result, the step that failed, its warnings, and for Tipping Point what each
     source gave (from the run's log)."""
-    jobs = web.gh(f'/repos/{OWNER}/{repo}/actions/runs/{run["id"]}/jobs?per_page=20')['jobs']
+    jobs = web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/actions/runs/{run["id"]}/jobs?per_page=20')['jobs']
     notes, failed_step, saved, deploy, deprecated, steps = [], None, False, None, False, {}
     for j in jobs:
         for s in j.get('steps') or []:
@@ -50,7 +50,7 @@ def classify(web, repo, run, log=False):
             if re.match(r'^Save', s.get('name', '')) and s.get('conclusion') == 'success': saved = True
         if j.get('name') == 'deploy': deploy = j.get('conclusion')
         try:
-            ann = web.gh(f'/repos/{OWNER}/{repo}/check-runs/{j["id"]}/annotations?per_page=50') or []
+            ann = web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/check-runs/{j["id"]}/annotations?per_page=50') or []
         except Failed:
             ann = []
         for a in ann:
@@ -75,7 +75,7 @@ def classify(web, repo, run, log=False):
     if result in ('failed', 'failed attempt') and failed_step and TEST_STEP.search(failed_step):
         job = next((j for j in jobs if any(s.get('name') == failed_step for s in j.get('steps') or [])), None)
         try:
-            lines = _window(web.gh_log(f'/repos/{OWNER}/{repo}/actions/jobs/{job["id"]}/logs').splitlines(), steps[failed_step]) if job else []
+            lines = _window(web.gh_log(f'/repos/{OWNER}/{gh_repo(repo)}/actions/jobs/{job["id"]}/logs').splitlines(), steps[failed_step]) if job else []
         except Failed:
             lines = []
         rec['fail'] = test_failure(lines)
@@ -159,7 +159,7 @@ def main_workflows(ctx):
     for repo, S in SITES.items():
         name = S['name']; wf = S['workflow']; link = repo_url(repo, f'/actions/workflows/{wf}')
         try:
-            runs = ctx.web.gh(f'/repos/{OWNER}/{repo}/actions/workflows/{wf}/runs?per_page=40')['workflow_runs']
+            runs = ctx.web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/actions/workflows/{wf}/runs?per_page=40')['workflow_runs']
         except Failed as e:
             ctx.add(Finding(f'{repo}/runs-unread', 'WATCH', repo, 'Hourly check', f"GitHub's record of runs could not be read ({e.status})",
                             link=link, notify_after=360, cause='GitHub answered with an error; usually passing.'))
@@ -329,7 +329,7 @@ def margin_jobs(ctx):
 def workflow_states(ctx):
     for repo in SITES:
         try:
-            wfs = ctx.web.gh(f'/repos/{OWNER}/{repo}/actions/workflows?per_page=50')['workflows']
+            wfs = ctx.web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/actions/workflows?per_page=50')['workflows']
         except Failed as e:
             ctx.note(f'{repo}: workflows not read ({e})'); continue
         ctx.data.setdefault('workflows', {})[repo] = wfs
@@ -385,7 +385,7 @@ def pages(ctx):
         since = None
         if behind:
             try:
-                c = ctx.web.gh(f'/repos/{OWNER}/{repo}/commits?path={kept}&per_page=1')
+                c = ctx.web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/commits?path={kept}&per_page=1')
                 since = c[0]['commit']['committer']['date'] if c else None
             except Failed:
                 pass
@@ -403,7 +403,7 @@ def pages(ctx):
 
 def _deployment(ctx, repo):
     try:
-        d = ctx.web.gh(f'/repos/{OWNER}/{repo}/deployments?environment=github-pages&per_page=1')
+        d = ctx.web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/deployments?environment=github-pages&per_page=1')
         if not d: return None
         st = ctx.web.gh(d[0]['statuses_url'].replace('https://api.github.com', '') + '?per_page=1') or []
         return {'at': (st[0] if st else d[0]).get('created_at'), 'state': (st[0] if st else {}).get('state') or 'started'}
@@ -416,7 +416,7 @@ def inactivity(ctx):
     """GitHub switches off the scheduled workflows of a public repository with no activity for 60 days."""
     for repo in SITES:
         try:
-            c = ctx.web.gh(f'/repos/{OWNER}/{repo}/commits?per_page=1')
+            c = ctx.web.gh(f'/repos/{OWNER}/{gh_repo(repo)}/commits?per_page=1')
         except Failed:
             continue
         at = c[0]['commit']['committer']['date'] if c else None

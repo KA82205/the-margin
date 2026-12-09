@@ -22,14 +22,37 @@ SITES = {
                        'title': 'Misery and Momentum'},
 }
 NAMES = dict({k: v['name'] for k, v in SITES.items()}, all='All three sites', monitor='The monitor')
+# Misery and Momentum's repository is renamed from fifty-two-keys to misery-and-momentum (December 2026), which moves its site
+# to ka82205.github.io/misery-and-momentum/. The site keeps the key 'fifty-two-keys' everywhere: in findings, in the monitor's
+# state and in what the sites send each other. settle() reads which name GitHub knows at the start of each pass.
+MOVES = {'fifty-two-keys': 'misery-and-momentum'}
+
+
+def gh_repo(site):
+    """The GitHub repository a site lives in now."""
+    return SITES.get(site, {}).get('repo', site)
+
+
+def settle(web):
+    """Each site whose repository is renamed: the new name and address once GitHub answers for the new name, the old ones
+    while it says there is none (404). If GitHub does not answer, the last pass's stand."""
+    from .web import Failed
+    for site, new in MOVES.items():
+        try:
+            moved = (web.gh(f'/repos/{OWNER}/{new}') or {}).get('name') == new
+        except Failed as e:
+            if e.status != 404: continue
+            moved = False
+        name = new if moved else site
+        SITES[site].update(repo=name, url=f'https://ka82205.github.io/{name}/')
 
 
 def repo_url(repo, rest=''):
-    return f'https://github.com/{OWNER}/{repo}' + rest
+    return f'https://github.com/{OWNER}/{gh_repo(repo)}' + rest
 
 
 def raw(repo, path, ref='main'):
-    return f'https://raw.githubusercontent.com/{OWNER}/{repo}/{ref}/{path}'
+    return f'https://raw.githubusercontent.com/{OWNER}/{gh_repo(repo)}/{ref}/{path}'
 
 
 def site_file(repo, path):

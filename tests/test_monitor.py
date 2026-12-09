@@ -4,6 +4,7 @@ the network and nothing is written outside a scratch folder. Each case breaks on
 of it, and that it notifies once, at the right time, and says when it clears:
 
     a healthy hour                         nothing to report, nothing notified
+    a repository renamed                   Misery and Momentum's, read under its new name and address once GitHub has it
     the outside clock stops                at all three sites (one incident), or at one
     a check fails                          listed as failed, or listed as passed with its update step failed; a failure that
                                            passes within the hour is never notified; one that lasts is, once
@@ -24,7 +25,7 @@ import copy, datetime as dt, gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT); os.chdir(ROOT)
 from ops import monitor, incidents
 from ops.web import Web
-from ops.base import UTC, ET
+from ops.base import UTC, ET, MOVES
 
 WORLD = json.load(gzip.open(os.path.join(HERE, 'fixtures', 'monitor_world.json.gz'), 'rt', encoding='utf-8'))
 G = 'https://ka82205.github.io/'; R = 'https://raw.githubusercontent.com/KA82205/'
@@ -41,9 +42,12 @@ def z(x):
 
 
 class World:
-    """The three sites at one hour: their files (editable) and their runs on GitHub (made up hour by hour)."""
-    def __init__(self, now):
-        self.now = now; self.pages = copy.deepcopy(WORLD['pages']); self.calls = []; self.issues = {}; self.comments = {}
+    """The three sites at one hour: their files (editable) and their runs on GitHub (made up hour by hour). renamed: Misery
+    and Momentum's repository has its new name (misery-and-momentum), and its files are served only under it."""
+    def __init__(self, now, renamed=False):
+        self.renamed = renamed; self.mm = MOVES['fifty-two-keys'] if renamed else 'fifty-two-keys'
+        move = lambda u: u.replace(G + 'fifty-two-keys/', G + self.mm + '/').replace(R + 'fifty-two-keys/', R + self.mm + '/')
+        self.now = now; self.pages = {move(k): v for k, v in copy.deepcopy(WORLD['pages']).items()}; self.calls = []; self.issues = {}; self.comments = {}
         self.runs = {r: [] for r in CLOCK}; self.jobs = {}; self.notes = {}; self.logs = {}; self.trees = {}; self.commits = {}
         self.fresh(now)
         for repo in CLOCK: self.hourly(repo)
@@ -81,13 +85,13 @@ class World:
         for job in ('senate-forecast', 'house-forecast', 'governor-forecast', 'senate-money', 'senate-after', 'house-after', 'governor-after'):
             u = G + f'the-margin/api/health/{job}.json'; h = self.get(u); grace = 1 if job.endswith('forecast') else 2 if job == 'senate-money' else 8
             h.update(last_run=d, last_success=d, overdue_after=str(today + dt.timedelta(days=grace)), ok=True, error=None, failing_since=None); self.put(u, h)
-        k = self.get(G + 'fifty-two-keys/keys.json'); k['date'] = d
+        k = self.get(G + self.mm + '/keys.json'); k['date'] = d
         k['horizon']['days_to_close'] = (dt.date(2028, 8, 1) - today).days
-        self.put(G + 'fifty-two-keys/keys.json', k); self.put(R + 'fifty-two-keys/main/docs/keys.json', k)
-        u = self.get(R + 'fifty-two-keys/main/data/update_log.json'); u['read_on'] = {'economy': d, 'polls': d}; self.put(R + 'fifty-two-keys/main/data/update_log.json', u)
-        a = self.get(R + 'fifty-two-keys/main/data/approval_polls.json'); a['fetched'] = d
-        a['polls'][-1]['end'] = str(today - dt.timedelta(days=2)); self.put(R + 'fifty-two-keys/main/data/approval_polls.json', a)
-        p = self.get(R + 'fifty-two-keys/main/data/primaries.json'); p['checked'] = d; self.put(R + 'fifty-two-keys/main/data/primaries.json', p)
+        self.put(G + self.mm + '/keys.json', k); self.put(R + self.mm + '/main/docs/keys.json', k)
+        u = self.get(R + self.mm + '/main/data/update_log.json'); u['read_on'] = {'economy': d, 'polls': d}; self.put(R + self.mm + '/main/data/update_log.json', u)
+        a = self.get(R + self.mm + '/main/data/approval_polls.json'); a['fetched'] = d
+        a['polls'][-1]['end'] = str(today - dt.timedelta(days=2)); self.put(R + self.mm + '/main/data/approval_polls.json', a)
+        p = self.get(R + self.mm + '/main/data/primaries.json'); p['checked'] = d; self.put(R + self.mm + '/main/data/primaries.json', p)
         L = self.js(G + 'tipping-point/live.js'); L['as_of'] = d; L['generated_at'] = stamp
         self.put_js(G + 'tipping-point/live.js', L, 'LIVE'); self.put_js(R + 'tipping-point/main/docs/live.js', L, 'LIVE')
         N = self.js(G + 'tipping-point/nowcast.js'); N['as_of'] = d; N['generated_at'] = stamp
@@ -125,7 +129,7 @@ class World:
         title = {'clock': 'Check: outside clock', 'schedule': 'Check: schedule', 'told': 'Told by another site'}[kind]
         run = {'id': rid, 'created_at': z(when), 'updated_at': z(when + dt.timedelta(minutes=2)), 'run_started_at': z(when), 'status': 'completed',
                'conclusion': 'failure' if result == 'failed' else 'success', 'display_title': title,
-               'event': {'clock': 'workflow_dispatch', 'schedule': 'schedule', 'told': 'repository_dispatch'}[kind], 'html_url': f'https://github.com/KA82205/{repo}/actions/runs/{rid}'}
+               'event': {'clock': 'workflow_dispatch', 'schedule': 'schedule', 'told': 'repository_dispatch'}[kind], 'html_url': f'https://github.com/KA82205/{self.gh(repo)}/actions/runs/{rid}'}
         self.runs[repo] = sorted(self.runs[repo] + [run], key=lambda r: r['created_at'], reverse=True)
         a, b = when + dt.timedelta(seconds=40), when + dt.timedelta(seconds=90)
         upd = {'tipping-point': 'Fetch latest polls and economic data, run the model if anything is new'}.get(repo, 'Read the sources')
@@ -145,11 +149,18 @@ class World:
         return run
 
     # ------------------------------------------------------------------------------------------------- GitHub's API
+    def gh(self, site):
+        return self.mm if site == 'fifty-two-keys' else site
+
     def api(self, method, path, body):
         self.calls.append((method, path, body))
         p = path.split('?')[0]; q = path.split('?')[1] if '?' in path else ''
+        named = {self.gh(s): s for s in CLOCK}                    # the repositories GitHub has, and the site each holds
+        m = re.fullmatch(r'/repos/KA82205/([\w-]+)', p)
+        if m: return (200, {'name': m.group(1)}) if m.group(1) in named else (404, {'message': 'Not Found'})
         m = re.match(r'/repos/KA82205/([\w-]+)/(.*)', p)
-        repo, rest = m.group(1), m.group(2)
+        if m.group(1) not in named: return 404, {'message': f'no repository named {m.group(1)} in this world'}
+        repo, rest = named[m.group(1)], m.group(2)
         if rest == 'actions/workflows/update.yml/runs' and 'status=' not in q:
             return 200, {'workflow_runs': self.runs[repo][:40]}
         if re.match(r'actions/workflows/[\w.-]+/runs', rest) and 'status=' in q:
@@ -164,7 +175,7 @@ class World:
             files = {'the-margin': ['update.yml', 'senate.yml', 'house.yml', 'governor.yml', 'senate-money.yml', 'monitor.yml'], 'tipping-point': ['update.yml'], 'fifty-two-keys': ['update.yml']}[repo]
             return 200, {'workflows': [{'name': f, 'path': f'.github/workflows/{f}', 'state': getattr(self, 'states', {}).get((repo, f), 'active'), 'html_url': 'u'} for f in files]}
         if rest == 'deployments':
-            return 200, [{'statuses_url': f'https://api.github.com/repos/KA82205/{repo}/deployments/1/statuses', 'created_at': self.commits[repo]}]
+            return 200, [{'statuses_url': f'https://api.github.com/repos/KA82205/{self.gh(repo)}/deployments/1/statuses', 'created_at': self.commits[repo]}]
         if rest == 'deployments/1/statuses':
             return 200, [{'state': getattr(self, 'deploy_state', {}).get(repo, 'success'), 'created_at': self.commits[repo]}]
         if rest == 'commits':
@@ -226,6 +237,17 @@ def main():
     check(not w.issues and not ctx.errors, 'a healthy hour: nothing notified, every check ran')
     check(any(s['name'].startswith('Approval polls (VoteHub') for s in st['sources']) and st['milestones'], 'the dashboard has sources and milestones')
     check(all(c.get('last_check') for s in st['sites'].values() for c in s['components'] if c['name'] == 'Hourly check'), 'each hourly check has a last good check')
+    check(st['sites']['fifty-two-keys']['url'] == G + 'fifty-two-keys/', 'before the rename: the old address')
+
+    # Misery and Momentum's repository renamed: the new name and address are read, and nothing is wrong
+    w = World(T0, renamed=True); state = {}
+    ctx, st, inc = go(w, state)
+    paths = [c[1] for c in w.calls]
+    check(st['health'] == 'OK' and not inc and not ctx.errors and not w.issues, f'the renamed repository: nothing to report, found {list(inc)} {ctx.errors}')
+    check(any('/repos/KA82205/misery-and-momentum/' in p for p in paths) and not any('/repos/KA82205/fifty-two-keys/' in p for p in paths)
+          and st['sites']['fifty-two-keys']['url'] == G + 'misery-and-momentum/', 'the renamed repository: read under its new name and address')
+    ctx, st, inc = go(World(T0), {})
+    check(not inc and st['sites']['fifty-two-keys']['url'] == G + 'fifty-two-keys/', 'and the old name again when GitHub has no new one')
 
     # the outside clock stops at all three sites; GitHub's schedule still starts runs
     w = World(T0)
