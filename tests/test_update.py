@@ -3,7 +3,7 @@ not news, and a forecast once kept is never written over.
 
     python tests/test_update.py
 """
-import copy, json, os, sys, tempfile
+import contextlib, copy, io, json, os, sys, tempfile
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, HERE)
@@ -172,7 +172,9 @@ def test_the_economic_figures_for_research_never_touch_the_forecast():
         drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed')}
         assert drop(inp) == drop(plain) and not any('FRED' in f or 'econom' in f for f in failed), 'nothing the forecast reads changes, and FRED is not a source the forecast needs'
         U.ECON.clear(); U.ECONOMY = lambda: (_ for _ in ()).throw(RuntimeError('FRED did not answer'))
-        _, inp, _, _ = U.read(held, '2026-12-02', True, False, economy=True)
+        with contextlib.redirect_stdout(io.StringIO()) as said:   # the outage is made up here: its warning stays out of the run's log
+            _, inp, _, _ = U.read(held, '2026-12-02', True, False, economy=True)
+        assert 'not read (RuntimeError: FRED did not answer)' in said.getvalue(), 'the warning is still given'
         assert 'FRED did not answer' in inp['economy_failed'] and inp['read'].get('economy') == (held.get('read') or {}).get('economy'), 'a failure is recorded, and the last good reading stands'
         assert drop(inp) == drop(U.read(held, '2026-12-02', True, False)[1])
     finally:
