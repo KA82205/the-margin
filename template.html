@@ -266,7 +266,7 @@ footer .sis{align-items:baseline;margin-bottom:16px;padding-bottom:16px;border-b
 #sn-t{min-width:600px}#sn-t td small{display:block;color:var(--muted);font-size:12px;line-height:16px}
 #sn-t tr{scroll-margin-top:calc(var(--navh,56px) + 16px)}#sn-t tr.on td{background:var(--raised)}
 #sn-t .who i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.sn-line svg{display:block;width:100%;height:auto}
+.sn-line svg{display:block;width:100%;height:auto}.sn-line .lb{fill:var(--ink);font:500 12px var(--sans)}.sn-line .sn-hit{cursor:crosshair}
 .hemi svg{display:block;width:100%;height:auto}
 .hemi circle{cursor:pointer}.hemi circle:hover,.hemi circle:focus-visible{stroke:var(--ink);stroke-width:2;outline:none}
 .hemi .ax{fill:var(--muted);font:400 12px var(--sans)}.hemi .lb{fill:var(--ink);font:500 13px var(--sans)}
@@ -528,7 +528,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 </header>
 <figure class="mid"><h2>How many seats</h2><p class="sub" id="sn-dist-sub"></p><div class="sn-dist" id="sn-dist"></div><figcaption id="sn-dist-cap"></figcaption></figure>
 <figure class="mid" id="sn-wh-f"><h2>With the White House</h2><p class="sub" id="sn-wh-sub"></p><div class="mix" id="sn-wh"></div><figcaption id="sn-wh-cap"></figcaption></figure>
-<figure class="mid" id="sn-hist-f" hidden><h2>The chance over time</h2><div class="sn-line" id="sn-hist"></div></figure>
+<figure class="mid" id="sn-hist-f" hidden><h2>Democratic seats over time</h2><p class="sub" id="sn-hist-sub"></p><div class="sn-line" id="sn-hist"></div><figcaption id="sn-hist-cap"></figcaption></figure>
 <figure class="mid"><h2>Every race</h2><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="sn-t"></table></div><figcaption id="sn-t-cap"></figcaption></figure>
 <div class="col"><h2>How the Senate forecast works</h2><div id="sn-how"></div></div>
 </section>
@@ -2203,12 +2203,25 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       $('sn-wh').innerHTML = [[snPct(sm.p_dem_control_if_dem_president), 'Democrats control the Senate if they win the White House'], [snPct(sm.p_dem_control_if_rep_president), 'Democrats control the Senate if Republicans win the White House'],
         [snPct(sm.p_dem_both), 'chance Democrats win both; Republicans ' + snPct(sm.p_rep_both)]].map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
       $('sn-wh-cap').textContent = 'A state\'s Senate race moves about half a point with each point its presidential vote moves in the same election, as in 2020 and 2024. The presidential chance used is the Presidency tab\'s ' + in100(PD) + ' for the Democrats.'; }
-    // the chance over time, once there is more than one day
-    if (S.history.length > 1) { $('sn-hist-f').hidden = false; const Hs = S.history, w = 760, h = 160, x = i => 40 + i * (w - 56) / (Hs.length - 1), y = v => 12 + (1 - v) * (h - 36);
-      let g = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Chance Democrats control the Senate, day by day">';
-      [0, 0.5, 1].forEach(v => { g += '<line x1="40" x2="' + (w - 16) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text class="ax" x="34" y="' + (y(v) + 4) + '" text-anchor="end">' + in100(v) + '</text>'; });
-      g += '<polyline fill="none" stroke="var(--d)" stroke-width="2" points="' + Hs.map((r, i) => x(i) + ',' + y(r.p)).join(' ') + '"/><text class="ax" x="40" y="' + (h - 4) + '">' + longDate(Hs[0].date) + '</text><text class="ax" x="' + (w - 16) + '" y="' + (h - 4) + '" text-anchor="end">' + longDate(Hs[Hs.length - 1].date) + '</text>';
-      $('sn-hist').innerHTML = g + '</svg>'; }
+    // Democratic seats over time, once there is more than one day. Far from 50%, the chance of control barely moves,
+    // so the chart follows the number of seats the forecast expects, the figure in the headline
+    const Hs = S.history.filter(r => r.mean != null);
+    if (Hs.length > 1) { $('sn-hist-f').hidden = false;
+      const vals = Hs.map(r => r.mean), lo = Math.min(50, Math.floor(Math.min(...vals)) - 2), hi = Math.max(52, Math.ceil(Math.max(...vals)) + 2), step = hi - lo > 8 ? 2 : 1;
+      const w = 760, h = 180, x0 = 40, x1 = w - 60, x = i => x0 + i * (x1 - x0) / (Hs.length - 1), y = v => 14 + (hi - v) / (hi - lo) * (h - 42), L = Hs[Hs.length - 1];
+      let g = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Forecast number of Democratic Senate seats, day by day; now ' + L.mean.toFixed(1) + '">';
+      for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text class="ax" x="' + (x0 - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+      if (lo <= 51 && 51 <= hi) g += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y(51) + '" y2="' + y(51) + '" stroke="var(--ink)" stroke-dasharray="3 3"/><text class="lb" x="' + (x0 + 4) + '" y="' + (y(51) - 6) + '">51: a majority</text>';
+      g += '<polyline fill="none" stroke="var(--d)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' + Hs.map((r, i) => x(i) + ',' + y(r.mean)).join(' ') + '"/>';
+      g += '<circle cx="' + x1 + '" cy="' + y(L.mean) + '" r="4" fill="var(--d)" stroke="var(--bg)" stroke-width="2"/><text class="lb" x="' + (x1 + 9) + '" y="' + (y(L.mean) + 4) + '">' + L.mean.toFixed(1) + '</text>';
+      g += '<text class="ax" x="' + x0 + '" y="' + (h - 4) + '">' + longDate(Hs[0].date) + '</text><text class="ax" x="' + x1 + '" y="' + (h - 4) + '" text-anchor="end">' + longDate(L.date) + '</text>';
+      const half = (x1 - x0) / (Hs.length - 1) / 2;
+      g += Hs.map((r, i) => '<rect class="sn-hit" data-i="' + i + '" x="' + (x(i) - half) + '" y="0" width="' + 2 * half + '" height="' + (h - 20) + '" fill="transparent"/>').join('');
+      $('sn-hist').innerHTML = g + '</svg>';
+      document.querySelectorAll('#sn-hist .sn-hit').forEach(el => { const r = Hs[+el.dataset.i];
+        hover(el, () => '<b>' + longDate(r.date) + '</b><br>' + r.mean.toFixed(1) + ' Democratic seats forecast' + (r.p != null ? '<br>Chance Democrats control the Senate: ' + shown(r.p) + '%' : '')); });
+      $('sn-hist-sub').textContent = 'The average number of seats Democrats hold across each day\'s simulated elections, counting the independents who sit with them.';
+      $('sn-hist-cap').textContent = 'The chance of control is in the figures at the top of the tab. Hover over the line for each day\'s seats and chance.'; }
     // every race, from the most Democratic chance to the least
     const snCell = (q, r) => { if (r.fixed) return '<span class="' + (r.fixed === 'D' ? 'dem' : 'rep') + '">' + r.fixed + ' decided</span>';
       if (q < 0.995 && q > 0.005) return aheadCell(q); const dd = q >= 0.5; return '<span class="' + (dd ? 'dem' : 'rep') + '">' + (dd ? 'D' : 'R') + ' >99%</span> <span class="chance-o">' + (dd ? 'R' : 'D') + ' <1%</span>'; };
