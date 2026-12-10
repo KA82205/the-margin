@@ -546,5 +546,208 @@
     706
    ]
   }
+ },
+ {
+  "date": "2026-12-10",
+  "since": "2026-12-09",
+  "shown": [
+   64,
+   65
+  ],
+  "chance": [
+   64.27,
+   64.76
+  ],
+  "national": [
+   51.54,
+   51.58
+  ],
+  "ev_median": [
+   290,
+   292
+  ],
+  "parts": [
+   {
+    "key": "polls",
+    "name": "National polls",
+    "d": 0.0046
+   }
+  ],
+  "other": 0.0,
+  "method": 2e-05,
+  "approval": [
+   -27.7,
+   -27.7
+  ],
+  "polls": [
+   35,
+   45
+  ],
+  "state_polls": [
+   1,
+   1
+  ],
+  "reasons": {
+   "approval": {
+    "net": [
+     -27.7,
+     -27.7
+    ],
+    "approve": [
+     34.7,
+     34.7
+    ],
+    "disapprove": [
+     62.4,
+     62.4
+    ],
+    "added": [],
+    "renewed": [],
+    "aged": [],
+    "left": [],
+    "window": [
+     "2026-10-11",
+     "2026-12-10"
+    ],
+    "window_days": 60,
+    "revised": [
+     {
+      "pollster": "YouGov",
+      "end": "2026-11-16",
+      "approve": [
+       34.0,
+       35.0
+      ],
+      "disapprove": [
+       63.0,
+       61.0
+      ]
+     }
+    ],
+    "pooled": [
+     true,
+     true
+    ],
+    "official": [
+     false,
+     false
+    ],
+    "span": [
+     60,
+     60
+    ],
+    "official_wait": [
+     null,
+     null
+    ]
+   },
+   "national_polls": {
+    "added": [
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Pete Buttigieg",
+      "r": "Marco Rubio",
+      "share": 55.59
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Pete Buttigieg",
+      "r": "JD Vance",
+      "share": 57.29
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Kamala Harris",
+      "r": "Marco Rubio",
+      "share": 52.2
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Kamala Harris",
+      "r": "JD Vance",
+      "share": 55.33
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Jon Ossoff",
+      "r": "Marco Rubio",
+      "share": 56.72
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Jon Ossoff",
+      "r": "JD Vance",
+      "share": 57.29
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Gavin Newsom",
+      "r": "Marco Rubio",
+      "share": 53.93
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Gavin Newsom",
+      "r": "JD Vance",
+      "share": 56.21
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Alexandria Ocasio-Cortez",
+      "r": "Marco Rubio",
+      "share": 52.3
+     },
+     {
+      "pollster": "Emerson College",
+      "end": "2026-12-07",
+      "d": "Alexandria Ocasio-Cortez",
+      "r": "JD Vance",
+      "share": 52.19
+     }
+    ],
+    "aged": [],
+    "left": [],
+    "window_days": 180,
+    "n": [
+     35,
+     45
+    ],
+    "average": [
+     50.612285714285704,
+     51.56622222222223
+    ]
+   },
+   "models": {
+    "enns": [
+     51.5,
+     51.5
+    ],
+    "desart": [
+     50.087,
+     50.584
+    ],
+    "combined": [
+     50.783,
+     51.031
+    ],
+    "sources": {
+     "enns": "site run",
+     "desart": "site run"
+    }
+   },
+   "days": [
+    699,
+    698
+   ]
+  }
  }
 ]
