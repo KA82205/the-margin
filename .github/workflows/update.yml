@@ -38,10 +38,10 @@ jobs:
     steps:
       # The branch as it stands when the run starts, not as it stood when the run was asked for: a run that waited
       # behind another one must start from what that one saved.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install numpy pandas openpyxl
