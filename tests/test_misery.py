@@ -185,6 +185,12 @@ def test_chances_and_the_final_call():
     *_, combos = MI.chances(-0.9, -0.3, 1.4, 2.4, -0.47, combos=True)
     assert abs(sum(combos.values()) - 1) < 1e-9 and abs(combos['neither'] - pl) < 1e-9 and abs(combos['both'] + combos['misery_only'] - pm) < 1e-3, combos
     assert MI.chances(0.3, 0.2, 0.0, 0.0, 0.0, combos=True)[3] == {'both': 0.0, 'misery_only': 0.0, 'growth_only': 1.0, 'neither': 0.0}, 'final figures: one combination for certain'
+    # the combinations as published still add up to one: rounded one by one, these would come to 1.001
+    raw = {'both': 0.3618, 'misery_only': 0.3007, 'growth_only': 0.0866, 'neither': 0.2509}
+    assert round(sum(round(v, 3) for v in raw.values()), 3) == 1.001
+    assert MI.shares(raw) == {'both': 0.362, 'misery_only': 0.301, 'growth_only': 0.086, 'neither': 0.251} and abs(sum(MI.shares(raw).values()) - 1) < 1e-9
+    assert MI.shares({'both': 0.0, 'misery_only': 0.0, 'growth_only': 1.0, 'neither': 0.0}) == {'both': 0.0, 'misery_only': 0.0, 'growth_only': 1.0, 'neither': 0.0}
+    assert abs(sum(MI.shares(combos).values()) - 1) < 1e-9 and all(abs(MI.shares(combos)[k] - combos[k]) < 1e-3 for k in combos)
     # the record under each combination, read as a chance; the chance of keeping the White House weighs them
     rows = [{'year': y, 'won': w, 'calls': {'misery': m, 'growth': g}} for y, w, m, g in
             [(1, True, True, True), (2, True, True, True), (3, False, True, True), (4, False, False, False), (5, False, False, False), (6, True, False, False), (7, False, True, False)]]
