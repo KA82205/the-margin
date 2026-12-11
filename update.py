@@ -185,6 +185,8 @@ LW = {}                                              # this run's reading of Lic
 PV = {}                                              # this run's look for the PollyVote's 2028 forecast: once a run
 SPD = {}                                             # this run's reading of the special elections to the House (specials.py): once a run
 SPECIALS = None                                      # the tests put a stand-in here, so that no test reads Wikipedia's special elections
+FRD = {}                                             # this run's reading of the 2028 nomination races' national polls (frontrunners.py): once a run
+FRONTRUNNERS = None                                  # the tests put a stand-in here, so that no test reads Wikipedia's polls of the nomination races
 
 
 def read(inp, today, new_day, offline, economy=False):
@@ -282,6 +284,16 @@ def read(inp, today, new_day, offline, economy=False):
             except Exception as e:                   # noqa: BLE001  the last reading stays
                 print(f'The special elections to the House were not read from Wikipedia ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use them.')
         if 'record' in SPD: inp['specials_2028'] = SPD['record']
+        if economy and 'tried' not in FRD:           # research only (frontrunners.py): who leads the national polls of the 2028 nomination races, once a day
+            FRD['tried'] = True
+            try:
+                import frontrunners as FRN
+                got = (FRONTRUNNERS or FRN.live)(today); FRD['record'] = FRN.step(inp.get('frontrunners_2028'), today, got)
+                print('The 2028 nomination races in the national polls:', '; '.join(f"{p} {got[p]['name']} {got[p]['share']}% ahead by {got[p]['lead']} ({got[p]['n']} polls)" for p in ('D', 'R')),
+                      '| shown' if FRD['record']['shown'] is not None else '| none shown yet')
+            except Exception as e:                   # noqa: BLE001  the last reading stays
+                print(f'The polls of the 2028 nomination races were not read from Wikipedia ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use them.')
+        if 'record' in FRD: inp['frontrunners_2028'] = FRD['record']
         try:
             if polls.main([]) != 0: raise RuntimeError('no polls in hand')
             if any(v.get('answered') for k, v in (run_2028.state_poll_file().get('sources') or {}).items() if k in ('PollResults.org', "Tipping Point's saved copy")): seen['state_polls'] = today

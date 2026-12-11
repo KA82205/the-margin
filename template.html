@@ -385,6 +385,9 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .rtl.spm .rw{grid-template-columns:256px minmax(0,1fr) 112px}
 .spd svg{display:block;width:100%;height:auto;overflow:visible}.spd .row:hover .bg{fill:var(--raised)}.spd .dot{fill:var(--muted);fill-opacity:.5}.spd .hit:hover .dot{fill-opacity:1}
 .sp-now td.n,.sp-now th.n,#sp-t td.n,#sp-t th.n{text-align:right;white-space:nowrap}#sp-t td.out{color:var(--muted)}#sp-t td:first-child{white-space:nowrap}#sp-t tr.yr td{font-weight:500;background:var(--raised)}
+.frd svg{display:block;width:100%;height:auto;overflow:visible}.frd .row:hover .bg{fill:var(--raised)}
+.fr-t td,.fr-t th{white-space:nowrap}.fr-t td.won{font-weight:500}.fr-t td small{color:var(--muted);font-size:12px}.fr-t td.none{color:var(--muted)}.fr-t tr.now td{background:var(--raised)}
+.fr-now td.n,.fr-now th.n{text-align:right;white-space:nowrap}.fr-now tr.yr td{font-weight:500;background:var(--raised)}
 /* Lichtman's keys for 2028: each key, its 2028 standing (a bar split by the chance it holds, which favors the party in
    power), and how often it held from 1952 to 2024 */
 .lk .rw{display:grid;grid-template-columns:28px minmax(0,1fr) 216px 76px;gap:0 16px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
@@ -767,6 +770,11 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 <div class="col"><p id="p-sp3"></p><p id="p-sp4"></p><h3 id="sp-now-h">The specials before 2028</h3><p id="p-sp-now"></p><div class="scroll" tabindex="0" role="region" aria-label="Table" id="sp-now-w" hidden><table class="sp-now" id="sp-now"></table></div>
 <details class="more"><summary>Every special election, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="sp-t"></table></div><p class="cap" id="sp-t-cap"></p></details>
 <p id="p-sp5"></p></div></article>
+<article class="study" id="s-leaders" data-k="Early leaders"><div class="col"><h2>Does the early leader in the primary polls win the nomination?</h2><p id="p-fr"></p><div class="keys" id="fr-keys"></div></div>
+<figure class="mid"><b>A year out: who led the national polls, and how it ended</b><div class="sub" id="frd-sub"></div><div class="frd" id="frd"></div><div class="legend" id="frd-lg"></div><figcaption id="frd-cap"></figcaption>
+<details class="more"><summary>Every race, stage by stage</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="fr-t" id="fr-t"></table></div><p class="cap" id="fr-t-cap"></p></details></figure>
+<div class="col"><p id="p-fr2"></p><p id="p-fr3"></p><h3>The 2028 races</h3><p id="p-fr-now"></p><div class="scroll" tabindex="0" role="region" aria-label="Table" id="fr-now-w" hidden><table class="fr-now" id="fr-now"></table></div>
+<p id="p-fr4"></p></div></article>
 <article class="study" id="s-markets" data-k="Prediction markets"><div class="col" id="markets"><h2>Do prediction markets add anything to the forecast?</h2><p id="mk-intro"></p></div>
 <figure class="mid"><b>What the markets say today</b><div class="sub">Each source's chance for each party</div><div class="mk" id="mk-t"></div><figcaption id="mk-cap"></figcaption></figure>
 <div class="col" id="market-method"><h3>The experimental run</h3><p id="mm-p"></p></div>
@@ -1891,6 +1899,96 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
           (x.points != null ? '<td class="n">' + pc(x.share) + '</td><td class="n">' + lean(x.lean) + (x.old_lines ? '*' : '') + '</td><td class="n">' + pc(x.points) + '</td>' : '<td colspan="3" class="out">Left out: ' + esc(x.left_out) + '</td>') + '</tr>').join('')).join('') + '</tbody>';
     $('sp-t-cap').textContent = 'The Democratic share is of the votes won by the two parties’ candidates; the lean is Cook’s Partisan Voter Index, R+15 a district 15 points more Republican than the country. * The lean of the lines in use before the state drew new ones for the coming election.';
     $('p-sp5').innerHTML = 'Specials are worth watching for the direction of the mood, but on this record they are not a forecast of it. None of this is part of the forecast.';
+  })();
+  // ---- research: the early leaders in the nomination races (frontrunners.py; research.py's study 11), and the 2028 races as the daily reading has them
+  (function () { const Q = (DATA.research || {}).frontrunners, el = $('s-leaders'); if (!Q || !Q.races || !Q.races.length) { if (el) el.remove(); return; }
+    const S = Q.stages, Y = S.year, RACES = Q.races, f1 = v => (Math.round(v * 10) / 10).toFixed(1), pc = v => f1(v) + '%';
+    const word = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] || String(n), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const ord = n => ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'][n] || n + 'th';
+    const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+    const PARTY = {D: 'Democrats', R: 'Republicans'}, ADJ = {D: 'Democratic', R: 'Republican'}, PCOL = {D: 'var(--d)', R: 'var(--r)'};
+    const nm = s => String(s || '').replace(/'/g, '’'), of = c => c.won + ' of ' + c.n, who = r => esc(nm(r.stages.year.name)) + ' in ' + r.year;
+    const yr = RACES.filter(r => r.stages.year.n), nD = RACES.filter(r => r.party === 'D').length, nR = RACES.length - nD;
+    const band = v => v >= 40 ? Y.share40 : v >= 30 ? Y.share30 : Y.share_under30, bandTxt = v => v >= 40 ? '40% or more' : v >= 30 ? '30 to 40%' : 'less than 30%';
+    $('fr-keys').innerHTML = [[of(Y.all), 'races in which the leader in the national polls a year before the first contest won the nomination'],
+      [of(Y.share40), 'leaders a year out with 40% or more who won'], [of(Y.share_under30), 'leaders a year out with less than 30% who won']].map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+    $('p-fr').innerHTML = 'More than a year before any votes are cast, national polls of each party’s voters already name a front-runner. How often does that candidate become the nominee? ' +
+      'Here are the ' + RACES.length + ' nomination races since ' + Q.first + ' with no president seeking the party’s nomination, ' + word(nD) + ' Democratic and ' + word(nR) + ' Republican, and who led the national polls a year before the first contest (the Iowa caucuses), six months before it and on its eve. ' +
+      'In the ' + Y.all.n + ' races with national polls that early, the leader won the nomination ' + Y.all.won + ' times: a little more often than not.';
+    // the chart: one row a race, its leader a year out at their average share, filled if they won and open if not; the 2028 leaders on top
+    const N = DATA.frontrunners_2028, shown = N && N.shown, now = shown ? ['D', 'R'].filter(p => shown[p] && shown[p].leader).map(p => { const g = shown[p], ys = (g.stages || {}).year, final = !!(ys && ys.done && ys.leader);
+      return {year: 2028, party: p, live: true, final, st: final ? ys : g}; }) : [];
+    const rows = now.concat(yr.slice().sort((a, b) => b.stages.year.share - a.stages.year.share).map(r => ({year: r.year, party: r.party, st: r.stages.year, race: r})));
+    const rowTip = x => { const s = x.st, head = '<b>' + x.year + ' ' + PARTY[x.party] + (x.live ? (x.final ? ', a year out' : ', now') : '') + '</b><br>';
+      const lead = s.second ? ', ahead of ' + esc(nm(s.second_name)) + ' by ' + f1(s.lead) + ' points' : '';
+      if (x.live) return head + esc(nm(s.name)) + ', ' + pc(s.share) + lead + '<br>' + (x.final ? 'Polls that ended 300 to 420 days before the first contest: ' : 'Polls of the last 60 days: ') + s.n;
+      const r = x.race, nomTxt = s.won ? 'Won the nomination' : 'The nominee: ' + esc(nm(r.nominee_name)) + (s.nominee_share == null ? ', not named in these polls' : ', ' + pc(s.nominee_share) + (s.nominee_rank ? ' (' + ord(s.nominee_rank) + ')' : ', in too few of them to rank'));
+      return head + 'A year out: ' + esc(nm(s.name)) + ', ' + pc(s.share) + lead + '<br>' + (s.n === 1 ? 'One poll' : s.n + ' polls') + ' that ended 300 to 420 days before the first contest<br>' + nomTxt; };
+    const draw = narrow => { const W = narrow ? 360 : 800, L = narrow ? 112 : 210, Rm = narrow ? 10 : 190, T = narrow ? 46 : 56, RH = narrow ? 24 : 26, gap = now.length ? 10 : 0, H = T + rows.length * RH + gap + 8, x1 = 65;
+      const X = v => L + Math.max(0, Math.min(x1, v)) / x1 * (W - L - Rm), yOf = i => T + i * RH + RH / 2 + (i >= now.length ? gap : 0), r = narrow ? 5 : 6;
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="The leader in the national polls a year before the first contest in each open nomination race since ' + Q.first + ', by their share. ' + of(Y.share40) + ' with 40% or more won; ' + of(Y.share_under30) + ' with less than 30% won.">';
+      [[0, 30, Y.share_under30], [30, 40, Y.share30], [40, x1, Y.share40]].forEach(([a, b, c], i) => { s += '<rect x="' + X(a) + '" y="' + (T - 4) + '" width="' + (X(b) - X(a)) + '" height="' + (H - T - 4) + '" fill="' + (i === 1 ? 'var(--raised)' : 'transparent') + '"/>' +
+        '<text class="axb" x="' + ((X(a) + X(b)) / 2) + '" y="14" text-anchor="middle">' + (narrow ? of(c) : 'Won ' + of(c)) + '</text>'; });
+      for (let v = 0; v <= 60; v += narrow ? 20 : 10) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (T - 4) + '" y2="' + (H - 4) + '" stroke="var(--line)"/><text class="ax" x="' + X(v) + '" y="' + (T - 12) + '" text-anchor="middle">' + v + '%</text>';
+      if (!narrow) s += '<text class="ax" x="' + (W - Rm + 14) + '" y="' + (T - 12) + '">The nominee</text>';
+      rows.forEach((x, i) => { const y = yOf(i), st = x.st, c = PCOL[x.party], label = narrow ? '’' + String(x.year).slice(2) + ' ' + x.party + ' ' + esc(nm(st.leader)) : x.year + ' ' + x.party + ' · ' + esc(nm(st.name));
+        s += '<g class="row" data-fr="' + i + '"><rect class="bg" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" fill="transparent"/>' +
+          '<text class="' + (x.live ? 'axb' : 'ax') + '" x="0" y="' + (y + 4) + '">' + label + '</text>' +
+          '<line x1="' + X(0) + '" x2="' + X(st.share) + '" y1="' + y + '" y2="' + y + '" stroke="var(--line2)" stroke-width="2"/>' +
+          (x.live ? '<circle cx="' + X(st.share) + '" cy="' + y + '" r="' + r + '" fill="var(--bg)" stroke="' + c + '" stroke-width="2.2" stroke-dasharray="3 2"/>' :
+            '<circle cx="' + X(st.share) + '" cy="' + y + '" r="' + r + '" fill="' + (st.won ? c : 'var(--bg)') + '" stroke="' + c + '" stroke-width="2.2"/>');
+        if (!narrow) s += '<text class="ax" x="' + (W - Rm + 14) + '" y="' + (y + 4) + '">' + (x.live ? (x.final ? 'a year out' : 'so far') : st.won ? 'won' : esc(nm(x.race.nominee_name))) + '</text>';
+        s += '</g>'; });
+      $('frd').innerHTML = s + '</svg>';
+      document.querySelectorAll('#frd [data-fr]').forEach(g => tapTip(g, () => rowTip(rows[+g.dataset.fr]))); };
+    let narrow = innerWidth < 640; draw(narrow);
+    window.addEventListener('resize', () => { if ((innerWidth < 640) !== narrow) { narrow = !narrow; draw(narrow); } });
+    $('frd-sub').textContent = 'Each open race’s leader in the national polls that ended 300 to 420 days before the first contest, by their average share' + (now.length ? ', and the 2028 leaders' : '');
+    $('frd-lg').innerHTML = '<span><i style="background:var(--d);border-radius:50%"></i><i style="background:var(--r);border-radius:50%;margin-left:-4px"></i>Won the nomination</span>' +
+      '<span><i style="background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink2);border-radius:50%"></i>Did not</span>' + (now.length ? '<span><i style="background:var(--bg);border:2px dashed var(--ink2);border-radius:50%;width:8px;height:8px"></i>2028' + (now.some(x => !x.final) ? ', in the polls of the last 60 days' : '') + '</span>' : '');
+    const gaps = Q.gaps.map(g => g.split(' ')), noYear = gaps.filter(g => g[2] === 'year').map(g => g[0] + '’s ' + ADJ[g[1]] + ' race');
+    $('frd-cap').innerHTML = 'Open races: those with no president seeking the party’s nomination. A candidate’s share is the average of the polls in the window that named them; the leader is the candidate with the highest average among those named in more than half of them, and a leader who never ran counts as one who did not win. ' +
+      (noYear.length ? cap(list(noYear)) + ' has no national polls found from that early. ' : '') + 'Polls: Wikipedia’s tables of each race, and, for 1996’s Republican race and 2004’s Democratic race, which Wikipedia has none for, Pew’s, Gallup’s, TIME and CNN’s, and those PollingReport.com lists.';
+    // what the text says, from the record
+    const inBand = (lo, hi) => yr.filter(r => r.stages.year.share >= lo && r.stages.year.share < hi).sort((a, b) => a.year - b.year);
+    const big = inBand(40, 101), mid = inBand(30, 40), low = inBand(0, 30), names = a => list(a.map(who));
+    $('p-fr2').innerHTML = 'What mattered was how strong the leader was. Every leader polling 40% or more a year out won: ' + names(big) + '. ' +
+      'Of the ' + word(mid.length) + ' between 30 and 40%, ' + word(mid.filter(r => r.stages.year.won).length) + ' won (' + names(mid.filter(r => r.stages.year.won)) + ') and ' + names(mid.filter(r => !r.stages.year.won)) + ' did not. ' +
+      'Of the ' + word(low.length) + ' below 30%, only ' + names(low.filter(r => r.stages.year.won)) + ' won.';
+    const second = yr.filter(r => r.stages.year.nominee_rank === 2).sort((a, b) => a.year - b.year), behind = yr.filter(r => r.stages.year.nominee_rank !== 1 && r.stages.year.nominee_rank !== 2).sort((a, b) => a.year - b.year);
+    $('p-fr3').innerHTML = 'Waiting for the voting to draw near did not make the polls much surer. Six months out, the leader went on to win ' + of(S.six.all) + ' times; on the eve of the first contest, ' + of(S.eve.all) + ', and again every leader with 40% or more won. ' +
+      'Republicans have nominated their early leader more often than Democrats: ' + of(Y.R) + ' times a year out, against ' + of(Y.D) + '. ' +
+      'The eventual nominee led a year out in ' + word(Y.nominee_first) + ' races and was second in ' + word(second.length) + ' (' + list(second.map(r => esc(nm(r.nominee_name)) + ' in ' + r.year)) + '); ' +
+      list(behind.map(r => esc(nm(r.nominee_name)) + ' in ' + r.year)) + ' started further back or barely registered.';
+    // the 2028 races, as the daily reading has them (shown once a reading has stood on two days)
+    if (!shown) $('p-fr-now').textContent = 'Who leads the national polls of each party’s 2028 race will appear here, read from Wikipedia each day and measured the same way.';
+    else {
+      const first = shown.first || '2028-01-17', ps = ['D', 'R'].filter(p => shown[p] && shown[p].leader);
+      // the stage of the record to set them beside: the latest whose window has opened
+      const opened = ps.length ? shown[ps[0]].stages || {} : {}, at = opened.eve ? 'eve' : opened.six ? 'six' : 'year', SN = S[at], when = {year: 'a year out', six: 'six months out', eve: 'on the eve'}[at];
+      const bandAt = v => v >= 40 ? SN.share40 : v >= 30 ? SN.share30 : SN.share_under30;
+      const parts = ps.map(p => { const g = shown[p]; return esc(nm(g.name)) + ' leads the ' + PARTY[p] + ' with ' + pc(g.share) + (g.second ? ', ' + f1(g.lead) + ' points ahead of ' + esc(nm(g.second_name)) : ''); });
+      const bands = [...new Set(ps.map(p => bandTxt(shown[p].share)))].map(t => [t, bandAt(ps.map(p => shown[p].share).find(v => bandTxt(v) === t))]);
+      const recTxt = bands.length ? ' In the record, leaders ' + when + ' with ' + bands[0][0] + ' won ' + of(bands[0][1]) + ' times' + (bands[1] ? ', and those with ' + bands[1][0] + ', ' + of(bands[1][1]) : '') + '.' : '';
+      const st = opened[at], wname = {year: 'year-out', six: 'six-month', eve: 'eve'}[at];
+      $('p-fr-now').innerHTML = 'In the national polls of the last 60 days, as Wikipedia lists them, ' + parts.join(', and ') + '.' + recTxt + ' ' +
+        (st ? 'Counting back from ' + day(first) + ' for the first contest (in 2024 Iowa voted first, in mid-January), the ' + wname + ' window runs from ' + day(st.opens) + ' to ' + day(st.closes) + (st.done ? '' : ', and is still filling') + '. ' : '') +
+        'Read from Wikipedia on ' + day(N.read) + '.';
+      $('fr-now-w').hidden = false;
+      $('fr-now').innerHTML = '<thead><tr><th>Candidate</th><th class="n">Average</th><th class="n">Polls</th></tr></thead><tbody>' + ['D', 'R'].filter(p => shown[p]).map(p => { const g = shown[p];
+        return '<tr class="yr"><td colspan="3">' + PARTY[p] + ': ' + g.n + ' polls in the last 60 days, the latest ending ' + day(g.last) + '</td></tr>' +
+          (g.means || []).slice(0, 6).map(m => '<tr><td>' + esc(nm(m[1])) + '</td><td class="n">' + pc(m[2]) + '</td><td class="n">' + m[3] + '</td></tr>').join(''); }).join('') + '</tbody>';
+    }
+    // every race, stage by stage
+    const cell = s => !s || !s.n ? '<td class="none">no polls found</td>' : '<td' + (s.won ? ' class="won"' : '') + '>' + esc(nm(s.leader)) + ' ' + f1(s.share) + (s.lead != null ? '<small> +' + f1(s.lead) + '</small>' : '') + '</td>';
+    const liveCell = (g, k) => { const s = g && (g.stages || {})[k]; return !s ? '<td class="none">not yet</td>' : !s.n ? '<td class="none">no polls yet</td>' : '<td>' + esc(nm(s.leader)) + ' ' + f1(s.share) + (s.lead != null ? '<small> +' + f1(s.lead) + '</small>' : '') + (s.done ? '' : '<small> so far</small>') + '</td>'; };
+    $('fr-t').innerHTML = '<thead><tr><th>Race</th><th>Nominee</th><th>A year out</th><th>Six months out</th><th>On the eve</th></tr></thead><tbody>' +
+      (shown ? ['D', 'R'].filter(p => shown[p]).map(p => '<tr class="now"><td>2028 ' + ADJ[p] + '</td><td>—</td>' + ['year', 'six', 'eve'].map(k => liveCell(shown[p], k)).join('') + '</tr>').join('') : '') +
+      RACES.slice().sort((a, b) => b.year - a.year || a.party.localeCompare(b.party)).map(r => '<tr><td>' + r.year + ' ' + ADJ[r.party] + '</td><td>' + esc(nm(r.nominee_name)) + '</td>' + ['year', 'six', 'eve'].map(k => cell(r.stages[k])).join('') + '</tr>').join('') + '</tbody>';
+    $('fr-t-cap').textContent = 'Each stage’s leader, their average share and, in small type, their lead over the second; in bold, a leader who won the nomination. A year out: polls that ended 300 to 420 days before the first contest; six months out: 120 to 240 days; on the eve: the last 45 days. ' +
+      'The record holds ' + Q.polls.toLocaleString('en-US') + ' national polls, ' + Q.extra_polls + ' of them from outside Wikipedia; the older races have only a few polls at each stage.';
+    $('p-fr4').innerHTML = 'A commanding early lead has been a strong sign; a modest one has not. None of this is part of the forecast.';
   })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];

@@ -85,6 +85,8 @@ def main():
     data['pollyvote_2028'] = held_in.get('pollyvote_2028')      # the PollyVote's 2028 forecast once it is published (update.py; Research tab)
     sp28 = held_in.get('specials_2028')                         # the specials to the House held since the 2026 election, as shown (update.py, specials.py; Research tab)
     data['specials_2028'] = {k: sp28.get(k) for k in ('read', 'shown', 'coming')} if sp28 else None
+    fr28 = held_in.get('frontrunners_2028')                     # who leads the national polls of the 2028 nomination races, as shown (update.py, frontrunners.py; Research tab)
+    data['frontrunners_2028'] = {k: fr28.get(k) for k in ('read', 'shown')} if fr28 else None
     # the misery index and growth in election years, for the Research tab's primaries and economy study: built from the figures in data/economy/ each time
     # the page is made, so the page and the code that reads the figures never disagree. If the build fails, the last
     # record written stays on the page and the run says so.

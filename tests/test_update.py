@@ -12,6 +12,8 @@ import update as U                                                          # no
 U.COLLECT = lambda cache=None, aggregate=None: {'read': '2026-11-26T00:00Z', 'counts': {}, 'failed': {}, 'combined': {}, 'contracts': []}      # no test reads a market provider
 U.ECONOMY = lambda: []                                                       # nor FRED
 U.SPECIALS = lambda today: {'held': [], 'coming': [], 'pages': {}}         # nor Wikipedia's special elections
+_FR = {'n': 3, 'leader': 'A', 'name': 'Al A', 'share': 30.0, 'second': 'B', 'second_name': 'Bo B', 'second_share': 20.0, 'lead': 10.0, 'means': [], 'last': '2026-11-20', 'polls': 3, 'stages': {}}
+U.FRONTRUNNERS = lambda today: {'pages': {}, 'first': '2028-01-17', 'D': dict(_FR), 'R': dict(_FR)}      # nor its polls of the nomination races
 
 
 def nowcast():
@@ -170,7 +172,7 @@ def test_the_economic_figures_for_research_never_touch_the_forecast():
         _, inp, _, failed = U.read(held, '2026-12-01', True, False, economy=True)
         _, again, _, _ = U.read(held, '2026-12-01', True, False, economy=True)
         assert calls == [1] and inp['read']['economy'] == '2026-12-01' == again['read']['economy'] and inp['economy_failed'] is None, 'read once a run, and every look carries what was read'
-        drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed', 'specials_2028')}      # research readings taken once a run: not read by the forecast
+        drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed', 'specials_2028', 'frontrunners_2028')}      # research readings taken once a run: not read by the forecast
         assert drop(inp) == drop(plain) and not any('FRED' in f or 'econom' in f for f in failed), 'nothing the forecast reads changes, and FRED is not a source the forecast needs'
         U.ECON.clear(); U.ECONOMY = lambda: (_ for _ in ()).throw(RuntimeError('FRED did not answer'))
         with contextlib.redirect_stdout(io.StringIO()) as said:   # the outage is made up here: its warning stays out of the run's log
@@ -301,7 +303,7 @@ def test_the_pollyvote_is_looked_for_once_a_day_and_never_touches_the_forecast()
         _, inp, _, _ = U.read(held, '2027-10-02', True, False, economy=True)
         _, again, _, _ = U.read(held, '2027-10-02', True, False, economy=True)
         assert asked == [1, 1] and inp['pollyvote_2028']['share'] == [50.49, 49.51] and inp['pollyvote_2028']['read'] == '2027-10-02' and again['pollyvote_2028'] == inp['pollyvote_2028'], 'once a run, carried by every look'
-        drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed', 'pollyvote_2028', 'lichtman_wiki', 'specials_2028')}
+        drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed', 'pollyvote_2028', 'lichtman_wiki', 'specials_2028', 'frontrunners_2028')}
         assert drop(inp) == drop(U.read(held, '2027-10-02', True, False)[1]), 'nothing the forecast reads changes'
     finally:
         U.get = real; polls.main = real_polls; U.PV.clear(); U.LW.clear(); U.ECON.clear(); U.ECONOMY = lambda: []

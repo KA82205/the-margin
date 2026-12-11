@@ -292,6 +292,49 @@ assert min(C_, key=lambda y: abs(C_[y]['miss'])) == 2026 and max(C_, key=lambda 
 assert C_[2026]['to_d'] + C_[2026]['to_r'] == 0 and C_[2026]['held'] >= 10, 'no seat changed party in a special before 2026'
 assert Q['out_party']['toward'] == 7, 'no steady lean toward the party out of the White House'
 print('specials', {k: v for k, v in Q.items() if k not in ('cycles', 'specials')}, [(c['year'], c['n'], c['mean'], c['result'], c['miss']) for c in Q['cycles']])
+
+# 11 The early leaders in the nomination races (data/frontrunners/polls.csv, made by tools/make_frontrunners.py and read by
+# frontrunners.py's rules): in each open race since 1972, who led the national polls a year before the first contest (polls
+# that ended 300 to 420 days before it), six months before (120 to 240) and on its eve (the last 45 days), and whether that
+# candidate was the party's nominee. A leader who never ran counts as one who did not win.
+import frontrunners as FR
+fr_polls = FR.record()
+fr_names = {r: {k: FR.DISPLAY.get(n, n) for p in ps for k, n in p['names'].items()} for r, ps in fr_polls.items()}
+fr_rows = []
+for (y, party), (nom, first) in sorted(FR.RACES.items()):
+    ps, nm = fr_polls.get((y, party), []), fr_names.get((y, party), {})
+    row = {'year': y, 'party': party, 'nominee': nom, 'nominee_name': nm.get(nom, nom), 'first': first, 'polls': len(ps), 'stages': {}}
+    for k, st in FR.stages(ps, first).items():
+        if st['leader'] is None: row['stages'][k] = {'n': 0}; continue
+        ranked = [c for m, c in sorted(((m, c) for c, (m, n) in st['means'].items() if n > st['n'] / 2), reverse=True)]
+        row['stages'][k] = {'n': st['n'], 'leader': st['leader'], 'name': nm.get(st['leader'], st['leader']), 'share': round(st['share'], 1),
+                            'second': st['second'], 'second_name': nm.get(st['second'], st['second']), 'second_share': None if st['second'] is None else round(st['second_share'], 1),
+                            'lead': None if st['lead'] is None else round(st['lead'], 1), 'won': st['leader'] == nom,
+                            'nominee_rank': ranked.index(nom) + 1 if nom in ranked else None, 'nominee_share': round(st['means'][nom][0], 1) if nom in st['means'] else None}
+    fr_rows.append(row)
+def fr_count(rows, stage, test=lambda s: True):
+    got = [(r, r['stages'][stage]) for r in rows if r['stages'][stage]['n'] and test(r['stages'][stage])]
+    return {'n': len(got), 'won': sum(s['won'] for r, s in got), 'lost': [f"{r['year']} {r['party']}" for r, s in got if not s['won']]}
+FRS = {k: {'all': fr_count(fr_rows, k), 'D': fr_count([r for r in fr_rows if r['party'] == 'D'], k), 'R': fr_count([r for r in fr_rows if r['party'] == 'R'], k),
+           'share40': fr_count(fr_rows, k, lambda s: s['share'] >= 40), 'share30': fr_count(fr_rows, k, lambda s: 30 <= s['share'] < 40), 'share_under30': fr_count(fr_rows, k, lambda s: s['share'] < 30),
+           'lead_under5': fr_count(fr_rows, k, lambda s: s['lead'] < 5),
+           'nominee_first': sum(1 for r in fr_rows if r['stages'][k]['n'] and r['stages'][k]['nominee_rank'] == 1),
+           'nominee_second': sum(1 for r in fr_rows if r['stages'][k]['n'] and r['stages'][k]['nominee_rank'] == 2),
+           'nominee_lower': sum(1 for r in fr_rows if r['stages'][k]['n'] and (r['stages'][k]['nominee_rank'] or 0) > 2),
+           'nominee_unlisted': sum(1 for r in fr_rows if r['stages'][k]['n'] and r['stages'][k]['nominee_rank'] is None)} for k in FR.STAGES}
+extra_n = sum(len(v) for v in FR.extra_polls().values())
+out['frontrunners'] = {'races': fr_rows, 'stages': FRS, 'windows': {k: list(v) for k, v in FR.STAGES.items()}, 'n_races': len(fr_rows), 'polls': sum(r['polls'] for r in fr_rows),
+                       'extra_polls': extra_n, 'first': min(r['year'] for r in fr_rows), 'last': max(r['year'] for r in fr_rows),
+                       'gaps': [f"{r['year']} {r['party']} {k}" for r in fr_rows for k in FR.STAGES if not r['stages'][k]['n']]}
+F_ = out['frontrunners']['stages']; Y_ = F_['year']
+# what the page says, checked
+assert len(fr_rows) == 18 and out['frontrunners']['gaps'] == ['1992 D year', '1996 R six'], out['frontrunners']['gaps']
+assert Y_['all']['n'] == 17 and Y_['all']['won'] == 10 and F_['six']['all']['won'] == 9 and F_['eve']['all']['n'] == 18 and F_['eve']['all']['won'] == 11, 'the tiles: 10 of 17 a year out, 9 of 17 at six months, 11 of 18 on the eve'
+assert (Y_['share40']['n'], Y_['share40']['won'], Y_['share30']['n'], Y_['share30']['won'], Y_['share_under30']['n'], Y_['share_under30']['won']) == (7, 7, 5, 2, 5, 1), 'every leader at 40% or more won; 2 of 5 at 30 to 40; 1 of 5 under 30'
+assert (Y_['D']['won'], Y_['D']['n'], Y_['R']['won'], Y_['R']['n']) == (4, 9, 6, 8), 'Democrats 4 of 9, Republicans 6 of 8'
+assert F_['eve']['share40']['n'] == F_['eve']['share40']['won'] == 7 and F_['eve']['share_under30']['won'] == 1, 'on the eve too every leader at 40% or more won, and 1 under 30%'
+assert Y_['nominee_first'] == 10 and Y_['nominee_second'] == 3 and Y_['nominee_unlisted'] == 2, 'a year out the nominee led in 10, was second in 3 and was in too few polls to rank in 2'
+print('frontrunners', {k: {kk: (vv['won'], vv['n']) if isinstance(vv, dict) else vv for kk, vv in v.items()} for k, v in F_.items()}, out['frontrunners']['polls'], 'polls', out['frontrunners']['gaps'])
 json.dump(out, open('data/research.json', 'w'), indent=1)
 print('stocks', {k: v for k, v in S_.items() if k != 'years'}, [(x['year'], x['change'], x['net'], x['kept']) for x in sx_rows])
 print('pollyvote', {k: v for k, v in P.items() if k not in ('years', 'kinds')}, [(x['year'], x['forecast'], x['result'], x['miss']) for x in pv_rows], [(x['kind'], x['last'], x['days100']) for x in kinds])

@@ -33,7 +33,7 @@ def main(out, first):
     print(len(got), 'pages of', len(want), 'titles;', {t: len(p['text']) for t, p in sorted(got.items())})
     html = {}
     for t in sorted({p['title'] for p in got.values()}):
-        r = WH._api({'action': 'parse', 'page': t, 'prop': 'text', 'redirects': 1})['parse']
+        r = WH._api({'action': 'parse', 'page': t, 'prop': 'text|revid', 'redirects': 1})['parse']
         html[t] = {'title': r['title'], 'revid': r.get('revid'), 'html': r['text']}; time.sleep(1.5)
     json.dump(html, open(os.path.join(d, 'html.json'), 'w'))
     print(len(html), 'pages as rendered;', sum(len(p['html']) for p in html.values()), 'characters')
