@@ -54,6 +54,7 @@ jobs:
           python tests/test_update.py
           python tests/test_changes.py
           python tests/test_misery.py
+          python tests/test_specials.py
           python tests/test_markets.py
           python tests/test_freeze.py
           node tests/test_page.js

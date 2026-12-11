@@ -1,0 +1,607 @@
+{
+ "note": "Typical miss (mean absolute error, points of the two-party House vote) of the national mood with the specials held so far given each weight.",
+ "recent_2018_2026": [
+  {
+   "weight": 0.0,
+   "miss": 1.261,
+   "rmse": 1.757,
+   "without_2026": 0.679,
+   "year_2018": 0.635,
+   "year_2020": 1.045,
+   "year_2022": 0.35,
+   "year_2024": 0.688,
+   "year_2026": 3.586,
+   "days_365": 1.263,
+   "days_250": 1.227,
+   "days_120": 1.377,
+   "days_60": 1.41,
+   "days_30": 1.181,
+   "days_14": 1.213,
+   "days_7": 1.215,
+   "days_1": 1.201
+  },
+  {
+   "weight": 0.1,
+   "miss": 1.176,
+   "rmse": 1.628,
+   "without_2026": 0.664,
+   "year_2018": 0.23,
+   "year_2020": 0.89,
+   "year_2022": 0.296,
+   "year_2024": 1.239,
+   "year_2026": 3.227,
+   "days_365": 1.236,
+   "days_250": 1.114,
+   "days_120": 1.29,
+   "days_60": 1.349,
+   "days_30": 1.141,
+   "days_14": 1.097,
+   "days_7": 1.099,
+   "days_1": 1.086
+  },
+  {
+   "weight": 0.2,
+   "miss": 1.176,
+   "rmse": 1.578,
+   "without_2026": 0.753,
+   "year_2018": 0.189,
+   "year_2020": 0.734,
+   "year_2022": 0.299,
+   "year_2024": 1.791,
+   "year_2026": 2.868,
+   "days_365": 1.382,
+   "days_250": 1.137,
+   "days_120": 1.266,
+   "days_60": 1.352,
+   "days_30": 1.211,
+   "days_14": 1.053,
+   "days_7": 1.022,
+   "days_1": 0.986
+  },
+  {
+   "weight": 0.25,
+   "miss": 1.229,
+   "rmse": 1.585,
+   "without_2026": 0.864,
+   "year_2018": 0.378,
+   "year_2020": 0.657,
+   "year_2022": 0.353,
+   "year_2024": 2.067,
+   "year_2026": 2.688,
+   "days_365": 1.46,
+   "days_250": 1.158,
+   "days_120": 1.304,
+   "days_60": 1.4,
+   "days_30": 1.267,
+   "days_14": 1.1,
+   "days_7": 1.086,
+   "days_1": 1.054
+  },
+  {
+   "weight": 0.333,
+   "miss": 1.322,
+   "rmse": 1.644,
+   "without_2026": 1.055,
+   "year_2018": 0.716,
+   "year_2020": 0.527,
+   "year_2022": 0.447,
+   "year_2024": 2.527,
+   "year_2026": 2.389,
+   "days_365": 1.59,
+   "days_250": 1.193,
+   "days_120": 1.368,
+   "days_60": 1.48,
+   "days_30": 1.36,
+   "days_14": 1.212,
+   "days_7": 1.199,
+   "days_1": 1.171
+  },
+  {
+   "weight": 0.5,
+   "miss": 1.507,
+   "rmse": 1.911,
+   "without_2026": 1.436,
+   "year_2018": 1.392,
+   "year_2020": 0.269,
+   "year_2022": 0.636,
+   "year_2024": 3.447,
+   "year_2026": 1.791,
+   "days_365": 1.85,
+   "days_250": 1.263,
+   "days_120": 1.495,
+   "days_60": 1.64,
+   "days_30": 1.545,
+   "days_14": 1.434,
+   "days_7": 1.425,
+   "days_1": 1.403
+  }
+ ],
+ "longer_1998_2026": [
+  {
+   "when": "june",
+   "weight": 0.0,
+   "miss": 1.544,
+   "to_2016": 1.591,
+   "since_2018": 1.45
+  },
+  {
+   "when": "june",
+   "weight": 0.1,
+   "miss": 1.625,
+   "to_2016": 1.842,
+   "since_2018": 1.19
+  },
+  {
+   "when": "june",
+   "weight": 0.2,
+   "miss": 1.779,
+   "to_2016": 2.114,
+   "since_2018": 1.11
+  },
+  {
+   "when": "june",
+   "weight": 0.25,
+   "miss": 1.861,
+   "to_2016": 2.25,
+   "since_2018": 1.084
+  },
+  {
+   "when": "june",
+   "weight": 0.333,
+   "miss": 2.051,
+   "to_2016": 2.476,
+   "since_2018": 1.202
+  },
+  {
+   "when": "june",
+   "weight": 0.5,
+   "miss": 2.431,
+   "to_2016": 2.928,
+   "since_2018": 1.438
+  },
+  {
+   "when": "year",
+   "weight": 0.0,
+   "miss": 1.546,
+   "to_2016": 1.641,
+   "since_2018": 1.356
+  },
+  {
+   "when": "year",
+   "weight": 0.1,
+   "miss": 1.591,
+   "to_2016": 1.798,
+   "since_2018": 1.178
+  },
+  {
+   "when": "year",
+   "weight": 0.2,
+   "miss": 1.854,
+   "to_2016": 2.112,
+   "since_2018": 1.339
+  },
+  {
+   "when": "year",
+   "weight": 0.25,
+   "miss": 2.003,
+   "to_2016": 2.295,
+   "since_2018": 1.42
+  },
+  {
+   "when": "year",
+   "weight": 0.333,
+   "miss": 2.252,
+   "to_2016": 2.601,
+   "since_2018": 1.554
+  },
+  {
+   "when": "year",
+   "weight": 0.5,
+   "miss": 2.749,
+   "to_2016": 3.212,
+   "since_2018": 1.824
+  }
+ ],
+ "readings": [
+  {
+   "year": 2018,
+   "days": 365,
+   "fund_approval": 53.45,
+   "generic": 54.372,
+   "mood": 53.911,
+   "specials": 58.385,
+   "n_specials": 4,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 250,
+   "fund_approval": 53.29,
+   "generic": 54.598,
+   "mood": 53.944,
+   "specials": 57.828,
+   "n_specials": 5,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 120,
+   "fund_approval": 53.05,
+   "generic": 54.387,
+   "mood": 53.718,
+   "specials": 57.81,
+   "n_specials": 8,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 60,
+   "fund_approval": 53.16,
+   "generic": 54.344,
+   "mood": 53.752,
+   "specials": 57.674,
+   "n_specials": 9,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 30,
+   "fund_approval": 53.17,
+   "generic": 54.629,
+   "mood": 53.9,
+   "specials": 57.674,
+   "n_specials": 9,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 14,
+   "fund_approval": 52.98,
+   "generic": 54.007,
+   "mood": 53.494,
+   "specials": 57.674,
+   "n_specials": 9,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 7,
+   "fund_approval": 53.01,
+   "generic": 54.349,
+   "mood": 53.68,
+   "specials": 57.674,
+   "n_specials": 9,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2018,
+   "days": 1,
+   "fund_approval": 53.05,
+   "generic": 54.05,
+   "mood": 53.55,
+   "specials": 57.674,
+   "n_specials": 9,
+   "actual_house_vote": 54.379
+  },
+  {
+   "year": 2020,
+   "days": 365,
+   "fund_approval": 51.56,
+   "generic": 53.17,
+   "mood": 52.365,
+   "specials": 51.897,
+   "n_specials": 3,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 250,
+   "fund_approval": 50.88,
+   "generic": 53.82,
+   "mood": 52.35,
+   "specials": 51.897,
+   "n_specials": 3,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 120,
+   "fund_approval": 51.71,
+   "generic": 54.211,
+   "mood": 52.96,
+   "specials": 50.811,
+   "n_specials": 7,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 60,
+   "fund_approval": 51.41,
+   "generic": 54.137,
+   "mood": 52.774,
+   "specials": 50.811,
+   "n_specials": 7,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 30,
+   "fund_approval": 51.25,
+   "generic": 53.799,
+   "mood": 52.524,
+   "specials": 50.811,
+   "n_specials": 7,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 14,
+   "fund_approval": 51.22,
+   "generic": 54.099,
+   "mood": 52.659,
+   "specials": 50.811,
+   "n_specials": 7,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 7,
+   "fund_approval": 51.18,
+   "generic": 54.61,
+   "mood": 52.895,
+   "specials": 50.811,
+   "n_specials": 7,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2020,
+   "days": 1,
+   "fund_approval": 51.22,
+   "generic": 53.88,
+   "mood": 52.55,
+   "specials": 50.811,
+   "n_specials": 7,
+   "actual_house_vote": 51.59
+  },
+  {
+   "year": 2022,
+   "days": 365,
+   "fund_approval": 46.84,
+   "generic": 50.414,
+   "mood": 48.627,
+   "specials": 48.53,
+   "n_specials": 4,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 250,
+   "fund_approval": 46.77,
+   "generic": 49.202,
+   "mood": 47.986,
+   "specials": 48.684,
+   "n_specials": 5,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 120,
+   "fund_approval": 46.77,
+   "generic": 49.72,
+   "mood": 48.245,
+   "specials": 48.14,
+   "n_specials": 8,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 60,
+   "fund_approval": 46.99,
+   "generic": 51.071,
+   "mood": 49.03,
+   "specials": 50.442,
+   "n_specials": 12,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 30,
+   "fund_approval": 46.84,
+   "generic": 50.917,
+   "mood": 48.878,
+   "specials": 50.442,
+   "n_specials": 12,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 14,
+   "fund_approval": 46.69,
+   "generic": 50.075,
+   "mood": 48.382,
+   "specials": 50.442,
+   "n_specials": 12,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 7,
+   "fund_approval": 46.69,
+   "generic": 49.597,
+   "mood": 48.144,
+   "specials": 50.442,
+   "n_specials": 12,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2022,
+   "days": 1,
+   "fund_approval": 46.69,
+   "generic": 49.717,
+   "mood": 48.204,
+   "specials": 50.442,
+   "n_specials": 12,
+   "actual_house_vote": 48.613
+  },
+  {
+   "year": 2024,
+   "days": 365,
+   "fund_approval": 48.26,
+   "generic": 49.885,
+   "mood": 49.072,
+   "specials": 58.5,
+   "n_specials": 1,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 250,
+   "fund_approval": 48.55,
+   "generic": 49.291,
+   "mood": 48.92,
+   "specials": 52.882,
+   "n_specials": 4,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 120,
+   "fund_approval": 48.33,
+   "generic": 50.231,
+   "mood": 49.28,
+   "specials": 54.654,
+   "n_specials": 7,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 60,
+   "fund_approval": 48.69,
+   "generic": 51.05,
+   "mood": 49.87,
+   "specials": 54.654,
+   "n_specials": 7,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 30,
+   "fund_approval": 48.62,
+   "generic": 50.901,
+   "mood": 49.76,
+   "specials": 54.56,
+   "n_specials": 8,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 14,
+   "fund_approval": 48.62,
+   "generic": 50.119,
+   "mood": 49.37,
+   "specials": 54.56,
+   "n_specials": 8,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 7,
+   "fund_approval": 48.48,
+   "generic": 49.706,
+   "mood": 49.093,
+   "specials": 54.56,
+   "n_specials": 8,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2024,
+   "days": 1,
+   "fund_approval": 48.48,
+   "generic": 50.348,
+   "mood": 49.414,
+   "specials": 54.56,
+   "n_specials": 8,
+   "actual_house_vote": 48.66
+  },
+  {
+   "year": 2026,
+   "days": 365,
+   "fund_approval": 53.1,
+   "generic": 51.926,
+   "mood": 52.513,
+   "specials": 58.238,
+   "n_specials": 4,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 250,
+   "fund_approval": 53.35,
+   "generic": 52.86,
+   "mood": 53.105,
+   "specials": 57.696,
+   "n_specials": 5,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 120,
+   "fund_approval": 53.48,
+   "generic": 53.098,
+   "mood": 53.289,
+   "specials": 56.894,
+   "n_specials": 8,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 60,
+   "fund_approval": 53.54,
+   "generic": 53.548,
+   "mood": 53.544,
+   "specials": 56.894,
+   "n_specials": 8,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 30,
+   "fund_approval": 53.6,
+   "generic": 54.467,
+   "mood": 54.034,
+   "specials": 56.894,
+   "n_specials": 8,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 14,
+   "fund_approval": 53.61,
+   "generic": 54.365,
+   "mood": 53.988,
+   "specials": 56.894,
+   "n_specials": 8,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 7,
+   "fund_approval": 53.61,
+   "generic": 54.365,
+   "mood": 53.988,
+   "specials": 56.894,
+   "n_specials": 8,
+   "actual_house_vote": 57.157
+  },
+  {
+   "year": 2026,
+   "days": 1,
+   "fund_approval": 53.61,
+   "generic": 54.603,
+   "mood": 54.106,
+   "specials": 56.894,
+   "n_specials": 8,
+   "actual_house_vote": 57.157
+  }
+ ]
+}

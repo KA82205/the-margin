@@ -235,6 +235,63 @@ assert S_['agree'] == {'n': 10, 'right': 10} and S_['split']['stocks'] == [1948,
 assert [x['year'] for x in S_['up_under'] if x['kept']] == [1948, 2004] and max(x['net'] for x in S_['up_under'] if not x['kept']) < min(x['net'] for x in S_['up_under'] if x['kept'])
 assert S_['flat'] == [2000, 2020] and all(not x['kept'] for x in sx_rows if x['year'] in S_['flat']) and [x['year'] for x in sx_rows if x['kept'] != x['popular']] == [2000, 2016]
 assert [round(x['change'], 1) for x in sx_rows if x['year'] in (1956, 2024)] == [-7.7, 3.3], 'as CFRA reported them'
+
+# 10 Special elections to the House (data/specials/specials.csv, made by tools/make_specials.py and read by specials.py's
+# rules: the last round with a Democrat and a Republican as its two leading candidates, the district's lean as Cook
+# published it for the lines in use). What each special points to: the Democratic share less the lean. Each election's
+# specials (those held after the November election before it, and before its own day) averaged with equal weight, against
+# the national House vote (data/senate/national_fundamentals.csv, two-party). Beside them: the House vote last time, and the
+# forecast from the president's approval and the midterm that the Senate model tests, fitted only on the elections before
+# each one, in June and a year out (data/senate/national_ideas.json, rolling origin; its errors are the president's party's).
+import specials as SPC
+sp = pd.read_csv('data/specials/specials.csv', parse_dates=['date'])
+nf = pd.read_csv('data/senate/national_fundamentals.csv').set_index('year')
+ideas = json.load(open('data/senate/national_ideas.json'))['errors_by_year']
+on_time = sp[sp.left_out != 'held with the November election'].copy()
+used = on_time[on_time.left_out.isna()].copy()
+used['days'] = [(pd.Timestamp(SPC.general(int(c))) - d).days for c, d in zip(used.cycle, used.date)]
+dem_err = lambda y, when: ideas[f'{when}|approval, midterm'][str(y)] * (1 if nf.pres_party[y] == 'D' else -1)     # forecast less result, the Democrats' side
+sp_cycles = []
+for c, g in used.groupby('cycle'):
+    c = int(c); res, last = float(nf.house_vote_dem[c]), float(nf.house_vote_dem[c - 2])
+    june = g[g.date < pd.Timestamp(f'{c}-06-01')]; year = g[g.days >= 365]; held = on_time[on_time.cycle == c]
+    sp_cycles.append({'year': c, 'pres': nf.pres_party[c], 'n': int(len(g)), 'mean': round(float(g.points.mean()), 2), 'median': round(float(g.points.median()), 2),
+                      'result': round(res, 2), 'last': round(last, 2), 'miss': round(float(g.points.mean()) - res, 2),
+                      'june': round(float(june.points.mean()), 2) if len(june) else None, 'n_june': int(len(june)),
+                      'year_out': round(float(year.points.mean()), 2) if len(year) else None, 'n_year_out': int(len(year)),
+                      'approval': round(res + dem_err(c, 'june'), 2), 'approval_year': round(res + dem_err(c, 'year'), 2),
+                      'held': int(len(held)), 'left_out': int(held.left_out.notna().sum()),
+                      'to_d': int(((held.held_by == 'R') & (held.won_by == 'D')).sum()), 'to_r': int(((held.held_by == 'D') & (held.won_by == 'R')).sum())})
+SC = pd.DataFrame(sp_cycles).set_index('year')
+def sp_score(f, years=None):
+    q = SC if years is None else SC.loc[[y for y in years if y in SC.index]]
+    q = q[q[f].notna()]; e = q[f] - q.result
+    return {'n': int(len(q)), 'miss': round(float(e.abs().mean()), 2), 'signed': round(float(e.mean()), 2), 'winner': int(((q[f] > 50) == (q.result > 50)).sum())}
+blend = lambda w, base='approval', sp_col='june': SC[base].where(SC[sp_col].isna(), w * SC[sp_col] + (1 - w) * SC[base])
+SC['blend10'], SC['blend25'] = blend(0.1), blend(0.25)
+recent = [y for y in SC.index if y >= 2018]
+scores = {k: sp_score(k) for k in ('mean', 'june', 'year_out', 'last', 'approval', 'approval_year', 'blend10', 'blend25')}
+scores_recent = {k: sp_score(k, recent) for k in ('mean', 'june', 'last', 'approval', 'blend10', 'blend25')}
+out_party = [(r.mean - r.result) * (1 if r.pres == 'R' else -1) for r in SC.itertuples()]      # toward the party out of the White House
+sp_rows = [{'date': d.strftime('%Y-%m-%d'), 'cycle': int(r.cycle), 'name': r.name, 'held_by': r.held_by, 'won_by': r.won_by,
+            **({'share': round(float(r.share), 2), 'dem': r.dem, 'rep': r.rep, 'round': r.round, 'points': round(float(r.points), 2)} if pd.isna(r.left_out) else {'left_out': r.left_out}),
+            **({'lean': float(r.lean)} if pd.notna(r.lean) else {}), 'old_lines': bool(r.redrawn)} for d, r in zip(on_time.date, on_time.itertuples())]
+out['specials'] = {'cycles': SC.reset_index().replace({np.nan: None}).to_dict('records'), 'specials': sp_rows, 'scores': scores, 'recent': scores_recent,
+                   'n': int(len(used)), 'held': int(len(on_time)), 'same_day': int((sp.left_out == 'held with the November election').sum()),
+                   'left_out': int(on_time.left_out.notna().sum()), 'first': int(SC.index.min()), 'last': int(SC.index.max()), 'first_special': on_time.date.min().strftime('%Y-%m-%d'),
+                   'out_party': {'toward': int(sum(x > 0 for x in out_party)), 'n': len(out_party)},
+                   'lean_pages': sorted(int(x) for x in used.lean_page.unique())}
+Q = out['specials']; s_ = Q['scores']; C_ = {c['year']: c for c in Q['cycles']}
+# what the page says, checked
+assert Q['n'] == 99 and Q['first'] == 1998 and Q['last'] == 2026 and len(Q['cycles']) == 15, (Q['n'], Q['first'], Q['last'])
+assert s_['mean']['winner'] == 9 and s_['approval']['winner'] == 12 and s_['last']['winner'] == 7, 'the tiles: the winner of the House vote, 9, 12 and 7 of 15'
+assert 3.3 <= s_['mean']['miss'] <= 3.7 and 1.4 <= s_['approval']['miss'] <= 1.7 and abs(s_['last']['miss'] - s_['mean']['miss']) < 0.5, 'the specials miss by about 3.5, approval by about 1.5, last time by about as much as the specials'
+assert s_['blend10']['miss'] > s_['approval']['miss'] and s_['blend25']['miss'] > s_['blend10']['miss'], 'the page says any weight on the specials made the long record worse'
+assert Q['recent']['blend25']['miss'] < Q['recent']['approval']['miss'], 'and that since 2018 a quarter on the specials would have helped'
+assert min(C_, key=lambda y: abs(C_[y]['miss'])) == 2026 and max(C_, key=lambda y: abs(C_[y]['miss'])) == 2004, 'closest in 2026, furthest in 2004'
+assert C_[2026]['to_d'] + C_[2026]['to_r'] == 0 and C_[2026]['held'] >= 10, 'no seat changed party in a special before 2026'
+assert Q['out_party']['toward'] == 7, 'no steady lean toward the party out of the White House'
+print('specials', {k: v for k, v in Q.items() if k not in ('cycles', 'specials')}, [(c['year'], c['n'], c['mean'], c['result'], c['miss']) for c in Q['cycles']])
 json.dump(out, open('data/research.json', 'w'), indent=1)
 print('stocks', {k: v for k, v in S_.items() if k != 'years'}, [(x['year'], x['change'], x['net'], x['kept']) for x in sx_rows])
 print('pollyvote', {k: v for k, v in P.items() if k not in ('years', 'kinds')}, [(x['year'], x['forecast'], x['result'], x['miss']) for x in pv_rows], [(x['kind'], x['last'], x['days100']) for x in kinds])

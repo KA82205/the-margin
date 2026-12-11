@@ -183,6 +183,8 @@ ECON = {}                                            # this run's reading of FRE
 ECONOMY = None                                       # the tests put a stand-in here, so that no test reads FRED
 LW = {}                                              # this run's reading of Lichtman's own ratings on Wikipedia (lichtman.py): once a run
 PV = {}                                              # this run's look for the PollyVote's 2028 forecast: once a run
+SPD = {}                                             # this run's reading of the special elections to the House (specials.py): once a run
+SPECIALS = None                                      # the tests put a stand-in here, so that no test reads Wikipedia's special elections
 
 
 def read(inp, today, new_day, offline, economy=False):
@@ -271,6 +273,15 @@ def read(inp, today, new_day, offline, economy=False):
             except Exception as e:                   # noqa: BLE001  the last reading stays
                 print(f'The PollyVote\'s 2028 forecast was not read ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use it.')
         if 'reading' in PV: inp['pollyvote_2028'] = PV['reading']
+        if economy and 'tried' not in SPD:           # research only (specials.py): the specials to the House held since the last November election, once a day
+            SPD['tried'] = True
+            try:
+                import specials as SPC
+                got = (SPECIALS or SPC.live)(today); SPD['record'] = SPC.step(inp.get('specials_2028'), today, got)
+                print('Special elections to the House since the last November election:', len(got['held']), 'held,', len(SPD['record']['shown']), 'shown,', len(got['coming']), 'to come')
+            except Exception as e:                   # noqa: BLE001  the last reading stays
+                print(f'The special elections to the House were not read from Wikipedia ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use them.')
+        if 'record' in SPD: inp['specials_2028'] = SPD['record']
         try:
             if polls.main([]) != 0: raise RuntimeError('no polls in hand')
             if any(v.get('answered') for k, v in (run_2028.state_poll_file().get('sources') or {}).items() if k in ('PollResults.org', "Tipping Point's saved copy")): seen['state_polls'] = today

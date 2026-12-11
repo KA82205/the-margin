@@ -382,6 +382,9 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 .mk .d,.mk .n{text-align:right;font-variant-numeric:tabular-nums}.mk .p{font-variant-numeric:tabular-nums}.mk .rw:not(.hd) .d,.mk .rw:not(.hd) .p{color:var(--ink2)}.mk .rw.on .d,.mk .rw.on .p{color:var(--ink);font-weight:500}
 .mk.mkx .rw{grid-template-columns:200px 48px minmax(0,1fr) 48px 44px 56px 44px}.mk .ph{display:none}
 .rtl.mks .rw{grid-template-columns:256px minmax(0,1fr) 112px}
+.rtl.spm .rw{grid-template-columns:256px minmax(0,1fr) 112px}
+.spd svg{display:block;width:100%;height:auto;overflow:visible}.spd .row:hover .bg{fill:var(--raised)}.spd .dot{fill:var(--muted);fill-opacity:.5}.spd .hit:hover .dot{fill-opacity:1}
+.sp-now td.n,.sp-now th.n,#sp-t td.n,#sp-t th.n{text-align:right;white-space:nowrap}#sp-t td.out{color:var(--muted)}#sp-t td:first-child{white-space:nowrap}#sp-t tr.yr td{font-weight:500;background:var(--raised)}
 /* Lichtman's keys for 2028: each key, its 2028 standing (a bar split by the chance it holds, which favors the party in
    power), and how often it held from 1952 to 2024 */
 .lk .rw{display:grid;grid-template-columns:28px minmax(0,1fr) 216px 76px;gap:0 16px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
@@ -409,6 +412,7 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
   .pel.sxc .rw{grid-template-columns:44px minmax(0,1fr)}.pel.sxc .rw .w{grid-column:1/-1;padding:0 0 8px}.pel.sxc .hd .w{display:none}.pel.sxc .w .ph{display:inline}
   .mk .rw,.mk.mkx .rw{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 8px;padding:8px 0}.mk .rw .lb{grid-column:1/-1}.mk .rw.hd .lb{display:none}.mk .px{display:none}.mk .ph{display:inline}
   .rtl.mks .rw{grid-template-columns:minmax(0,1fr) auto}
+  .rtl.spm .rw{grid-template-columns:minmax(0,1fr) auto}
   .lk .rw{grid-template-columns:22px minmax(0,1fr);gap:6px 8px}.lk .rw .st{grid-column:2}.lk .rw .hs,.lk .rw.hd .st{display:none}.lk .kn .ph{display:block}
   .kc,.kcx{gap:0 2px}.kc{height:170px}.kc em,.kcx{font-size:10px}
 }
@@ -756,6 +760,13 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
 <figure class="mid"><b>Stocks against the president’s approval</b><div class="sub">Each election: the president’s net approval in June, and the S&amp;P 500’s change from the end of July to the end of October</div><div id="sxs"></div><div class="legend" id="sxs-lg"></div><figcaption id="sxs-cap"></figcaption>
 <details class="more"><summary>The closes, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="sx-t"></table></div></details></figure>
 <div class="col"><p id="p-sx3"></p></div></article>
+<article class="study" id="s-specials" data-k="Special elections"><div class="col"><h2>Do special elections predict the next election?</h2><p id="p-sp"></p><div class="keys" id="sp-keys"></div></div>
+<figure class="mid"><b>What the specials pointed to, and what November gave</b><div class="sub" id="spd-sub"></div><div class="spd" id="spd"></div><div class="legend" id="spd-lg"></div><figcaption id="spd-cap"></figcaption></figure>
+<div class="col"><p id="p-sp2"></p></div>
+<figure class="mid"><b>How far each reading missed the national House vote</b><div class="sub" id="spm-sub"></div><div class="rtl rt-w3 spm" id="spm"></div><figcaption id="spm-cap"></figcaption></figure>
+<div class="col"><p id="p-sp3"></p><p id="p-sp4"></p><h3 id="sp-now-h">The specials before 2028</h3><p id="p-sp-now"></p><div class="scroll" tabindex="0" role="region" aria-label="Table" id="sp-now-w" hidden><table class="sp-now" id="sp-now"></table></div>
+<details class="more"><summary>Every special election, in numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="sp-t"></table></div><p class="cap" id="sp-t-cap"></p></details>
+<p id="p-sp5"></p></div></article>
 <article class="study" id="s-markets" data-k="Prediction markets"><div class="col" id="markets"><h2>Do prediction markets add anything to the forecast?</h2><p id="mk-intro"></p></div>
 <figure class="mid"><b>What the markets say today</b><div class="sub">Each source's chance for each party</div><div class="mk" id="mk-t"></div><figcaption id="mk-cap"></figcaption></figure>
 <div class="col" id="market-method"><h3>The experimental run</h3><p id="mm-p"></p></div>
@@ -1769,6 +1780,117 @@ details.more .cap{color:var(--muted);font-size:13px;line-height:20px;margin:12px
       (held.length && lost.length ? 'His party held on when he was close to even, in ' + ux(held) + ', and lost each time he was further down: ' + ux(lost) + '. ' : '') +
       (A && A.even_at != null ? 'That fits the approval study above, where a party has broken even with its president about ' + Math.abs(Math.round(A.even_at)) + ' points under water. ' : '') +
       'A record of ' + S.n + ' elections is short, and three months is a short window for a market that moves on interest rates, earnings and the world at large; in some years it may be reacting to the campaign rather than foretelling it. None of this is part of the forecast.';
+  })();
+  // ---- research: special elections to the House (research.py, specials; data/specials/specials.csv, read by specials.py's
+  // rules). Each special read as the national House vote it points to: its Democratic share of the two-party vote less its
+  // district's lean (Cook's). Each election's specials averaged and set against the national House vote; the specials held
+  // since the 2026 election from Wikipedia, read each day by update.py (DATA.specials_2028).
+  (function () { const Q = (DATA.research || {}).specials, el = $('s-specials'); if (!Q || !Q.cycles || !Q.cycles.length) { if (el) el.remove(); return; }
+    const C = Q.cycles, S = Q.scores, RC = Q.recent, by = {}; C.forEach(c => { by[c.year] = c; });
+    const f1 = v => (Math.round(v * 10) / 10).toFixed(1), pc = v => f1(v) + '%';
+    const word = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] || String(n), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const col = v => Math.abs(v - 50) < 0.05 ? 'var(--muted)' : v > 50 ? 'var(--d)' : 'var(--r)';
+    const PARTY = {D: 'Democrats', R: 'Republicans'}, P1 = {D: 'D', R: 'R'};
+    const lean = v => Math.abs(v) < 0.05 ? 'even' : (v > 0 ? 'D+' : 'R+') + (Number.isInteger(v) ? Math.abs(v) : f1(Math.abs(v)));
+    const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+    const first = Q.first_special.slice(0, 4), last = Q.last, R0 = C[0].year;
+    const SP = Q.specials.map(x => Object.assign({}, x, {name: x.name.replace(/'/g, '’')})), used = SP.filter(x => x.points != null), per = {}; used.forEach(x => (per[x.cycle] = per[x.cycle] || []).push(x));
+    const typical = C.map(c => c.n).sort((a, b) => a - b)[Math.floor(C.length / 2)];
+    $('sp-keys').innerHTML = [[S.mean.winner + ' of ' + S.mean.n, 'elections in which the specials had the right party winning the national House vote'],
+      [f1(S.mean.miss) + ' points', 'how far the specials’ average typically missed the House vote'],
+      [f1(S.approval.miss) + ' points', 'the typical miss of a forecast from the president’s approval and the midterm']].map(k => '<div><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
+    $('p-sp').innerHTML = 'Between elections, a seat in the House falls vacant when its member dies, resigns or leaves for another post, and a special election fills it. Specials are watched as an early reading of the national mood: real votes, cast months before November. ' +
+      'Here are the ' + Q.n + ' special elections to the House from ' + first + ' to ' + last + ' that were contests between a Democrat and a Republican, each set against the national House vote at the November election that followed. ' +
+      'A special is measured against how its district usually votes, its lean in the Cook Political Report’s Partisan Voter Index: a district that leans 15 points Republican and gives the Democrat 47% of the two-party vote has voted as a country giving the Democrats 62% would. ' +
+      'That is the national vote the special points to, and each election’s specials are averaged.';
+    $('spd-sub').textContent = 'The Democrats’ share of the two-party vote that each special pointed to, the average for each election, and the national House vote in November, ' + R0 + ' to ' + last + '. Beside each year, the number of its specials';
+    // one row an election: each special a small dot, the average an open ring and the House vote a filled one, joined by
+    // the miss; ring and dot in the colour of the party they had ahead. A tip for each row and each special
+    const flips = c => [c.to_d ? word(c.to_d) + ' to the Democrats' : '', c.to_r ? word(c.to_r) + ' to the Republicans' : ''].filter(Boolean);
+    const rowTip = c => '<b>' + c.year + ': ' + word(c.n) + (c.n === 1 ? ' special' : ' specials') + '</b><br>' + (c.n === 1 ? 'It pointed' : 'They pointed') + ' to ' + pc(c.mean) + ' for the Democrats; the House vote gave them ' + pc(c.result) +
+      '<br>' + (Math.abs(c.miss) < 0.05 ? 'Spot on' : f1(Math.abs(c.miss)) + ' points too ' + (c.miss > 0 ? 'Democratic' : 'Republican')) + (c.left_out ? '<br>Left out: ' + word(c.left_out) + ', not between a Democrat and a Republican' : '') +
+      '<br>Seats that changed party: ' + (flips(c).length ? list(flips(c)) : 'none');
+    const rnd = x => x.round === 'runoff' ? ', in the runoff' : x.round === 'first round' ? ', in the all-party first round' : '';
+    const spTip = x => { const w = x.won_by === 'D' ? x.dem : x.rep;
+      return '<b>' + esc(x.name) + ', ' + day(x.date) + '</b><br>' + esc(w) + ' (' + P1[x.won_by] + ') won' + (x.held_by && x.held_by !== x.won_by ? ', taking the seat from the ' + PARTY[x.held_by] : '') +
+        '<br>Democratic share of the two-party vote: ' + pc(x.share) + rnd(x) + '<br>The district leans ' + lean(x.lean) + (x.old_lines ? ' (its old lines)' : '') + '<br>Points to ' + pc(x.points) + ' for the Democrats nationally'; };
+    const draw = narrow => { const W = narrow ? 360 : 800, L = narrow ? 40 : 108, Rm = narrow ? 8 : 112, T = narrow ? 30 : 50, RH = narrow ? 24 : 28, H = T + C.length * RH + 10, x0 = 30, x1 = 70;
+      const X = v => L + (Math.max(x0, Math.min(x1, v)) - x0) / (x1 - x0) * (W - L - Rm), r = narrow ? 2.6 : 3.2, R2 = narrow ? 5 : 6;
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Special elections to the House, ' + R0 + ' to ' + last + ': the national vote the specials of each election pointed to on average, against the Democrats’ share of the House vote. They had the right party winning in ' + S.mean.winner + ' of ' + S.mean.n + '.">';
+      for (let v = 35; v <= 65; v += narrow ? 10 : 5) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (T - 6) + '" y2="' + (H - 6) + '" stroke="' + (v === 50 ? 'var(--ink2)' : 'var(--line)') + '"/><text class="ax" x="' + X(v) + '" y="' + (T - 12) + '" text-anchor="middle">' + v + '%</text>';
+      if (!narrow) s += '<text class="ax" x="' + (X(50) - 8) + '" y="14" text-anchor="end">← More Republican</text><text class="ax" x="' + (X(50) + 8) + '" y="14">More Democratic →</text><text class="ax" x="' + (W - Rm + 14) + '" y="' + (T - 12) + '">Pointed to → vote</text>' +
+        '<text class="ax" x="4" y="' + (T - 12) + '">Specials</text>';
+      C.forEach((c, i) => { const y = T + i * RH + RH / 2, a = X(c.mean), b = X(c.result);
+        s += '<g class="row" data-sp-row="' + i + '"><rect class="bg" x="0" y="' + (y - RH / 2) + '" width="' + W + '" height="' + RH + '" fill="transparent"/>' +
+          '<text class="' + ((c.mean > 50) !== (c.result > 50) ? 'axb' : 'ax') + '" x="' + (narrow ? 0 : 4) + '" y="' + (y + 4) + '">' + (narrow ? '’' + String(c.year).slice(2) : c.year + ' · ' + c.n) + '</text>' +
+          '<line x1="' + a + '" x2="' + b + '" y1="' + y + '" y2="' + y + '" stroke="var(--line2)" stroke-width="2"/>';
+        if (!narrow) s += '<text class="ax" x="' + (W - Rm + 14) + '" y="' + (y + 4) + '">' + f1(c.mean) + ' → ' + f1(c.result) + '</text>';
+        s += '</g>'; });
+      C.forEach((c, i) => { const y = T + i * RH + RH / 2;
+        (per[c.year] || []).forEach(x => { const k = SP.indexOf(x); s += '<g class="hit" data-sp="' + k + '"><circle cx="' + X(x.points) + '" cy="' + y + '" r="' + (r + 4) + '" fill="transparent"/><circle class="dot" cx="' + X(x.points) + '" cy="' + y + '" r="' + r + '"/></g>'; });
+        s += '<circle cx="' + X(c.result) + '" cy="' + y + '" r="' + R2 + '" fill="' + col(c.result) + '" stroke="var(--bg)" stroke-width="1.5" pointer-events="none"/>' +
+          '<circle cx="' + X(c.mean) + '" cy="' + y + '" r="' + R2 + '" fill="var(--bg)" stroke="' + col(c.mean) + '" stroke-width="2.2" pointer-events="none"/>'; });
+      $('spd').innerHTML = s + '</svg>';
+      document.querySelectorAll('#spd [data-sp-row]').forEach(g => tapTip(g, () => rowTip(C[+g.dataset.spRow])));
+      document.querySelectorAll('#spd [data-sp]').forEach(g => { const x = SP[+g.dataset.sp]; g.classList.add('tap');
+        g.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') tipShow(e, spTip(x)); }); g.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') tipHide(); });
+        g.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { e.stopPropagation(); tipShow(e, spTip(x)); tapOn = true; } }); }); };
+    let narrow = innerWidth < 640; draw(narrow);
+    window.addEventListener('resize', () => { if ((innerWidth < 640) !== narrow) { narrow = !narrow; draw(narrow); } });
+    $('spd-lg').innerHTML = '<span><i style="background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink2);border-radius:50%"></i>What the specials pointed to, on average</span><span><i style="background:var(--ink2);border-radius:50%"></i>The House vote in November</span>' +
+      '<span><i style="background:var(--muted);opacity:.5;border-radius:50%;width:8px;height:8px"></i>Each special</span><span><i style="background:var(--d)"></i><i style="background:var(--r);margin-left:-4px"></i>The party ahead</span>';
+    $('spd-cap').innerHTML = 'Each election’s specials are those held after the November election before it and before its own day. A special’s share is the Democrats’ share of the votes won by the two parties’ candidates in its last round with a Democrat and a Republican as the two leading candidates. ' +
+      'Left out: the ' + Q.same_day + ' specials held on the day of a November election, which are part of it, and ' + Q.left_out + ' of the other ' + Q.held + ', whose two leading candidates were not a Democrat and a Republican. In bold, the elections where the specials had the wrong party ahead. ' +
+      'Results: FiveThirtyEight’s, from the official counts, for 1998 to 2024, and Wikipedia’s for ' + first + ' and from 2025. Leans: Cook’s, as Wikipedia’s page of each House election lists them; where a state had just drawn new lines, the lean of the old ones. The House vote: the two parties’ votes for the House nationwide.';
+    // the cases the text names, with what it says of them checked against the record
+    const c26 = by[2026], c18 = by[2018], c24 = by[2024], c16 = by[2016], c04 = by[2004], allR = y => (per[y] || []).every(x => x.held_by === 'R'), allFlipD = y => (per[y] || []).every(x => x.held_by === 'R' && x.won_by === 'D');
+    const parts = [];
+    if (c26 && c18) parts.push('At their best the specials have been a sharp early signal. Those of 2025 and 2026 pointed to ' + pc(c26.mean) + ' for the Democrats, and the House vote gave them ' + pc(c26.result) + '. Those of 2017 and 2018 pointed the right way and too far: ' + pc(c18.mean) + ' against ' + pc(c18.result) + '.');
+    const bad = [c24 && 'in 2024 they pointed to ' + pc(c24.mean) + ' and the Democrats won ' + pc(c24.result),
+      c16 && 'in 2016, from ' + word(c16.n) + ' specials' + (allR(2016) ? ' all in Republican seats' : '') + ', to ' + pc(c16.mean) + ' against ' + pc(c16.result),
+      c04 && 'in 2004, from ' + (allFlipD(2004) ? word(c04.n) + ' Democratic wins in Republican seats' : word(c04.n) + ' specials') + ', to ' + pc(c04.mean) + ' against ' + pc(c04.result)].filter(Boolean);
+    if (bad.length) parts.push('But they have sent false signals as often: ' + bad.join('; ') + '.');
+    parts.push('Nor do they lean one way: the party out of the White House did better in the specials than in November in ' + word(Q.out_party.toward) + ' of the ' + Q.out_party.n + ' elections.');
+    $('p-sp2').innerHTML = parts.join(' ');
+    // each reading's typical miss, the specials' average in ink
+    const ways = [[S.mean, 'The specials’ average', 'all held before the election', true], [S.june, 'The specials held by June', 'of the election year'], [S.last, 'The House vote last time', 'as if it would repeat'],
+      [S.approval, 'Approval and the midterm', 'a forecast made in June'], [S.blend10, 'The same, a tenth from the specials', 'those held by June'], [S.blend25, 'The same, a quarter from the specials', 'those held by June']];
+    const top = Math.max.apply(null, ways.map(w => w[0].miss)) * 1.15;
+    $('spm-sub').textContent = 'The average gap between each reading and the Democrats’ share of the two-party House vote, ' + R0 + ' to ' + last + ', in points. Shorter is better.';
+    $('spm').innerHTML = '<div class="rw hd"><span>Reading</span><span class="gap">Typical miss</span><span class="r">Right party ahead, of ' + S.mean.n + '</span></div>' +
+      ways.map(([q, name, sub, on]) => '<div class="rw' + (on ? ' on' : '') + '"><span class="lb">' + name + '<small>' + sub + '</small></span><span class="bw"><i' + (on ? ' class="on"' : '') + ' style="width:' + (100 * q.miss / top).toFixed(1) + '%"></i><span>' + f1(q.miss) + '</span></span><span class="r m">' + q.winner + '</span></div>').join('');
+    $('spm-cap').textContent = 'The forecast from approval and the midterm is the one the Senate forecast tests: Gallup’s approval of the president in June and whether the year is a midterm, fitted each time only on the elections before it. A tenth or a quarter: that share of the reading comes from the specials held by June 1, the rest from the forecast.';
+    $('p-sp3').innerHTML = 'Taken alone, the specials’ average missed the House vote by ' + f1(S.mean.miss) + ' points in a typical election, about as much as assuming the vote would come out as it did last time (' + f1(S.last.miss) + '). Those held by June of the election year, when a forecast might use them, did no better (' + f1(S.june.miss) + '). ' +
+      'A forecast from the president’s approval in June and whether the year is a midterm, fitted each time only on the elections before, missed by ' + f1(S.approval.miss) + ' and had the right party ahead in ' + S.approval.winner + ' of ' + S.approval.n + '. ' +
+      'Giving the specials a share of that forecast made it worse over the whole record (' + f1(S.blend10.miss) + ' with a tenth, ' + f1(S.blend25.miss) + ' with a quarter), though since 2018 a quarter would have helped (' + f1(RC.approval.miss) + ' to ' + f1(RC.blend25.miss) + '), mostly through 2026.';
+    $('p-sp4').innerHTML = 'Why so rough a guide? There are few of them, about ' + word(typical) + ' before a typical election, and most are in seats one party holds safely, where the other may barely campaign. Each brings its own candidates, and turnout is low, so a special shows which side’s voters turned out more than how the country will vote. ' +
+      (c26 && c26.to_d + c26.to_r === 0 ? 'Seats that change hands say even less: in 2026, when the Democrats’ share of the House vote rose ' + f1(c26.result - c26.last) + ' points, none of the ' + word(c26.held) + ' specials before November changed party. ' : '') +
+      'The specials for state legislatures, far more numerous, are not counted here.';
+    // the specials since the 2026 election, as the daily reading has them (shown once a reading has stood on two days)
+    const nm = x => Object.assign({}, x, {name: String(x.name || '').replace(/'/g, '’')});
+    const N = DATA.specials_2028, prev = by[last] || C[C.length - 1];
+    const now = N && N.shown ? N.shown.filter(x => x.cycle === 2028).map(nm) : [], read = now.filter(x => x.points != null), coming = N && N.coming ? N.coming.map(nm) : [];
+    const comingTxt = coming.length ? ' ' + cap(list(coming.map(x => x.date ? 'a special for ' + esc(x.name) + ' is set for ' + day(x.date) : esc(x.name) + ' is vacant, with no date yet for its special election'))) + '.' : '';
+    if (!N) $('p-sp-now').textContent = 'The specials held before the 2028 election will appear here as they are held, read the same way.';
+    else if (!now.length) $('p-sp-now').innerHTML = 'No special election to the House has been held since the 2026 election.' + comingTxt + ' Each will appear here, read the same way, a day or two after its count.';
+    else {
+      const avg = read.length ? read.reduce((a, x) => a + x.points, 0) / read.length : null;
+      $('p-sp-now').innerHTML = (read.length ? 'So far ' + (read.length === 1 ? 'the one special read points' : 'the ' + word(read.length) + ' specials read point') + ' to ' + pc(avg) + ' for the Democrats, against ' + pc(prev.result) + ' in the 2026 House vote. ' +
+        'In the record above, the specials missed by ' + f1(S.mean.miss) + ' points in a typical election: read this as a direction, not a forecast.' : 'None of the specials held since the 2026 election has yet been a contest between a Democrat and a Republican.') + comingTxt +
+        ' Read from Wikipedia on ' + day(N.read) + '.';
+      $('sp-now-w').hidden = false;
+      $('sp-now').innerHTML = '<thead><tr><th>Date</th><th>District</th><th class="n">Democratic share</th><th class="n">Lean</th><th class="n">Points to</th></tr></thead><tbody>' +
+        now.map(x => '<tr><td>' + day(x.date) + '</td><td>' + esc(x.name) + '</td>' + (x.points != null ? '<td class="n">' + pc(x.share) + '</td><td class="n">' + lean(x.lean) + '</td><td class="n">' + pc(x.points) + '</td>' :
+          '<td colspan="3" class="out">Left out: ' + esc(x.left_out || '') + '</td>') + '</tr>').join('') + '</tbody>';
+    }
+    // every special, by election
+    $('sp-t').innerHTML = '<thead><tr><th>Date</th><th>District</th><th>Won by</th><th class="n">Democratic share</th><th class="n">Lean</th><th class="n">Points to</th></tr></thead><tbody>' +
+      C.map(c => '<tr class="yr"><td colspan="6">' + c.year + ': the specials pointed to ' + pc(c.mean) + '; the House vote was ' + pc(c.result) + '</td></tr>' +
+        SP.filter(x => x.cycle === c.year).map(x => '<tr><td>' + day(x.date) + '</td><td>' + esc(x.name) + '</td><td>' + (x.won_by ? PARTY[x.won_by] : '') + '</td>' +
+          (x.points != null ? '<td class="n">' + pc(x.share) + '</td><td class="n">' + lean(x.lean) + (x.old_lines ? '*' : '') + '</td><td class="n">' + pc(x.points) + '</td>' : '<td colspan="3" class="out">Left out: ' + esc(x.left_out) + '</td>') + '</tr>').join('')).join('') + '</tbody>';
+    $('sp-t-cap').textContent = 'The Democratic share is of the votes won by the two parties’ candidates; the lean is Cook’s Partisan Voter Index, R+15 a district 15 points more Republican than the country. * The lean of the lines in use before the state drew new ones for the coming election.';
+    $('p-sp5').innerHTML = 'Specials are worth watching for the direction of the mood, but on this record they are not a forecast of it. None of this is part of the forecast.';
   })();
   // ---- research: the list of studies
   (function () { const S = [...document.querySelectorAll('.study')];

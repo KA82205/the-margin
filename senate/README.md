@@ -636,6 +636,33 @@ Wikipedia (Ben Ray Luján) did not match the record (LUJAN), losing his record. 
 readers on each layout they meet (a runoff, a regular and a special election in one box, two Democrats, an independent,
 the presidential results table, the House vote, the Senate's seats, the scoring of a new year's records).
 
+## Step 20: special elections as a national signal (tested, not adopted)
+
+Charlie Hunt's point (step 9): special elections read the national mood from votes, not from polls or approval. Every
+special election to the House from 1997 to 2026 is in `data/specials/specials.csv` (`tools/make_specials.py`; the
+Research tab has the study), each read as the national House vote it points to: the Democratic share less the
+district's lean as Cook published it. `senate/specials_test.py` gives the specials held by each date a share of the
+national mood beside approval and the generic ballot, at each of the eight distances, and scores the mood against the
+national House vote (`specials_test.json`). The weights were set before scoring, not fitted.
+
+| Typical miss of the House vote, points | None (in use) | 10% | 20% | 25% | 33% | 50% |
+|---|---|---|---|---|---|---|
+| 2018-2026, all distances | 1.26 | 1.18 | 1.18 | 1.23 | 1.32 | 1.51 |
+| 2018-2024 only | 0.68 | 0.66 | 0.75 | 0.86 | 1.06 | 1.44 |
+| 2026 | 3.59 | 3.23 | 2.87 | 2.69 | 2.39 | 1.79 |
+| 2024 | 0.69 | 1.24 | 1.79 | 2.07 | 2.53 | 3.45 |
+| 1998-2026, approval and the midterm alone, in June | 1.54 | 1.63 | 1.78 | 1.86 | 2.05 | 2.43 |
+| 1998-2016 of the same | 1.59 | 1.84 | 2.11 | 2.25 | 2.48 | 2.93 |
+
+- **The gain rests on one election.** The specials of 2025-26 pointed to 56.9% for the Democrats; the House vote was
+  57.2%, while the mood stood near 54%. Without 2026 a tenth of the weight changes nothing (0.68 to 0.66) and more makes
+  it worse; in 2024 the specials pointed to 54.6% and the vote was 48.7%.
+- **The longer record says no.** From 1998 to 2016 any weight on the specials made the approval-and-midterm forecast
+  worse. House specials are few (about seven before a typical election), mostly in safe seats, and each carries its
+  candidates and its turnout: their average misses the House vote by 3.5 points, about as much as assuming it repeats.
+- Not adopted: the national mood stays as step 8 left it. Worth trying again after 2028, with more elections, or with
+  the far more numerous state legislative specials if a record of them with each district's lean can be kept.
+
 ## The 2026 academic forecasts, for reference
 
 `data/senate/2026/academic_forecasts_2026.csv` holds the forecasts in the *PS: Political Science & Politics* special
@@ -653,7 +680,6 @@ Senate seats and a 63% chance of control 60 days out, and about 53 seats and 82%
 
 ## What comes next
 
-- Special-election swings as an early national signal (Hunt), tested on 2018-2026 and the record since 2013.
 - An approval average the pipeline collects itself, to replace Gallup in the national fundamentals.
 - The national seat-change model as a benchmark beside the Senate and House forecasts.
 - Records from House and statewide races, for candidates who have run for those offices.
