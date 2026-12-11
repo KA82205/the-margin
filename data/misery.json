@@ -1105,33 +1105,33 @@
   "survey": "2026Q4",
   "survey_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
   "through": {
-   "prices": "2026-10",
+   "prices": "2026-11",
    "output": "2026-07"
   },
   "ahead": {
-   "misery": 26,
+   "misery": 25,
    "growth": 27
   },
   "final_by": "2029-01",
   "population": 0.24,
   "combos": {
-   "both": 0.381,
-   "misery_only": 0.356,
-   "growth_only": 0.067,
-   "neither": 0.196
+   "both": 0.362,
+   "misery_only": 0.301,
+   "growth_only": 0.087,
+   "neither": 0.251
   },
   "point": {
-   "d_misery": -0.9,
+   "d_misery": -0.6,
    "d_growth": -0.3,
-   "sd_misery": 1.42,
+   "sd_misery": 1.32,
    "sd_growth": 2.37
   },
   "status": "estimate",
   "years": {
    "2027": {
-    "inflation": 3.2,
+    "inflation": 2.9,
     "unemployment": 4.2,
-    "misery": 7.4,
+    "misery": 7.1,
     "growth": 2.2,
     "months": 0,
     "quarters": 0
@@ -1155,18 +1155,18 @@
    "loss_rule": false
   },
   "change": {
-   "misery": -0.91,
+   "misery": -0.56,
    "growth": -0.3
   },
   "chance": {
-   "misery": 0.738,
+   "misery": 0.663,
    "growth": 0.551,
-   "loss_rule": 0.804
+   "loss_rule": 0.749
   },
   "misses": {
-   "misery": 1.42,
+   "misery": 1.32,
    "growth": 2.37,
-   "n": 73,
+   "n": 101,
    "years": 43,
    "from": 1981
   },
@@ -1185,12 +1185,12 @@
   "date": "2028-11-07",
   "done": false,
   "model": {
-   "p": 0.227,
+   "p": 0.221,
    "party": "R",
    "terms": 1,
    "approval": {
     "now": -27.7,
-    "sd": 14.81,
+    "sd": 14.79,
     "final": false
    },
    "ridge": 1.0,
@@ -1270,7 +1270,7 @@
   "quarters": 3
  },
  "through": {
-  "prices": "2026-10",
+  "prices": "2026-11",
   "unemployment": "2026-11",
   "output": "2026-07"
  },
@@ -1583,16 +1583,16 @@
    "party": "R",
    "pm": null,
    "status": "estimate",
-   "rules": 0.381,
+   "rules": 0.362,
    "lean": {
     "misery": true,
     "growth": false,
     "loss_rule": false
    },
    "chance": {
-    "misery": 0.738,
+    "misery": 0.663,
     "growth": 0.551,
-    "loss_rule": 0.804
+    "loss_rule": 0.749
    },
    "done": false
   }
