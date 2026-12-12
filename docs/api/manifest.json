@@ -5,9 +5,9 @@
  "office": "president",
  "status": "published",
  "forecast": {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "file": "api/forecast.json",
-  "hash": "e6e6987b42ec954b",
+  "hash": "fe938919370c6897",
   "last_kept": "2026-12-10T1115Z.json",
   "kept": 23
  },
@@ -39,8 +39,8 @@
    "hash": "72ba791086eda98e"
   },
   "tipping_point": {
-   "as_of": "2026-12-11",
-   "generated_at": "2026-12-11T05:13:48Z",
+   "as_of": "2026-12-12",
+   "generated_at": "2026-12-12T05:13:20Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -51,15 +51,15 @@
     "desart": "site run"
    },
    "models": {
-    "enns": 51.5,
+    "enns": 51.506,
     "desart": 50.584
    },
-   "combined": 51.031,
-   "hash": "31f08d43da1d1b3d"
+   "combined": 51.034,
+   "hash": "5b57ad72c9cb2404"
   },
   "tipping_point_live": {
-   "as_of": "2026-12-11",
-   "generated_at": "2026-12-11T05:13:48Z",
+   "as_of": "2026-12-12",
+   "generated_at": "2026-12-12T05:13:20Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -70,18 +70,18 @@
     }
    },
    "polls": 45,
-   "hash": "e92bdcb1ff28e593"
+   "hash": "b7a8bc31628ad443"
   }
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-11T14:38Z",
- "commit": "2bb88cd605f0",
- "markets_read": "2026-12-11T14:37Z",
+ "made": "2026-12-12T05:23Z",
+ "commit": "8dc0a30509c1",
+ "markets_read": "2026-12-12T05:14Z",
  "markets": {
   "counts": {
    "Polymarket": 52,
-   "Kalshi": 56,
+   "Kalshi": 62,
    "Manifold": 61
   },
   "failed": {}
@@ -93,7 +93,7 @@
   "economy": {
    "source": "FRED and the Survey of Professional Forecasters",
    "read": "2026-12-11",
-   "failed": null,
+   "failed": "Held: CPIAUCNS (TimeoutError: The read operation timed out); UNRATE (TimeoutError: The read operation timed out); A939RX0Q048SBEA (TimeoutError: The read operation timed out); CPIAUCSL (TimeoutError: The read operation timed out); B230RC0Q173SBEA (TimeoutError: The read operation timed out)",
    "through": {
     "prices": "2026-11",
     "unemployment": "2026-11",

@@ -1,21 +1,21 @@
 {
- "as_of": "2026-12-11",
- "net_approval": -27.7,
+ "as_of": "2026-12-12",
+ "net_approval": -27.6,
  "approval_note": "Tipping Point Nowcast's pooled average of presidential approval among adults, last 30 days",
  "market_dem": 0.6801,
- "market_note": "electionbettingodds.com, party to win the presidency, December 11, 2026: Democrats 67.4%, Republicans 31.7%",
+ "market_note": "electionbettingodds.com, party to win the presidency, December 12, 2026: Democrats 67.4%, Republicans 31.7%",
  "keys": 0.367,
  "keys_sd": 0.139,
  "keys_note": "Fifty-Two Keys, December 11, 2026: 24 of 52 keys in the Republicans' favor if each open key lands the way it leans",
  "approval_drift": 15.0,
  "keys_mean": 0.377,
  "read": {
-  "nowcast": "2026-12-11",
-  "odds": "2026-12-11",
-  "keys": "2026-12-11",
-  "state_polls": "2026-12-11",
-  "markets": "2026-12-11T14:37Z",
-  "live": "2026-12-11",
+  "nowcast": "2026-12-12",
+  "odds": "2026-12-12",
+  "keys": "2026-12-12",
+  "state_polls": "2026-12-12",
+  "markets": "2026-12-12T05:14Z",
+  "live": "2026-12-12",
   "economy": "2026-12-11"
  },
  "keys_dist": [
@@ -323,8 +323,8 @@
    "hash": "72ba791086eda98e"
   },
   "tipping_point": {
-   "as_of": "2026-12-11",
-   "generated_at": "2026-12-11T05:13:48Z",
+   "as_of": "2026-12-12",
+   "generated_at": "2026-12-12T05:13:20Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -335,15 +335,15 @@
     "desart": "site run"
    },
    "models": {
-    "enns": 51.5,
+    "enns": 51.506,
     "desart": 50.584
    },
-   "combined": 51.031,
-   "hash": "31f08d43da1d1b3d"
+   "combined": 51.034,
+   "hash": "5b57ad72c9cb2404"
   },
   "tipping_point_live": {
-   "as_of": "2026-12-11",
-   "generated_at": "2026-12-11T05:13:48Z",
+   "as_of": "2026-12-12",
+   "generated_at": "2026-12-12T05:13:20Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -354,10 +354,10 @@
     }
    },
    "polls": 45,
-   "hash": "e92bdcb1ff28e593"
+   "hash": "b7a8bc31628ad443"
   }
  },
- "economy_failed": null,
+ "economy_failed": "Held: CPIAUCNS (TimeoutError: The read operation timed out); UNRATE (TimeoutError: The read operation timed out); A939RX0Q048SBEA (TimeoutError: The read operation timed out); CPIAUCSL (TimeoutError: The read operation timed out); B230RC0Q173SBEA (TimeoutError: The read operation timed out)",
  "lichtman_2028": {
   "as_of": "December 11, 2026",
   "date": "2026-12-11",
@@ -413,17 +413,17 @@
    "row": null,
    "since": "2026-11-29"
   },
-  "read": "2026-12-11",
+  "read": "2026-12-12",
   "revision": 1385985874,
   "shown": null
  },
  "odds_listed": {
   "dem": 67.4,
   "rep": 31.7,
-  "at": "2026-12-11T14:37Z"
+  "at": "2026-12-12T05:14Z"
  },
  "specials_2028": {
-  "read": "2026-12-11",
+  "read": "2026-12-12",
   "seen": [],
   "shown": [],
   "coming": [
@@ -436,8 +436,26 @@
   ],
   "pages": {
    "List of special elections to the United States House of Representatives": "2026-12-07T09:23:37Z",
-   "2028 United States House of Representatives elections": "2026-12-09T19:59:05Z",
-   "2026 United States House of Representatives elections": "2026-12-11T04:35:03Z"
+   "2028 United States House of Representatives elections": "2026-12-11T23:29:29Z",
+   "2026 United States House of Representatives elections": "2026-12-12T04:11:33Z"
+  }
+ },
+ "frontrunners_2028": {
+  "read": "2026-12-12",
+  "seen": {
+   "D": {
+    "leader": "Harris",
+    "since": "2026-12-12"
+   },
+   "R": {
+    "leader": "Vance",
+    "since": "2026-12-12"
+   }
+  },
+  "shown": null,
+  "pages": {
+   "Nationwide opinion polling for the 2028 Democratic Party presidential primaries": 1390754245,
+   "Nationwide opinion polling for the 2028 Republican Party presidential primaries": 1390722418
   }
  }
 }
