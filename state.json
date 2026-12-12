@@ -1,6 +1,45 @@
 {
  "runs": {
   "the-margin": {
+   "48926580554": {
+    "id": 48926580554,
+    "started": "2026-12-12T03:42:03Z",
+    "ended": "2026-12-12T03:43:41Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/48926580554"
+   },
+   "48920754640": {
+    "id": 48920754640,
+    "started": "2026-12-12T02:42:03Z",
+    "ended": "2026-12-12T02:43:54Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/48920754640"
+   },
+   "48914512427": {
+    "id": 48914512427,
+    "started": "2026-12-12T01:42:03Z",
+    "ended": "2026-12-12T01:43:58Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/48914512427"
+   },
    "48907678634": {
     "id": 48907678634,
     "started": "2026-12-12T00:42:03Z",
@@ -484,48 +523,75 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/48672863065"
-   },
-   "48666004675": {
-    "id": 48666004675,
-    "started": "2026-12-10T22:47:47Z",
-    "ended": "2026-12-10T22:56:04Z",
-    "kind": "told",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/48666004675"
-   },
-   "48665267012": {
-    "id": 48665267012,
-    "started": "2026-12-10T22:43:43Z",
-    "ended": "2026-12-10T22:50:30Z",
-    "kind": "told",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/48665267012"
-   },
-   "48665071994": {
-    "id": 48665071994,
-    "started": "2026-12-10T22:42:12Z",
-    "ended": "2026-12-10T22:44:57Z",
+   }
+  },
+  "tipping-point": {
+   "48923696698": {
+    "id": 48923696698,
+    "started": "2026-12-12T03:12:03Z",
+    "ended": "2026-12-12T03:13:18Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/48665071994"
-   }
-  },
-  "tipping-point": {
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/48923696698",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "ok"
+    }
+   },
+   "48917689164": {
+    "id": 48917689164,
+    "started": "2026-12-12T02:12:04Z",
+    "ended": "2026-12-12T02:13:38Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/48917689164",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "ok"
+    }
+   },
+   "48911188842": {
+    "id": 48911188842,
+    "started": "2026-12-12T01:12:04Z",
+    "ended": "2026-12-12T01:13:29Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/48911188842",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "ok"
+    }
+   },
    "48903937797": {
     "id": 48903937797,
     "started": "2026-12-12T00:12:04Z",
@@ -1339,75 +1405,145 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
-   },
-   "48605171655": {
-    "id": 48605171655,
-    "started": "2026-12-10T17:31:19Z",
-    "ended": "2026-12-10T17:33:26Z",
-    "kind": "push",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "success",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/48605171655",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "ok",
-     "Philadelphia Fed state indexes": "ok",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   },
-   "48601416652": {
-    "id": 48601416652,
-    "started": "2026-12-10T17:12:04Z",
-    "ended": "2026-12-10T17:17:44Z",
+   }
+  },
+  "fifty-two-keys": {
+   "48924680212": {
+    "id": 48924680212,
+    "started": "2026-12-12T03:22:03Z",
+    "ended": "2026-12-12T03:24:04Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/48601416652",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
+    "notes": [
+     [
+      "warning",
+      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
+     ]
+    ],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48924680212"
    },
-   "48589706413": {
-    "id": 48589706413,
-    "started": "2026-12-10T16:12:04Z",
-    "ended": "2026-12-10T16:14:31Z",
+   "48918756102": {
+    "id": 48918756102,
+    "started": "2026-12-12T02:22:19Z",
+    "ended": "2026-12-12T02:25:23Z",
+    "kind": "schedule",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
+     ]
+    ],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48918756102"
+   },
+   "48918728068": {
+    "id": 48918728068,
+    "started": "2026-12-12T02:22:03Z",
+    "ended": "2026-12-12T02:23:38Z",
     "kind": "clock",
     "conclusion": "success",
-    "result": "saved",
+    "result": "nothing new",
     "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": "success",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/48589706413",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "ok",
-     "Philadelphia Fed state indexes": "ok",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   }
-  },
-  "fifty-two-keys": {
+    "notes": [
+     [
+      "warning",
+      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
+     ]
+    ],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48918728068"
+   },
+   "48912315814": {
+    "id": 48912315814,
+    "started": "2026-12-12T01:22:03Z",
+    "ended": "2026-12-12T01:31:59Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
+     ]
+    ],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48912315814"
+   },
    "48905206852": {
     "id": 48905206852,
     "started": "2026-12-12T00:22:03Z",
@@ -2070,91 +2206,33 @@
     "fail": [
      "AssertionError"
     ]
-   },
-   "48591834416": {
-    "id": 48591834416,
-    "started": "2026-12-10T16:22:04Z",
-    "ended": "2026-12-10T16:24:08Z",
-    "kind": "clock",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Check the locked model, the update checks and the run-ahead",
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48591834416",
-    "fail": [
-     "AssertionError"
-    ]
-   },
-   "48579384155": {
-    "id": 48579384155,
-    "started": "2026-12-10T15:22:03Z",
-    "ended": "2026-12-10T15:24:29Z",
-    "kind": "clock",
-    "conclusion": "failure",
-    "result": "failed",
-    "step": "Check the locked model, the update checks and the run-ahead",
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48579384155",
-    "fail": [
-     "AssertionError"
-    ]
-   },
-   "48566899706": {
-    "id": 48566899706,
-    "started": "2026-12-10T14:22:03Z",
-    "ended": "2026-12-10T14:25:27Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48566899706"
-   },
-   "48555471257": {
-    "id": 48555471257,
-    "started": "2026-12-10T13:22:04Z",
-    "ended": "2026-12-10T13:25:03Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": true,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48555471257"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-12T00:12:04Z"
+    "ok": "2026-12-12T03:12:03Z"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-12T00:12:04Z"
+    "ok": "2026-12-12T03:12:03Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-12T00:12:04Z"
+    "ok": "2026-12-12T03:12:03Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-11T19:12:03Z"
+    "ok": "2026-12-12T01:12:04Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-11T19:12:03Z"
+    "ok": "2026-12-12T01:12:04Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-12T00:12:04Z",
+    "ok": "2026-12-12T03:12:03Z",
     "fail": "2026-12-04T11:12:04Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
    "Crossref (authors' publications)": {
-    "ok": "2026-12-12T00:12:04Z"
+    "ok": "2026-12-12T03:12:03Z"
    }
   },
   "tp_method": {
@@ -2170,16 +2248,12 @@
    "days": 60
   },
   "votehub": {
-   "at": "2026-12-11T20:43:41Z",
+   "at": "2026-12-12T03:43:54Z",
    "fetched": "2026-12-11",
    "newest": "2026-12-01",
    "n": 1055
   },
   "margin_p_hist": [
-   [
-    "2026-12-10T02:44:34Z",
-    0.639175
-   ],
    [
     "2026-12-10T05:16:31Z",
     0.639025
@@ -2258,6 +2332,10 @@
    ],
    [
     "2026-12-12T00:44:08Z",
+    0.644025
+   ],
+   [
+    "2026-12-12T03:43:54Z",
     0.644025
    ]
   ],
@@ -2458,7 +2536,7 @@
    }
   ]
  },
- "checked_at": "2026-12-12T00:44:08Z",
- "saved_at": "2026-12-12T00:44:08Z",
+ "checked_at": "2026-12-12T03:43:54Z",
+ "saved_at": "2026-12-12T03:43:54Z",
  "saved_digest": "036b6824839bed8b"
 }
