@@ -28,6 +28,7 @@ jobs:
           NAMES: ${{ inputs.names }}
           SCRIPT: ${{ inputs.script }}
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           python "$SCRIPT" samples $NAMES
           if [ "$SCRIPT" = "tools/samples.py" ]; then python tools/market_history.py samples || true; fi

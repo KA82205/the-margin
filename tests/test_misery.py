@@ -5,7 +5,7 @@ throughout; the figures in data/economy/ only for the shape of the record built 
 
     python tests/test_misery.py
 """
-import datetime, json, os, sys, tempfile
+import datetime, json, os, sys, tempfile, urllib.parse
 import pandas as pd
 
 HERE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -63,6 +63,30 @@ def test_a_download_is_read_and_checked():
     refused('A939RX0Q048SBEA', g / 1000, g, why='outside')                    # and thousands of dollars in place of dollars
     c = ok['CPIAUCNS']
     refused('CPIAUCNS', c.where(c.index != pd.Timestamp('1990-06-01'), c['1990-06-01'] * 1.01), c, why='revised')      # prices not seasonally adjusted are never revised
+
+
+def test_fred_is_read_through_its_api_with_a_key():
+    """With FRED_API_KEY set a series comes from FRED's API (the download links have stopped answering GitHub's servers),
+    from its first period, and reads exactly as the download does; without a key, from the download link."""
+    s = series()['UNRATE']
+    api = json.dumps({'observations': [{'date': f'{d:%Y-%m-%d}', 'value': '.' if v != v else f'{v:g}'} for d, v in s.items()]})
+    asked, saved = [], (MI.get, os.environ.get('FRED_API_KEY'))
+    def fake(url, **kw):
+        asked.append(url); return api if url.startswith(MI.FRED_API) else download('UNRATE', s)
+    try:
+        MI.get = fake
+        os.environ['FRED_API_KEY'] = 'a-key'
+        a = MI.parse(MI.fred_table('UNRATE', '1948-01-01'), 'UNRATE')
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(asked[-1]).query)
+        assert asked[-1].startswith(MI.FRED_API + '?') and q['series_id'] == ['UNRATE'] and q['observation_start'] == ['1948-01-01'] and q['file_type'] == ['json'], 'with a key: the API, from the first period'
+        os.environ['FRED_API_KEY'] = ''
+        b = MI.parse(MI.fred_table('UNRATE', '1948-01-01'), 'UNRATE')
+        assert asked[-1] == f'{MI.FRED}?id=UNRATE&cosd=1948-01-01', 'without a key: the download link'
+        assert a.equals(b) and len(a) == s.notna().sum(), 'the API reads the same as the download, with a month never published left out'
+    finally:
+        MI.get = saved[0]
+        if saved[1] is None: os.environ.pop('FRED_API_KEY', None)
+        else: os.environ['FRED_API_KEY'] = saved[1]
 
 
 def test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read():
@@ -317,7 +341,7 @@ def test_the_primary_model_and_the_rules_together():
 
 
 if __name__ == '__main__':
-    test_a_download_is_read_and_checked(); test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read(); test_a_year_is_compared_on_the_months_both_have()
+    test_a_download_is_read_and_checked(); test_fred_is_read_through_its_api_with_a_key(); test_a_series_that_fails_keeps_its_figures_and_the_rest_are_read(); test_a_year_is_compared_on_the_months_both_have()
     test_the_rules_as_the_lesson_words_them(); test_the_survey_is_read_and_checked(); test_the_survey_fills_its_years(); test_the_estimate_puts_official_figures_first()
     test_chances_and_the_final_call(); test_the_model_adds_time_for_change_and_approval_to_the_rules(); test_the_estimate_is_logged_when_it_moves(); test_the_record_built_from_the_figures_in_hand(); test_the_primary_model_and_the_rules_together()
     print('ok (the figures behind the primaries and economy study: FRED and the survey read and checked, the years compared, the rules, the estimate of the next election and its chances, the record, the Primary Model and the rules together)')

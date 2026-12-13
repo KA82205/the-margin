@@ -72,6 +72,7 @@ jobs:
         continue-on-error: true
         env:
           CHECK: ${{ inputs.check }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}    # optional, the Research tab only: without it FRED is read through its download links
         run: |
           case "${{ github.event_name }}" in
             workflow_dispatch) if [ "$CHECK" = "true" ]; then python update.py; else python update.py --force; fi ;;

@@ -46,12 +46,13 @@ Where the next election stands (build: next)
     python misery.py --offline   build data/misery.json from the figures in data/economy/
     python misery.py samples     read FRED and the survey into samples/economy/ (the "Source samples" workflow)
 """
-import datetime, decimal, io, json, math, os, sys, time, urllib.error, urllib.request
+import datetime, decimal, io, json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
 import numpy as np, pandas as pd
 
 ROOT = 'data/economy'
 OUT = 'data/misery.json'
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
+FRED_API = 'https://api.stlouisfed.org/fred/series/observations'
 AGENT = {'User-Agent': 'the-margin/1.0 (research)'}
 # series: (how often, the first period it must reach back to, the lowest and highest believable value, the largest
 # believable step from one period to the next in a NEW figure, and the largest believable revision to a figure already
@@ -123,6 +124,19 @@ def get(url, tries=3, wait=2.0, timeout=30, binary=False):
         time.sleep(wait * 2 ** attempt)
 
 
+def fred_table(sid, start):
+    """One series from `start`, as FRED's download gives it (observation_date,<series>). With a key in FRED_API_KEY (the
+    repository secret of that name) it is read from FRED's API; without one, from the download link behind FRED's charts,
+    which has stopped answering requests from GitHub's servers. Either way it goes through the same parse and checks.
+    The key is never written or printed."""
+    key = os.environ.get('FRED_API_KEY', '').strip()
+    if not key:
+        return get(f'{FRED}?id={sid}&cosd={start}')
+    q = urllib.parse.urlencode({'series_id': sid, 'api_key': key, 'file_type': 'json', 'observation_start': start})
+    obs = json.loads(get(f'{FRED_API}?{q}'))['observations']
+    return f'observation_date,{sid}\n' + ''.join(f"{o['date']},{o['value']}\n" for o in obs)
+
+
 def parse(text, sid):
     """FRED's download as a series by date. A missing value ('.' or blank) is left out, never read as zero."""
     d = pd.read_csv(io.StringIO(text), dtype=str)
@@ -183,7 +197,7 @@ def refresh(root=ROOT, read=None, today=None, read_spf=None):
     """Read every series from FRED and the forecasters' survey, check each, and keep what passes. Returns what changed. A
     source that cannot be read or fails a check keeps what is held, and the others are still read; the failures are then
     raised together, so the run that called this can say so."""
-    read = read or (lambda sid, start: get(f'{FRED}?id={sid}&cosd={start}'))
+    read = read or fred_table
     read_spf = read_spf or (lambda: get(SPF, binary=True, timeout=60))
     os.makedirs(root, exist_ok=True); changed, failed = [], []
     for sid, (freq, start, *_) in SERIES.items():
