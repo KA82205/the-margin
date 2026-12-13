@@ -1,6 +1,19 @@
 {
  "runs": {
   "the-margin": {
+   "49172187842": {
+    "id": 49172187842,
+    "started": "2026-12-13T22:24:22Z",
+    "ended": "2026-12-13T22:26:20Z",
+    "kind": "told",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/49172187842"
+   },
    "49167689816": {
     "id": 49167689816,
     "started": "2026-12-13T21:42:04Z",
@@ -512,22 +525,53 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/48981148687"
+   }
+  },
+  "tipping-point": {
+   "49171995357": {
+    "id": 49171995357,
+    "started": "2026-12-13T22:22:32Z",
+    "ended": "2026-12-13T22:24:22Z",
+    "kind": "push",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "success",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/49171995357",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
    },
-   "48975505397": {
-    "id": 48975505397,
-    "started": "2026-12-12T12:42:03Z",
-    "ended": "2026-12-12T12:44:01Z",
+   "49170870363": {
+    "id": 49170870363,
+    "started": "2026-12-13T22:12:03Z",
+    "ended": "2026-12-13T22:13:38Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/48975505397"
-   }
-  },
-  "tipping-point": {
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/49170870363",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "49164463239": {
     "id": 49164463239,
     "started": "2026-12-13T21:12:03Z",
@@ -1363,53 +1407,43 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
-   },
-   "48966599399": {
-    "id": 48966599399,
-    "started": "2026-12-12T11:04:47Z",
-    "ended": "2026-12-12T11:06:18Z",
-    "kind": "schedule",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/48966599399",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   },
-   "48961815615": {
-    "id": 48961815615,
-    "started": "2026-12-12T10:12:03Z",
-    "ended": "2026-12-12T10:13:33Z",
+   }
+  },
+  "fifty-two-keys": {
+   "49171942679": {
+    "id": 49171942679,
+    "started": "2026-12-13T22:22:03Z",
+    "ended": "2026-12-13T22:23:32Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
-    "notes": [],
+    "notes": [
+     [
+      "warning",
+      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
+     ],
+     [
+      "warning",
+      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
+     ]
+    ],
     "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/48961815615",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   }
-  },
-  "fifty-two-keys": {
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/49171942679"
+   },
    "49165553283": {
     "id": 49165553283,
     "started": "2026-12-13T21:22:03Z",
@@ -2722,62 +2756,28 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48957269054"
-   },
-   "48951841704": {
-    "id": 48951841704,
-    "started": "2026-12-12T08:22:03Z",
-    "ended": "2026-12-12T08:24:14Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [
-     [
-      "warning",
-      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
-     ]
-    ],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/48951841704"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-13T21:12:03Z"
+    "ok": "2026-12-13T22:22:32Z"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-13T21:12:03Z"
+    "ok": "2026-12-13T22:22:32Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-13T21:12:03Z"
+    "ok": "2026-12-13T22:22:32Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-13T19:12:03Z"
+    "ok": "2026-12-13T22:22:32Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-13T19:12:03Z"
+    "ok": "2026-12-13T22:22:32Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-13T21:12:03Z",
+    "ok": "2026-12-13T22:22:32Z",
     "fail": "2026-12-04T11:12:04Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -2887,9 +2887,13 @@
    [
     "2026-12-13T21:44:06Z",
     0.643575
+   ],
+   [
+    "2026-12-13T22:26:31Z",
+    0.643075
    ]
   ],
-  "margin_p": 0.643575,
+  "margin_p": 0.643075,
   "margin_settings": "8425df477e07",
   "daily": {
    "lichtman": "2026-12-13"
@@ -2924,7 +2928,8 @@
    "2026-12-07T0058Z.json": "1bae371f0c102595d450da07b929e536980b05b2",
    "2026-12-08T2030Z.json": "29e442df0abc33441f563237944ff1e78928c2bb",
    "2026-12-10T0321Z.json": "8a2a71f268378a2320d6b4076c3c9722001f512a",
-   "2026-12-10T1115Z.json": "7679da867e177ff88fbdeccfa4ce22479060ca4c"
+   "2026-12-10T1115Z.json": "7679da867e177ff88fbdeccfa4ce22479060ca4c",
+   "2026-12-13T2226Z.json": "075921c816f9db7d62a3477e0a2ac24d1f647eb9"
   },
   "the-margin/docs/archive/upstream": {
    "live-1ec41b95696a5b1f.js.gz": "e0041cea3ac3d6733f04c5d3d7cc7691b0d0e42f",
@@ -2939,7 +2944,9 @@
    "live-d81acbe1c6b82ade.js.gz": "2b97d1ad6c34cba0bee8af2922e11c99084cff0a",
    "live-ddcf72404878fb5f.js.gz": "9ec7dcd2751f4d2232e1522bbdaedad9a0bf65b0",
    "live-e13acae1e2c77f25.js.gz": "d255eb9335e6f53ce8679be663029be961aab77a",
+   "live-e81b1df0b2497d6a.js.gz": "a5401e81bbad4a6951e3a948b8f5dfde210c50c8",
    "live-f817abca4657901f.js.gz": "912ef8381034273cd4dea6b4de00e5dfebd0f8db",
+   "nowcast-0280f81fd7f7bbad.js.gz": "02f4f4a4c66d5a5fe7d7614c9fad5738953a5210",
    "nowcast-05a5268311b806d9.js.gz": "2df69f6fed2ebac400f64045bed7c4399d99663f",
    "nowcast-0a986076a3db68e9.js.gz": "e3e332b35bf65d0efde686c2555bb6d16a2b506d",
    "nowcast-103b700ad9528d04.js.gz": "fe3f74006f0ad00a79206b951bf224166d69d805",
@@ -2982,7 +2989,8 @@
    "2026-12-08T143857Z.json": "1c2d2dc3c4611ddce3470286f9f603631fc97150",
    "2026-12-08T202713Z.json": "78614abc136ed6775ffa8175a9b6771711106ec6",
    "2026-12-10T031829Z.json": "f223d497c2f8e3f4c67e09c3d28622cefb6653d2",
-   "2026-12-10T111333Z.json": "5ff1e80352bd9e9ca082ca910d26a3542cc7ddbf"
+   "2026-12-10T111333Z.json": "5ff1e80352bd9e9ca082ca910d26a3542cc7ddbf",
+   "2026-12-13T222359Z.json": "0975946a8c4cbbb91417bda8615e705417062118"
   },
   "fifty-two-keys/archive": {
    "2026-11-22T185400Z.json": "52e05f406d247106a59ba5e994aaf27429e3b268",
@@ -3022,10 +3030,25 @@
     "site": "all",
     "component": "Approval polls (VoteHub)",
     "summary": "VoteHub's newest approval poll ended Dec 1, 2026 (12 days ago), though the feed was read Dec 13, 2026",
-    "last_seen": "2026-12-13T21:44:06Z",
+    "last_seen": "2026-12-13T22:26:31Z",
     "absent": 0,
     "link": "https://api.votehub.com/polls?poll_type=approval&subject=donald-trump",
     "since": "2026-12-12T05:23:40Z"
+   },
+   "the-margin/archive-mismatch": {
+    "first_seen": "2026-12-13T22:26:31Z",
+    "issue": null,
+    "reopen": false,
+    "notified": null,
+    "acknowledged": false,
+    "severity": "WATCH",
+    "site": "the-margin",
+    "component": "Archive of forecasts",
+    "summary": "The manifest counts 23 kept forecasts and the archive lists 24",
+    "last_seen": "2026-12-13T22:26:31Z",
+    "absent": 0,
+    "link": "https://ka82205.github.io/the-margin/archive/index.json",
+    "since": "2026-12-13T22:26:31Z"
    }
   },
   "recovered": [
@@ -3115,7 +3138,7 @@
    }
   ]
  },
- "checked_at": "2026-12-13T21:44:06Z",
- "saved_at": "2026-12-13T21:44:06Z",
- "saved_digest": "f0c286614456baff"
+ "checked_at": "2026-12-13T22:26:31Z",
+ "saved_at": "2026-12-13T22:26:31Z",
+ "saved_digest": "cde19ec74b48b6a3"
 }
