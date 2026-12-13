@@ -1,21 +1,21 @@
 {
- "as_of": "2026-12-12",
+ "as_of": "2026-12-13",
  "net_approval": -27.6,
  "approval_note": "Tipping Point Nowcast's pooled average of presidential approval among adults, last 30 days",
- "market_dem": 0.6801,
- "market_note": "electionbettingodds.com, party to win the presidency, December 12, 2026: Democrats 67.4%, Republicans 31.7%",
+ "market_dem": 0.6805,
+ "market_note": "electionbettingodds.com, party to win the presidency, December 13, 2026: Democrats 67.3%, Republicans 31.6%",
  "keys": 0.367,
  "keys_sd": 0.139,
  "keys_note": "Fifty-Two Keys, December 12, 2026: 24 of 52 keys in the Republicans' favor if each open key lands the way it leans",
  "approval_drift": 15.0,
  "keys_mean": 0.377,
  "read": {
-  "nowcast": "2026-12-12",
-  "odds": "2026-12-12",
-  "keys": "2026-12-12",
-  "state_polls": "2026-12-12",
-  "markets": "2026-12-13T00:43Z",
-  "live": "2026-12-12",
+  "nowcast": "2026-12-13",
+  "odds": "2026-12-13",
+  "keys": "2026-12-13",
+  "state_polls": "2026-12-13",
+  "markets": "2026-12-13T05:15Z",
+  "live": "2026-12-13",
   "economy": "2026-12-11"
  },
  "keys_dist": [
@@ -323,8 +323,8 @@
    "hash": "dc4ac1f97b89d2f0"
   },
   "tipping_point": {
-   "as_of": "2026-12-12",
-   "generated_at": "2026-12-12T05:13:20Z",
+   "as_of": "2026-12-13",
+   "generated_at": "2026-12-13T05:13:34Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -339,11 +339,11 @@
     "desart": 50.584
    },
    "combined": 51.034,
-   "hash": "5b57ad72c9cb2404"
+   "hash": "a005768b5edd8146"
   },
   "tipping_point_live": {
-   "as_of": "2026-12-12",
-   "generated_at": "2026-12-12T05:13:20Z",
+   "as_of": "2026-12-13",
+   "generated_at": "2026-12-13T05:13:34Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -354,7 +354,7 @@
     }
    },
    "polls": 45,
-   "hash": "b7a8bc31628ad443"
+   "hash": "e81b1df0b2497d6a"
   }
  },
  "economy_failed": "Held: CPIAUCNS (TimeoutError: The read operation timed out); UNRATE (TimeoutError: The read operation timed out); A939RX0Q048SBEA (TimeoutError: The read operation timed out); CPIAUCSL (TimeoutError: The read operation timed out); B230RC0Q173SBEA (TimeoutError: The read operation timed out)",
@@ -413,17 +413,17 @@
    "row": null,
    "since": "2026-11-29"
   },
-  "read": "2026-12-12",
+  "read": "2026-12-13",
   "revision": 1385985874,
   "shown": null
  },
  "odds_listed": {
-  "dem": 67.4,
-  "rep": 31.7,
-  "at": "2026-12-13T00:43Z"
+  "dem": 67.3,
+  "rep": 31.6,
+  "at": "2026-12-13T05:15Z"
  },
  "specials_2028": {
-  "read": "2026-12-12",
+  "read": "2026-12-13",
   "seen": [],
   "shown": [],
   "coming": [
@@ -435,13 +435,13 @@
    }
   ],
   "pages": {
-   "List of special elections to the United States House of Representatives": "2026-12-07T09:23:37Z",
-   "2028 United States House of Representatives elections": "2026-12-11T23:29:29Z",
-   "2026 United States House of Representatives elections": "2026-12-12T04:11:33Z"
+   "List of special elections to the United States House of Representatives": "2026-12-13T03:21:27Z",
+   "2028 United States House of Representatives elections": "2026-12-13T03:28:48Z",
+   "2026 United States House of Representatives elections": "2026-12-13T04:32:12Z"
   }
  },
  "frontrunners_2028": {
-  "read": "2026-12-12",
+  "read": "2026-12-13",
   "seen": {
    "D": {
     "leader": "Harris",
@@ -452,7 +452,240 @@
     "since": "2026-12-12"
    }
   },
-  "shown": null,
+  "shown": {
+   "read": "2026-12-13",
+   "first": "2028-01-17",
+   "D": {
+    "n": 17,
+    "leader": "Harris",
+    "name": "Kamala Harris",
+    "share": 19.9,
+    "second": "Newsom",
+    "second_name": "Gavin Newsom",
+    "second_share": 13.1,
+    "lead": 6.8,
+    "means": [
+     [
+      "Harris",
+      "Kamala Harris",
+      19.9,
+      17
+     ],
+     [
+      "Newsom",
+      "Gavin Newsom",
+      13.1,
+      17
+     ],
+     [
+      "Ocasio-Cortez",
+      "Alexandria Ocasio-Cortez",
+      11.5,
+      17
+     ],
+     [
+      "Buttigieg",
+      "Pete Buttigieg",
+      10.6,
+      17
+     ],
+     [
+      "Ossoff",
+      "Jon Ossoff",
+      9.8,
+      16
+     ],
+     [
+      "Kelly",
+      "Mark Kelly",
+      5.1,
+      13
+     ],
+     [
+      "Shapiro",
+      "Josh Shapiro",
+      4.3,
+      17
+     ],
+     [
+      "Booker",
+      "Cory Booker",
+      2.6,
+      13
+     ]
+    ],
+    "last": "2026-12-02",
+    "polls": 145,
+    "stages": {
+     "year": {
+      "n": 4,
+      "leader": "Harris",
+      "name": "Kamala Harris",
+      "share": 23.1,
+      "second": "Newsom",
+      "second_name": "Gavin Newsom",
+      "second_share": 13.2,
+      "lead": 9.9,
+      "means": [
+       [
+        "Harris",
+        "Kamala Harris",
+        23.1,
+        4
+       ],
+       [
+        "Newsom",
+        "Gavin Newsom",
+        13.2,
+        4
+       ],
+       [
+        "Ocasio-Cortez",
+        "Alexandria Ocasio-Cortez",
+        11.9,
+        4
+       ],
+       [
+        "Ossoff",
+        "Jon Ossoff",
+        10.2,
+        4
+       ],
+       [
+        "Buttigieg",
+        "Pete Buttigieg",
+        9.0,
+        4
+       ],
+       [
+        "Kelly",
+        "Mark Kelly",
+        5.1,
+        3
+       ],
+       [
+        "Shapiro",
+        "Josh Shapiro",
+        4.5,
+        4
+       ],
+       [
+        "Pritzker",
+        "JB Pritzker",
+        2.6,
+        3
+       ]
+      ],
+      "opens": "2026-11-23",
+      "closes": "2027-03-23",
+      "done": false
+     }
+    }
+   },
+   "R": {
+    "n": 15,
+    "leader": "Vance",
+    "name": "JD Vance",
+    "share": 33.7,
+    "second": "Rubio",
+    "second_name": "Marco Rubio",
+    "second_share": 29.3,
+    "lead": 4.3,
+    "means": [
+     [
+      "Vance",
+      "JD Vance",
+      33.7,
+      15
+     ],
+     [
+      "Rubio",
+      "Marco Rubio",
+      29.3,
+      15
+     ],
+     [
+      "DeSantis",
+      "Ron DeSantis",
+      11.3,
+      14
+     ],
+     [
+      "Trump Jr.",
+      "Donald Trump Jr.",
+      8.2,
+      11
+     ],
+     [
+      "Kennedy Jr.",
+      "Robert F. Kennedy Jr.",
+      3.5,
+      10
+     ],
+     [
+      "Cruz",
+      "Ted Cruz",
+      2.8,
+      13
+     ]
+    ],
+    "last": "2026-12-02",
+    "polls": 122,
+    "stages": {
+     "year": {
+      "n": 4,
+      "leader": "Vance",
+      "name": "JD Vance",
+      "share": 31.5,
+      "second": "Rubio",
+      "second_name": "Marco Rubio",
+      "second_share": 29.8,
+      "lead": 1.8,
+      "means": [
+       [
+        "Vance",
+        "JD Vance",
+        31.5,
+        4
+       ],
+       [
+        "Rubio",
+        "Marco Rubio",
+        29.8,
+        4
+       ],
+       [
+        "DeSantis",
+        "Ron DeSantis",
+        11.3,
+        3
+       ],
+       [
+        "Trump Jr.",
+        "Donald Trump Jr.",
+        10.0,
+        3
+       ],
+       [
+        "Kennedy Jr.",
+        "Robert F. Kennedy Jr.",
+        4.0,
+        4
+       ],
+       [
+        "Cruz",
+        "Ted Cruz",
+        2.3,
+        3
+       ]
+      ],
+      "opens": "2026-11-23",
+      "closes": "2027-03-23",
+      "done": false
+     }
+    }
+   }
+  },
   "pages": {
    "Nationwide opinion polling for the 2028 Democratic Party presidential primaries": 1390754245,
    "Nationwide opinion polling for the 2028 Republican Party presidential primaries": 1390722418
