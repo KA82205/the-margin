@@ -5,9 +5,9 @@
  "office": "president",
  "status": "published",
  "forecast": {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "file": "api/forecast.json",
-  "hash": "d1d77beb6bff7fe7",
+  "hash": "27d4181f93667496",
   "last_kept": "2026-12-13T2226Z.json",
   "kept": 24
  },
@@ -39,8 +39,8 @@
    "hash": "8c2fddb4b00651af"
   },
   "tipping_point": {
-   "as_of": "2026-12-13",
-   "generated_at": "2026-12-13T22:42:12Z",
+   "as_of": "2026-12-14",
+   "generated_at": "2026-12-14T05:14:05Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -55,11 +55,11 @@
     "desart": 50.584
    },
    "combined": 51.034,
-   "hash": "e65eb416c42cb6e7"
+   "hash": "d481b99b3bafe8ab"
   },
   "tipping_point_live": {
-   "as_of": "2026-12-13",
-   "generated_at": "2026-12-13T05:13:34Z",
+   "as_of": "2026-12-14",
+   "generated_at": "2026-12-14T05:14:05Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -70,14 +70,14 @@
     }
    },
    "polls": 45,
-   "hash": "e81b1df0b2497d6a"
+   "hash": "ad52745bb94797e3"
   }
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-14T00:43Z",
- "commit": "091f88b01318",
- "markets_read": "2026-12-14T00:42Z",
+ "made": "2026-12-14T05:16Z",
+ "commit": "1fe0d4b52bac",
+ "markets_read": "2026-12-14T05:15Z",
  "markets": {
   "counts": {
    "Polymarket": 52,
@@ -92,8 +92,8 @@
  "research": {
   "economy": {
    "source": "FRED and the Survey of Professional Forecasters",
-   "read": "2026-12-11",
-   "failed": "Held: CPIAUCNS (TimeoutError: The read operation timed out); UNRATE (TimeoutError: The read operation timed out); A939RX0Q048SBEA (TimeoutError: The read operation timed out); CPIAUCSL (TimeoutError: The read operation timed out); B230RC0Q173SBEA (TimeoutError: The read operation timed out)",
+   "read": "2026-12-14",
+   "failed": null,
    "through": {
     "prices": "2026-11",
     "unemployment": "2026-11",
