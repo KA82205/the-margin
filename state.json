@@ -1,6 +1,19 @@
 {
  "runs": {
   "the-margin": {
+   "49237445870": {
+    "id": 49237445870,
+    "started": "2026-12-14T07:42:03Z",
+    "ended": "2026-12-14T07:43:48Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/49237445870"
+   },
    "49229103390": {
     "id": 49229103390,
     "started": "2026-12-14T06:42:03Z",
@@ -512,22 +525,31 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/49047921552"
-   },
-   "49047065195": {
-    "id": 49047065195,
-    "started": "2026-12-13T00:42:03Z",
-    "ended": "2026-12-13T00:44:26Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/49047065195"
    }
   },
   "tipping-point": {
+   "49233200575": {
+    "id": 49233200575,
+    "started": "2026-12-14T07:12:03Z",
+    "ended": "2026-12-14T07:13:23Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/49233200575",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "49225147080": {
     "id": 49225147080,
     "started": "2026-12-14T06:12:03Z",
@@ -1385,31 +1407,22 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
-   },
-   "49020763980": {
-    "id": 49020763980,
-    "started": "2026-12-12T20:12:03Z",
-    "ended": "2026-12-12T20:13:40Z",
+   }
+  },
+  "fifty-two-keys": {
+   "49234587279": {
+    "id": 49234587279,
+    "started": "2026-12-14T07:22:03Z",
+    "ended": "2026-12-14T07:23:52Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/49020763980",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   }
-  },
-  "fifty-two-keys": {
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/49234587279"
+   },
    "49226422300": {
     "id": 49226422300,
     "started": "2026-12-14T06:22:03Z",
@@ -2659,53 +2672,19 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/49009474949"
-   },
-   "49006989700": {
-    "id": 49006989700,
-    "started": "2026-12-12T17:58:11Z",
-    "ended": "2026-12-12T17:59:56Z",
-    "kind": "schedule",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [
-     [
-      "warning",
-      "B230RC0Q173SBEA (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "CPIAUCSL (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "A939RX0Q048SBEA (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "UNRATE (for the two rules): TimeoutError: The read operation timed out"
-     ],
-     [
-      "warning",
-      "CPIAUCNS (for the two rules): TimeoutError: The read operation timed out"
-     ]
-    ],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/49006989700"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-14T06:12:03Z"
+    "ok": "2026-12-14T07:12:03Z"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-14T06:12:03Z"
+    "ok": "2026-12-14T07:12:03Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-14T06:12:03Z"
+    "ok": "2026-12-14T07:12:03Z"
    },
    "FRED state indexes": {
     "ok": "2026-12-14T05:12:03Z"
@@ -2714,7 +2693,7 @@
     "ok": "2026-12-14T05:12:03Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-14T06:12:03Z",
+    "ok": "2026-12-14T07:12:03Z",
     "fail": "2026-12-04T11:12:04Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -2735,16 +2714,12 @@
    "days": 60
   },
   "votehub": {
-   "at": "2026-12-14T01:43:47Z",
-   "fetched": "2026-12-13",
+   "at": "2026-12-14T07:44:01Z",
+   "fetched": "2026-12-14",
    "newest": "2026-12-01",
    "n": 1055
   },
   "margin_p_hist": [
-   [
-    "2026-12-12T07:43:44Z",
-    0.643575
-   ],
    [
     "2026-12-12T09:43:56Z",
     0.643575
@@ -2831,6 +2806,10 @@
    ],
    [
     "2026-12-14T06:43:58Z",
+    0.6431
+   ],
+   [
+    "2026-12-14T07:44:01Z",
     0.6431
    ]
   ],
@@ -2971,28 +2950,11 @@
     "severity": "WATCH",
     "site": "all",
     "component": "Approval polls (VoteHub)",
-    "summary": "VoteHub's newest approval poll ended Dec 1, 2026 (13 days ago), though the feed was read Dec 13, 2026",
-    "last_seen": "2026-12-14T06:43:58Z",
+    "summary": "VoteHub's newest approval poll ended Dec 1, 2026 (13 days ago), though the feed was read Dec 14, 2026",
+    "last_seen": "2026-12-14T07:44:01Z",
     "absent": 0,
     "link": "https://api.votehub.com/polls?poll_type=approval&subject=donald-trump",
     "since": "2026-12-12T05:23:40Z"
-   },
-   "fifty-two-keys/read/economy": {
-    "first_seen": "2026-12-14T05:16:23Z",
-    "issue": 3,
-    "reopen": false,
-    "notified": "ACTION",
-    "acknowledged": false,
-    "severity": "ACTION",
-    "site": "fifty-two-keys",
-    "component": "Data collection",
-    "summary": "Economic series (FRED): last read Dec 11, 2026",
-    "last_seen": "2026-12-14T05:16:23Z",
-    "absent": 1,
-    "link": "https://github.com/KA82205/misery-and-momentum/actions/workflows/update.yml",
-    "since": "2026-12-11",
-    "notified_at": "2026-12-14T05:16:23Z",
-    "digest": "3ca68361b796"
    }
   },
   "recovered": [
@@ -3091,10 +3053,22 @@
     "recovered": "2026-12-13T23:43:32Z",
     "issue": null,
     "notified": false
+   },
+   {
+    "key": "fifty-two-keys/read/economy",
+    "severity": "ACTION",
+    "site": "fifty-two-keys",
+    "component": "Data collection",
+    "summary": "Economic series (FRED): last read Dec 11, 2026",
+    "since": "2026-12-11",
+    "first_seen": "2026-12-14T05:16:23Z",
+    "recovered": "2026-12-14T07:44:01Z",
+    "issue": 3,
+    "notified": true
    }
   ]
  },
- "checked_at": "2026-12-14T06:43:58Z",
- "saved_at": "2026-12-14T06:43:58Z",
- "saved_digest": "8991d11d25f3e12e"
+ "checked_at": "2026-12-14T07:44:01Z",
+ "saved_at": "2026-12-14T07:44:01Z",
+ "saved_digest": "461ce516d5b08ee8"
 }
