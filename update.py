@@ -434,6 +434,15 @@ def comparison_news(held, inp, markets_moved):
     return news
 
 
+def read_again(was, now, today):
+    """The sources dated today that the inputs in hand date earlier: read again on a later run of the day, after the day's
+    first run could not reach them. They are saved even when nothing in them is new, so that the day of the last good
+    reading (inputs.json's "read", which the monitor checks) never looks older than it is. The markets' reading carries
+    its time in UTC, which turns to the next day at 7 p.m. in the East: a source already read today is never counted."""
+    was = was or {}
+    return sorted(k for k, v in (now or {}).items() if str(was.get(k) or '')[:10] < today <= str(v or '')[:10])
+
+
 def checked_run():
     """run_2028.py, then its numbers checked (output_checks.py) before anything is kept or published. A forecast that
     fails is put back to the last one, and the run stops, marked as failed at once."""
@@ -467,18 +476,22 @@ def main(argv):
     for f in failed: print(f'::warning::Could not read {f}; the last copy is used.')
     if not what and not force:
         news = comparison_news(held, inp, MARKETS.get('moved'))
-        if not news:
+        back = [] if offline else read_again(held.get('read'), inp.get('read'), today)
+        if not news and not back:
             print(f'Nothing new since the forecast of {held["as_of"]}: no run.'); say('changed', 'false')
             return 0
         # Only what is shown beside the forecast moved: the markets, or the Fifty-Two Keys feed. The official forecast is not
         # made again: the inputs it reads are the same, so it gives the same simulated elections, and its figures, its archive
         # and its record stand. The comparison beside it, the record of prices and the manifest are brought up to date.
+        # A source read again after a run that could not reach it, with nothing in it new, is saved the same way: the date of
+        # its last good reading, which the monitor checks, is then never older than it really is.
         import markets as MK, make_page
-        print('New: ' + ' and '.join(news) + ' only. The official forecast is unchanged; what is shown beside it is updated.')
+        if news: print('New: ' + ' and '.join(news) + ' only. The official forecast is unchanged; what is shown beside it is updated.')
+        if back: print('Read again after a run that could not reach them, with nothing in them new: ' + ', '.join(back) + '. Their dates are saved; the official forecast is unchanged.')
         json.dump(inp, open('data/inputs.json', 'w'), indent=1); checked_run()
         if MARKETS.get('reading'): print('Price lines added:', MK.keep(MARKETS['reading']))
         make_page.main(); export(json.load(open('data/forecast_2028.json')))
-        say('changed', 'true'); say('what', ' and '.join(news) + ' (comparison only)')
+        say('changed', 'true'); say('what', '; '.join(([' and '.join(news) + ' (comparison only)'] if news else []) + (['read again: ' + ', '.join(back)] if back else [])))
         return 0
     print('New:', ', '.join(what) if what else 'nothing (forced)')
     json.dump(inp, open('data/inputs.json', 'w'), indent=1)

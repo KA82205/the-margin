@@ -43,7 +43,8 @@ end there. A run
 2. compares what it read with what the last forecast was made from (`data/fingerprint.json`: one short hash for the
    national polls, the Nowcast's forecasts, approval, the state polls, the method's settings and the day). The time a
    source was read, and the time another site made its file, are not in the fingerprint;
-3. stops if nothing differs. Nothing is recalculated and nothing is saved;
+3. stops if nothing differs: no new forecast is made, and nothing is saved unless something shown beside it moved or a
+   source was read again (below);
 4. otherwise reruns the forecast, keeps it in the archive if it differs from the last one kept, replaces the day's row in
    `data/history.csv`, rebuilds the page and commits, which republishes the site.
 
@@ -51,7 +52,8 @@ What counts as new: a poll added, changed or dropped; a move in the Nowcast's fo
 to the method's settings; and the day itself. The first run of every day always goes through, so the day-by-day record has
 every day and the poll weights, which depend on the date, keep up. A new Fifty-Two Keys count does not start a forecast. A move in
 prediction markets refreshes the comparison beside the forecast and the record of prices; the official forecast is not made
-again for it.
+again for it. Nor is it for a source read again, with nothing in it new, after the day's first run could not reach it: the
+run saves the day of that reading (`data/inputs.json`, `read`), so the monitor never sees an outage that is already over.
 
 **The archive** (`docs/archive/`, on the site at `archive/index.json`). Every forecast that differs from the last one
 kept is written to a file of its own, named for the time it was made, and never opened for writing again. "Differs"

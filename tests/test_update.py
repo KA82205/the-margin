@@ -205,6 +205,19 @@ def test_a_new_fifty_two_keys_feed_brings_the_page_up_to_date_without_a_new_fore
     assert U.fingerprint('2026-11-29', nc, inp2, {}) == a
 
 
+def test_a_source_read_again_is_saved_even_with_nothing_new():
+    # the day's first run could not reach the Nowcast; a later run reads it again, with nothing in it new. Its date is saved,
+    # or the monitor would see an outage that is already over. A source still out of reach keeps its old date, a run with
+    # nothing read again saves nothing, and the markets' reading, timed in UTC, does not count as read again at 7 p.m.
+    was = {'nowcast': '2026-12-13', 'live': '2026-12-14', 'state_polls': '2026-12-14', 'markets': '2026-12-14T05:37Z', 'economy': '2026-12-14'}
+    now = dict(was, nowcast='2026-12-14', markets='2026-12-15T01:37Z')
+    assert U.read_again(was, now, '2026-12-14') == ['nowcast']
+    assert U.read_again(now, dict(now, markets='2026-12-15T02:37Z'), '2026-12-14') == []          # an hour later
+    assert U.read_again(was, dict(was, markets='2026-12-14T09:37Z'), '2026-12-14') == []          # still out of reach
+    assert U.read_again({}, {'keys': '2026-12-14'}, '2026-12-14') == ['keys'] and U.read_again(None, None, '2026-12-14') == []
+    assert U.read_again({'live': '2026-12-13'}, {'live': '2026-12-14'}, '2026-12-14') == ['live']  # the live feed's own newer day
+
+
 def test_lichtmans_keys_are_read_from_the_feed():
     # the six of his keys that Fifty-Two Keys scores from data, as its feed gives them; for the Research tab only
     calls = {'D01': {'status': 'settled', 'value': False, 'final': False}, 'E01': {'status': 'settled', 'value': False, 'final': True},
