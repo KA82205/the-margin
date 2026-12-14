@@ -1,11 +1,11 @@
 {
- "fetched": "2026-12-10T11:15Z",
+ "fetched": "2026-12-14T15:16Z",
  "sources": {
   "PollResults.org": {
    "pages": 3,
    "stopped_at": "the last page",
    "answered": true,
-   "polls": 233
+   "polls": 234
   },
   "VoteHub": {
    "answered": true,
@@ -26,19 +26,20 @@
   }
  },
  "found": {
-  "general_election_questions": 136,
+  "general_election_questions": 137,
   "duplicates_removed": 0,
   "national_polls": 39,
-  "state_polls": 5,
-  "state_questions": 8,
+  "state_polls": 6,
+  "state_questions": 9,
   "unplaced_questions": 0,
   "states_polled": [
    "AK",
    "NC",
    "NV",
-   "PA"
+   "PA",
+   "VT"
   ],
-  "usable_state_polls": 1,
+  "usable_state_polls": 2,
   "not_usable": {
    "no named candidates (a generic ballot)": 3,
    "Barack Obama cannot be elected again": 1,
@@ -66,9 +67,49 @@
    "source": "PollResults.org",
    "poll_id": "bead79ec-0db6-40f9-8af4-a01f7fad2d7f",
    "url": "https://bsky.app/profile/alaskasurvey.bsky.social/post/3m3xffoyvx22i"
+  },
+  {
+   "place": "VT",
+   "pollster": "Overton Insights",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "added": "2026-12-14",
+   "population": "rv",
+   "n": 1139,
+   "dem": 43.9,
+   "rep": 50.5,
+   "dem2": 46.5,
+   "pairings": [
+    "Bernie Sanders v Phil Scott"
+   ],
+   "pairing_spread": null,
+   "source": "PollResults.org",
+   "poll_id": "4fad989f-6960-4c8e-9a66-4fa6e116d5ef",
+   "url": "https://overtoninsights.com/overton-insights-polls/"
   }
  ],
  "state_questions": [
+  {
+   "place": "VT",
+   "pollster": "Overton Insights",
+   "sponsors": "Right for Vermont Foundation",
+   "partisan": "",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "population": "rv",
+   "n": 1139.0,
+   "dem": "Bernie Sanders",
+   "dem_pct": 43.9,
+   "rep": "Phil Scott",
+   "rep_pct": 50.5,
+   "usable": true,
+   "why_not": "",
+   "why_all": [],
+   "url": "https://overtoninsights.com/overton-insights-polls/",
+   "place_read_from": "the state field",
+   "source": "PollResults.org",
+   "poll_id": "4fad989f-6960-4c8e-9a66-4fa6e116d5ef"
+  },
   {
    "place": "NC",
    "pollster": "High Point University",

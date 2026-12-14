@@ -749,5 +749,149 @@
     698
    ]
   }
+ },
+ {
+  "date": "2026-12-14",
+  "since": "2026-12-13",
+  "shown": [
+   65,
+   66
+  ],
+  "chance": [
+   64.68,
+   65.96
+  ],
+  "national": [
+   51.58,
+   51.67
+  ],
+  "ev_median": [
+   292,
+   292
+  ],
+  "parts": [
+   {
+    "key": "approval",
+    "name": "Presidential approval",
+    "d": 0.00665
+   },
+   {
+    "key": "models",
+    "name": "Tipping Point's models",
+    "d": 0.00608
+   }
+  ],
+  "other": 0.0,
+  "method": -3e-05,
+  "approval": [
+   -27.6,
+   -28.3
+  ],
+  "polls": [
+   45,
+   45
+  ],
+  "state_polls": [
+   1,
+   2
+  ],
+  "reasons": {
+   "approval": {
+    "net": [
+     -27.6,
+     -28.3
+    ],
+    "approve": [
+     34.7,
+     34.4
+    ],
+    "disapprove": [
+     62.3,
+     62.7
+    ],
+    "added": [
+     {
+      "pollster": "AP-NORC",
+      "end": "2026-12-07",
+      "approve": 30.0,
+      "disapprove": 69.0
+     }
+    ],
+    "renewed": [],
+    "aged": [],
+    "left": [],
+    "window": [
+     "2026-10-15",
+     "2026-12-14"
+    ],
+    "window_days": 60,
+    "revised": [
+     {
+      "pollster": "YouGov",
+      "end": "2026-11-16",
+      "approve": [
+       34.0,
+       35.0
+      ],
+      "disapprove": [
+       63.0,
+       61.0
+      ]
+     }
+    ],
+    "pooled": [
+     true,
+     true
+    ],
+    "official": [
+     false,
+     false
+    ],
+    "span": [
+     60,
+     60
+    ],
+    "official_wait": [
+     null,
+     null
+    ]
+   },
+   "state_polls": {
+    "added": [
+     {
+      "place": "VT",
+      "pollster": "Overton Insights",
+      "end": "2026-12-06"
+     }
+    ],
+    "left": [],
+    "n": [
+     1,
+     2
+    ]
+   },
+   "models": {
+    "enns": [
+     51.507,
+     51.599
+    ],
+    "desart": [
+     50.584,
+     50.584
+    ],
+    "combined": [
+     51.034,
+     51.081
+    ],
+    "sources": {
+     "enns": "site run",
+     "desart": "site run"
+    }
+   },
+   "days": [
+    695,
+    694
+   ]
+  }
  }
 ]
