@@ -5,11 +5,11 @@
  "office": "president",
  "status": "published",
  "forecast": {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "file": "api/forecast.json",
-  "hash": "6dbb97e7cdf30437",
-  "last_kept": "2026-12-15T2054Z.json",
-  "kept": 26
+  "hash": "a7a2c7482ad80d9a",
+  "last_kept": "2026-12-16T0516Z.json",
+  "kept": 27
  },
  "units": {
   "shares": "Democratic share of the two-party vote, in percent (0 to 100)",
@@ -39,8 +39,8 @@
    "hash": "8170d0fe62006e9e"
   },
   "tipping_point": {
-   "as_of": "2026-12-15",
-   "generated_at": "2026-12-15T20:52:32Z",
+   "as_of": "2026-12-16",
+   "generated_at": "2026-12-16T05:13:53Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -51,15 +51,15 @@
     "desart": "site run"
    },
    "models": {
-    "enns": 51.613,
+    "enns": 51.66,
     "desart": 50.58
    },
-   "combined": 51.085,
-   "hash": "0fceff3339d25f2c"
+   "combined": 51.109,
+   "hash": "25c2030a68d1e07c"
   },
   "tipping_point_live": {
-   "as_of": "2026-12-15",
-   "generated_at": "2026-12-15T16:13:49Z",
+   "as_of": "2026-12-16",
+   "generated_at": "2026-12-16T05:13:53Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -70,14 +70,14 @@
     }
    },
    "polls": 46,
-   "hash": "85d60f2770c662d5"
+   "hash": "febf9ff1617470ab"
   }
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-16T01:30Z",
- "commit": "ee4e3574a5d2",
- "markets_read": "2026-12-16T01:29Z",
+ "made": "2026-12-16T05:16Z",
+ "commit": "09845f88df87",
+ "markets_read": "2026-12-16T05:15Z",
  "markets": {
   "counts": {
    "Polymarket": 52,
@@ -92,7 +92,7 @@
  "research": {
   "economy": {
    "source": "FRED and the Survey of Professional Forecasters",
-   "read": "2026-12-15",
+   "read": "2026-12-16",
    "failed": null,
    "through": {
     "prices": "2026-11",
