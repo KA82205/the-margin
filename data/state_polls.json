@@ -1,11 +1,11 @@
 {
- "fetched": "2026-12-16T19:17Z",
+ "fetched": "2026-12-16T21:42Z",
  "sources": {
   "PollResults.org": {
    "pages": 3,
    "stopped_at": "the last page",
    "answered": true,
-   "polls": 242
+   "polls": 243
   },
   "VoteHub": {
    "answered": true,
@@ -26,14 +26,15 @@
   }
  },
  "found": {
-  "general_election_questions": 140,
+  "general_election_questions": 141,
   "duplicates_removed": 0,
   "national_polls": 41,
-  "state_polls": 6,
-  "state_questions": 9,
+  "state_polls": 7,
+  "state_questions": 10,
   "unplaced_questions": 0,
   "states_polled": [
    "AK",
+   "FL",
    "NC",
    "NV",
    "PA",
@@ -41,7 +42,7 @@
   ],
   "usable_state_polls": 2,
   "not_usable": {
-   "no named candidates (a generic ballot)": 3,
+   "no named candidates (a generic ballot)": 4,
    "Barack Obama cannot be elected again": 1,
    "paid for by a party or a campaign": 1,
    "Josh Shapiro's own state, while the nominees are not known": 1,
@@ -109,6 +110,29 @@
    "place_read_from": "the state field",
    "source": "PollResults.org",
    "poll_id": "4fad989f-6960-4c8e-9a66-4fa6e116d5ef"
+  },
+  {
+   "place": "FL",
+   "pollster": "Fabrizio Ward",
+   "sponsors": "Plymouth Union Public Research",
+   "partisan": "",
+   "start": "2026-11-30",
+   "end": "2026-12-03",
+   "population": "rv",
+   "n": 400.0,
+   "dem": "Generic Democrat",
+   "dem_pct": 42,
+   "rep": "Generic Republican",
+   "rep_pct": 43,
+   "usable": false,
+   "why_not": "no named candidates (a generic ballot)",
+   "why_all": [
+    "no named candidates (a generic ballot)"
+   ],
+   "url": "https://www.axios.com/2026/12/16/trump-pollster-obamacare-subsidies-republicans",
+   "place_read_from": "the state field",
+   "source": "PollResults.org",
+   "poll_id": "76edd48e-9e8b-46f5-80bf-fed2c35fed99"
   },
   {
    "place": "NC",
