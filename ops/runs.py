@@ -122,12 +122,15 @@ def tp_sources(web, jobs, steps):
     u = _window(lines, upd); w = _window(lines, next((s for n, s in steps.items() if TP_WATCH_STEP.match(n)), {}))
     text = '\n'.join(u); out = {}
     if upd.get('conclusion') == 'failure' or (u and re.search(r'Traceback|Error:', u[-1] if u else '')):
-        last = next((l for l in reversed(u) if re.search(r'Error|Exception', l)), 'the step stopped with an error')
-        out['VoteHub approval polls'] = f'failed: {last[:200]}'
-        return out
+        # The step stopped. Until December 2026 that meant VoteHub, the one feed whose failure stopped it. Since then a feed
+        # that cannot be read is replaced by its last good copy and the log says so (below), so a stopped step is no
+        # source's doing: the run is reported as a failed check, and nothing is said of the sources for it.
+        last = next((l for l in reversed(u) if re.search(r'Error|Exception|ERROR', l)), 'the step stopped with an error')
+        return {'_': f'the update step stopped: {last[:200]}'}
     if not u: return {}
     found = lambda pat: re.search(pat, text)
-    out['VoteHub approval polls'] = 'ok'
+    m = found(r'WARNING: VoteHub approval polls fetch failed \((.*?)\)')
+    out['VoteHub approval polls'] = f'failed: {m.group(1)[:160]}' if m else 'ok'
     m = found(r'WARNING: PollResults fetch failed \((.*?)\)')
     out['PollResults approval polls'] = f'failed: {m.group(1)[:160]}' if m else 'ok'
     m = found(r'WARNING: PollResults 2028 polls fetch failed \((.*?)\)')

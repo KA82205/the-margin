@@ -529,6 +529,29 @@ def main():
                            ts("    assert v['frozen'] is False"), ts('AssertionError')]) == ['AssertionError'], 'or by the last line of its traceback')
     check(RN.test_failure([ts('ok all')]) == [], 'and by nothing when the log says nothing')
 
+    # Tipping Point's log, read for what it says of each source. A poll feed that cannot be read does not stop the step: its
+    # last good copy is used and the log says so, VoteHub's too. A step that does stop is not laid at a source's door.
+    class LogOnly:
+        def __init__(self, text): self.text = text
+        def gh_log(self, path): return self.text
+    lines = lambda *said: '\n'.join(f'2026-12-20T05:17:{20 + i:02d}.0000000Z {l}' for i, l in enumerate(said))
+    src = lambda text, **kw: RN.tp_sources(LogOnly(text), [{'id': 1, 'name': 'update'}], {
+        'Fetch latest polls and economic data, run the model if anything is new': dict({'started_at': '2026-12-20T05:17:10Z', 'completed_at': '2026-12-20T05:17:50Z', 'conclusion': 'success'}, **kw)})
+    quiet = src(lines('Nothing new since the published Nowcast was made: the models are not run again.'))
+    check(quiet['VoteHub approval polls'] == 'ok' and quiet['PollResults approval polls'] == 'ok' and quiet['PollResults 2028 polls'] == 'ok', f'a quiet hour: every feed read ({quiet})')
+    down = src(lines('WARNING: VoteHub approval polls fetch failed (HTTP Error 503: Service Unavailable); using the last good copy (1057 polls)',
+                     'WARNING: PollResults fetch failed (cut off: 100 polls read of the 1157 the feed says it holds); using the last good copy (1157 records)',
+                     'WARNING: PollResults 2028 polls fetch failed (it holds 100 of the 241 polls in the last good copy)',
+                     'WARNING: using the last good copy of the PollResults 2028 polls (241 records)',
+                     'WARNING: could not read OHPHCI from FRED (the read was refused: an index of 0.0 in 2026-10); using the last good read, through 2026-10',
+                     'Not read this hour: FRED state indexes, PollResults 2028 polls, PollResults approval polls, VoteHub approval polls. The published Nowcast stands; the next run tries again.'))
+    check(down['VoteHub approval polls'] == 'failed: HTTP Error 503: Service Unavailable' and down['PollResults approval polls'].startswith('failed: cut off: 100 polls')
+          and down['PollResults 2028 polls'].startswith('failed: it holds 100 of the 241') and down['FRED state indexes'].startswith('failed: OHPHCI (the read was refused'),
+          f'feeds that were not read are named, each with its reason ({down})')
+    stopped = src(lines('ERROR: pipeline/published/desart_2028.json could not be read (JSONDecodeError: Expecting value: line 1 column 1 (char 0)). Nothing was changed: the published Nowcast stands until the file can be read or is removed.'),
+                  conclusion='failure')
+    check(list(stopped) == ['_'] and 'desart_2028.json could not be read' in stopped['_'], f'a step that stopped is not a source that failed ({stopped})')
+
     # the monitor started as the workflow starts it: as a script, from the top of the repository
     import subprocess, tempfile
     d = tempfile.mkdtemp(); r = subprocess.run([sys.executable, 'ops/monitor.py', '--state', d, '--gate', 'hand'], capture_output=True, text=True, cwd=ROOT)
