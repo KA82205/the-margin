@@ -1,4 +1,4 @@
-"""Builds docs/index.html from template.html and the model's output. The page is one self-contained file."""
+"""Builds docs/index.html from template.html and the model's output. The page is one self-contained file; only the visit counter loads from outside."""
 import numpy as np
 import base64, json, os, re
 from model import SET as M_SET
