@@ -5,9 +5,9 @@
  "office": "president",
  "status": "published",
  "forecast": {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "file": "api/forecast.json",
-  "hash": "5c2a5f6c813b199b",
+  "hash": "c3ef917f10fb82cb",
   "last_kept": "2026-12-17T0615Z.json",
   "kept": 29
  },
@@ -39,8 +39,8 @@
    "hash": "45d566cd0a7d6c89"
   },
   "tipping_point": {
-   "as_of": "2026-12-18",
-   "generated_at": "2026-12-18T22:16:35Z",
+   "as_of": "2026-12-19",
+   "generated_at": "2026-12-19T05:14:09Z",
    "mode": "nowcast",
    "frozen": false,
    "fixed": false,
@@ -51,15 +51,15 @@
     "desart": "site run"
    },
    "models": {
-    "enns": 51.686,
+    "enns": 51.674,
     "desart": 50.58
    },
-   "combined": 51.122,
-   "hash": "a03df0b39f1e98cd"
+   "combined": 51.116,
+   "hash": "c8f6ac66642a047c"
   },
   "tipping_point_live": {
-   "as_of": "2026-12-18",
-   "generated_at": "2026-12-18T18:14:27Z",
+   "as_of": "2026-12-19",
+   "generated_at": "2026-12-19T05:14:09Z",
    "academic": {
     "fixed": false,
     "since": null,
@@ -70,14 +70,14 @@
     }
    },
    "polls": 46,
-   "hash": "95c645d93fd3dfcb"
+   "hash": "5ccbd924c1bf8613"
   }
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-19T01:43Z",
- "commit": "b5326e503e94",
- "markets_read": "2026-12-19T01:42Z",
+ "made": "2026-12-19T05:17Z",
+ "commit": "6fe63cc2c599",
+ "markets_read": "2026-12-19T05:16Z",
  "markets": {
   "counts": {
    "Polymarket": 52,
@@ -92,7 +92,7 @@
  "research": {
   "economy": {
    "source": "FRED and the Survey of Professional Forecasters",
-   "read": "2026-12-18",
+   "read": "2026-12-19",
    "failed": null,
    "through": {
     "prices": "2026-11",
