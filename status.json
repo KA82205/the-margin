@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "checked_at": "2026-12-19T02:44:24Z",
- "checked": "Dec 18, 2026, 9:44 PM ET",
+ "checked_at": "2026-12-19T04:44:41Z",
+ "checked": "Dec 18, 2026, 11:44 PM ET",
  "health": "WATCH",
  "monitor": {
-  "run": "https://github.com/KA82205/the-margin/actions/runs/50433393553",
-  "api_calls": 80,
-  "api_left": 4956,
+  "run": "https://github.com/KA82205/the-margin/actions/runs/50444889669",
+  "api_calls": 73,
+  "api_left": 4962,
   "errors": [],
   "deadman": false,
   "done": [],
@@ -23,13 +23,13 @@
      "site": "the-margin",
      "name": "Hourly check",
      "health": "OK",
-     "last_check": "2026-12-19T02:42:03Z",
-     "last_retrieval": "2026-12-19T02:42:03Z",
+     "last_check": "2026-12-19T04:42:03Z",
+     "last_retrieval": "2026-12-19T04:42:03Z",
      "last_forecast": "2026-12-19T01:42:03Z",
-     "next": "2026-12-19T03:42:00Z",
+     "next": "2026-12-19T05:42:00Z",
      "next_note": "the outside clock, at minute 42 of each hour",
-     "last_run": "2026-12-19T02:42:03Z",
-     "last_clock": "2026-12-19T02:42:03Z",
+     "last_run": "2026-12-19T04:42:03Z",
+     "last_clock": "2026-12-19T04:42:03Z",
      "last_schedule": "2026-12-19T00:52:25Z",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/update.yml",
      "latest": "nothing new"
@@ -38,7 +38,7 @@
      "site": "the-margin",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-19T02:44:24Z",
+     "last_check": "2026-12-19T04:44:41Z",
      "deployed": "2026-12-19T01:44:12Z",
      "state": "success",
      "behind": false,
@@ -54,13 +54,13 @@
      "link": "https://github.com/KA82205/the-margin/actions/workflows/update.yml",
      "next_note": "each hourly check that finds something new, and the first of each day",
      "value": "Democrats 66.1%",
-     "last_check": "2026-12-19T02:42:03Z"
+     "last_check": "2026-12-19T04:42:03Z"
     },
     {
      "site": "the-margin",
      "name": "Senate forecast",
      "health": "OK",
-     "last_check": "2026-12-19T02:44:12Z",
+     "last_check": "2026-12-19T04:44:08Z",
      "last_retrieval": "2026-12-18",
      "health_file": "https://ka82205.github.io/the-margin/api/health/senate-forecast.json",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/senate.yml",
@@ -72,7 +72,7 @@
      "site": "the-margin",
      "name": "House forecast",
      "health": "OK",
-     "last_check": "2026-12-19T02:19:00Z",
+     "last_check": "2026-12-19T04:44:35Z",
      "last_retrieval": "2026-12-18",
      "health_file": "https://ka82205.github.io/the-margin/api/health/house-forecast.json",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/house.yml",
@@ -84,7 +84,7 @@
      "site": "the-margin",
      "name": "Governor forecast",
      "health": "OK",
-     "last_check": "2026-12-19T02:30:38Z",
+     "last_check": "2026-12-19T04:44:35Z",
      "last_retrieval": "2026-12-18",
      "health_file": "https://ka82205.github.io/the-margin/api/health/governor-forecast.json",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/governor.yml",
@@ -147,26 +147,26 @@
      "last_forecast": "2026-12-17T06:15Z",
      "count": 29,
      "link": "https://github.com/KA82205/the-margin/tree/main/docs/archive",
-     "last_check": "2026-12-19T02:42:03Z"
+     "last_check": "2026-12-19T04:42:03Z"
     }
    ]
   },
   "tipping-point": {
    "name": "Tipping Point",
    "url": "https://ka82205.github.io/tipping-point/",
-   "health": "OK",
+   "health": "WATCH",
    "components": [
     {
      "site": "tipping-point",
      "name": "Hourly check",
      "health": "OK",
-     "last_check": "2026-12-19T02:12:03Z",
-     "last_retrieval": "2026-12-19T02:12:03Z",
+     "last_check": "2026-12-19T04:12:02Z",
+     "last_retrieval": "2026-12-19T04:12:02Z",
      "last_forecast": "2026-12-18T22:14:04Z",
-     "next": "2026-12-19T03:12:00Z",
+     "next": "2026-12-19T05:12:00Z",
      "next_note": "the outside clock, at minute 12 of each hour",
-     "last_run": "2026-12-19T02:12:03Z",
-     "last_clock": "2026-12-19T02:12:03Z",
+     "last_run": "2026-12-19T04:12:02Z",
+     "last_clock": "2026-12-19T04:12:02Z",
      "last_schedule": "2026-12-19T02:09:00Z",
      "link": "https://github.com/KA82205/tipping-point/actions/workflows/update.yml",
      "latest": "nothing new"
@@ -175,7 +175,7 @@
      "site": "tipping-point",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-19T02:44:24Z",
+     "last_check": "2026-12-19T04:44:41Z",
      "deployed": "2026-12-18T22:17:01Z",
      "state": "success",
      "behind": false,
@@ -190,7 +190,7 @@
      "as_of": "2026-12-18",
      "link": "https://ka82205.github.io/tipping-point/live.js",
      "next_note": "each hourly check that finds something new, and the first of each day, through Election Day",
-     "last_check": "2026-12-19T02:12:03Z"
+     "last_check": "2026-12-19T04:12:02Z"
     },
     {
      "site": "tipping-point",
@@ -202,7 +202,7 @@
      "next_note": "each hourly check that finds something new, and the first of each day",
      "value": "Democrats 60.9%",
      "frozen": false,
-     "last_check": "2026-12-19T02:12:03Z"
+     "last_check": "2026-12-19T04:12:02Z"
     }
    ]
   },
@@ -215,13 +215,13 @@
      "site": "fifty-two-keys",
      "name": "Hourly check",
      "health": "OK",
-     "last_check": "2026-12-19T02:22:03Z",
-     "last_retrieval": "2026-12-19T02:22:03Z",
+     "last_check": "2026-12-19T04:22:03Z",
+     "last_retrieval": "2026-12-19T04:22:03Z",
      "last_forecast": "2026-12-18T15:22:03Z",
-     "next": "2026-12-19T03:22:00Z",
+     "next": "2026-12-19T05:22:00Z",
      "next_note": "the outside clock, at minute 22 of each hour",
-     "last_run": "2026-12-19T02:22:03Z",
-     "last_clock": "2026-12-19T02:22:03Z",
+     "last_run": "2026-12-19T04:22:03Z",
+     "last_clock": "2026-12-19T04:22:03Z",
      "last_schedule": "2026-12-18T23:33:29Z",
      "link": "https://github.com/KA82205/misery-and-momentum/actions/workflows/update.yml",
      "latest": "nothing new"
@@ -230,7 +230,7 @@
      "site": "fifty-two-keys",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-19T02:44:24Z",
+     "last_check": "2026-12-19T04:44:41Z",
      "deployed": "2026-12-18T15:26:20Z",
      "state": "success",
      "behind": false,
@@ -245,7 +245,7 @@
      "link": "https://github.com/KA82205/misery-and-momentum/actions/workflows/update.yml",
      "next_note": "each hourly check that finds something new, and the first of each day",
      "value": "The call: the Democrats, provisional; the keys: not read",
-     "last_check": "2026-12-19T02:22:03Z"
+     "last_check": "2026-12-19T04:22:03Z"
     }
    ]
   }
@@ -272,6 +272,28 @@
    "ask": false,
    "recovery": "",
    "first_seen": "2026-12-12T05:23:40Z",
+   "issue": null,
+   "notified": null,
+   "acknowledged": false
+  },
+  {
+   "key": "tipping-point/source/votehub-approval-polls",
+   "severity": "WATCH",
+   "site": "tipping-point",
+   "component": "Data collection",
+   "summary": "VoteHub approval polls: no good read for 25 hours (HTTP Error 500: Internal Server Error)",
+   "detail": "",
+   "since": "2026-12-18T04:12:03Z",
+   "link": "https://github.com/KA82205/tipping-point/actions/workflows/update.yml",
+   "cause": "The source has not answered, or changed shape.",
+   "working": "The last good copy is used.",
+   "fix": "The run log says what the source answered.",
+   "you": "Nothing for now. The monitor keeps watching and says when it clears.",
+   "notify_after": 0,
+   "notify": true,
+   "ask": false,
+   "recovery": "",
+   "first_seen": "2026-12-19T04:44:41Z",
    "issue": null,
    "notified": null,
    "acknowledged": false
@@ -412,17 +434,17 @@
   {
    "site": "tipping-point",
    "name": "VoteHub approval polls",
-   "health": "OK",
+   "health": "WATCH",
    "last_read": "2026-12-18T04:12:03Z",
    "latest": null,
    "rule": "read every hourly check",
-   "note": "last failure 2026-12-19T02:12:03Z: HTTP Error 500: Internal Server Error"
+   "note": "last failure 2026-12-19T04:12:02Z: HTTP Error 500: Internal Server Error"
   },
   {
    "site": "tipping-point",
    "name": "PollResults approval polls",
    "health": "OK",
-   "last_read": "2026-12-19T02:12:03Z",
+   "last_read": "2026-12-19T04:12:02Z",
    "latest": null,
    "rule": "read every hourly check",
    "note": null
@@ -440,7 +462,7 @@
    "site": "tipping-point",
    "name": "Wikipedia (nominees)",
    "health": "OK",
-   "last_read": "2026-12-19T02:12:03Z",
+   "last_read": "2026-12-19T04:12:02Z",
    "latest": null,
    "rule": "read every hourly check",
    "note": null
@@ -449,7 +471,7 @@
    "site": "tipping-point",
    "name": "2028 head-to-head polls (PollResults.org)",
    "health": "OK",
-   "last_read": "2026-12-19T02:12:03Z",
+   "last_read": "2026-12-19T04:12:02Z",
    "latest": "2026-12-14",
    "rule": "newest poll within 75 days"
   },
@@ -710,6 +732,20 @@
  "runs": {
   "the-margin": [
    {
+    "started": "2026-12-19T04:42:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50444701447",
+    "note": null
+   },
+   {
+    "started": "2026-12-19T03:42:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50439081568",
+    "note": null
+   },
+   {
     "started": "2026-12-19T02:42:03Z",
     "by": "the outside clock",
     "result": "nothing new",
@@ -764,23 +800,23 @@
     "result": "nothing new",
     "url": "https://github.com/KA82205/the-margin/actions/runs/50400004077",
     "note": null
-   },
-   {
-    "started": "2026-12-18T21:57:24Z",
-    "by": "a sister site",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50396789960",
-    "note": null
-   },
-   {
-    "started": "2026-12-18T21:42:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50394300951",
-    "note": null
    }
   ],
   "tipping-point": [
+   {
+    "started": "2026-12-19T04:12:02Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50441882180",
+    "note": null
+   },
+   {
+    "started": "2026-12-19T03:12:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50436146047",
+    "note": null
+   },
    {
     "started": "2026-12-19T02:12:03Z",
     "by": "the outside clock",
@@ -836,23 +872,23 @@
     "result": "nothing new",
     "url": "https://github.com/KA82205/tipping-point/actions/runs/50399218024",
     "note": null
-   },
-   {
-    "started": "2026-12-18T21:54:22Z",
-    "by": "a push",
-    "result": "saved",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50396306423",
-    "note": null
-   },
-   {
-    "started": "2026-12-18T21:12:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50389367271",
-    "note": null
    }
   ],
   "fifty-two-keys": [
+   {
+    "started": "2026-12-19T04:22:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50442845520",
+    "note": "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
+   },
+   {
+    "started": "2026-12-19T03:22:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50437149823",
+    "note": "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
+   },
    {
     "started": "2026-12-19T02:22:03Z",
     "by": "the outside clock",
@@ -907,20 +943,6 @@
     "by": "the outside clock",
     "result": "nothing new",
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50380854648",
-    "note": "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
-   },
-   {
-    "started": "2026-12-18T19:39:42Z",
-    "by": "GitHub's schedule",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50373686096",
-    "note": "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
-   },
-   {
-    "started": "2026-12-18T19:22:04Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50370545793",
     "note": "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
    }
   ]
