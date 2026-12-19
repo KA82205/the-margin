@@ -1,6 +1,45 @@
 {
  "runs": {
   "the-margin": {
+   "50512567173": {
+    "id": 50512567173,
+    "started": "2026-12-19T16:42:03Z",
+    "ended": "2026-12-19T16:44:05Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50512567173"
+   },
+   "50506377185": {
+    "id": 50506377185,
+    "started": "2026-12-19T15:42:03Z",
+    "ended": "2026-12-19T15:44:05Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50506377185"
+   },
+   "50500326471": {
+    "id": 50500326471,
+    "started": "2026-12-19T14:42:03Z",
+    "ended": "2026-12-19T14:43:43Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50500326471"
+   },
    "50494428528": {
     "id": 50494428528,
     "started": "2026-12-19T13:42:03Z",
@@ -481,48 +520,97 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/50329441896"
-   },
-   "50326322706": {
-    "id": 50326322706,
-    "started": "2026-12-18T15:25:46Z",
-    "ended": "2026-12-18T15:32:10Z",
-    "kind": "told",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50326322706"
-   },
-   "50318117426": {
-    "id": 50318117426,
-    "started": "2026-12-18T14:42:03Z",
-    "ended": "2026-12-18T14:43:34Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50318117426"
-   },
-   "50307406040": {
-    "id": 50307406040,
-    "started": "2026-12-18T13:42:03Z",
-    "ended": "2026-12-18T13:43:33Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50307406040"
    }
   },
   "tipping-point": {
+   "50509459271": {
+    "id": 50509459271,
+    "started": "2026-12-19T16:12:03Z",
+    "ended": "2026-12-19T16:14:23Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50509459271",
+    "sources": {
+     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
+   "50503328268": {
+    "id": 50503328268,
+    "started": "2026-12-19T15:12:03Z",
+    "ended": "2026-12-19T15:14:12Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50503328268",
+    "sources": {
+     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
+   "50497332842": {
+    "id": 50497332842,
+    "started": "2026-12-19T14:12:03Z",
+    "ended": "2026-12-19T14:14:05Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50497332842",
+    "sources": {
+     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
+   "50497086835": {
+    "id": 50497086835,
+    "started": "2026-12-19T14:09:39Z",
+    "ended": "2026-12-19T14:11:55Z",
+    "kind": "schedule",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50497086835",
+    "sources": {
+     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "50491557968": {
     "id": 50491557968,
     "started": "2026-12-19T13:12:03Z",
@@ -1314,97 +1402,81 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
-   },
-   "50263838193": {
-    "id": 50263838193,
-    "started": "2026-12-18T09:12:03Z",
-    "ended": "2026-12-18T09:14:21Z",
+   }
+  },
+  "fifty-two-keys": {
+   "50510509492": {
+    "id": 50510509492,
+    "started": "2026-12-19T16:22:03Z",
+    "ended": "2026-12-19T16:23:47Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
-    "notes": [],
+    "notes": [
+     [
+      "warning",
+      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
+     ]
+    ],
     "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50263838193",
-    "sources": {
-     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50510509492"
    },
-   "50254582396": {
-    "id": 50254582396,
-    "started": "2026-12-18T08:12:03Z",
-    "ended": "2026-12-18T08:14:02Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50254582396",
-    "sources": {
-     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   },
-   "50246129074": {
-    "id": 50246129074,
-    "started": "2026-12-18T07:12:03Z",
-    "ended": "2026-12-18T07:14:05Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50246129074",
-    "sources": {
-     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   },
-   "50241105280": {
-    "id": 50241105280,
-    "started": "2026-12-18T06:34:44Z",
-    "ended": "2026-12-18T06:37:01Z",
+   "50507028815": {
+    "id": 50507028815,
+    "started": "2026-12-19T15:48:29Z",
+    "ended": "2026-12-19T15:51:08Z",
     "kind": "schedule",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
-    "notes": [],
+    "notes": [
+     [
+      "warning",
+      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
+     ]
+    ],
     "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50241105280",
-    "sources": {
-     "VoteHub approval polls": "failed: HTTP Error 500: Internal Server Error",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   }
-  },
-  "fifty-two-keys": {
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50507028815"
+   },
+   "50504354669": {
+    "id": 50504354669,
+    "started": "2026-12-19T15:22:03Z",
+    "ended": "2026-12-19T15:24:12Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
+     ]
+    ],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50504354669"
+   },
+   "50498347092": {
+    "id": 50498347092,
+    "started": "2026-12-19T14:22:03Z",
+    "ended": "2026-12-19T14:24:11Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
+     ]
+    ],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50498347092"
+   },
    "50492522289": {
     "id": 50492522289,
     "started": "2026-12-19T13:22:03Z",
@@ -2060,78 +2132,6 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50253572504"
-   },
-   "50247519651": {
-    "id": 50247519651,
-    "started": "2026-12-18T07:22:03Z",
-    "ended": "2026-12-18T07:24:44Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [
-     [
-      "warning",
-      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
-     ]
-    ],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50247519651"
-   },
-   "50239394688": {
-    "id": 50239394688,
-    "started": "2026-12-18T06:22:03Z",
-    "ended": "2026-12-18T06:24:11Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [
-     [
-      "warning",
-      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
-     ]
-    ],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50239394688"
-   },
-   "50231679777": {
-    "id": 50231679777,
-    "started": "2026-12-18T05:22:03Z",
-    "ended": "2026-12-18T05:25:02Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [
-     [
-      "warning",
-      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
-     ]
-    ],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50231679777"
-   },
-   "50224115325": {
-    "id": 50224115325,
-    "started": "2026-12-18T04:22:03Z",
-    "ended": "2026-12-18T04:25:33Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [
-     [
-      "warning",
-      "approval polls: could not be read (HTTPError: HTTP Error 500: Internal Server Error)"
-     ]
-    ],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50224115325"
    }
   }
  },
@@ -2139,14 +2139,14 @@
   "tp_sources": {
    "VoteHub approval polls": {
     "ok": "2026-12-18T04:12:03Z",
-    "fail": "2026-12-19T13:12:03Z",
+    "fail": "2026-12-19T16:12:03Z",
     "why": "HTTP Error 500: Internal Server Error"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-19T13:12:03Z"
+    "ok": "2026-12-19T16:12:03Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-19T13:12:03Z"
+    "ok": "2026-12-19T16:12:03Z"
    },
    "FRED state indexes": {
     "ok": "2026-12-19T05:12:03Z"
@@ -2155,7 +2155,7 @@
     "ok": "2026-12-19T05:12:03Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-19T13:12:03Z",
+    "ok": "2026-12-19T16:12:03Z",
     "fail": "2026-12-04T11:12:04Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -2182,10 +2182,6 @@
    "n": 1055
   },
   "margin_p_hist": [
-   [
-    "2026-12-17T15:44:00Z",
-    0.660075
-   ],
    [
     "2026-12-17T17:44:15Z",
     0.660075
@@ -2268,6 +2264,10 @@
    ],
    [
     "2026-12-19T13:44:43Z",
+    0.660875
+   ],
+   [
+    "2026-12-19T16:44:21Z",
     0.660875
    ]
   ],
@@ -2437,7 +2437,7 @@
     "site": "all",
     "component": "Approval polls (VoteHub)",
     "summary": "VoteHub's newest approval poll ended Dec 1, 2026 (18 days ago), though the feed was read Dec 17, 2026",
-    "last_seen": "2026-12-19T13:44:43Z",
+    "last_seen": "2026-12-19T16:44:21Z",
     "absent": 0,
     "link": "https://api.votehub.com/polls?poll_type=approval&subject=donald-trump",
     "since": "2026-12-12T05:23:40Z"
@@ -2451,8 +2451,8 @@
     "severity": "WATCH",
     "site": "tipping-point",
     "component": "Data collection",
-    "summary": "VoteHub approval polls: no good read for 34 hours (HTTP Error 500: Internal Server Error)",
-    "last_seen": "2026-12-19T13:44:43Z",
+    "summary": "VoteHub approval polls: no good read for 37 hours (HTTP Error 500: Internal Server Error)",
+    "last_seen": "2026-12-19T16:44:21Z",
     "absent": 0,
     "link": "https://github.com/KA82205/tipping-point/actions/workflows/update.yml",
     "since": "2026-12-18T04:12:03Z"
@@ -2593,7 +2593,7 @@
    }
   ]
  },
- "checked_at": "2026-12-19T13:44:43Z",
- "saved_at": "2026-12-19T13:44:43Z",
+ "checked_at": "2026-12-19T16:44:21Z",
+ "saved_at": "2026-12-19T16:44:21Z",
  "saved_digest": "2e78b095dba9f984"
 }
