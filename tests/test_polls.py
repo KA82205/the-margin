@@ -88,6 +88,38 @@ def test_the_feed_as_saved():
     assert all(not q_['usable'] for q_ in out['state_questions'] if q_['place'] is None)
 
 
+def test_votehub_types():
+    """VoteHub's poll types are those of its newest polls (its own list of types is gone since the move in December 2026).
+    A presidential general-election type is picked out of them; a primary is not one; an answer that is not a list of polls,
+    or names no type, raises (the run then records VoteHub as not answering)."""
+    asked = []
+
+    def feed(page):
+        def fetch(url):
+            asked.append(url)
+            return json.dumps(page)
+        return fetch
+    item = lambda t, **kw: dict({'id': 'x', 'poll_type': t, 'subject': 'S'}, **kw)           # noqa: E731
+    page = {'items': [item('approval'), item('favorability'), item('presidential-primary'), item('governor'), item('generic-ballot'), item('approval')], 'total': 4000}
+    got = P.votehub_status(feed(page))
+    assert got['answered'] is True and got['poll_types'] == ['approval', 'favorability', 'generic-ballot', 'governor', 'presidential-primary']
+    assert got['presidential_general_types'] == [] and got['newest_polls_read'] == 6 and 'no presidential general-election' in got['note']
+    assert asked == [P.VH_POLLS] and P.VH_POLLS.startswith('https://polling.votehub.com/polls?') and 'limit=500' in P.VH_POLLS
+    page['items'].insert(0, item('presidential-general'))                                     # the type this is watching for
+    got = P.votehub_status(feed(page))
+    assert got['presidential_general_types'] == ['presidential-general'] and 'needs wiring in' in got['note']
+    page['items'][0] = item('President-General-Election')
+    assert P.votehub_status(feed(page))['presidential_general_types'] == ['President-General-Election']
+    for bad, said in (([item('approval')], 'not in the form'), ({'detail': 'gone'}, 'not in the form'), ({'items': 'no'}, 'not in the form'),
+                      ({'items': []}, 'names a type'), ({'items': [{'id': 1}, 'x', None]}, 'names a type')):
+        try:
+            P.votehub_status(feed(bad))
+        except ValueError as e:
+            assert said in str(e), (said, str(e))
+        else:
+            raise AssertionError(f'an answer that cannot be read was accepted ({bad})')
+
+
 if __name__ == '__main__':
-    test_place(); test_rules_and_counting(); test_paging_stops(); test_the_feed_as_saved()
+    test_place(); test_rules_and_counting(); test_paging_stops(); test_the_feed_as_saved(); test_votehub_types()
     print('ok (state polls: places, counting once, reasons)')

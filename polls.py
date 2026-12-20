@@ -4,8 +4,9 @@ Where the polls come from
     PollResults.org   api.pollresults.org/v1.0/politics/results/president. The New York Times's poll data, CC BY 4.0, served
                       100 polls a page with a cursor to the next. Every poll carries the state it was taken in ("US" for the
                       country) and each question says whether it is a primary or the general election.
-    VoteHub           api.votehub.com (CC BY 4.0). It lists no presidential general-election polls yet. Its list of poll types
-                      is read on every run, and the run says so when one for the presidential general election appears.
+    VoteHub           polling.votehub.com (CC BY 4.0; api.votehub.com until December 2026). It lists no presidential
+                      general-election polls yet. The poll types of its newest polls are read on every run, and the run says so
+                      when one for the presidential general election appears.
     Tipping Point     its saved copy of the PollResults feed, read only when PollResults cannot be reached.
 
 What is done with them
@@ -32,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
 PR_URL = 'https://api.pollresults.org/v1.0/politics/results/president'
 PR_FALLBACK = 'https://raw.githubusercontent.com/KA82205/tipping-point/main/pipeline/cache/pollresults_president.json'
-VH_TYPES = 'https://api.votehub.com/poll-types'
+VH_POLLS = 'https://polling.votehub.com/polls?limit=500'      # every kind of poll, newest first; VoteHub's separate list of poll types did not move with its API
 CANDIDATES_URL = 'https://raw.githubusercontent.com/KA82205/tipping-point/main/pipeline/candidates.json'
 AGENT = {'User-Agent': 'the-margin/1.0 (state polls)'}
 CYCLE = '2028'
@@ -61,6 +62,23 @@ def get(url, tries=3, wait=2.0, timeout=30):
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
             if attempt == tries - 1: raise
         time.sleep(wait * 2 ** attempt)
+
+
+def votehub_status(fetch=get):
+    """What the script watches for at VoteHub: a poll type for the presidential general election. VoteHub moved from
+    api.votehub.com to polling.votehub.com in December 2026, and its list of poll types (/poll-types) did not come with it,
+    so the types are those of its newest polls of every kind (VH_POLLS). A new kind of poll is among the newest when it
+    first appears, which is when this has to notice it. Raises when the answer is not a list of polls or names no type."""
+    page = json.loads(fetch(VH_POLLS))
+    polls = page.get('items') if isinstance(page, dict) else None
+    if not isinstance(polls, list):
+        raise ValueError('its list of polls is not in the form it was in')
+    names = sorted({str(p['poll_type']) for p in polls if isinstance(p, dict) and p.get('poll_type')})
+    if not names:
+        raise ValueError('none of its newest polls names a type')
+    general = [t for t in names if 'president' in t.lower() and 'primary' not in t.lower()]
+    return {'answered': True, 'poll_types': names, 'presidential_general_types': general, 'newest_polls_read': len(polls),
+            'note': 'a presidential general-election type has appeared: it needs wiring in' if general else 'lists no presidential general-election polls'}
 
 
 def fetch_pollresults(fetch=get, max_pages=40):
@@ -319,11 +337,7 @@ def main(argv):
             except Exception as e2:                                            # noqa: BLE001
                 sources["Tipping Point's saved copy"] = {'answered': False, 'error': f'{type(e2).__name__}: {e2}'[:200]}
         try:
-            types = json.loads(get(VH_TYPES)); types = types if isinstance(types, list) else types.get('poll_types') or types.get('types') or []
-            names = [t if isinstance(t, str) else str(t.get('name') or t.get('poll_type') or t) for t in types]
-            general = [t for t in names if 'president' in t.lower() and 'primary' not in t.lower()]
-            sources['VoteHub'] = {'answered': True, 'poll_types': sorted(names), 'presidential_general_types': general,
-                                  'note': 'a presidential general-election type has appeared: it needs wiring in' if general else 'lists no presidential general-election polls'}
+            sources['VoteHub'] = votehub_status()
         except Exception as e:                                                 # noqa: BLE001
             sources['VoteHub'] = {'answered': False, 'error': f'{type(e).__name__}: {e}'[:200]}
         try:

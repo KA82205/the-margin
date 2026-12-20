@@ -107,8 +107,9 @@ the sources hold, each marked usable or not, with the reason.
   under CC BY 4.0, 100 polls a page with a cursor to the next, no key needed. Every poll carries the state it was taken
   in (`US` for the country) and each question says whether it is a primary or the general election. The script follows
   the cursor to the last page and stops if a page brings nothing new or after 40 pages, and says which.
-- **VoteHub** (`api.votehub.com`, CC BY 4.0) lists no presidential general-election polls. Its list of poll types is
-  read on every run, and the run warns when one for the presidential general election appears.
+- **VoteHub** (`polling.votehub.com`, CC BY 4.0; it was `api.votehub.com` until December 2026) lists no presidential
+  general-election polls. The poll types of its newest 500 polls are read on every run, and the run warns when one for the
+  presidential general election appears.
 - **RealClearPolling** listed national pairings only among its 2028 general-election races when it was checked
   (November 25, 2026). It is not read by the script, and its data are not openly licensed.
 - If PollResults.org cannot be reached, the copy of its feed that Tipping Point saves is read.
