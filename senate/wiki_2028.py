@@ -46,7 +46,7 @@ def cells(row):
         line = line.lstrip('|!').strip()
         if not line or line.startswith('-'): continue
         parts = WP.top_split(line, '|')
-        out.append(parts[-1].strip() if len(parts) > 1 and ('=' in parts[0] or 'Party shading' in parts[0]) else line)
+        out.append(parts[-1].strip() if len(parts) > 1 and ('=' in parts[0] or re.search(r'party shading', parts[0], flags=re.I)) else line)
     return out
 
 
@@ -57,21 +57,65 @@ def senator(v):
     return None if not v or v.lower().startswith(('to be appointed', 'vacant', 'tbd')) else v
 
 
+# Words no person's name is made of: an agency, an outlet, a placeholder. A "name" with one of them was read from the wrong place.
+NOT_NAMES = frozenset(('commission committee department agency bureau association council news network tribune gazette journal radio television '
+                       'wikipedia ballotpedia politico campaign party election elections senate candidate candidates declared declined withdrawn '
+                       'none unknown undeclared vacant tbd incumbent fec cnn nbc abc cbs npr tv').split())
+
+
+def _templates(s):
+    """(s with every {{...}} taken out, the party a {{Party stripe|...}} in it names or None). A template inside another goes
+    with it; {{nowrap|x}} and {{small|x}} keep their text, {{Sortname|First|Last}} reads as "First Last", and a stray }} is dropped."""
+    out, i, stripe = [], 0, None
+    while i < len(s):
+        if s.startswith('{{', i):
+            depth, j = 0, i
+            while j < len(s):
+                if s.startswith('{{', j): depth += 1; j += 2
+                elif s.startswith('}}', j):
+                    depth -= 1; j += 2
+                    if depth == 0: break
+                else: j += 1
+            parts = WP.top_split(s[i + 2: j - 2 if depth == 0 else len(s)], '|'); kind = parts[0].strip().lower()
+            if kind == 'party stripe' and stripe is None: stripe = party_code(' '.join(parts[1:]))
+            elif kind in ('nowrap', 'small', 'nobr') and len(parts) > 1: out.append(_templates(parts[1])[0])
+            elif kind in ('sortname', 'sort name') and len(parts) > 2: out.append(f'{parts[1].strip()} {parts[2].strip()}')
+            i = j
+        elif s.startswith('}}', i): i += 2
+        else: out.append(s[i]); i += 1
+    return ''.join(out), stripe
+
+
+def person(nm):
+    """Whether a string reads as a person's name: letters, spaces and the . ' - " of "Jr.", "O'Brien", "Smith-Jones", and no word of
+    an agency, an outlet or a placeholder (see NOT_NAMES)."""
+    if not nm or len(nm) > 60 or not re.fullmatch(r'[^\W\d_]+(?:[ .\'’"“”\-]+[^\W\d_]+)*\.?', nm): return False
+    return not any(w in NOT_NAMES for w in re.findall(r'[^\W\d_]+', nm.lower()))
+
+
 def declared(v):
+    """The candidates a seat's cell lists, [{'name', 'party'}], one per bullet. A citation is not read (its links name the
+    publisher, not the candidate), a bullet's name is what it shows before the party in brackets (the link's label, or the plain
+    text of a candidate with no page of their own), the party is the bracket's, else the {{Party stripe}}'s, else the text's,
+    and a bullet whose name does not read as a person's (a template left over, an agency, an outlet, a placeholder) is left out."""
+    v = re.sub(r'<!--.*?-->', '', v or '', flags=re.S)
+    v = re.sub(r'<ref\b[^>]*/>', '', v); v = re.sub(r'<ref\b[^>]*>.*?</ref>', '', v, flags=re.S)
     out = []
-    for item in re.findall(r'\*([^\n]+)', v or ''):
+    for item in re.findall(r'\*([^\n]+)', v):
+        item = re.sub(r'<ref\b.*', '', item)                       # a citation the line ends inside of
         if 'TBD' in item and '[[' not in item: continue
-        party = party_code((re.search(r'\(([^)]*)\)\s*(?:<ref|$)', re.sub(r'<ref[^>]*/>', '', item)) or [None, ''])[1]) or party_code(item)
-        name = re.search(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]', item)
-        nm = (name.group(2) or name.group(1)).strip() if name else WP.clean(re.sub(r'<ref.*', '', item)).split('(')[0].strip()
-        if nm: out.append({'name': re.sub(r'\s*\(.*', '', nm), 'party': party})
+        text, stripe = _templates(item); shown = WP.clean(text)
+        party = next((p for p in reversed([party_code(g) for g in re.findall(r'\(([^()]*)\)', shown)]) if p), None) or stripe or party_code(shown)
+        head = re.split(r'\s+[–—-]+\s+|\s*[,;:](?:\s|$)', shown.split('(')[0], 1)[0]
+        nm = re.sub(r'\s+', ' ', head).strip(' *#:;,–—-')
+        if person(nm): out.append({'name': nm, 'party': party})
     return out
 
 
 def status_of(v):
     """(the status as written, running): True for a senator running again, False for one who is not (retiring, running
     for another office, beaten in the primary, resigned, died), None when the page says it is not known."""
-    s = WP.clean(v or '').strip(); low = s.lower()
+    s = WP.clean(v or '').strip(' |'); low = s.lower()           # a cell's own | left in front of the words is not part of them
     if re.search(r'intent unknown|undecided|not yet (?:announced|decided)|unknown', low): return s, None
     if re.search(r'retir|not running|not seek|declin|lost|defeat|resign|died|death|term.limited|withdr|running for (?!re-?election\b|a (?:second|third|fourth|fifth|full) term|another term)\w', low): return s, False
     if re.search(r'\brunning\b|seeking re-?election|seeking a (?:second|third|fourth|fifth|full) term', low): return s, True

@@ -416,8 +416,8 @@ authors' published methods and are not adjusted.
 
     the-margin        python tests/test_monitor.py (the monitor, against simulated failures)
                       python -m pytest tests && node tests/test_page.js && node tests/browser_hover.js && node tests/browser_page.js
-                      (the Senate, each on its own: python tests/test_senate_live.py, test_after_election.py,
-                      test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
+                      (the Senate, each on its own: python tests/test_senate_live.py, test_wiki_2028.py,
+                      test_after_election.py, test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
                       published: python tests/test_output_checks.py; the presidential page's "What changed": python
                       tests/test_changes.py and node tests/changed_cases.js; the primaries and economy study: python

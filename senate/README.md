@@ -579,7 +579,9 @@ not at all, is only a second way in), `senate/live.py`:
 `tests/test_senate_live.py` runs each of these cases on made-up pages: a senator who has not said, one running for
 governor, one retiring, a vacancy, a primary lost, two nominees of one party, an independent against a Republican, a
 side with no candidate by September, polls of the nominees (one paid for by a campaign), a table outside the race
-summary that must not be read, and a page too short to trust. `senate/site_data.py` makes the back-test figures the
+summary that must not be read, and a page too short to trust. `tests/test_wiki_2028.py` runs the reader of the seats table
+(`senate/wiki_2028.py`) on made-up cells: a candidate is named by what the cell shows before their party, never by a link inside a
+citation, and a leftover template, an agency, an outlet or a placeholder is not a candidate. `senate/site_data.py` makes the back-test figures the
 Back-tests tab shows (`data/senate/site_backtests.json`), each year forecast with that year left out, as the live
 forecast reports races (after the pull toward the national seat model).
 
