@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T20:28Z",
+ "fetched": "2026-12-20T05:20Z",
  "sources": {
   "PollResults.org": {
    "pages": 3,
@@ -8,8 +8,19 @@
    "polls": 250
   },
   "VoteHub": {
-   "answered": false,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+   "answered": true,
+   "poll_types": [
+    "approval",
+    "favorability",
+    "generic-ballot",
+    "governor",
+    "presidential-primary",
+    "us-representative",
+    "us-senator"
+   ],
+   "presidential_general_types": [],
+   "newest_polls_read": 500,
+   "note": "lists no presidential general-election polls"
   }
  },
  "found": {
