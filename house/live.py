@@ -325,7 +325,8 @@ def validate(W, nat, seats_mean, latest=None):
     if latest is not None and len(latest) and YEAR % 10 != 2:
         was = latest.groupby('state').size().to_dict()
         if per != was: bad.append('districts by state: ' + ', '.join(f'{s} {per.get(s, 0)} (not {k})' for s, k in sorted(was.items()) if per.get(s, 0) != k)[:300])
-    if W.pvi.isna().sum() > 5: bad.append(f'{int(W.pvi.isna().sum())} districts without a lean')
+    miss = [f'{s}-{int(d) or "AL"}' for s, d in zip(W.state[W.pvi.isna()], W.district[W.pvi.isna()])]
+    if len(miss) > 5: bad.append(f'{len(miss)} districts without a lean ({", ".join(miss)[:200]})')
     if (W.members.map(len) > 0).sum() < 400: bad.append(f'only {int((W.members.map(len) > 0).sum())} districts with a member')
     if not 35 <= nat['blend'] <= 65: bad.append(f'a national mood of {nat["blend"]:.1f}')
     if not 100 <= seats_mean <= 335: bad.append(f'{seats_mean:.0f} Democratic seats on average')
@@ -342,6 +343,9 @@ def main(saved=None):
     latest = T[T.year == T.year.max()] if len(T) else None
     pages, get = gather(saved); page = pages[WH.overview(YEAR)]
     W, changes, p_unknown, n_unknown = districts(page['text'], model, latest)
+    if W.pvi.isna().sum() > 5:                       # for the log: what the page's row holds where no lean was read
+        for r in W[W.pvi.isna()].itertuples():
+            print(f'No lean read for {r.state}-{int(r.district) or "AL"}: ' + WH.row_text(page['text'], r.state, int(r.district)).replace('\n', ' / '))
     unk = dict(W.attrs.get('unknown') or {'below': [], 'from': []})
     P, nm, listed = read_polls(pages, get, W, today, days)
     nat = mood(today)

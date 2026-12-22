@@ -131,6 +131,16 @@ def rows(text, year):
     return out
 
 
+def row_text(text, st, d, n=500):
+    """The wikitext of one district's row in the overview, cut to n characters: for the log, when a lean is missing."""
+    name = next((k for k, v in STATES.items() if v == st), st)
+    num = r'(?:AL|at[- ]large|0)' if d == 0 else str(d)
+    m = re.search(r'\{\{\s*ushr\s*\|\s*(?:' + re.escape(name) + '|' + re.escape(st) + r')\s*\|\s*' + num + r'\s*[|}]', text, re.I)
+    if not m: return '(row not found)'
+    ends = [e for e in (text.find('\n|-', m.start()), text.find('\n|}', m.start())) if e > 0]
+    return text[m.start():min(ends) if ends else len(text)][:n]
+
+
 # ------------------------------------------------------------------------------------------------------------ the cells
 def party_code(s):
     """D, R, I or L from a party as a cell or a party stripe writes it ("Republican/Cons.", "DFL", "Democratic Party (US)")."""
