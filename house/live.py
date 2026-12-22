@@ -31,7 +31,9 @@ Every case it meets on its own:
     was not published by Cook for the lines adds the spread such leans have had (2024's redrawn states); a state whose
     page still gives the old lines' leans after a new map adds the spread a redraw has moved a district's lean by
     (measured on every redraw between censuses in the training table), until the leans are updated. A redraw still
-    pending changes nothing until it is enacted.
+    pending changes nothing until it is enacted. A lean the page gives as TBD (as it does while a state redraws, before
+    leans for the new lines are out) is the district's lean on the earlier lines, with the redraw spread, until the
+    page has one.
   - Its checks need no list kept by hand: the number of districts each state has is the last election's, except in the
     first election after a census, when only the total of 435 is checked.
   - A district with one party's candidates only is left to its lean, as the safe seat it is.
@@ -167,6 +169,15 @@ def districts(text, model, latest):
         pd_.append(1 - math.prod(1 - x for x in dem) if dem else 0.0); pr_.append(1 - math.prod(1 - x for x in rep) if rep else 0.0)
     W['p_inc_d'], W['p_inc_r'] = pd_, pr_
     W['member_years'] = [[years_in[(i, j)] for j in range(len(ms))] for i, ms in enumerate(W.members)]
+    # a lean the page gives as TBD (a state redrawing before leans for the new lines are out) is the district's lean on
+    # the earlier lines (the latest year modelled), with the spread a redraw has moved a lean by, as for a new map
+    # whose leans are still the old lines'; not in the first election after a census, when the districts are new
+    W['pvi_old'] = False
+    if 'pvi_tbd' in W and latest is not None and len(latest) and YEAR % 10 != 2:
+        old = latest.drop_duplicates(['state', 'district']).set_index(['state', 'district']).pvi
+        for i in W.index[W.pvi.isna() & W.pvi_tbd.fillna(False).astype(bool)]:
+            k = (W.at[i, 'state'], int(W.at[i, 'district']))
+            if k in old.index and pd.notna(old[k]): W.at[i, 'pvi'] = float(old[k]); W.at[i, 'pvi_old'] = True
     # the lean and how far it can be trusted
     W['lean'] = W.pvi
     W['state_mean'] = W.groupby('state').pvi.transform('mean')
@@ -175,6 +186,7 @@ def districts(text, model, latest):
     W['extra_sd'] = 0.0
     W.loc[W.pvi_stale.astype(bool), 'extra_sd'] = model['redraw_sd']; W.loc[W.pvi_stale.astype(bool), 'lean_note'] = 'lean worked out on the new lines, not yet Cook\'s'
     W.loc[W.pvi.isna(), 'extra_sd'] = model['redraw_move_sd']
+    W.loc[W.pvi_old, 'extra_sd'] = model['redraw_move_sd']; W.loc[W.pvi_old, 'lean_note'] = 'lean not yet listed for these lines: the earlier lines\''
     for st, kind in changes.items():
         if kind != 'enacted' or st not in set(W.state): continue
         same = latest[latest.state == st].set_index('district').pvi if latest is not None else pd.Series(dtype=float)

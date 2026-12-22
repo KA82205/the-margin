@@ -1,6 +1,7 @@
 """The House forecast's readers and checks (house/): each district's row and candidates as the overview writes them, a
 runoff and an all-party first round, the states' map changes, the overview's seat count, what a member has said about
-running and the chance it leaves the others, a redraw whose leans are not yet updated, and the checks that stop a run.
+running and the chance it leaves the others, a redraw whose leans are not yet updated, a redrawing state's leans given
+as TBD and a member moved into a district they now share, and the checks that stop a run.
     python tests/test_house.py
 """
 import os, re, sys
@@ -74,6 +75,47 @@ LA = """{{plainlist}}
 *{{Party stripe|Democratic Party (US)}}{{aye}} '''Chauna Banks''' (Democratic)
 *{{Party stripe|Republican Party (US)}}[[Blake Miguez]] (Republican)
 {{endplainlist}}"""
+GA = """
+==Georgia==
+{| class="wikitable"
+|-
+!rowspan=2 |{{ushr|GA|6|X}}
+|rowspan=2 |TBD
+|{{sortname|Lucy|McBath}}
+|style="color:black;background-color:#B0CEFF" |Democratic
+|[[2018 United States House of Representatives elections in Georgia|2018]]
+|Incumbent's intent unknown
+|rowspan=2 |TBD
+|-
+|{{sortname|Rich|McCormick}}<br/>{{small|Redistricted from the {{ushr|GA|7|C}}}}
+|style="background-color:#FFB6B6" |Republican
+|[[2022 United States House of Representatives elections in Georgia|2022]]
+|Incumbent's intent unknown
+|-
+!{{ushr|GA|7|X}}
+|TBD
+|{{sortname|Brian|Jack}}
+|style="background-color:#FFB6B6" |Republican
+|[[2024 United States House of Representatives elections in Georgia|2024]]
+|Incumbent's intent unknown
+|TBD
+|-
+!{{ushr|GA|8|X}}
+|{{Shading PVI|R|15}}
+|{{sortname|Austin|Scott}}
+|style="background-color:#FFB6B6" |Republican
+|[[2010 United States House of Representatives elections in Georgia|2010]]
+|Incumbent's intent unknown
+|TBD
+|-
+!{{ushr|GA|9|X}}
+|{{sortname|Andrew|Clyde}}
+|style="background-color:#FFB6B6" |Republican
+|[[2020 United States House of Representatives elections in Georgia|2020]]
+|Incumbent's intent unknown
+|TBD
+|}
+"""
 BOX = """==District 4==
 {{Election box begin no change | title = Republican primary results }}
 {{Election box winning candidate with party link no change | candidate = Jeanine Driscoll | party = Republican Party (United States) | votes = 13,063 | percentage = 90.8 }}
@@ -213,6 +255,21 @@ def main():
     A = PO.averages(pd.DataFrame(got), 2026)
     last = A[A.days == 14]
     check(len(last) == 1 and abs(last.poll.iloc[0] - 100 * 47 / 93) < 1e-3 and last.polls.iloc[0] == 1, f'only the poll that is not partisan counts: {A.to_dict("records")}')
+
+    # a state redrawing: leans given as TBD until the new lines' are out, and a member moved into a district they now
+    # share, whose "Redistricted from" note opens the row's second line: that member, not a district of its own
+    G = WH.rows(GA, 2028)
+    check([(r['district'], r['pvi'], r['pvi_tbd']) for r in G] == [(6, None, True), (7, None, True), (8, -15.0, False), (9, None, False)],
+          f'the redrawn state\'s districts and leans: {[(r["district"], r["pvi"], r["pvi_tbd"]) for r in G]}')
+    check(G[0]['members'] == [('Lucy McBath', 'D'), ('Rich McCormick', 'R')] and G[0]['first_elected'] == [2018, 2022],
+          f'two members in one district: {G[0]["members"]}, {G[0]["first_elected"]}')
+    check(G[1]['members'] == [('Brian Jack', 'R')] and WH.candidates(G[1]['candidates_raw']) == [], f'a TBD lean is not read as a candidate: {G[1]}')
+    # a TBD lean is the earlier lines', with the redraw's spread; a lean missing for no reason the page gives stays
+    # missing, so the checks still count it
+    WG, _, _, _ = LV.districts(GA, model, pd.DataFrame({'state': ['GA'] * 3, 'district': [6, 7, 8], 'pvi': [25.0, -11.0, -15.0]}))
+    g = WG.set_index('district')
+    check(g.pvi[6] == 25.0 and g.pvi[7] == -11.0 and g.pvi[8] == -15.0 and pd.isna(g.pvi[9]) and int(WG.pvi.isna().sum()) == 1, f'TBD leans: {g.pvi.tolist()}')
+    check(g.extra_sd[6] == g.extra_sd[7] == model['redraw_move_sd'] and g.extra_sd[8] == 0 and 'earlier lines' in g.lean_note[6], f'their spread: {g.extra_sd.tolist()}')
 
     # the checks that stop a run
     try:

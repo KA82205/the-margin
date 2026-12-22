@@ -3,11 +3,12 @@ section holds a table of its districts: the lean as Cook published it before the
 Democrats: R+7 is -7), the member who held the seat, their party, the year they were first elected, what became of
 the seat, and the candidates. One row a district:
 
-    rows(text, year) -> [{'state', 'district', 'pvi', 'pvi_stale', 'members': [(name, party)], 'first_elected': [year, one a member],
+    rows(text, year) -> [{'state', 'district', 'pvi', 'pvi_stale', 'pvi_tbd', 'members': [(name, party)], 'first_elected': [year, one a member],
                           'status', 'new_seat', 'candidates'}]
 
 district is the number, or 0 for a state's single at-large seat. pvi_stale marks a lean the page notes was published
-before the map in use was drawn (2024's redrawn states), so it describes other lines. members lists the members who
+before the map in use was drawn (2024's redrawn states), so it describes other lines; pvi_tbd a lean the page gives as
+TBD (or leaves blank), as it does for a state redrawing its map before leans for the new lines are out. members lists the members who
 held the seat (two when redistricting put two members in one district); status is what the page says became of the seat
 ("Incumbent re-elected.", "Incumbent retired. ...", "Incumbent's intent unknown"); candidates is the candidates' cell as
 text, and candidates_raw the cell as written (its winner marks and shares; candidates() reads them).
@@ -83,6 +84,10 @@ def kind(c):
     return 'name' if p and len(p) < 70 else 'other'
 
 
+HEAD = re.compile(r'^[!|]\s*(?:(?:rowspan|colspan|style|scope|class|align|valign|data-sort-value)\b[^|\n]*?\|(?!\|)\s*)?'
+                  r'(?:\{\{\s*(?:nowrap|nobr)\s*\|\s*)?\{\{\s*ushr\s*\|\s*([^|}]+?)\s*\|\s*([^|}]+)', re.I)
+
+
 def rows(text, year):
     secs = re.split(r'\n==\s*([A-Z][A-Za-z ]+?)\s*==\s*\n', text); out = []
     for i in range(1, len(secs), 2):
@@ -95,13 +100,18 @@ def rows(text, year):
         e = re.compile(r'\n\|\}(?!\})').search(body, first.start()); table = body[first.start():e.start() if e else len(body)]   # not a template's |}}
         cur = None
         for chunk in re.split(r'\n\|-[^\n]*', table):
-            u = re.search(r'^[!|][^\n]*?\{\{\s*ushr\s*\|\s*([^|}]+?)\s*\|\s*([^|}]+)', chunk.strip('\n'), re.I)
+            # a district's row opens with its name; a {{ushr}} further into a cell ("Redistricted from the 7th") is a
+            # member's note in the row of the district they now share, not a row of its own
+            u = HEAD.search(chunk.strip('\n'))
             cs = cells(chunk)
             if u:
                 dist = u.group(2).strip(); d = 0 if re.match(r'(?i)al|at', dist) else int(re.sub(r'\D', '', dist) or 0)
                 if STATES.get(u.group(1).strip(), u.group(1).strip().upper()) != st: continue           # a row of another state's table
-                cur = {'state': st, 'district': d, 'pvi': None, 'pvi_stale': False, 'members': [], 'status': '', 'new_seat': False, 'candidates': ''}
+                cur = {'state': st, 'district': d, 'pvi': None, 'pvi_stale': False, 'pvi_tbd': False, 'members': [], 'status': '', 'new_seat': False, 'candidates': ''}
                 out.append(cur); cs = cs[1:] if cs and 'ushr' in cs[0] else [c for c in cs if not re.match(r'\s*\{\{\s*ushr', c)]
+                # the lean's cell, first after the name, given as TBD (or left blank) while a new map's leans are not out
+                if cs and pvi(cs[0]) is None and re.fullmatch(r'(?:TBD|TBA|N/?A|[—–-])?', plain(cs[0]), re.I):
+                    cur['pvi_tbd'] = True; cs = cs[1:]
             elif cur is None:
                 continue
             for c in cs:
