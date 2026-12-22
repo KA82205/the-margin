@@ -1,6 +1,19 @@
 {
  "runs": {
   "the-margin": {
+   "51152120374": {
+    "id": 51152120374,
+    "started": "2026-12-22T19:42:03Z",
+    "ended": "2026-12-22T19:44:38Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/51152120374"
+   },
    "51139227648": {
     "id": 51139227648,
     "started": "2026-12-22T18:42:03Z",
@@ -507,22 +520,31 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/50848995254"
-   },
-   "50836964061": {
-    "id": 50836964061,
-    "started": "2026-12-21T15:42:03Z",
-    "ended": "2026-12-21T15:44:00Z",
+   }
+  },
+  "tipping-point": {
+   "51145703652": {
+    "id": 51145703652,
+    "started": "2026-12-22T19:12:04Z",
+    "ended": "2026-12-22T19:14:26Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50836964061"
-   }
-  },
-  "tipping-point": {
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/51145703652",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "51132737356": {
     "id": 51132737356,
     "started": "2026-12-22T18:12:03Z",
@@ -1385,31 +1407,35 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
+   }
+  },
+  "fifty-two-keys": {
+   "51147867678": {
+    "id": 51147867678,
+    "started": "2026-12-22T19:22:03Z",
+    "ended": "2026-12-22T19:24:46Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/51147867678"
    },
-   "50764176126": {
-    "id": 50764176126,
-    "started": "2026-12-21T08:52:50Z",
-    "ended": "2026-12-21T08:54:30Z",
+   "51145124751": {
+    "id": 51145124751,
+    "started": "2026-12-22T19:09:24Z",
+    "ended": "2026-12-22T19:12:11Z",
     "kind": "schedule",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50764176126",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   }
-  },
-  "fifty-two-keys": {
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/51145124751"
+   },
    "51134913063": {
     "id": 51134913063,
     "started": "2026-12-22T18:22:03Z",
@@ -1903,56 +1929,30 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50769014580"
-   },
-   "50759340972": {
-    "id": 50759340972,
-    "started": "2026-12-21T08:22:03Z",
-    "ended": "2026-12-21T08:23:37Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50759340972"
-   },
-   "50750584731": {
-    "id": 50750584731,
-    "started": "2026-12-21T07:22:03Z",
-    "ended": "2026-12-21T07:24:03Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50750584731"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-22T18:12:03Z",
+    "ok": "2026-12-22T19:12:04Z",
     "fail": "2026-12-20T01:12:03Z",
     "why": "HTTP Error 410: Gone"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-22T18:12:03Z"
+    "ok": "2026-12-22T19:12:04Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-22T18:12:03Z"
+    "ok": "2026-12-22T19:12:04Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-22T16:44:46Z"
+    "ok": "2026-12-22T19:12:04Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-22T16:44:46Z"
+    "ok": "2026-12-22T19:12:04Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-22T18:12:03Z",
+    "ok": "2026-12-22T19:12:04Z",
     "fail": "2026-12-20T09:12:03Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -2057,6 +2057,10 @@
    ],
    [
     "2026-12-22T18:44:51Z",
+    0.653575
+   ],
+   [
+    "2026-12-22T19:44:53Z",
     0.653575
    ]
   ],
@@ -2237,23 +2241,6 @@
  },
  "incidents": {
   "open": {
-   "the-margin/house-forecast": {
-    "first_seen": "2026-12-22T14:44:56Z",
-    "issue": 4,
-    "reopen": false,
-    "notified": "ACTION",
-    "acknowledged": false,
-    "severity": "ACTION",
-    "site": "the-margin",
-    "component": "House forecast",
-    "summary": "House forecast failed: RuntimeError: What was read does not look right, so the last forecast stays: 10 districts without a lean",
-    "last_seen": "2026-12-22T17:14:59Z",
-    "absent": 1,
-    "link": "https://github.com/KA82205/the-margin/actions/workflows/house.yml",
-    "since": "2026-12-22T14:44:56Z",
-    "notified_at": "2026-12-22T17:14:59Z",
-    "digest": "4abe1be196aa"
-   },
    "the-margin/senate-money": {
     "first_seen": "2026-12-22T18:44:51Z",
     "issue": null,
@@ -2264,7 +2251,7 @@
     "site": "the-margin",
     "component": "Senate campaign money",
     "summary": "The FEC totals were not read: IndexError: list index out of range",
-    "last_seen": "2026-12-22T18:44:51Z",
+    "last_seen": "2026-12-22T19:44:53Z",
     "absent": 0,
     "link": "https://github.com/KA82205/the-margin/actions/workflows/senate-money.yml",
     "since": "2026-12-22T18:44:51Z"
@@ -2438,10 +2425,22 @@
     "recovered": "2026-12-20T03:44:00Z",
     "issue": null,
     "notified": false
+   },
+   {
+    "key": "the-margin/house-forecast",
+    "severity": "ACTION",
+    "site": "the-margin",
+    "component": "House forecast",
+    "summary": "House forecast failed: RuntimeError: What was read does not look right, so the last forecast stays: 10 districts without a lean",
+    "since": "2026-12-22T14:44:56Z",
+    "first_seen": "2026-12-22T14:44:56Z",
+    "recovered": "2026-12-22T19:44:53Z",
+    "issue": 4,
+    "notified": true
    }
   ]
  },
- "checked_at": "2026-12-22T18:44:51Z",
- "saved_at": "2026-12-22T18:44:51Z",
- "saved_digest": "82faa9e2d542fae0"
+ "checked_at": "2026-12-22T19:44:53Z",
+ "saved_at": "2026-12-22T19:44:53Z",
+ "saved_digest": "1a6741804865bfc9"
 }
