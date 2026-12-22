@@ -32,8 +32,8 @@ Every case it meets on its own:
     page still gives the old lines' leans after a new map adds the spread a redraw has moved a district's lean by
     (measured on every redraw between censuses in the training table), until the leans are updated. A redraw still
     pending changes nothing until it is enacted. A lean the page gives as TBD (as it does while a state redraws, before
-    leans for the new lines are out) is the district's lean on the earlier lines, with the redraw spread, until the
-    page has one.
+    leans for the new lines are out) is the district's lean on the earlier lines, or, for a state going back to an
+    earlier year's lines (data/house/lines.json), its lean on those, with the redraw spread, until the page has one.
   - Its checks need no list kept by hand: the number of districts each state has is the last election's, except in the
     first election after a census, when only the total of 435 is checked.
   - A district with one party's candidates only is left to its lean, as the safe seat it is.
@@ -121,8 +121,10 @@ def spread(base, target, lo=0.5, hi=0.97):
     return np.clip(1 / (1 + np.exp(-(b + (a + z) / 2))), lo, hi)
 
 
-def districts(text, model, latest):
-    """One row a district, with each party's member and their chance of being on the November ballot."""
+def districts(text, model, latest, earlier=None):
+    """One row a district, with each party's member and their chance of being on the November ballot. earlier: the
+    states whose districts are drawn as in an earlier year's election, {state: {'year', 'pvi': {district: lean}}}
+    (data/house/lines.json), for a lean the page gives as TBD."""
     W = pd.DataFrame(WH.rows(text, YEAR))
     if W.empty: raise RuntimeError('No district could be read from the overview')
     W['score'] = W.pvi.notna() * 2 + W.members.map(len)
@@ -172,12 +174,15 @@ def districts(text, model, latest):
     # a lean the page gives as TBD (a state redrawing before leans for the new lines are out) is the district's lean on
     # the earlier lines (the latest year modelled), with the spread a redraw has moved a lean by, as for a new map
     # whose leans are still the old lines'; not in the first election after a census, when the districts are new
-    W['pvi_old'] = False
+    # (or, for a state going back to an earlier year's lines, its lean in that year)
+    W['pvi_old'] = False; W['pvi_old_year'] = None
     if 'pvi_tbd' in W and latest is not None and len(latest) and YEAR % 10 != 2:
-        old = latest.drop_duplicates(['state', 'district']).set_index(['state', 'district']).pvi
+        old = {(s, int(d)): (float(p), None) for s, d, p in zip(latest.state, latest.district, latest.pvi) if pd.notna(p)}
+        for st, e in (earlier or {}).items():
+            old.update({(st, int(d)): (float(p), int(e['year'])) for d, p in e['pvi'].items() if pd.notna(p)})
         for i in W.index[W.pvi.isna() & W.pvi_tbd.fillna(False).astype(bool)]:
             k = (W.at[i, 'state'], int(W.at[i, 'district']))
-            if k in old.index and pd.notna(old[k]): W.at[i, 'pvi'] = float(old[k]); W.at[i, 'pvi_old'] = True
+            if k in old: W.at[i, 'pvi'], W.at[i, 'pvi_old_year'] = old[k]; W.at[i, 'pvi_old'] = True
     # the lean and how far it can be trusted
     W['lean'] = W.pvi
     W['state_mean'] = W.groupby('state').pvi.transform('mean')
@@ -187,6 +192,7 @@ def districts(text, model, latest):
     W.loc[W.pvi_stale.astype(bool), 'extra_sd'] = model['redraw_sd']; W.loc[W.pvi_stale.astype(bool), 'lean_note'] = 'lean worked out on the new lines, not yet Cook\'s'
     W.loc[W.pvi.isna(), 'extra_sd'] = model['redraw_move_sd']
     W.loc[W.pvi_old, 'extra_sd'] = model['redraw_move_sd']; W.loc[W.pvi_old, 'lean_note'] = 'lean not yet listed for these lines: the earlier lines\''
+    for i in W.index[W.pvi_old & W.pvi_old_year.notna()]: W.at[i, 'lean_note'] = f'lean not yet listed for these lines: theirs in {int(W.at[i, "pvi_old_year"])}'
     for st, kind in changes.items():
         if kind != 'enacted' or st not in set(W.state): continue
         same = latest[latest.state == st].set_index('district').pvi if latest is not None else pd.Series(dtype=float)
@@ -354,7 +360,10 @@ def main(saved=None):
     T = pd.read_csv(os.path.join(D, 'training.csv'))
     latest = T[T.year == T.year.max()] if len(T) else None
     pages, get = gather(saved); page = pages[WH.overview(YEAR)]
-    W, changes, p_unknown, n_unknown = districts(page['text'], model, latest)
+    back = json.load(open(os.path.join(D, 'lines.json'))).get(str(YEAR), {}) if os.path.exists(os.path.join(D, 'lines.json')) else {}
+    earlier = {st: {'year': int(v['as_in']), 'pvi': dict(zip(T.district[(T.year == v['as_in']) & (T.state == st)].astype(int), T.pvi[(T.year == v['as_in']) & (T.state == st)]))}
+               for st, v in back.items() if ((T.year == v['as_in']) & (T.state == st)).any()}
+    W, changes, p_unknown, n_unknown = districts(page['text'], model, latest, earlier)
     if W.pvi.isna().sum() > 5:                       # for the log: what the page's row holds where no lean was read
         for r in W[W.pvi.isna()].itertuples():
             print(f'No lean read for {r.state}-{int(r.district) or "AL"}: ' + WH.row_text(page['text'], r.state, int(r.district)).replace('\n', ' / '))

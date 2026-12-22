@@ -270,6 +270,11 @@ def main():
     g = WG.set_index('district')
     check(g.pvi[6] == 25.0 and g.pvi[7] == -11.0 and g.pvi[8] == -15.0 and pd.isna(g.pvi[9]) and int(WG.pvi.isna().sum()) == 1, f'TBD leans: {g.pvi.tolist()}')
     check(g.extra_sd[6] == g.extra_sd[7] == model['redraw_move_sd'] and g.extra_sd[8] == 0 and 'earlier lines' in g.lean_note[6], f'their spread: {g.extra_sd.tolist()}')
+    # a state going back to an earlier year's lines (data/house/lines.json): a TBD lean is the district's lean in that year
+    WE, _, _, _ = LV.districts(GA, model, pd.DataFrame({'state': ['GA'] * 3, 'district': [6, 7, 8], 'pvi': [25.0, -11.0, -15.0]}), {'GA': {'year': 2022, 'pvi': {6: -11.0, 7: 10.0, 8: -16.0}}})
+    e = WE.set_index('district')
+    check(e.pvi[6] == -11.0 and e.pvi[7] == 10.0 and e.pvi[8] == -15.0 and e.extra_sd[6] == model['redraw_move_sd'] and e.lean_note[7].endswith('in 2022'),
+          f'the earlier year\'s lines: {e.pvi.tolist()}, {e.lean_note.tolist()}')
 
     # the checks that stop a run
     try:
