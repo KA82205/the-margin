@@ -1,6 +1,32 @@
 {
  "runs": {
   "the-margin": {
+   "50979634873": {
+    "id": 50979634873,
+    "started": "2026-12-22T05:17:45Z",
+    "ended": "2026-12-22T05:20:37Z",
+    "kind": "told",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50979634873"
+   },
+   "50974297278": {
+    "id": 50974297278,
+    "started": "2026-12-22T04:42:03Z",
+    "ended": "2026-12-22T04:44:03Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/50974297278"
+   },
    "50965407306": {
     "id": 50965407306,
     "started": "2026-12-22T03:42:03Z",
@@ -494,35 +520,80 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/50702578349"
+   }
+  },
+  "tipping-point": {
+   "50979153435": {
+    "id": 50979153435,
+    "started": "2026-12-22T05:14:44Z",
+    "ended": "2026-12-22T05:17:44Z",
+    "kind": "push",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "success",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50979153435",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
    },
-   "50696194318": {
-    "id": 50696194318,
-    "started": "2026-12-20T23:42:03Z",
-    "ended": "2026-12-20T23:44:15Z",
+   "50978743523": {
+    "id": 50978743523,
+    "started": "2026-12-22T05:12:03Z",
+    "ended": "2026-12-22T05:15:17Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [
+     [
+      "warning",
+      "The repository changed while this run was working. Its result was not saved; the next run starts from the new state."
+     ]
+    ],
+    "deprecated": false,
+    "deploy": "success",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50978743523",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
+   "50969853599": {
+    "id": 50969853599,
+    "started": "2026-12-22T04:12:03Z",
+    "ended": "2026-12-22T04:14:25Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50696194318"
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/50969853599",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "not read",
+     "Philadelphia Fed state indexes": "not read",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
    },
-   "50693015121": {
-    "id": 50693015121,
-    "started": "2026-12-20T23:11:00Z",
-    "ended": "2026-12-20T23:13:03Z",
-    "kind": "told",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/50693015121"
-   }
-  },
-  "tipping-point": {
    "50960886366": {
     "id": 50960886366,
     "started": "2026-12-22T03:12:03Z",
@@ -1336,75 +1407,35 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "not read"
     }
-   },
-   "50680564074": {
-    "id": 50680564074,
-    "started": "2026-12-20T21:12:03Z",
-    "ended": "2026-12-20T21:14:17Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50680564074",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   },
-   "50674222591": {
-    "id": 50674222591,
-    "started": "2026-12-20T20:12:03Z",
-    "ended": "2026-12-20T20:14:20Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50674222591",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
-   },
-   "50667942106": {
-    "id": 50667942106,
-    "started": "2026-12-20T19:12:03Z",
-    "ended": "2026-12-20T19:14:50Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/50667942106",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "ok",
-     "Philadelphia Fed state indexes": "ok",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
    }
   },
   "fifty-two-keys": {
+   "50971354705": {
+    "id": 50971354705,
+    "started": "2026-12-22T04:22:03Z",
+    "ended": "2026-12-22T04:24:03Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50971354705"
+   },
+   "50966508964": {
+    "id": 50966508964,
+    "started": "2026-12-22T03:49:34Z",
+    "ended": "2026-12-22T03:52:05Z",
+    "kind": "schedule",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50966508964"
+   },
    "50962421883": {
     "id": 50962421883,
     "started": "2026-12-22T03:22:03Z",
@@ -1898,56 +1929,30 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50668199569"
-   },
-   "50662574718": {
-    "id": 50662574718,
-    "started": "2026-12-20T18:22:03Z",
-    "ended": "2026-12-20T18:23:34Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50662574718"
-   },
-   "50656127201": {
-    "id": 50656127201,
-    "started": "2026-12-20T17:22:03Z",
-    "ended": "2026-12-20T17:24:12Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/50656127201"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-22T03:12:03Z",
+    "ok": "2026-12-22T05:14:44Z",
     "fail": "2026-12-20T01:12:03Z",
     "why": "HTTP Error 410: Gone"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-22T03:12:03Z"
+    "ok": "2026-12-22T05:14:44Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-22T03:12:03Z"
+    "ok": "2026-12-22T05:14:44Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-22T01:24:13Z"
+    "ok": "2026-12-22T05:14:44Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-22T01:24:13Z"
+    "ok": "2026-12-22T05:14:44Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-22T03:12:03Z",
+    "ok": "2026-12-22T05:14:44Z",
     "fail": "2026-12-20T09:12:03Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -2049,15 +2054,19 @@
    [
     "2026-12-22T03:44:49Z",
     0.65235
+   ],
+   [
+    "2026-12-22T05:20:52Z",
+    0.65095
    ]
   ],
-  "margin_p": 0.65235,
+  "margin_p": 0.65095,
   "margin_settings": "8425df477e07",
   "daily": {
-   "lichtman": "2026-12-21"
+   "lichtman": "2026-12-22"
   },
   "lichtman": {
-   "read": "2026-12-21",
+   "read": "2026-12-22",
    "row": null,
    "first": null
   }
@@ -2094,13 +2103,15 @@
    "2026-12-17T0516Z.json": "5920988c11a0343910e19cb625aa656e77b352f6",
    "2026-12-17T0615Z.json": "1bee770a6078c5813329888bea99c8748fcc1731",
    "2026-12-20T0137Z.json": "45d22ec663ce8379f891a9e3ad28eb62b71837a3",
-   "2026-12-20T2312Z.json": "af43629f4655b1b44e8730d88d5d5876c412ed7d"
+   "2026-12-20T2312Z.json": "af43629f4655b1b44e8730d88d5d5876c412ed7d",
+   "2026-12-22T0520Z.json": "5f11263e98bb7001a5f72300467086ff38b4b14b"
   },
   "the-margin/docs/archive/upstream": {
    "live-1c73ce190875eb14.js.gz": "f7f51e2a93e54271ba0a52ac759101611815d218",
    "live-1ec41b95696a5b1f.js.gz": "e0041cea3ac3d6733f04c5d3d7cc7691b0d0e42f",
    "live-3b32a6031a5427f0.js.gz": "bb22a33dd623ff2a168ec9fe0fc6a2a3693f823c",
    "live-54d9bbfd0b518011.js.gz": "0a589a961e2dd389bf014bfccc9b719b50263bcd",
+   "live-5ac621eb2c9ce42b.js.gz": "93cffd2739a40c95679f4d38d895fd54c53987e3",
    "live-5b8f10cff8f7c1a4.js.gz": "de083dbfc22f9d74728e72ae18231277279ef93c",
    "live-5cde0c2488669b9d.js.gz": "5635988e0be566d03ec15d6dab181b6acec515ca",
    "live-6aaa6db8fb8a1212.js.gz": "c256e74ce647d68c515941990b69ea8d509b4bd2",
@@ -2125,6 +2136,7 @@
    "nowcast-103b700ad9528d04.js.gz": "fe3f74006f0ad00a79206b951bf224166d69d805",
    "nowcast-25c2030a68d1e07c.js.gz": "41054a6aa1dfc1254c1fcfd6f946db38355fd90f",
    "nowcast-2695bfdb8fb7656a.js.gz": "20441d2c3d592084353b642e5b454218c44e2a48",
+   "nowcast-38cf16c33ce4360b.js.gz": "c20f2ff60cec92a95b1403717111380d5a2ed71a",
    "nowcast-3b39c78a60ff4a05.js.gz": "e1251c6e852156412a1a57e117d99182d75a2629",
    "nowcast-4618f9d62e8b285a.js.gz": "ec77bdf9e443e1197cc9e4c86213d4a5315a58f1",
    "nowcast-50269ffc9861df0f.js.gz": "e4896ea9a941f75ef9fb44f29193d0b08629a2ca",
@@ -2178,7 +2190,8 @@
    "2026-12-18T202700Z.json": "265b19ddbc66d898ad55366421fdadfa2a1ccaf3",
    "2026-12-20T013531Z.json": "606f3507d39b44707ae522f2e434034fcb8bbe67",
    "2026-12-20T051411Z.json": "181a735203b2fd9523a039e63e6e82a817b46bc2",
-   "2026-12-20T231039Z.json": "db0796ca77179c16d28636d7677cffef868c4156"
+   "2026-12-20T231039Z.json": "db0796ca77179c16d28636d7677cffef868c4156",
+   "2026-12-22T051718Z.json": "4f20ace6a9b78321744ea02c8cc187b514128322"
   },
   "fifty-two-keys/archive": {
    "2026-11-22T185400Z.json": "52e05f406d247106a59ba5e994aaf27429e3b268",
@@ -2390,7 +2403,7 @@
    }
   ]
  },
- "checked_at": "2026-12-22T03:44:49Z",
- "saved_at": "2026-12-22T03:44:49Z",
- "saved_digest": "a985e34079e50d45"
+ "checked_at": "2026-12-22T05:20:52Z",
+ "saved_at": "2026-12-22T05:20:52Z",
+ "saved_digest": "4f8f636b5abcd6ca"
 }
