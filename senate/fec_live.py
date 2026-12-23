@@ -54,11 +54,14 @@ def get(path, **params):
 
 
 def parts(name):
+    """(last name, first initial) of a name written either way, "Dale Shelton Deas Jr." or the FEC's "DEAS, DALE SHELTON
+    JR". A suffix (Jr., Sr., II to V) comes off before the name is split, so it is never taken for the last name."""
     n = L.WP.plain(name or '').upper().replace("'", '')
+    n = re.sub(r'(?:[\s,]+(?:JR|SR|II|III|IV|V)\b\.?)+\s*$', '', ' ' + n).strip(' ,')     # "DEAS JR.", "DEAS, JR."
     if ',' in n: last, first = n.split(',', 1)
     else: w = n.split(); first, last = (' '.join(w[:-1]), w[-1]) if w else ('', '')
-    last = re.sub(r'\b(JR|SR|II|III|IV)\b\.?', '', last).strip().split()[-1] if last.strip() else ''
-    return last, (first.strip()[:1] if first.strip() else '')
+    last = re.sub(r'\b(?:JR|SR|II|III|IV)\b\.?', '', last).split()                  # one inside the last name's part: "DEAS JR, DALE"
+    return (last[-1] if last else ''), (first.strip()[:1] if first.strip() else '')
 
 
 def find(name, state, party):

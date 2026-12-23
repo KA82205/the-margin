@@ -1,6 +1,7 @@
 """The FEC money job (senate/fec_live.py) against a made-up FEC: totals read and saved; a candidate not found looked for
-again on the next run; one whose totals cannot be read keeping the last ones; and an FEC that cannot be reached
-stopping the run with the totals in place untouched. No call leaves the machine.
+again on the next run; one whose totals cannot be read keeping the last ones; an FEC that cannot be reached
+stopping the run with the totals in place untouched; and a name with a suffix (Jr., III) split and found, written
+either way. No call leaves the machine.
     python tests/test_fec_live.py
 """
 import io, json, os, sys, tempfile, urllib.error, urllib.parse
@@ -10,7 +11,8 @@ import fec_live as FL
 SEATS = [{'state': 'GA', 'special': False, 'incumbent': 'Jon Ossoff', 'incumbent_party': 'D', 'declared': []},
          {'state': 'NC', 'special': False, 'incumbent': 'Thom Tillis', 'incumbent_party': 'R', 'declared': [{'name': 'New Person', 'party': 'D'}]}]
 FEC = {'OSSOFF': {'candidate_id': 'S8GA00180', 'name': 'OSSOFF, T. JONATHAN', 'party': 'DEM'},
-       'TILLIS': {'candidate_id': 'S4NC00162', 'name': 'TILLIS, THOM R. SEN.', 'party': 'REP'}}
+       'TILLIS': {'candidate_id': 'S4NC00162', 'name': 'TILLIS, THOM R. SEN.', 'party': 'REP'},
+       'DEAS': {'candidate_id': 'S8AL00321', 'name': 'DEAS, DALE SHELTON JR', 'party': 'REP'}}
 TOTALS = {'S8GA00180': 25_000_000, 'S4NC00162': 9_000_000}
 state = {'down': False, 'broken': set(), 'registered': set()}
 
@@ -59,6 +61,16 @@ def main():
     except RuntimeError as e:
         check('could not be reached' in str(e) and 'test-key' not in str(e), f'the stop names the problem and not the key: {e}')
     check(open(os.path.join(FL.L.OUT, 'money.json')).read() == before, 'the totals in place are untouched when the FEC cannot be reached')
+    # a name with a suffix, written either way: the suffix is never the last name, and nothing fails on it
+    names = {'Dale Shelton Deas Jr.': ('DEAS', 'D'), 'Dale Shelton Deas, Jr.': ('DEAS', 'D'), 'DEAS, DALE SHELTON JR': ('DEAS', 'D'),
+             'DEAS JR, DALE': ('DEAS', 'D'), 'John Smith III': ('SMITH', 'J'), 'Jon Ossoff': ('OSSOFF', 'J'),
+             'OSSOFF, T. JONATHAN': ('OSSOFF', 'T'), 'Ivy Vance': ('VANCE', 'I'), 'Jr.': ('', ''), '': ('', ''), None: ('', '')}
+    for nm, want in names.items():
+        try: got = FL.parts(nm)
+        except Exception as e: got = repr(e)
+        check(got == want, f'the parts of {nm!r}: {got}, not {want}')
+    state['down'] = False; FL.tally.update(ok=0, failed=0, in_a_row=0)
+    check(FL.find('Dale Shelton Deas Jr.', 'AL', 'R') == 'S8AL00321', 'a candidate with a suffix is found at the FEC')
     print('FAIL: ' + '; '.join(bad) if bad else 'OK: the FEC money job'); sys.exit(1 if bad else 0)
 
 
