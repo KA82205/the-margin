@@ -335,6 +335,53 @@ assert (Y_['D']['won'], Y_['D']['n'], Y_['R']['won'], Y_['R']['n']) == (4, 9, 6,
 assert F_['eve']['share40']['n'] == F_['eve']['share40']['won'] == 7 and F_['eve']['share_under30']['won'] == 1, 'on the eve too every leader at 40% or more won, and 1 under 30%'
 assert Y_['nominee_first'] == 10 and Y_['nominee_second'] == 3 and Y_['nominee_unlisted'] == 2, 'a year out the nominee led in 10, was second in 3 and was in too few polls to rank in 2'
 print('frontrunners', {k: {kk: (vv['won'], vv['n']) if isinstance(vv, dict) else vv for kk, vv in v.items()} for k, v in F_.items()}, out['frontrunners']['polls'], 'polls', out['frontrunners']['gaps'])
+# 12 Issues and leaders: Andreas Graefe's model (issues.py has its equation and the data's sources). First his model's own
+# record: from 1992 to 2008 worked out here for each election from the ones before it, with his scores for the day before
+# the vote (data/issues/scores.csv); from 2012 as he published it, beside the polling average of the same day
+# (data/issues/published.csv; his table sets the 2020 polls, Trump's share, against Biden's result, so the polls' miss is worked
+# out here). Then Gallup's question of which party would better handle the most important problem, at different distances
+# from every election since 1948: how often the party ahead on it took the White House, and what the 2028 estimate's own
+# equation would have missed by, with the polls given their full weight, none, and the weight they get.
+import issues as ISU
+is_polls = ISU.gallup(); POWER = {int(r.year): 'D' if r.deminc else 'R' for r in t.itertuples()}
+is_v = {y: (float(nat2[y]) if POWER[y] == 'D' else 100 - float(nat2[y])) if y in nat2.index else float(t.incvote[t.year == y].iloc[0]) for y in POWER}
+sc = pd.read_csv('data/issues/scores.csv'); sc['v'] = sc.year.map(is_v); pb = pd.read_csv('data/issues/published.csv').set_index('year')
+is_rows = []
+for y in range(1992, 2025, 4):
+    if y in pb.index: f, kind, days, polls = float(pb.forecast[y]), 'published', (ISU.election(y) - pd.Timestamp(pb.date[y]).date()).days, float(pb.polls[y])
+    else:
+        p, q = sc[sc.year < y], sc[sc.year == y].iloc[0]; polls, kind, days = None, 'afterward', 1
+        f = float(np.linalg.lstsq(np.column_stack([np.ones(len(p)), p.issues, p.leaders]), p.v, rcond=None)[0] @ [1, q.issues, q.leaders])
+    v = is_v[y]; kept = bool(kept_[y])
+    is_rows.append({'year': y, 'party': POWER[y], 'nominee': nom_[y][0], 'other': nom_[y][1], 'kind': kind, 'days': days, 'forecast': round(f, 2), 'result': round(v, 2), 'miss': round(f - v, 2),
+                    'toward': ('D' if (f > v) == (POWER[y] == 'D') else 'R') if abs(f - v) >= 0.05 else None, 'popular': (f > 50) == (v > 50), 'presidency': (f > 50) == kept,
+                    'polls': None if polls is None else round(polls, 2), 'polls_miss': None if polls is None else round(polls - v, 2)})
+IS_DAYS = (700, 500, 365, 300, 200, 100, 60, 30, 1); is_dist = []; is_open = [y for y in ISU.OPEN]
+sat = float(sc.leaders[~sc.year.isin(is_open)].mean()); opened = float(sc.leaders[sc.year.isin(is_open)].mean())       # the party in power's average score as leader, with a sitting president running and without
+for d in IS_DAYS:
+    got = {y: ISU.before(y, d, POWER[y], is_polls)[0] for y in POWER}; got = {y: x for y, x in got.items() if x is not None and abs(x - 50) > 1e-9}
+    e = {k: [] for k in ('full', 'none', 'faded')}
+    for y, x in got.items():
+        like = [is_v[z] for z in is_v if (z in is_open) == (y in is_open) and z != y]; base = sum(like) / len(like)
+        full = ISU.now(x, ISU.EVEN if y in is_open else sat)
+        for k, w in (('full', 1.0), ('none', 0.0), ('faded', ISU.weight(d))): e[k].append(base + w * (full - base) - is_v[y])
+    is_dist.append({'days': d, 'n': len(got), 'won': sum((x > 50) == bool(kept_[y]) for y, x in got.items()), 'missed': [y for y, x in got.items() if (x > 50) != bool(kept_[y])],
+                    'popular': sum((x > 50) == (is_v[y] > 50) for y, x in got.items()), 'without': [y for y in POWER if y not in got],
+                    'corr': round(float(np.corrcoef(list(got.values()), [is_v[y] for y in got])[0, 1]), 2), **{k: round(float(np.mean(np.abs(v))), 3) for k, v in e.items()}})
+is_base, is_half = ISU.start(); pub_rows = [r for r in is_rows if r['kind'] == 'published']; miss = lambda rows, k='miss': round(float(np.mean([abs(r[k]) for r in rows])), 3)
+out['issues'] = {'years': is_rows, 'n': len(is_rows), 'miss': miss(is_rows), 'popular': sum(r['popular'] for r in is_rows), 'presidency': sum(r['presidency'] for r in is_rows),
+                 'published': {'n': len(pub_rows), 'miss': miss(pub_rows), 'polls_miss': miss(pub_rows, 'polls_miss'), 'closer': sum(abs(r['miss']) < abs(r['polls_miss']) for r in pub_rows)},
+                 'by_days': is_dist, 'explained': list(ISU.EXPLAINED), 'first': min(POWER), 'open': {'n': len(is_open), 'mean': round(is_base, 2), 'leaders': round(opened, 1), 'low': round(min(is_v[y] for y in is_open), 1), 'high': round(max(is_v[y] for y in is_open), 1)}}
+W_ = out['issues']; D_ = {x['days']: x for x in is_dist}
+# what the page says, checked
+assert W_['n'] == W_['popular'] == 9 and W_['presidency'] == 7 and [r['year'] for r in is_rows if not r['presidency']] == [2000, 2016] and 0.85 <= W_['miss'] < 0.95, 'the tile: 0.9 points; the winner of the vote nine times of nine, the presidency seven, all but 2000 and 2016'
+assert W_['published']['n'] == W_['published']['closer'] == 4 and W_['published']['miss'] < 0.6 * W_['published']['polls_miss'], 'closer than the polls of the same day all four times, by nearly half or more'
+assert (D_[1]['won'], D_[1]['n'], D_[1]['missed'], D_[1]['without']) == (18, 19, [1948], [2000]) and (D_[700]['won'], D_[700]['n']) == (8, 19), 'the tiles: 18 of 19 just before the vote, all but 1948; 8 of 19 two years before'
+assert all(D_[d]['won'] / D_[d]['n'] <= 0.6 for d in (700, 500, 365, 300, 200)) and D_[30]['won'] == 17 and max(abs(D_[d]['corr']) for d in (700, 500, 365, 300)) < 0.2, 'no better than a coin flip until the last months'
+assert D_[700]['full'] > D_[700]['none'] and D_[30]['faded'] < D_[30]['none'] - 0.8 and all(x['faded'] <= x['none'] + 0.005 for x in is_dist), 'full weight two years out makes the misses bigger; the weight they get never does'
+slope = (ISU.EVE[1] - ISU.HUNDRED[1]) / 99; assert 280 < 1 + ISU.EVE[1] / slope < 300, 'his weight for the issues, carried on in a straight line, reaches zero about 290 days out'
+assert abs(opened - 49.3) < 0.1 and abs(1.4 * float(np.sqrt(np.mean([r['miss'] ** 2 for r in is_rows]))) - ISU.EVE_HALF) < 0.1 and set(is_open) == {x['year'] for x in lk_open}, 'the even leaders, the last range and the elections without a sitting president'
+print('issues', {k: v for k, v in W_.items() if k not in ('years', 'by_days')}, [(r['year'], r['forecast'], r['result'], r['miss'], r['polls_miss']) for r in is_rows], [(x['days'], x['won'], x['n'], x['full'], x['none'], x['faded'], x['corr']) for x in is_dist])
 json.dump(out, open('data/research.json', 'w'), indent=1)
 print('stocks', {k: v for k, v in S_.items() if k != 'years'}, [(x['year'], x['change'], x['net'], x['kept']) for x in sx_rows])
 print('pollyvote', {k: v for k, v in P.items() if k not in ('years', 'kinds')}, [(x['year'], x['forecast'], x['result'], x['miss']) for x in pv_rows], [(x['kind'], x['last'], x['days100']) for x in kinds])

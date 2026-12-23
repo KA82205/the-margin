@@ -5898,5 +5898,378 @@
    "1992 D year",
    "1996 R six"
   ]
+ },
+ "issues": {
+  "years": [
+   {
+    "year": 1992,
+    "party": "R",
+    "nominee": "Bush",
+    "other": "Clinton",
+    "kind": "afterward",
+    "days": 1,
+    "forecast": 46.76,
+    "result": 46.38,
+    "miss": 0.38,
+    "toward": "R",
+    "popular": true,
+    "presidency": true,
+    "polls": null,
+    "polls_miss": null
+   },
+   {
+    "year": 1996,
+    "party": "D",
+    "nominee": "Clinton",
+    "other": "Dole",
+    "kind": "afterward",
+    "days": 1,
+    "forecast": 57.18,
+    "result": 54.8,
+    "miss": 2.38,
+    "toward": "D",
+    "popular": true,
+    "presidency": true,
+    "polls": null,
+    "polls_miss": null
+   },
+   {
+    "year": 2000,
+    "party": "D",
+    "nominee": "Gore",
+    "other": "Bush",
+    "kind": "afterward",
+    "days": 1,
+    "forecast": 51.01,
+    "result": 50.26,
+    "miss": 0.75,
+    "toward": "D",
+    "popular": true,
+    "presidency": false,
+    "polls": null,
+    "polls_miss": null
+   },
+   {
+    "year": 2004,
+    "party": "R",
+    "nominee": "Bush",
+    "other": "Kerry",
+    "kind": "afterward",
+    "days": 1,
+    "forecast": 52.53,
+    "result": 51.27,
+    "miss": 1.26,
+    "toward": "R",
+    "popular": true,
+    "presidency": true,
+    "polls": null,
+    "polls_miss": null
+   },
+   {
+    "year": 2008,
+    "party": "R",
+    "nominee": "McCain",
+    "other": "Obama",
+    "kind": "afterward",
+    "days": 1,
+    "forecast": 45.79,
+    "result": 46.23,
+    "miss": -0.44,
+    "toward": "D",
+    "popular": true,
+    "presidency": true,
+    "polls": null,
+    "polls_miss": null
+   },
+   {
+    "year": 2012,
+    "party": "D",
+    "nominee": "Obama",
+    "other": "Romney",
+    "kind": "published",
+    "days": 1,
+    "forecast": 51.3,
+    "result": 51.92,
+    "miss": -0.62,
+    "toward": "R",
+    "popular": true,
+    "presidency": true,
+    "polls": 50.4,
+    "polls_miss": -1.52
+   },
+   {
+    "year": 2016,
+    "party": "D",
+    "nominee": "Clinton",
+    "other": "Trump",
+    "kind": "published",
+    "days": 29,
+    "forecast": 52.1,
+    "result": 51.16,
+    "miss": 0.94,
+    "toward": "D",
+    "popular": true,
+    "presidency": false,
+    "polls": 53.2,
+    "polls_miss": 2.04
+   },
+   {
+    "year": 2020,
+    "party": "R",
+    "nominee": "Trump",
+    "other": "Biden",
+    "kind": "published",
+    "days": 76,
+    "forecast": 48.6,
+    "result": 47.73,
+    "miss": 0.87,
+    "toward": "R",
+    "popular": true,
+    "presidency": true,
+    "polls": 46.0,
+    "polls_miss": -1.73
+   },
+   {
+    "year": 2024,
+    "party": "D",
+    "nominee": "Harris",
+    "other": "Trump",
+    "kind": "published",
+    "days": 1,
+    "forecast": 49.8,
+    "result": 49.25,
+    "miss": 0.55,
+    "toward": "D",
+    "popular": true,
+    "presidency": true,
+    "polls": 50.5,
+    "polls_miss": 1.25
+   }
+  ],
+  "n": 9,
+  "miss": 0.91,
+  "popular": 9,
+  "presidency": 7,
+  "published": {
+   "n": 4,
+   "miss": 0.745,
+   "polls_miss": 1.635,
+   "closer": 4
+  },
+  "by_days": [
+   {
+    "days": 700,
+    "n": 19,
+    "won": 8,
+    "missed": [
+     1948,
+     1952,
+     1968,
+     1972,
+     1980,
+     1984,
+     1988,
+     1992,
+     1996,
+     2000,
+     2012
+    ],
+    "popular": 8,
+    "without": [
+     1956
+    ],
+    "corr": -0.02,
+    "full": 4.786,
+    "none": 4.018,
+    "faded": 4.018
+   },
+   {
+    "days": 500,
+    "n": 20,
+    "won": 8,
+    "missed": [
+     1948,
+     1952,
+     1956,
+     1968,
+     1972,
+     1980,
+     1984,
+     1988,
+     1992,
+     1996,
+     2000,
+     2012
+    ],
+    "popular": 8,
+    "without": [],
+    "corr": -0.15,
+    "full": 5.617,
+    "none": 4.069,
+    "faded": 4.069
+   },
+   {
+    "days": 365,
+    "n": 18,
+    "won": 8,
+    "missed": [
+     1956,
+     1968,
+     1972,
+     1980,
+     1984,
+     1988,
+     1992,
+     1996,
+     2000,
+     2012
+    ],
+    "popular": 8,
+    "without": [
+     1952,
+     2004
+    ],
+    "corr": -0.13,
+    "full": 5.498,
+    "none": 4.104,
+    "faded": 4.104
+   },
+   {
+    "days": 300,
+    "n": 18,
+    "won": 9,
+    "missed": [
+     1956,
+     1968,
+     1972,
+     1980,
+     1984,
+     1988,
+     1996,
+     2000,
+     2012
+    ],
+    "popular": 9,
+    "without": [
+     1952,
+     2004
+    ],
+    "corr": 0.01,
+    "full": 5.1,
+    "none": 4.104,
+    "faded": 4.104
+   },
+   {
+    "days": 200,
+    "n": 17,
+    "won": 10,
+    "missed": [
+     1948,
+     1968,
+     1972,
+     1980,
+     1984,
+     2004,
+     2012
+    ],
+    "popular": 9,
+    "without": [
+     1988,
+     1996,
+     2000
+    ],
+    "corr": 0.39,
+    "full": 4.063,
+    "none": 4.321,
+    "faded": 3.683
+   },
+   {
+    "days": 100,
+    "n": 19,
+    "won": 13,
+    "missed": [
+     1948,
+     1972,
+     1984,
+     1988,
+     2004,
+     2012
+    ],
+    "popular": 12,
+    "without": [
+     2000
+    ],
+    "corr": 0.56,
+    "full": 3.823,
+    "none": 4.229,
+    "faded": 3.527
+   },
+   {
+    "days": 60,
+    "n": 19,
+    "won": 13,
+    "missed": [
+     1948,
+     1972,
+     1984,
+     1988,
+     2004,
+     2012
+    ],
+    "popular": 12,
+    "without": [
+     2000
+    ],
+    "corr": 0.58,
+    "full": 3.86,
+    "none": 4.229,
+    "faded": 3.664
+   },
+   {
+    "days": 30,
+    "n": 19,
+    "won": 17,
+    "missed": [
+     1948,
+     1972
+    ],
+    "popular": 16,
+    "without": [
+     2000
+    ],
+    "corr": 0.65,
+    "full": 3.189,
+    "none": 4.229,
+    "faded": 3.232
+   },
+   {
+    "days": 1,
+    "n": 19,
+    "won": 18,
+    "missed": [
+     1948
+    ],
+    "popular": 17,
+    "without": [
+     2000
+    ],
+    "corr": 0.71,
+    "full": 2.921,
+    "none": 4.229,
+    "faded": 2.923
+   }
+  ],
+  "explained": [
+   0.965,
+   0.335
+  ],
+  "first": 1948,
+  "open": {
+   "n": 8,
+   "mean": 49.35,
+   "leaders": 49.3,
+   "low": 44.6,
+   "high": 53.8
+  }
  }
 }

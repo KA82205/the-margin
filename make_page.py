@@ -87,6 +87,15 @@ def main():
     data['specials_2028'] = {k: sp28.get(k) for k in ('read', 'shown', 'coming')} if sp28 else None
     fr28 = held_in.get('frontrunners_2028')                     # who leads the national polls of the 2028 nomination races, as shown (update.py, frontrunners.py; Research tab)
     data['frontrunners_2028'] = {k: fr28.get(k) for k in ('read', 'shown')} if fr28 else None
+    data['graefe_2028'] = held_in.get('graefe_2028')            # Andreas Graefe's own Issues and Leaders forecast of 2028 once it is published (update.py; Research tab)
+    # the Research tab's estimate of 2028 from issues and leaders (issues.py), worked out again each time the page is made from the
+    # polls in data/issues/, as the study below is: the forecast does not read it. If it fails, the last one written stays.
+    try:
+        import issues; data['issues_2028'] = issues.build(today=f['as_of'])
+        if data['issues_2028']: data['issues_2028']['read'] = (held_in.get('read') or {}).get('issues')      # the last day every source of new polls answered
+    except Exception as e:                           # noqa: BLE001  research only: the forecast page is still made
+        print(f'::warning::The estimate from issues and leaders was not made ({type(e).__name__}: {e}); the last one is shown.')
+        data['issues_2028'] = json.load(open('data/issues.json')) if os.path.exists('data/issues.json') else None
     # the misery index and growth in election years, for the Research tab's primaries and economy study: built from the figures in data/economy/ each time
     # the page is made, so the page and the code that reads the figures never disagree. If the build fails, the last
     # record written stays on the page and the run says so.

@@ -15,6 +15,10 @@ and, on the first run of each day and on a run started by hand, one thing the fo
     Wikipedia and the PollyVote   Lichtman's own ratings of 2028 (lichtman.py), and the PollyVote's 2028 forecast once it is
                                   published, for the Research tab's keys and combined-forecast studies. The same holds: a
                                   failure keeps what is held and never touches a forecast.
+    issue polls                   the monthly Strength In Numbers/Verasight poll and Gallup's yearly reading of which party
+                                  would better handle people's top problem (issues.py), and Andreas Graefe's own Issues and
+                                  Leaders forecast once it is published, for the Research tab's issues and leaders study.
+                                  The same holds.
 
 What it read is then compared with what the last forecast was made from (data/fingerprint.json). The forecast is run again
 when any of these is true, and otherwise the run ends with nothing saved:
@@ -96,6 +100,8 @@ LICHTMAN = {'1': 'D01', '2': 'E04', '3': 'E01', '4': 'E03', '5': 'A09', '6': 'B0
 # The PollyVote's forecast of 2028, for the Research tab only, looked for where its 2024 forecast was kept
 # (pollyvote.com/data/us24/pollyvote_latest.csv, the small table its home page showed). Until it is there, nothing is shown.
 POLLYVOTE_URL = 'https://www.pollyvote.com/data/us28/pollyvote_latest.csv'
+# Andreas Graefe's Issues and Leaders forecast of 2028, the same way: its 2024 table is pollyvote.com/data/us24/issuesandleaders_latest.csv
+GRAEFE_URL = 'https://www.pollyvote.com/data/us28/issuesandleaders_latest.csv'
 
 
 def pollyvote(text):
@@ -187,6 +193,9 @@ SPD = {}                                             # this run's reading of the
 SPECIALS = None                                      # the tests put a stand-in here, so that no test reads Wikipedia's special elections
 FRD = {}                                             # this run's reading of the 2028 nomination races' national polls (frontrunners.py): once a run
 FRONTRUNNERS = None                                  # the tests put a stand-in here, so that no test reads Wikipedia's polls of the nomination races
+ISS = {}                                             # this run's look for new polls on the issues (issues.py): once a run
+ISSUES = None                                        # the tests put a stand-in here, so that no test looks for them
+GRF = {}                                             # this run's look for Graefe's Issues and Leaders forecast of 2028: once a run
 
 
 def read(inp, today, new_day, offline, economy=False):
@@ -275,6 +284,26 @@ def read(inp, today, new_day, offline, economy=False):
             except Exception as e:                   # noqa: BLE001  the last reading stays
                 print(f'The PollyVote\'s 2028 forecast was not read ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use it.')
         if 'reading' in PV: inp['pollyvote_2028'] = PV['reading']
+        if economy and 'tried' not in GRF:           # research only: Graefe's own Issues and Leaders forecast of 2028, once a day, from when it is published
+            GRF['tried'] = True
+            try:
+                GRF['reading'] = dict(pollyvote(get(GRAEFE_URL, tries=1)), read=today, url=GRAEFE_URL)
+                print('Graefe\'s Issues and Leaders forecast of 2028:', GRF['reading']['names'], GRF['reading']['share'], GRF['reading']['updated'])
+            except urllib.error.HTTPError as e:      # not published yet: nothing new, and any reading held stays
+                print(f'There is no Issues and Leaders forecast of 2028 at {GRAEFE_URL} yet ({e.code}).')
+            except Exception as e:                   # noqa: BLE001  the last reading stays
+                print(f'Graefe\'s Issues and Leaders forecast of 2028 was not read ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use it.')
+        if 'reading' in GRF: inp['graefe_2028'] = GRF['reading']
+        if economy and 'tried' not in ISS:           # research only (issues.py): new polls of which party would better handle the issues, once a day
+            ISS['tried'] = True
+            try:
+                import issues as ISU
+                new, missed = (ISSUES or ISU.refresh)(today, run_2028.nominees(nc))
+                print('Polls on the issues for the Research tab:', '; '.join(new) or 'nothing new')
+                for f in missed: print(f'::warning::For the Research tab\'s issues and leaders study, {f} was not read; what is held stays, and the next day\'s run tries again. The forecast does not use it.')
+                if not missed: ISS['read'] = today
+            except Exception as e:                   # noqa: BLE001  the polls held stay
+                print(f'::warning::New polls on the issues were not looked for ({type(e).__name__}: {str(e)[:120]}); what is held stays. The forecast does not use them.')
         if economy and 'tried' not in SPD:           # research only (specials.py): the specials to the House held since the last November election, once a day
             SPD['tried'] = True
             try:
@@ -302,6 +331,7 @@ def read(inp, today, new_day, offline, economy=False):
             failed.append(f'the state polls ({type(e).__name__}: {e})')
     inp['net_approval'] = round(float(nc['approval']['approve']) - float(nc['approval']['disapprove']), 1)
     if ECON.get('read'): seen['economy'] = ECON['read']
+    if ISS.get('read'): seen['issues'] = ISS['read']
     if 'failed' in ECON: inp['economy_failed'] = ECON['failed']
     inp['read'] = seen
     return nc, inp, run_2028.state_poll_file(), failed

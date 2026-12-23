@@ -14,6 +14,7 @@ U.ECONOMY = lambda: []                                                       # n
 U.SPECIALS = lambda today: {'held': [], 'coming': [], 'pages': {}}         # nor Wikipedia's special elections
 _FR = {'n': 3, 'leader': 'A', 'name': 'Al A', 'share': 30.0, 'second': 'B', 'second_name': 'Bo B', 'second_share': 20.0, 'lead': 10.0, 'means': [], 'last': '2026-11-20', 'polls': 3, 'stages': {}}
 U.FRONTRUNNERS = lambda today: {'pages': {}, 'first': '2028-01-17', 'D': dict(_FR), 'R': dict(_FR)}      # nor its polls of the nomination races
+U.ISSUES = lambda today, names=None: ([], [])                                # nor looks for new polls on the issues
 
 
 def nowcast():
@@ -320,6 +321,35 @@ def test_the_pollyvote_is_looked_for_once_a_day_and_never_touches_the_forecast()
         assert drop(inp) == drop(U.read(held, '2027-10-02', True, False)[1]), 'nothing the forecast reads changes'
     finally:
         U.get = real; polls.main = real_polls; U.PV.clear(); U.LW.clear(); U.ECON.clear(); U.ECONOMY = lambda: []
+
+
+def test_the_polls_on_the_issues_and_graefes_forecast_are_read_once_a_day_and_never_touch_the_forecast():
+    import urllib.error
+    held = {k: v for k, v in inputs().items() if k != 'graefe_2028'}; real = U.get; asked, looked = [], []
+    import polls; real_polls = polls.main; polls.main = lambda argv: 0; clear = lambda: [x.clear() for x in (U.ISS, U.GRF, U.PV, U.LW, U.ECON)]
+    table = 'Forecast\t\t\nPresident\tAble\tCarter\nPopular vote: Toss-up\t50.2426\t49.7574\nLast update: June 2, 2028, 05:51 PM EST\t\t\n'
+
+    def fake(url, tries=3):
+        if url != U.GRAEFE_URL: raise OSError('not in this test')
+        asked.append(tries)
+        if not pages: raise urllib.error.HTTPError(url, 404, 'Not Found', {}, None)
+        return pages[0]
+    drop = lambda x: {k: v for k, v in x.items() if k not in ('read', 'economy_failed', 'graefe_2028', 'lichtman_wiki', 'specials_2028', 'frontrunners_2028')}
+    try:
+        U.get = fake; pages = []; clear(); U.ISSUES = lambda today, names=None: looked.append((today, names)) or (['the poll of 2028-06-14: Democrats 47, Republicans 41'], [])
+        _, plain, _, _ = U.read(held, '2028-06-15', True, False); assert not asked and not looked, 'only on the day\'s first run'
+        _, inp, _, failed = U.read(held, '2028-06-15', True, False, economy=True); U.read(held, '2028-06-15', True, False, economy=True)
+        assert asked == [1] and looked == [('2028-06-15', None)] and 'graefe_2028' not in inp and inp['read']['issues'] == '2028-06-15', 'one look a run'
+        assert drop(inp) == drop(plain) and not any('issues' in f for f in failed), 'nothing the forecast reads changes'
+        pages = [table]; clear(); U.ISSUES = lambda today, names=None: ([], ['Gallup (OSError: down)'])
+        with contextlib.redirect_stdout(io.StringIO()) as said: _, inp, _, _ = U.read(held, '2028-06-16', True, False, economy=True)
+        assert inp['graefe_2028']['names'] == ['Able', 'Carter'] and inp['graefe_2028']['share'] == [50.24, 49.76] and inp['graefe_2028']['updated'] == 'June 2, 2028, 05:51 PM EST' and inp['graefe_2028']['ev'] is None
+        assert 'Gallup (OSError: down) was not read' in said.getvalue() and inp['read'].get('issues') == (held.get('read') or {}).get('issues'), 'a source that fails is said, and the day of the last good look stands'
+        clear(); U.ISSUES = lambda today, names=None: (_ for _ in ()).throw(RuntimeError('broken'))
+        with contextlib.redirect_stdout(io.StringIO()) as said: _, inp, _, _ = U.read(held, '2028-06-17', True, False, economy=True)
+        assert 'were not looked for (RuntimeError: broken)' in said.getvalue() and drop(inp) == drop(U.read(held, '2028-06-17', True, False)[1])
+    finally:
+        U.get = real; polls.main = real_polls; clear(); U.ISSUES = lambda today, names=None: ([], [])
 
 
 def test_the_pollyvote_record_is_its_own():

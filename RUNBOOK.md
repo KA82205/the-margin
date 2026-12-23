@@ -337,6 +337,8 @@ A failed run means "somebody should look", not "the site is down". The page alwa
 | The PollyVote's 2028 forecast was not read (The Margin) | Its table was there but not in the shape of its 2024 one (two candidates, shares adding to 100, electoral votes adding to no more than 538), or the site did not answer. "No 2028 forecast yet" with a 404 is the ordinary state until it publishes one | Nothing the forecast uses; the last reading stays. If it has published 2028 somewhere else, or in a new layout, point `POLLYVOTE_URL` at it or teach `pollyvote` in `update.py` the layout (the tests hold its 2024 table) |
 | The special elections to the House were not read from Wikipedia (The Margin) | The list of special elections did not answer or changed shape (`specials.py`) | Nothing the forecast uses: the last reading stays on the Research tab and the next day's run tries again. A special's page whose results boxes cannot be read shows as left out, with its reason |
 | The polls of the 2028 nomination races were not read from Wikipedia (The Margin) | A page of the 2028 national polls did not answer, or its tables changed shape so that no poll could be read (`frontrunners.py`: a table needs a column of poll sources, one of dates and at least three candidates) | Nothing the forecast uses: the last reading stays on the Research tab and the next day's run tries again. If the tables changed, teach `polls` in `frontrunners.py` the new layout (the tests hold a cut of the real pages, `tests/fixtures/primary_polls_2028.json`) |
+| For the Research tab's issues and leaders study, a source was not read (The Margin) | The page of monthly Strength In Numbers/Verasight reports or Gallup's trend page did not answer or changed shape, or a report's dates or answers did not make sense (`issues.py`) | Nothing the forecast uses: the polls held stay, the study says when the last one was, and the next day's run tries again. If a report is laid out in a new way, teach `report` in `issues.py` (the tests hold each layout so far), or add its line to `data/issues/monthly.csv` by hand, with the report's id from its address |
+| Graefe's Issues and Leaders forecast of 2028 was not read (The Margin) | Its table was there but not in the shape of its 2024 one, or the site did not answer. "There is no ... yet" with a 404 is the ordinary state until he publishes it, in 2024 in February | Nothing the forecast uses. If he has published it somewhere else, point `GRAEFE_URL` in `update.py` at it |
 | The repository changed while this run was working | Two runs overlapped. The later one's result was dropped | Nothing: the next run starts from the new state |
 | What was computed does not look right (The Margin) | The presidential forecast's own numbers failed a check before it was kept or published (`output_checks.py`): a chance outside 0 to 1, a state outside its 80% interval, electoral votes not adding to 538, a distribution that does not add up. The run is marked failed at once | The forecast in place is the last good one. The log names the numbers; it means a fault in the model or an input it accepted, not a source that stopped answering |
 
@@ -345,8 +347,8 @@ the hourly one does (stop if nothing is new); leaving it unticked runs everythin
 
 ## What is done by hand
 
-One thing, every few weeks, and it takes a minute; and once, in early 2028, one line for a Research study. Nothing else is
-typed in on any of the three sites.
+One thing, every few weeks, and it takes a minute; and in 2028, a few lines for two Research studies. Nothing else is typed
+in on any of the three sites.
 
 ### Every few weeks: the Civiqs page
 
@@ -375,6 +377,16 @@ until it is entered the study says the model has made no call, and Misery and Mo
 out, set the line `PRIMARY_MODEL_NEXT = {2028: None}` in both `the-margin/misery.py` and `misery-and-momentum/economy_rules.py`
 to `True` if it favors the Republicans' nominee (the party in power) or `False` if it favors the Democrats', and commit
 both. The next run of each site shows it. Nothing in The Margin's forecast depends on it.
+
+### From the summer of 2028: polls of who is the stronger leader
+
+The Research tab's estimate from issues and leaders leaves the leaders even until both parties have nominees and a poll
+sets the two side by side. The monthly Strength In Numbers/Verasight poll is read for that question once the nominees are
+known; no other source publishes such polls in a form a program can read. So when a poll asks which of the two would be the
+better or the stronger leader, add a line to `the-margin/data/issues/leaders.csv` (the last day of interviews, the
+pollster, the Democrat's percentage, the Republican's, the address it was published at) and commit it. The next day's run
+uses the polls of the last 90 days. Without any, the estimate goes on with the issues alone and says so. Nothing in The
+Margin's forecast depends on it.
 
 ### Once, on November 1, 2028: Misery and Momentum's official call
 
@@ -425,7 +437,9 @@ authors' published methods and are not adjusted.
                       studies, after python research.py and python make_page.py: node tests/browser_pollyvote.js and
                       node tests/browser_stocks.js; the special elections study: python tests/test_specials.py and, after
                       python make_page.py, node tests/browser_specials.js; the early leaders study: python
-                      tests/test_frontrunners.py and, after python make_page.py, node tests/browser_frontrunners.js)
+                      tests/test_frontrunners.py and, after python make_page.py, node tests/browser_frontrunners.js;
+                      the issues and leaders study: python tests/test_issues.py and, after python make_page.py, node
+                      tests/browser_issues.js)
                       (the studies: python interval_study.py, market_study.py, method_change.py, keys_study.py, state_trend_study.py)
     misery-and-momentum python -m pytest tests
     tipping-point     python pipeline/tests/test_runs.py && python pipeline/tests/test_civiqs.py
