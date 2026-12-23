@@ -29,7 +29,7 @@ const monthly = (n, d, r) => Array.from({length: n}, (_, i) => { const m = 11 + 
       const box = [...document.querySelectorAll('#is28 text')].map(t => [t.textContent, t.getBoundingClientRect()]).filter(x => x[0]), hit = [];
       box.forEach((x, i) => box.slice(i + 1).forEach(y => { const u = x[1], v = y[1]; if (u.left < v.right - 1 && v.left < u.right - 1 && u.top < v.bottom - 2 && v.top < u.bottom - 2) hit.push(x[0] + ' / ' + y[0]); }));
       const svg = document.querySelector('#is28 svg'), fr = svg && svg.getBoundingClientRect();
-      return {all: ['p-is', 'p-isb', 'p-is2', 'p-is-now', 'p-is-now2', 'p-is3'].map(T), keys: T('is-keys'), two: [...document.querySelectorAll('#is28-keys > div')].map(e => e.innerText.replace(/\s+/g, ' ')), rows: document.querySelectorAll('#isy [data-is]').length, cols: [...document.querySelectorAll('#isd [data-ix] em')].map(e => e.innerText.replace(/\s/g, ' ')),
+      return {all: ['p-is', 'p-isb', 'p-is2', 'p-is-now', 'p-is-now2', 'p-is3', 'p-is4', 'p-is5'].map(T), keys: T('is-keys'), two: [...document.querySelectorAll('#is28-keys > div')].map(e => e.innerText.replace(/\s+/g, ' ')), rows: document.querySelectorAll('#isy [data-is]').length, cols: [...document.querySelectorAll('#isd [data-ix] em')].map(e => e.innerText.replace(/\s/g, ' ')),
         dots: document.querySelectorAll('#is28 [data-ir]').length, polls: document.querySelectorAll('#is28-t tbody tr').length, chart: svg ? svg.textContent : '', cap: T('is28-cap'), legend: T('is28-lg'), hit, out: box.filter(x => fr && (x[1].right > innerWidth || x[1].left < 0)).map(x => x[0]),
         toc: [...document.querySelectorAll('#toc button')].some(x => /issues and the leaders decide/.test(x.textContent)), over: document.documentElement.scrollWidth - innerWidth}; });
     if (errs.length || s.over > 0) fail(name + ': errors or width ' + JSON.stringify([errs, s.over])); if (s.hit.length || s.out.length) fail(name + ': labels run into each other or out of the chart ' + JSON.stringify([s.hit, s.out]));
@@ -44,7 +44,9 @@ const monthly = (n, d, r) => Array.from({length: n}, (_, i) => { const m = 11 + 
       need(s.keys, /0\.9 points.*1992 to 2024.*18 of 19.*8 of 19/, 'the tiles'); need(s.all[0], /97% of the differences/, 'the first paragraph');
       need(s.all[1], /the nine elections since 1992, worked out afterward to 2008 and published by Graefe from 2012, missed the two-party vote by 0\.9 points.*all nine times and the next president seven times: Gore in 2000 and Clinton in 2016 won the vote/, 'the record');
       need(s.all[2], /All four .* 0\.7 points off on average, against 1\.6\. .*explain 34% .*won the White House in 18 of 19 elections, all but 1948 \(there was no reading in 2000\)\. .*won 8 of 19/, 'how late the issues tell');
-      need(s.all[5], /4\.8 points on average, against 4\.0 with no polls at all.*from 4\.2 to 3\.2.*None of this is part of the forecast\.$/, 'why the polls wait');
+      need(s.all[5], /4\.8 points on average, against 4\.0 with no polls at all.*from 4\.2 to 3\.2/, 'why the polls wait');
+      need(s.all[6], /^A little on paper, but not enough to use it\. The test reran the five elections since 2008 .*fell from 0\.7 points to 0\.4\. .*four of five either way.*a plain 50–50 instead brings the miss to 0\.5,/, 'whether it would help the forecast');
+      need(s.all[7], /^Going back to 1976, in a simpler version of the forecast .*, it makes no difference: the national number misses by 1\.9 points on average with it or without it\. .*closer in all five since 2008, but.*None of this is part of the forecast\.$/, 'the longer record of adding it');
       if (s.two.length !== 3 || !/^(Democrats|Republicans) \d\d\.\d%|^Even/.test(s.two[0]) || !/if the vote were today, going by today’s polls$/.test(s.two[0]) || !/the best guess for November 2028/.test(s.two[1]) || !/in eight cases of ten$/.test(s.two[2])) fail('the two numbers and the range: ' + s.two.join(' | '));
       need(s.all[3], /^The first number is about today, the second about November 2028\./, 'what the two numbers are');
       if (s.dots !== S.readings.length || s.polls !== S.readings.length) fail('a dot and a row a poll: ' + [s.dots, s.polls, S.readings.length]);
@@ -66,7 +68,7 @@ const monthly = (n, d, r) => Array.from({length: n}, (_, i) => { const m = 11 + 
       need(s.all[3], /No poll has asked about the issues in the last year, so there is only the best guess, and it rests on its starting point alone/, 'no poll in a year'); if (s.two.length !== 2) fail('a number for today without a poll: ' + s.two);
       [s] = await look('even', at('2027-02-01', [['2026-11-13', 51, 33], ['2027-01-20', 40, 40]]), null, vp); need(s.all[3], /has the parties even on the issues, at 40% each/, 'a tie');
     }
-    const [none] = await look('none', null, null); need(none.all[3], /will appear here once there are polls/, 'nothing to make it from');
+    const [none] = await look('none', null, null); need(none.all[3], /will appear here once there are polls/, 'nothing to make it from'); need(none.all[7], /^Going back to 1976, .*it makes no difference.*None of this is part of the forecast\.$/, 'the test of adding it, without polls');
   } finally { await b.close(); }
   console.log('ok (issues and leaders: nine forecasts, ' + Q.by_days.length + ' distances, the estimate of 2028 today and in six later states, on a desktop and a phone)');
 })();

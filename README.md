@@ -148,6 +148,7 @@ python tools/make_frontrunners.py <folder>/primary_polls   # the record of natio
 python frontrunners.py          # who leads the national polls of the 2028 nomination races, as Wikipedia has them today (update.py reads them once a day)
 python tools/make_issues.py <folder>/issues   # the polls behind the issues and leaders study (data/issues/gallup.csv, monthly.csv), from what tools/fetch_issues_leaders.py saved
 python issues.py                # its estimate of 2028 from the polls in hand (update.py looks for new ones once a day and make_page.py makes it again); reading a new report needs pip install pypdf
+python issues_test.py           # that estimate, and Graefe's model, as a share of the national number in the back-test (tested, not adopted; writes data/issues_test.json; three minutes)
 python misery.py                # FRED's figures and the forecasters' survey for the primaries and economy study, read, checked and kept in data/economy/
 python misery.py --offline      # the study's record (data/misery.json) from the figures in hand; make_page.py does this too
 python state_model_check.py     # the state models' share of a state's starting point
@@ -208,7 +209,9 @@ fitted to the five elections the method is tested on.
    they cannot disagree with the states or the electoral count.
 8. **Left out, after testing:** Fifty-Two Keys (`keys_study.py`: every measure was best without it), prediction markets
    (`market_study.py`: one election of state markets exists to test on, and on it they did not add), expert ratings
-   (`checks.py`), trends in state leans and midterm results (`state_trend_study.py`).
+   (`checks.py`), trends in state leans and midterm results (`state_trend_study.py`), and Issues and Leaders
+   (`issues_test.py`: closer on the national vote since 2008, mostly by pulling it toward 50-50, with no more winners
+   called, and no closer over 1976 to 2024).
 
 ### Prediction markets
 

@@ -372,6 +372,13 @@ is_base, is_half = ISU.start(); pub_rows = [r for r in is_rows if r['kind'] == '
 out['issues'] = {'years': is_rows, 'n': len(is_rows), 'miss': miss(is_rows), 'popular': sum(r['popular'] for r in is_rows), 'presidency': sum(r['presidency'] for r in is_rows),
                  'published': {'n': len(pub_rows), 'miss': miss(pub_rows), 'polls_miss': miss(pub_rows, 'polls_miss'), 'closer': sum(abs(r['miss']) < abs(r['polls_miss']) for r in pub_rows)},
                  'by_days': is_dist, 'explained': list(ISU.EXPLAINED), 'first': min(POWER), 'open': {'n': len(is_open), 'mean': round(is_base, 2), 'leaders': round(opened, 1), 'low': round(min(is_v[y] for y in is_open), 1), 'high': round(max(is_v[y] for y in is_open), 1)}}
+# and whether it would make the forecast better: a quarter of the national number given to the best guess in the back-test, and
+# to a plain 50-50 in its place (issues_test.py, which writes data/issues_test.json; tested, not adopted)
+is_t = json.load(open('data/issues_test.json')); is_avg = lambda v: round(float(np.mean(list(v.values()))), 3); is_m, is_l, is_r = is_t['main'], is_t['longer'], is_t['main']['runs']
+out['issues']['in_forecast'] = {'share': 25, 'n': len(is_m['by_year']), 'first': min(int(y) for y in is_m['by_year']), 'without': is_avg(is_m['national']['0%']), 'with': is_avg(is_m['national']['25%']), 'even': is_avg(is_m['even']['25%']), 'lean': is_avg(is_m['lean']),
+                                'called': [{d: x['called'] for d, x in is_r[k]['by_days'].items()} for k in ('as it is', 'best guess 25%')], 'p_winner': [is_r[k]['p_winner'] for k in ('as it is', 'best guess 25%')],
+                                'longer': {'n': is_l['n'], 'first': is_l['first'], 'without': is_l['average']['0%'], 'with': is_l['average']['25%'], 'closer': is_l['closer_elections_at_25'], 'further': is_l['further_elections_at_25']},
+                                'late': {'closer': is_m['late']['closer'], 'further': is_m['late']['further'], 'longer': {k: is_l['late'][k] for k in ('without', 'with', 'even', 'closer', 'further')}}}
 W_ = out['issues']; D_ = {x['days']: x for x in is_dist}
 # what the page says, checked
 assert W_['n'] == W_['popular'] == 9 and W_['presidency'] == 7 and [r['year'] for r in is_rows if not r['presidency']] == [2000, 2016] and 0.85 <= W_['miss'] < 0.95, 'the tile: 0.9 points; the winner of the vote nine times of nine, the presidency seven, all but 2000 and 2016'
@@ -381,6 +388,11 @@ assert all(D_[d]['won'] / D_[d]['n'] <= 0.6 for d in (700, 500, 365, 300, 200)) 
 assert D_[700]['full'] > D_[700]['none'] and D_[30]['faded'] < D_[30]['none'] - 0.8 and all(x['faded'] <= x['none'] + 0.005 for x in is_dist), 'full weight two years out makes the misses bigger; the weight they get never does'
 slope = (ISU.EVE[1] - ISU.HUNDRED[1]) / 99; assert 280 < 1 + ISU.EVE[1] / slope < 300, 'his weight for the issues, carried on in a straight line, reaches zero about 290 days out'
 assert abs(opened - 49.3) < 0.1 and abs(1.4 * float(np.sqrt(np.mean([r['miss'] ** 2 for r in is_rows]))) - ISU.EVE_HALF) < 0.1 and set(is_open) == {x['year'] for x in lk_open}, 'the even leaders, the last range and the elections without a sitting president'
+f_ = W_['in_forecast']
+assert f_['n'] == 5 and f_['with'] < f_['even'] < f_['without'] and (f_['without'] - f_['even']) > 0.5 * (f_['without'] - f_['with']), 'closer on the vote since 2008, and most of it from a plain 50-50 too'
+assert f_['called'][0] == f_['called'][1] and set(f_['called'][0].values()) == {4} and abs(f_['p_winner'][0] - f_['p_winner'][1]) < 0.01 and f_['lean'] > 0.3, 'no more winners called: four of five at every distance either way'
+assert f_['longer']['n'] == 13 and abs(f_['longer']['with'] - f_['longer']['without']) < 0.1 and f_['longer']['closer'] <= f_['longer']['further'], 'no difference over the longer record'
+assert (f_['late']['closer'], f_['late']['further']) == (5, 0) and f_['late']['longer']['with'] < f_['late']['longer']['without'] and abs(f_['late']['longer']['with'] - f_['late']['longer']['even']) < 0.05, 'the last two weeks: closer in all five, but over the longer record no more than a plain 50-50 gives'
 print('issues', {k: v for k, v in W_.items() if k not in ('years', 'by_days')}, [(r['year'], r['forecast'], r['result'], r['miss'], r['polls_miss']) for r in is_rows], [(x['days'], x['won'], x['n'], x['full'], x['none'], x['faded'], x['corr']) for x in is_dist])
 json.dump(out, open('data/research.json', 'w'), indent=1)
 print('stocks', {k: v for k, v in S_.items() if k != 'years'}, [(x['year'], x['change'], x['net'], x['kept']) for x in sx_rows])
