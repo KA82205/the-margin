@@ -5,7 +5,7 @@ from model import SET as M_SET
 import pandas as pd
 
 TITLE = 'The Margin'
-CONTACT = {'label': 'Contact', 'url': 'https://www.linkedin.com/in/kleinahmetaj/'}      # the same address as on Tipping Point; no name or picture beside it
+CONTACT = None      # no contact link on the site; {'label': ..., 'url': ...} brings one back
 NAMES = {v['name']: k for k, v in json.load(open('data/results_2024.json')).items()}
 ABBR = {k.replace('-', ''): n for n, k in NAMES.items()}
 
