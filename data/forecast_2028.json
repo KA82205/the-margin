@@ -183,11 +183,11 @@
  },
  "national_from_states": {
   "mean": 51.77044990289224,
-  "lo": 47.87765656298243,
-  "hi": 55.65460288411038,
+  "lo": 47.87765656298244,
+  "hi": 55.654602884110375,
   "p_popular": 0.734975,
-  "of_means": 51.786635407273444,
-  "gap": -0.030002156271798697,
+  "of_means": 51.78663540727343,
+  "gap": -0.030002156271812908,
   "p_vote_not_college": 0.075675,
   "p_college_not_vote": 0.019675
  },
@@ -196,7 +196,7 @@
  "p_vote_not_college": 0.075675,
  "p_college_not_vote": 0.019675,
  "national": 51.81663756354524,
- "national_sd": 3.2900605895063264,
+ "national_sd": 3.290060589506323,
  "ev_mean": 297.783125,
  "ev_median": 295.0,
  "ev_lo": 221.0,
@@ -748,7 +748,7 @@
   "polls_n": 47,
   "poll_share": 0.02738111430407408,
   "fundamentals": 51.8031104256509,
-  "fundamentals_sd": 2.183553979253697,
+  "fundamentals_sd": 2.18355397925369,
   "approval_model": 51.830215304599825,
   "approval_and_economy": 51.77600554670198,
   "long_range": 50.57511881208308,
@@ -765,9 +765,9 @@
   "prior_moves_with_polls": 0.0,
   "national_start": 51.81663756354524,
   "equation": {
-   "intercept": 49.81486161060663,
-   "approval": 0.14839425331457257,
-   "first_term": 2.6880352815790665,
+   "intercept": 49.8148616106066,
+   "approval": 0.14839425331457134,
+   "first_term": 2.6880352815790616,
    "elections": 20,
    "first": 1948,
    "last": 2024,
@@ -776,7 +776,7 @@
    "party_in_office_share": 48.169784695400175
   },
   "june_approval": null,
-  "allowance_today": 2.183553979253697,
+  "allowance_today": 2.18355397925369,
   "approval_allowance": 15.0,
   "lean_weights": [
    0.75,
@@ -795,8 +795,8 @@
   "region_share": 0.4,
   "long_range_polls": 0.522
  },
- "national_lo": 48.035741212943755,
- "national_hi": 55.5752960569853,
+ "national_lo": 48.03574121294376,
+ "national_hi": 55.575296056985295,
  "states": [
   {
    "state": "AK",
@@ -2401,11 +2401,11 @@
   "fetched": "2026-12-22T15:17Z"
  },
  "candidate": {
-  "p_dem": 0.70765,
-  "p_model": 0.70765,
-  "p_popular": 0.766325,
+  "p_dem": 0.707275,
+  "p_model": 0.707275,
+  "p_popular": 0.7657,
   "national": 52.248613616324015,
-  "national_sd": 3.663310372108235,
+  "national_sd": 3.6717454081815215,
   "ev_median": 304.0,
   "ev_lo": 221.0,
   "ev_hi": 403.0,
@@ -2419,7 +2419,7 @@
   "long_range_weight": 0.0,
   "long_range_fixed": false,
   "keys_index": 0.377,
-  "drift": 2.7407001026861924,
+  "drift": 2.752606247193419,
   "national_polls": 52.29714210544747,
   "poll_share": 0.02738111430407408,
   "poll_share_record": 0.02738111430407408,
@@ -2432,7 +2432,7 @@
   "states": {
    "AK": [
     46.14,
-    0.1817,
+    0.182,
     0.0
    ],
    "AL": [
@@ -2442,12 +2442,12 @@
    ],
    "AR": [
     37.1,
-    0.0102,
+    0.0103,
     0.0
    ],
    "AZ": [
     50.22,
-    0.5182,
+    0.5181,
     0.0
    ],
    "CA": [
@@ -2457,7 +2457,7 @@
    ],
    "CO": [
     58.41,
-    0.9715,
+    0.9714,
     0.0
    ],
    "CT": [
@@ -2472,17 +2472,17 @@
    ],
    "DE": [
     60.25,
-    0.986,
+    0.9859,
     0.0
    ],
    "FL": [
     47.31,
-    0.2441,
+    0.2443,
     0.0
    ],
    "GA": [
     51.82,
-    0.6809,
+    0.6805,
     0.0
    ],
    "HI": [
@@ -2492,27 +2492,27 @@
    ],
    "IA": [
     46.45,
-    0.2204,
+    0.2205,
     0.0
    ],
    "ID": [
     34.4,
-    0.0014,
+    0.0015,
     0.0
    ],
    "IL": [
     58.5,
-    0.9747,
+    0.9746,
     0.0
    ],
    "IN": [
     43.16,
-    0.0761,
+    0.0764,
     0.0
    ],
    "KS": [
     44.37,
-    0.0883,
+    0.0886,
     0.0
    ],
    "KY": [
@@ -2522,7 +2522,7 @@
    ],
    "LA": [
     41.87,
-    0.0438,
+    0.0439,
     0.0
    ],
    "MA": [
@@ -2537,7 +2537,7 @@
    ],
    "ME": [
     56.3,
-    0.9225,
+    0.9223,
     0.0
    ],
    "ME1": [
@@ -2552,27 +2552,27 @@
    ],
    "MI": [
     52.4,
-    0.7198,
+    0.7195,
     0.0
    ],
    "MN": [
     55.2,
-    0.9036,
+    0.9032,
     0.0
    ],
    "MO": [
     43.55,
-    0.0734,
+    0.0737,
     0.0
    ],
    "MS": [
     41.61,
-    0.0259,
+    0.0261,
     0.0
    ],
    "MT": [
     42.52,
-    0.0568,
+    0.057,
     0.0
    ],
    "NC": [
@@ -2582,22 +2582,22 @@
    ],
    "ND": [
     34.12,
-    0.0037,
+    0.0038,
     0.0
    ],
    "NE": [
     42.34,
-    0.044,
+    0.0442,
     0.0
    ],
    "NE1": [
     45.93,
-    0.1744,
+    0.1747,
     0.0
    ],
    "NE2": [
     55.12,
-    0.8768,
+    0.8764,
     0.0
    ],
    "NE3": [
@@ -2607,32 +2607,32 @@
    ],
    "NH": [
     54.43,
-    0.8674,
+    0.8671,
     0.0
    ],
    "NJ": [
     56.32,
-    0.9366,
+    0.9362,
     0.0
    ],
    "NM": [
     55.88,
-    0.9254,
+    0.925,
     0.0
    ],
    "NV": [
     51.29,
-    0.6294,
+    0.6293,
     0.0
    ],
    "NY": [
     59.87,
-    0.9835,
+    0.9833,
     0.0
    ],
    "OH": [
     46.79,
-    0.2217,
+    0.222,
     0.0
    ],
    "OK": [
@@ -2642,12 +2642,12 @@
    ],
    "OR": [
     60.12,
-    0.987,
+    0.9869,
     0.0
    ],
    "PA": [
     51.94,
-    0.6886,
+    0.6884,
     0.0
    ],
    "RI": [
@@ -2657,7 +2657,7 @@
    ],
    "SC": [
     44.06,
-    0.0641,
+    0.0644,
     0.0
    ],
    "SD": [
@@ -2672,7 +2672,7 @@
    ],
    "TX": [
     46.32,
-    0.1845,
+    0.185,
     0.0
    ],
    "UT": [
@@ -2682,7 +2682,7 @@
    ],
    "VA": [
     55.83,
-    0.9208,
+    0.9205,
     0.0
    ],
    "VT": [
@@ -2697,7 +2697,7 @@
    ],
    "WI": [
     52.22,
-    0.7093,
+    0.7091,
     0.0
    ],
    "WV": [
@@ -2713,7 +2713,7 @@
   },
   "other_ways": {
    "long_range_in_part": {
-    "p_dem": 0.6857,
+    "p_dem": 0.6853,
     "national": 51.958,
     "ev_median": 299,
     "polls_in_national": 0.09
@@ -2732,31 +2732,31 @@
    "state_model_mode": "lean"
   },
   "hybrid": {
-   "p_dem": 0.6986,
-   "p_rep": 0.29635,
+   "p_dem": 0.698425,
+   "p_rep": 0.296525,
    "p_tie": 0.00505,
-   "p_model": 0.6986,
-   "p_popular": 0.753575,
+   "p_model": 0.698425,
+   "p_popular": 0.75325,
    "national_from_states": {
-    "mean": 52.065542429331494,
-    "lo": 47.90112230333214,
-    "hi": 56.215900825552524,
-    "p_popular": 0.753575,
-    "of_means": 52.083378501711664,
-    "gap": -0.030030669406166055,
-    "p_vote_not_college": 0.06785,
-    "p_college_not_vote": 0.016575
+    "mean": 52.065510883245736,
+    "lo": 47.89469003010236,
+    "hi": 56.221285559000236,
+    "p_popular": 0.75325,
+    "of_means": 52.08337850171166,
+    "gap": -0.03003066940617316,
+    "p_vote_not_college": 0.067725,
+    "p_college_not_vote": 0.0166
    },
    "national": 52.11340917111783,
-   "national_sd": 3.5313672246930743,
-   "national_lo": 48.0552062629218,
-   "national_hi": 56.14774320584152,
+   "national_sd": 3.5367957999233175,
+   "national_lo": 48.04896781237701,
+   "national_hi": 56.153944964089234,
    "ev_median": 302.0,
    "ev_lo": 221.0,
    "ev_hi": 396.0,
    "tipping_point": "PA",
    "prior": 52.10823673148059,
-   "drift": 2.5510679475002953,
+   "drift": 2.5590053771717756,
    "long_range_weight": 0.0,
    "parts": {
     "approval_and_economy": 51.77600554670198,
@@ -2770,69 +2770,69 @@
    "states": {
     "AK": [
      46.01,
-     0.1696,
+     0.1698,
      40.59,
      51.45
     ],
     "AL": [
      37.74,
-     0.0045,
+     0.0046,
      32.49,
      42.95
     ],
     "AR": [
      36.97,
-     0.009,
-     30.21,
+     0.0091,
+     30.2,
      43.77
     ],
     "AZ": [
      50.08,
-     0.5056,
+     0.5057,
      44.58,
-     55.54
+     55.55
     ],
     "CA": [
      62.52,
-     0.994,
-     56.92,
+     0.9939,
+     56.91,
      68.16
     ],
     "CO": [
      58.28,
-     0.9721,
+     0.972,
      52.94,
-     63.51
+     63.52
     ],
     "CT": [
      60.34,
-     0.9904,
+     0.9903,
      55.37,
-     65.21
+     65.22
     ],
     "DC": [
      95.85,
      1.0,
-     90.56,
+     90.55,
      96.71
     ],
     "DE": [
      60.12,
      0.9866,
      54.74,
-     65.42
+     65.43
     ],
     "FL": [
      47.17,
-     0.2293,
+     0.2295,
      42.09,
      52.19
     ],
     "GA": [
      51.69,
-     0.6718,
-     46.6,
-     56.73
+     0.6715,
+     46.59,
+     56.74
     ],
     "HI": [
      64.77,
@@ -2842,31 +2842,31 @@
     ],
     "IA": [
      46.32,
-     0.208,
-     40.49,
-     52.14
+     0.2082,
+     40.48,
+     52.15
     ],
     "ID": [
      34.26,
      0.0012,
-     29.28,
+     29.27,
      39.22
     ],
     "IL": [
      58.37,
-     0.9756,
-     53.3,
+     0.9755,
+     53.29,
      63.39
     ],
     "IN": [
      43.02,
-     0.0694,
-     37.02,
+     0.0696,
+     37.01,
      49.03
     ],
     "KS": [
      44.23,
-     0.0786,
+     0.0788,
      39.1,
      49.42
     ],
@@ -2874,11 +2874,11 @@
      37.76,
      0.005,
      32.35,
-     43.12
+     43.13
     ],
     "LA": [
      41.73,
-     0.0392,
+     0.0393,
      35.85,
      47.6
     ],
@@ -2886,67 +2886,67 @@
      65.81,
      0.998,
      60.14,
-     71.34
+     71.35
     ],
     "MD": [
      67.45,
      0.9989,
      62.28,
-     72.63
+     72.64
     ],
     "ME": [
      56.17,
-     0.9221,
+     0.9219,
      50.67,
-     61.62
+     61.63
     ],
     "ME1": [
      63.63,
      0.9959,
-     58.03,
-     69.14
+     58.02,
+     69.15
     ],
     "ME2": [
      47.96,
-     0.3129,
+     0.3131,
      42.35,
-     53.51
+     53.52
     ],
     "MI": [
      52.26,
-     0.7127,
+     0.7126,
      46.95,
      57.63
     ],
     "MN": [
      55.07,
-     0.9034,
+     0.9031,
      50.08,
-     60.07
+     60.08
     ],
     "MO": [
      43.42,
-     0.0662,
-     37.84,
-     48.95
+     0.0664,
+     37.83,
+     48.96
     ],
     "MS": [
      41.48,
-     0.0225,
+     0.0226,
      36.43,
      46.5
     ],
     "MT": [
      42.38,
-     0.0508,
+     0.0509,
      36.49,
      48.23
     ],
     "NC": [
      50.93,
-     0.5955,
+     0.5954,
      45.93,
-     55.88
+     55.89
     ],
     "ND": [
      33.99,
@@ -2956,7 +2956,7 @@
     ],
     "NE": [
      42.21,
-     0.0382,
+     0.0384,
      36.73,
      47.65
     ],
@@ -2968,8 +2968,8 @@
     ],
     "NE2": [
      54.98,
-     0.8749,
-     49.4,
+     0.8748,
+     49.39,
      60.58
     ],
     "NE3": [
@@ -2980,26 +2980,26 @@
     ],
     "NH": [
      54.3,
-     0.8658,
-     49.3,
+     0.8656,
+     49.29,
      59.29
     ],
     "NJ": [
      56.19,
-     0.9371,
+     0.9369,
      51.11,
-     61.26
+     61.27
     ],
     "NM": [
      55.75,
-     0.9256,
+     0.9254,
      50.71,
      60.77
     ],
     "NV": [
      51.15,
-     0.6195,
-     46.07,
+     0.6192,
+     46.06,
      56.22
     ],
     "NY": [
@@ -3010,9 +3010,9 @@
     ],
     "OH": [
      46.66,
-     0.2077,
+     0.2078,
      41.29,
-     52.04
+     52.05
     ],
     "OK": [
      35.26,
@@ -3024,73 +3024,73 @@
      59.98,
      0.9876,
      54.97,
-     64.98
+     64.99
     ],
     "PA": [
      51.81,
-     0.6803,
-     46.8,
+     0.6801,
+     46.79,
      56.78
     ],
     "RI": [
      59.98,
-     0.9861,
-     54.62,
-     65.31
+     0.986,
+     54.61,
+     65.32
     ],
     "SC": [
      43.92,
-     0.0562,
+     0.0563,
      39.06,
      48.71
     ],
     "SD": [
      37.93,
      0.0082,
-     32.07,
+     32.06,
      43.84
     ],
     "TN": [
      38.02,
      0.0073,
      32.22,
-     43.74
+     43.75
     ],
     "TX": [
      46.18,
-     0.1706,
+     0.1709,
      40.93,
-     51.38
+     51.39
     ],
     "UT": [
      41.42,
-     0.0845,
+     0.0846,
      33.55,
-     49.35
+     49.36
     ],
     "VA": [
      55.69,
-     0.9206,
+     0.9203,
      50.56,
      60.82
     ],
     "VT": [
      68.14,
      0.999,
-     62.64,
+     62.63,
      73.54
     ],
     "WA": [
      61.91,
      0.9941,
      56.92,
-     66.94
+     66.95
     ],
     "WI": [
      52.08,
-     0.7014,
+     0.7013,
      46.71,
-     57.38
+     57.39
     ],
     "WV": [
      31.59,
@@ -3102,7 +3102,7 @@
      29.54,
      0.0003,
      24.01,
-     35.12
+     35.13
     ]
    },
    "settings": {
@@ -3120,24 +3120,24 @@
    "p_popular": 0.734975,
    "national_from_states": {
     "mean": 51.77044990289224,
-    "lo": 47.87765656298243,
-    "hi": 55.65460288411038,
+    "lo": 47.87765656298244,
+    "hi": 55.654602884110375,
     "p_popular": 0.734975,
-    "of_means": 51.786635407273444,
-    "gap": -0.030002156271798697,
+    "of_means": 51.78663540727343,
+    "gap": -0.030002156271812908,
     "p_vote_not_college": 0.075675,
     "p_college_not_vote": 0.019675
    },
    "national": 51.81663756354524,
-   "national_sd": 3.2900605895063264,
-   "national_lo": 48.035741212943755,
-   "national_hi": 55.5752960569853,
+   "national_sd": 3.290060589506323,
+   "national_lo": 48.03574121294376,
+   "national_hi": 55.575296056985295,
    "ev_median": 295.0,
    "ev_lo": 221.0,
    "ev_hi": 383.0,
    "tipping_point": "PA",
    "prior": 51.8031104256509,
-   "drift": 2.183553979253697,
+   "drift": 2.18355397925369,
    "long_range_weight": 0.0,
    "parts": {
     "approval_and_economy": 51.77600554670198,
@@ -3495,9 +3495,9 @@
   },
   "keys_vote": {
    "from": "the spread of the count",
-   "mean": 52.72,
+   "mean": 52.71,
    "sd": 4.22,
-   "p10": 47.33,
+   "p10": 47.32,
    "p50": 52.65,
    "p90": 58.24,
    "count_mean": 0.377,
@@ -3576,7 +3576,7 @@
   }
  ],
  "markets": {
-  "read": "2026-12-24T00:43Z",
+  "read": "2026-12-24T01:29Z",
   "counts": {
    "Polymarket": 52,
    "Kalshi": 63,
@@ -3599,7 +3599,7 @@
       "volume": 6651,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-georgia-winner",
       "id": "2028-presidential-election-georgia-winner"
      },
@@ -3636,7 +3636,7 @@
    },
    "AZ": {
     "p": 0.6372,
-    "quality": 0.7746,
+    "quality": 0.7745,
     "real_money": true,
     "providers": [
      {
@@ -3649,7 +3649,7 @@
       "volume": 7063,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-arizona-winner",
       "id": "2028-presidential-election-arizona-winner"
      },
@@ -3672,7 +3672,7 @@
       "p": 0.6206,
       "dem": 0.6201,
       "rep": 0.3792,
-      "quality": 0.0664,
+      "quality": 0.0663,
       "real_money": false,
       "volume": 4792,
       "traders": 5,
@@ -3699,7 +3699,7 @@
       "volume": 8149,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-florida-winner",
       "id": "2028-presidential-election-florida-winner"
      },
@@ -3749,7 +3749,7 @@
       "volume": 13496,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-alaska-winner",
       "id": "2028-presidential-election-alaska-winner"
      },
@@ -3772,7 +3772,7 @@
       "p": 0.2293,
       "dem": 0.21,
       "rep": 0.7059,
-      "quality": 0.1563,
+      "quality": 0.1562,
       "real_money": false,
       "volume": 246,
       "traders": 8,
@@ -3813,7 +3813,7 @@
       "volume": 997,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-idaho-winner",
       "id": "2028-presidential-election-idaho-winner"
      }
@@ -3835,7 +3835,7 @@
       "volume": 1207,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-hawaii-winner",
       "id": "2028-presidential-election-hawaii-winner"
      },
@@ -3885,7 +3885,7 @@
       "volume": 11177,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-delaware-winner",
       "id": "2028-presidential-election-delaware-winner"
      }
@@ -3921,7 +3921,7 @@
       "volume": 2383,
       "traders": null,
       "spread": 0.05600000000000001,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-connecticut-winner",
       "id": "2028-presidential-election-connecticut-winner"
      }
@@ -3943,7 +3943,7 @@
       "volume": 12254,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-colorado-winner",
       "id": "2028-presidential-election-colorado-winner"
      },
@@ -3980,7 +3980,7 @@
    },
    "CA": {
     "p": 0.9371,
-    "quality": 0.95,
+    "quality": 0.9499,
     "real_money": true,
     "providers": [
      {
@@ -4007,7 +4007,7 @@
       "volume": 19799,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:22:13.916817Z",
       "url": "https://polymarket.com/event/2028-presidential-election-california-winner",
       "id": "2028-presidential-election-california-winner"
      },
@@ -4016,7 +4016,7 @@
       "p": 0.9892,
       "dem": 0.9797,
       "rep": 0.0107,
-      "quality": 0.0369,
+      "quality": 0.0368,
       "real_money": false,
       "volume": 107,
       "traders": 3,
@@ -4057,7 +4057,7 @@
       "volume": 3103,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-arkansas-winner",
       "id": "2028-presidential-election-arkansas-winner"
      }
@@ -4093,7 +4093,7 @@
       "volume": 5365,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-alabama-winner",
       "id": "2028-presidential-election-alabama-winner"
      }
@@ -4115,7 +4115,7 @@
       "volume": 16772,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-michigan-winner",
       "id": "2028-presidential-election-michigan-winner"
      },
@@ -4165,7 +4165,7 @@
       "volume": 14409,
       "traders": null,
       "spread": 0.06,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-minnesota-winner",
       "id": "2028-presidential-election-minnesota-winner"
      },
@@ -4202,7 +4202,7 @@
    },
    "ME": {
     "p": 0.8618,
-    "quality": 0.9536,
+    "quality": 0.9535,
     "real_money": true,
     "providers": [
      {
@@ -4229,7 +4229,7 @@
       "volume": 13896,
       "traders": null,
       "spread": 0.030000000000000027,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-maine-winner",
       "id": "2028-presidential-election-maine-winner"
      },
@@ -4238,7 +4238,7 @@
       "p": 0.8663,
       "dem": 0.8656,
       "rep": 0.1336,
-      "quality": 0.0729,
+      "quality": 0.0728,
       "real_money": false,
       "volume": 8839,
       "traders": 4,
@@ -4265,7 +4265,7 @@
       "volume": 13394,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-iowa-winner",
       "id": "2028-presidential-election-iowa-winner"
      },
@@ -4302,7 +4302,7 @@
    },
    "MS": {
     "p": 0.1693,
-    "quality": 0.8625,
+    "quality": 0.8624,
     "real_money": true,
     "providers": [
      {
@@ -4315,7 +4315,7 @@
       "volume": 10648,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-mississippi-winner",
       "id": "2028-presidential-election-mississippi-winner"
      },
@@ -4338,7 +4338,7 @@
       "p": 0.0947,
       "dem": 0.0935,
       "rep": 0.8934,
-      "quality": 0.151,
+      "quality": 0.1509,
       "real_money": false,
       "volume": 609,
       "traders": 8,
@@ -4365,7 +4365,7 @@
       "volume": 1690,
       "traders": null,
       "spread": 0.051,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-massachusetts-winner",
       "id": "2028-presidential-election-massachusetts-winner"
      },
@@ -4387,21 +4387,21 @@
     "thin": null
    },
    "MD": {
-    "p": 0.9254,
+    "p": 0.9252,
     "quality": 0.856,
     "real_money": true,
     "providers": [
      {
       "provider": "Polymarket",
-      "p": 0.9119,
+      "p": 0.9114,
       "dem": 0.895,
-      "rep": 0.0865,
+      "rep": 0.087,
       "quality": 0.7106,
       "real_money": true,
       "volume": 18335,
       "traders": null,
-      "spread": 0.010999999999999996,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "spread": 0.010000000000000009,
+      "last_trade": "2026-12-24T01:22:13.916817Z",
       "url": "https://polymarket.com/event/2028-presidential-election-maryland-winner",
       "id": "2028-presidential-election-maryland-winner"
      },
@@ -4437,7 +4437,7 @@
       "volume": 2024,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-louisiana-winner",
       "id": "2028-presidential-election-louisiana-winner"
      },
@@ -4473,7 +4473,7 @@
       "volume": 2060,
       "traders": null,
       "spread": 0.01999999999999999,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-kentucky-winner",
       "id": "2028-presidential-election-kentucky-winner"
      },
@@ -4509,10 +4509,24 @@
     "thin": null
    },
    "KS": {
-    "p": 0.1796,
-    "quality": 0.6373,
+    "p": 0.1794,
+    "quality": 0.6852,
     "real_money": true,
     "providers": [
+     {
+      "provider": "Polymarket",
+      "p": 0.1907,
+      "dem": 0.185,
+      "rep": 0.785,
+      "quality": 0.5338,
+      "real_money": true,
+      "volume": 2461,
+      "traders": null,
+      "spread": 0.030000000000000027,
+      "last_trade": "2026-12-24T01:24:12.736742Z",
+      "url": "https://polymarket.com/event/2028-presidential-election-kansas-winner",
+      "id": "2028-presidential-election-kansas-winner"
+     },
      {
       "provider": "Kalshi",
       "p": 0.1813,
@@ -4528,25 +4542,11 @@
       "id": "KXPRESSTATE-KS-28"
      },
      {
-      "provider": "Polymarket",
-      "p": 0.1937,
-      "dem": 0.185,
-      "rep": 0.77,
-      "quality": 0.4396,
-      "real_money": true,
-      "volume": 2461,
-      "traders": null,
-      "spread": 0.06000000000000005,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
-      "url": "https://polymarket.com/event/2028-presidential-election-kansas-winner",
-      "id": "2028-presidential-election-kansas-winner"
-     },
-     {
       "provider": "Manifold",
       "p": 0.1227,
       "dem": 0.1222,
       "rep": 0.8732,
-      "quality": 0.1043,
+      "quality": 0.1042,
       "real_money": false,
       "volume": 2042,
       "traders": 9,
@@ -4587,7 +4587,7 @@
       "volume": 2167,
       "traders": null,
       "spread": 0.01999999999999999,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-indiana-winner",
       "id": "2028-presidential-election-indiana-winner"
      },
@@ -4637,7 +4637,7 @@
       "volume": 6330,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-illinois-winner",
       "id": "2028-presidential-election-illinois-winner"
      }
@@ -4659,7 +4659,7 @@
       "volume": 15284,
       "traders": null,
       "spread": 0.019999999999999907,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-north-carolina-winner",
       "id": "2028-presidential-election-north-carolina-winner"
      },
@@ -4709,7 +4709,7 @@
       "volume": 5032,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-nevada-winner",
       "id": "2028-presidential-election-nevada-winner"
      },
@@ -4759,7 +4759,7 @@
       "volume": 17090,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-ohio-winner",
       "id": "2028-presidential-election-ohio-winner"
      },
@@ -4809,7 +4809,7 @@
       "volume": 9166,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-new-mexico-winner",
       "id": "2028-presidential-election-new-mexico-winner"
      },
@@ -4832,7 +4832,7 @@
    },
    "NH": {
     "p": 0.8462,
-    "quality": 0.8494,
+    "quality": 0.8493,
     "real_money": true,
     "providers": [
      {
@@ -4845,7 +4845,7 @@
       "volume": 13610,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-new-hampshire-winner",
       "id": "2028-presidential-election-new-hampshire-winner"
      },
@@ -4868,7 +4868,7 @@
       "p": 0.8528,
       "dem": 0.806,
       "rep": 0.1391,
-      "quality": 0.1029,
+      "quality": 0.1028,
       "real_money": false,
       "volume": 137,
       "traders": 5,
@@ -4895,7 +4895,7 @@
       "volume": 19962,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-new-jersey-winner",
       "id": "2028-presidential-election-new-jersey-winner"
      },
@@ -4931,21 +4931,21 @@
     "thin": null
    },
    "OK": {
-    "p": 0.0593,
+    "p": 0.059,
     "quality": 0.6997,
     "real_money": true,
     "providers": [
      {
       "provider": "Polymarket",
-      "p": 0.0527,
+      "p": 0.0522,
       "dem": 0.0515,
-      "rep": 0.925,
+      "rep": 0.935,
       "quality": 0.5764,
       "real_money": true,
       "volume": 3005,
       "traders": null,
       "spread": 0.020999999999999998,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-oklahoma-winner",
       "id": "2028-presidential-election-oklahoma-winner"
      },
@@ -4981,7 +4981,7 @@
       "volume": 2002,
       "traders": null,
       "spread": 0.039999999999999994,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-nebraska-winner",
       "id": "2028-presidential-election-nebraska-winner"
      },
@@ -5003,21 +5003,21 @@
     "thin": null
    },
    "MT": {
-    "p": 0.1408,
-    "quality": 0.5947,
+    "p": 0.1405,
+    "quality": 0.6266,
     "real_money": true,
     "providers": [
      {
       "provider": "Polymarket",
-      "p": 0.1436,
+      "p": 0.1429,
       "dem": 0.14,
-      "rep": 0.835,
-      "quality": 0.4779,
+      "rep": 0.84,
+      "quality": 0.5098,
       "real_money": true,
       "volume": 2759,
       "traders": null,
-      "spread": 0.04999999999999993,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "spread": 0.040000000000000036,
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-montana-winner",
       "id": "2028-presidential-election-montana-winner"
      },
@@ -5040,7 +5040,7 @@
       "p": 0.1438,
       "dem": 0.136,
       "rep": 0.81,
-      "quality": 0.1046,
+      "quality": 0.1045,
       "real_money": false,
       "volume": 219,
       "traders": 5,
@@ -5064,7 +5064,7 @@
       "rep": 0.0995,
       "quality": 0.7984,
       "real_money": true,
-      "volume": 61747,
+      "volume": 61748,
       "traders": null,
       "spread": 0.0010000000000000009,
       "last_trade": "2026-12-23T16:30:34.395988Z",
@@ -5081,7 +5081,7 @@
       "volume": 1796,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-new-york-winner",
       "id": "2028-presidential-election-new-york-winner"
      }
@@ -5103,7 +5103,7 @@
       "volume": 1140,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-north-dakota-winner",
       "id": "2028-presidential-election-north-dakota-winner"
      },
@@ -5153,7 +5153,7 @@
       "volume": 5862,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-missouri-winner",
       "id": "2028-presidential-election-missouri-winner"
      },
@@ -5189,7 +5189,7 @@
       "volume": 11943,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-pennsylvania-winner",
       "id": "2028-presidential-election-pennsylvania-winner"
      },
@@ -5253,7 +5253,7 @@
       "volume": 14059,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-texas-winner",
       "id": "2028-presidential-election-texas-winner"
      },
@@ -5303,7 +5303,7 @@
       "volume": 8303,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-virginia-winner",
       "id": "2028-presidential-election-virginia-winner"
      },
@@ -5339,7 +5339,7 @@
       "volume": 16250,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-washington-winner",
       "id": "2028-presidential-election-washington-winner"
      },
@@ -5375,7 +5375,7 @@
       "volume": 7617,
       "traders": null,
       "spread": 0.02200000000000002,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-vermont-winner",
       "id": "2028-presidential-election-vermont-winner"
      },
@@ -5439,7 +5439,7 @@
       "volume": 4558,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-west-virginia-winner",
       "id": "2028-presidential-election-west-virginia-winner"
      }
@@ -5447,8 +5447,8 @@
     "thin": null
    },
    "UT": {
-    "p": 0.131,
-    "quality": 0.7409,
+    "p": 0.1316,
+    "quality": 0.7491,
     "real_money": true,
     "providers": [
      {
@@ -5467,15 +5467,15 @@
      },
      {
       "provider": "Polymarket",
-      "p": 0.1641,
+      "p": 0.1633,
       "dem": 0.16,
-      "rep": 0.815,
-      "quality": 0.4935,
+      "rep": 0.82,
+      "quality": 0.5264,
       "real_money": true,
       "volume": 3575,
       "traders": null,
-      "spread": 0.04999999999999993,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "spread": 0.039999999999999925,
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-utah-winner",
       "id": "2028-presidential-election-utah-winner"
      }
@@ -5483,8 +5483,8 @@
     "thin": null
    },
    "TN": {
-    "p": 0.0735,
-    "quality": 0.8009,
+    "p": 0.0734,
+    "quality": 0.8013,
     "real_money": true,
     "providers": [
      {
@@ -5497,7 +5497,7 @@
       "volume": 5768,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-tennessee-winner",
       "id": "2028-presidential-election-tennessee-winner"
      },
@@ -5506,9 +5506,9 @@
       "p": 0.0563,
       "dem": 0.0555,
       "rep": 0.9305,
-      "quality": 0.5664,
+      "quality": 0.5679,
       "real_money": true,
-      "volume": 2502,
+      "volume": 2555,
       "traders": null,
       "spread": 0.0010000000000000009,
       "last_trade": "2026-12-23T16:52:42.901602Z",
@@ -5561,7 +5561,7 @@
       "volume": 4835,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-south-dakota-winner",
       "id": "2028-presidential-election-south-dakota-winner"
      },
@@ -5597,7 +5597,7 @@
       "volume": 25829,
       "traders": null,
       "spread": 0.016,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-rhode-island-winner",
       "id": "2028-presidential-election-rhode-island-winner"
      },
@@ -5620,7 +5620,7 @@
       "p": 0.9458,
       "dem": 0.8972,
       "rep": 0.0514,
-      "quality": 0.1035,
+      "quality": 0.1034,
       "real_money": false,
       "volume": 387,
       "traders": 4,
@@ -5647,7 +5647,7 @@
       "volume": 3386,
       "traders": null,
       "spread": 0.030000000000000027,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-oregon-winner",
       "id": "2028-presidential-election-oregon-winner"
      },
@@ -5697,7 +5697,7 @@
       "volume": 7456,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-south-carolina-winner",
       "id": "2028-presidential-election-south-carolina-winner"
      },
@@ -5747,7 +5747,7 @@
       "volume": 3100674,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/which-party-wins-2028-us-presidential-election",
       "id": "which-party-wins-2028-us-presidential-election"
      },
@@ -5770,7 +5770,7 @@
       "p": 0.6735,
       "dem": 0.6735,
       "rep": null,
-      "quality": 0.2921,
+      "quality": 0.2919,
       "real_money": false,
       "volume": 18324,
       "traders": 118,
@@ -5797,7 +5797,7 @@
       "volume": 532,
       "traders": null,
       "spread": 0.010000000000000009,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-wyoming-winner",
       "id": "2028-presidential-election-wyoming-winner"
      },
@@ -5833,7 +5833,7 @@
       "volume": 6598,
       "traders": null,
       "spread": 0.020000000000000018,
-      "last_trade": "2026-12-24T00:42:14.101149Z",
+      "last_trade": "2026-12-24T01:24:12.736742Z",
       "url": "https://polymarket.com/event/2028-presidential-election-wisconsin-winner",
       "id": "2028-presidential-election-wisconsin-winner"
      },
@@ -5883,7 +5883,7 @@
       "volume": 2216,
       "traders": null,
       "spread": 0.03900000000000001,
-      "last_trade": "2026-12-24T00:28:14.044883Z",
+      "last_trade": "2026-12-24T01:22:13.916817Z",
       "url": "https://polymarket.com/event/2028-presidential-election-washington-dc-winner",
       "id": "2028-presidential-election-washington-dc-winner"
      },
@@ -6256,7 +6256,7 @@
   ],
   "informed": {
    "events": 49,
-   "effective": 0.831,
+   "effective": 0.83,
    "strength": 0.5,
    "p_dem": 0.6846,
    "p_rep": 0.3096,
@@ -6264,15 +6264,15 @@
    "ev_median": 303.0,
    "ev_lo": 215.0,
    "ev_hi": 409.0,
-   "ev_mean": 304.8247,
-   "national": 52.08,
+   "ev_mean": 304.8484,
+   "national": 52.0818,
    "national_lo": 47.575,
-   "national_hi": 56.5679,
+   "national_hi": 56.5801,
    "p_popular": 0.7586,
    "states": {
     "AK": 0.1815,
     "AL": 0.0107,
-    "AR": 0.0185,
+    "AR": 0.0186,
     "AZ": 0.5364,
     "CA": 0.9869,
     "CO": 0.9595,
@@ -6285,10 +6285,10 @@
     "IA": 0.2363,
     "ID": 0.003,
     "IL": 0.9644,
-    "IN": 0.0784,
-    "KS": 0.0879,
+    "IN": 0.0785,
+    "KS": 0.0895,
     "KY": 0.0099,
-    "LA": 0.0472,
+    "LA": 0.0473,
     "MA": 0.9951,
     "MD": 0.9975,
     "ME": 0.8998,
@@ -6296,13 +6296,13 @@
     "ME2": 0.2817,
     "MI": 0.6965,
     "MN": 0.8865,
-    "MO": 0.0742,
-    "MS": 0.0376,
-    "MT": 0.0596,
+    "MO": 0.0743,
+    "MS": 0.0377,
+    "MT": 0.0604,
     "NC": 0.6133,
-    "ND": 0.006,
-    "NE": 0.0431,
-    "NE1": 0.1451,
+    "ND": 0.0061,
+    "NE": 0.0432,
+    "NE1": 0.1452,
     "NE2": 0.8702,
     "NE3": 0.0003,
     "NH": 0.8537,
@@ -6313,13 +6313,13 @@
     "OH": 0.245,
     "OK": 0.0053,
     "OR": 0.9783,
-    "PA": 0.6665,
+    "PA": 0.6666,
     "RI": 0.9739,
-    "SC": 0.073,
-    "SD": 0.0146,
+    "SC": 0.0731,
+    "SD": 0.0147,
     "TN": 0.0131,
     "TX": 0.2372,
-    "UT": 0.0914,
+    "UT": 0.0918,
     "VA": 0.9055,
     "VT": 0.9977,
     "WA": 0.9866,
@@ -6340,7 +6340,7 @@
      "event": "winner:AZ",
      "simulation": 0.477,
      "markets": 0.6372,
-     "quality": 0.775,
+     "quality": 0.774,
      "aimed_at": 0.5404,
      "reached": 0.5364
     },
@@ -6406,7 +6406,7 @@
      "markets": 0.0912,
      "quality": 0.981,
      "aimed_at": 0.0253,
-     "reached": 0.0185
+     "reached": 0.0186
     },
     {
      "event": "winner:AL",
@@ -6452,9 +6452,9 @@
      "event": "winner:MS",
      "simulation": 0.0162,
      "markets": 0.1693,
-     "quality": 0.863,
+     "quality": 0.862,
      "aimed_at": 0.0464,
-     "reached": 0.0376
+     "reached": 0.0377
     },
     {
      "event": "winner:LA",
@@ -6462,7 +6462,7 @@
      "markets": 0.0977,
      "quality": 0.685,
      "aimed_at": 0.0457,
-     "reached": 0.0472
+     "reached": 0.0473
     },
     {
      "event": "winner:KY",
@@ -6475,10 +6475,10 @@
     {
      "event": "winner:KS",
      "simulation": 0.0621,
-     "markets": 0.1796,
-     "quality": 0.637,
-     "aimed_at": 0.0884,
-     "reached": 0.0879
+     "markets": 0.1794,
+     "quality": 0.685,
+     "aimed_at": 0.0907,
+     "reached": 0.0895
     },
     {
      "event": "winner:IN",
@@ -6486,7 +6486,7 @@
      "markets": 0.1225,
      "quality": 0.789,
      "aimed_at": 0.077,
-     "reached": 0.0784
+     "reached": 0.0785
     },
     {
      "event": "winner:IL",
@@ -6550,15 +6550,15 @@
      "markets": 0.0795,
      "quality": 0.581,
      "aimed_at": 0.0394,
-     "reached": 0.0431
+     "reached": 0.0432
     },
     {
      "event": "winner:MT",
      "simulation": 0.04,
-     "markets": 0.1408,
-     "quality": 0.595,
-     "aimed_at": 0.0589,
-     "reached": 0.0596
+     "markets": 0.1405,
+     "quality": 0.627,
+     "aimed_at": 0.0601,
+     "reached": 0.0604
     },
     {
      "event": "winner:NY",
@@ -6574,7 +6574,7 @@
      "markets": 0.0614,
      "quality": 0.622,
      "aimed_at": 0.0064,
-     "reached": 0.006
+     "reached": 0.0061
     },
     {
      "event": "winner:MO",
@@ -6582,7 +6582,7 @@
      "markets": 0.1142,
      "quality": 0.834,
      "aimed_at": 0.0733,
-     "reached": 0.0742
+     "reached": 0.0743
     },
     {
      "event": "winner:PA",
@@ -6590,7 +6590,7 @@
      "markets": 0.6796,
      "quality": 0.809,
      "aimed_at": 0.6662,
-     "reached": 0.6665
+     "reached": 0.6666
     },
     {
      "event": "winner:TX",
@@ -6619,15 +6619,15 @@
     {
      "event": "winner:UT",
      "simulation": 0.0733,
-     "markets": 0.131,
-     "quality": 0.741,
-     "aimed_at": 0.0913,
-     "reached": 0.0914
+     "markets": 0.1316,
+     "quality": 0.749,
+     "aimed_at": 0.0917,
+     "reached": 0.0918
     },
     {
      "event": "winner:TN",
      "simulation": 0.0049,
-     "markets": 0.0735,
+     "markets": 0.0734,
      "quality": 0.801,
      "aimed_at": 0.0147,
      "reached": 0.0131
@@ -6638,7 +6638,7 @@
      "markets": 0.0747,
      "quality": 0.994,
      "aimed_at": 0.0208,
-     "reached": 0.0146
+     "reached": 0.0147
     },
     {
      "event": "winner:RI",
@@ -6662,7 +6662,7 @@
      "markets": 0.191,
      "quality": 0.772,
      "aimed_at": 0.0779,
-     "reached": 0.073
+     "reached": 0.0731
     },
     {
      "event": "winner:US",
@@ -6710,7 +6710,7 @@
      "markets": 0.063,
      "quality": 0.012,
      "aimed_at": 0.1376,
-     "reached": 0.1451
+     "reached": 0.1452
     },
     {
      "event": "winner:NE2",
@@ -6741,23 +6741,23 @@
    },
    "state markets only": {
     "events": 47,
-    "effective": 0.836,
+    "effective": 0.835,
     "strength": 0.5,
-    "p_dem": 0.6943,
-    "p_rep": 0.3009,
+    "p_dem": 0.6942,
+    "p_rep": 0.301,
     "p_tie": 0.0048,
     "ev_median": 303.0,
     "ev_lo": 213.0,
     "ev_hi": 409.0,
-    "ev_mean": 304.8448,
-    "national": 52.059,
+    "ev_mean": 304.8683,
+    "national": 52.0608,
     "national_lo": 47.5276,
-    "national_hi": 56.5626,
+    "national_hi": 56.5709,
     "p_popular": 0.7441
    },
    "national and state markets, at half strength": {
     "events": 49,
-    "effective": 0.964,
+    "effective": 0.963,
     "strength": 0.25,
     "p_dem": 0.6796,
     "p_rep": 0.3147,
@@ -6765,10 +6765,10 @@
     "ev_median": 300.0,
     "ev_lo": 218.0,
     "ev_hi": 395.0,
-    "ev_mean": 301.0927,
-    "national": 51.9137,
+    "ev_mean": 301.1028,
+    "national": 51.9144,
     "national_lo": 47.747,
-    "national_hi": 56.0819,
+    "national_hi": 56.0879,
     "p_popular": 0.7471
    }
   },
@@ -6778,7 +6778,7 @@
    "p_tie": 0.005575
   }
  },
- "equation_error": 2.5311906632519685,
+ "equation_error": 2.5311906632519694,
  "settings": {
   "half_life": [
    7,
@@ -6828,7 +6828,7 @@
    "held": 0,
    "closed": false,
    "approval_in": false,
-   "hash": "812cac4f1af018ee"
+   "hash": "70a1957bfeced42c"
   },
   "tipping_point": {
    "as_of": "2026-12-23",
