@@ -1,6 +1,32 @@
 {
  "runs": {
   "the-margin": {
+   "51731616645": {
+    "id": 51731616645,
+    "started": "2026-12-25T05:24:52Z",
+    "ended": "2026-12-25T05:31:19Z",
+    "kind": "told",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/51731616645"
+   },
+   "51730355136": {
+    "id": 51730355136,
+    "started": "2026-12-25T05:14:55Z",
+    "ended": "2026-12-25T05:17:32Z",
+    "kind": "told",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/51730355136"
+   },
    "51726278316": {
     "id": 51726278316,
     "started": "2026-12-25T04:42:03Z",
@@ -494,35 +520,31 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/51502447780"
-   },
-   "51493776928": {
-    "id": 51493776928,
-    "started": "2026-12-24T02:42:03Z",
-    "ended": "2026-12-24T02:44:37Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/51493776928"
-   },
-   "51493444608": {
-    "id": 51493444608,
-    "started": "2026-12-24T02:39:49Z",
-    "ended": "2026-12-24T02:42:26Z",
-    "kind": "heartbeat",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/51493444608"
    }
   },
   "tipping-point": {
+   "51729984588": {
+    "id": 51729984588,
+    "started": "2026-12-25T05:12:03Z",
+    "ended": "2026-12-25T05:14:52Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": "success",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/51729984588",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "51722551143": {
     "id": 51722551143,
     "started": "2026-12-25T04:12:03Z",
@@ -1380,31 +1402,22 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "ok"
     }
-   },
-   "51460914376": {
-    "id": 51460914376,
-    "started": "2026-12-23T23:12:03Z",
-    "ended": "2026-12-23T23:13:52Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/51460914376",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "not read"
-    }
    }
   },
   "fifty-two-keys": {
+   "51731262438": {
+    "id": 51731262438,
+    "started": "2026-12-25T05:22:03Z",
+    "ended": "2026-12-25T05:24:52Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "saved",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/51731262438"
+   },
    "51723804861": {
     "id": 51723804861,
     "started": "2026-12-25T04:22:03Z",
@@ -1911,43 +1924,30 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/51429665727"
-   },
-   "51417781003": {
-    "id": 51417781003,
-    "started": "2026-12-23T19:22:03Z",
-    "ended": "2026-12-23T19:24:30Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "saved",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/51417781003"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-25T04:12:03Z",
+    "ok": "2026-12-25T05:12:03Z",
     "fail": "2026-12-20T01:12:03Z",
     "why": "HTTP Error 410: Gone"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-25T04:12:03Z"
+    "ok": "2026-12-25T05:12:03Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-25T04:12:03Z"
+    "ok": "2026-12-25T05:12:03Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-25T03:06:59Z"
+    "ok": "2026-12-25T05:12:03Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-25T03:06:59Z"
+    "ok": "2026-12-25T05:12:03Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-25T04:12:03Z",
+    "ok": "2026-12-25T05:12:03Z",
     "fail": "2026-12-20T09:12:03Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -1974,10 +1974,6 @@
    "n": 1301
   },
   "margin_p_hist": [
-   [
-    "2026-12-23T04:44:30Z",
-    0.653575
-   ],
    [
     "2026-12-23T06:44:47Z",
     0.674425
@@ -2061,15 +2057,19 @@
    [
     "2026-12-25T04:44:15Z",
     0.6744
+   ],
+   [
+    "2026-12-25T05:31:33Z",
+    0.678175
    ]
   ],
-  "margin_p": 0.6744,
+  "margin_p": 0.678175,
   "margin_settings": "8425df477e07",
   "daily": {
-   "lichtman": "2026-12-24"
+   "lichtman": "2026-12-25"
   },
   "lichtman": {
-   "read": "2026-12-24",
+   "read": "2026-12-25",
    "row": null,
    "first": null
   }
@@ -2111,9 +2111,11 @@
    "2026-12-22T1517Z.json": "71326e6a919cb0e10b00b3c0a274137d20964f14",
    "2026-12-23T0506Z.json": "c8ba86116a3d964d1752b9bad45f4973706cefd7",
    "2026-12-23T1907Z.json": "3654df14eee227a312c249b1d51bad8294e7aa1d",
-   "2026-12-25T0313Z.json": "dee71cd6fd526aeb2c9010b752f7add82c936272"
+   "2026-12-25T0313Z.json": "dee71cd6fd526aeb2c9010b752f7add82c936272",
+   "2026-12-25T0517Z.json": "ea142327b22eb6286fc6bf8a15309c3e2af3de5a"
   },
   "the-margin/docs/archive/upstream": {
+   "live-02951449699a9b26.js.gz": "3c9b409a0658dd1862760716718078f8d81692dc",
    "live-1c73ce190875eb14.js.gz": "f7f51e2a93e54271ba0a52ac759101611815d218",
    "live-1ec41b95696a5b1f.js.gz": "e0041cea3ac3d6733f04c5d3d7cc7691b0d0e42f",
    "live-3b32a6031a5427f0.js.gz": "bb22a33dd623ff2a168ec9fe0fc6a2a3693f823c",
@@ -2170,6 +2172,7 @@
    "nowcast-dd283dc6ab7ce5c2.js.gz": "abe7e8b3a9afe59e49e3106bc221cba018a2b5b8",
    "nowcast-de4715f6424d47c5.js.gz": "f0884921b329f847edd521ae4bc7870fbb01894e",
    "nowcast-eb32e08484a88016.js.gz": "7a3dd579a5adfab1ca6453610d78c6729ca0e0f5",
+   "nowcast-f5b52b0d37ba3a61.js.gz": "535c6a1120bbd42cc47150c8cdc299b49b9d5823",
    "nowcast-ff6d3f381abc4db6.js.gz": "bd1dc0259f20903eac2297ebed42873388ea38aa"
   },
   "tipping-point/docs/record": {
@@ -2210,7 +2213,8 @@
    "2026-12-23T050259Z.json": "e72917ab7b0e2d584cbe512aceb3652e9029e660",
    "2026-12-23T151422Z.json": "13c7a27ebee620e78fbde2686da3eb4443d578f0",
    "2026-12-23T190440Z.json": "f82a75721830b7f38fe711a89a55bbdf275dbd4c",
-   "2026-12-25T031038Z.json": "fd3f33e90f86afeb4702c10ca67c6654b52be9bf"
+   "2026-12-25T031038Z.json": "fd3f33e90f86afeb4702c10ca67c6654b52be9bf",
+   "2026-12-25T051424Z.json": "97e536cff8efff101e0a579dd0ba8223bedbe587"
   },
   "fifty-two-keys/archive": {
    "2026-11-22T185400Z.json": "52e05f406d247106a59ba5e994aaf27429e3b268",
@@ -2251,11 +2255,28 @@
    "2026-12-23T052349Z.json": "dd7a3a851a1da4ef52b332be3444766f9385ebbf",
    "2026-12-23T142401Z.json": "f977497ee09d7eea27b5a04f9f1f9a4f510a23cc",
    "2026-12-23T192330Z.json": "824245e715879f5addc148531a26c34b4827e3d7",
-   "2026-12-24T012257Z.json": "28fbb81ba7dde40d05936f642012b7b9c0c1f510"
+   "2026-12-24T012257Z.json": "28fbb81ba7dde40d05936f642012b7b9c0c1f510",
+   "2026-12-25T052401Z.json": "d5f10be64f15561692c6c934d1cb1f8975dff2e4"
   }
  },
  "incidents": {
-  "open": {},
+  "open": {
+   "all/votehub-old": {
+    "first_seen": "2026-12-25T05:31:33Z",
+    "issue": null,
+    "reopen": false,
+    "notified": null,
+    "acknowledged": false,
+    "severity": "WATCH",
+    "site": "all",
+    "component": "Approval polls (VoteHub)",
+    "summary": "VoteHub's newest approval poll ended Dec 14, 2026 (11 days ago), though the feed was read Dec 24, 2026",
+    "last_seen": "2026-12-25T05:31:33Z",
+    "absent": 0,
+    "link": "https://polling.votehub.com/polls?poll_type=approval&subject=Donald%20Trump",
+    "since": "2026-12-25T05:31:33Z"
+   }
+  },
   "recovered": [
    {
     "key": "monitor/test",
@@ -2463,7 +2484,7 @@
    }
   ]
  },
- "checked_at": "2026-12-25T04:44:15Z",
- "saved_at": "2026-12-25T04:44:15Z",
- "saved_digest": "f55c82f836d13615"
+ "checked_at": "2026-12-25T05:31:33Z",
+ "saved_at": "2026-12-25T05:31:33Z",
+ "saved_digest": "d573a7e1eec63eee"
 }
