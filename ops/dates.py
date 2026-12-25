@@ -205,8 +205,9 @@ def m_reminder(text):
 MILESTONES = [
     ('2026-12-22', 'the-margin', "The 2026 Senate, House and governor results go into the models (seven weeks after the election)", m_results(2026)),
     ('2027-01-10', 'fifty-two-keys', 'D01 (House seats) becomes final once the new Congress\'s members are listed', m_d01),
+    ('2027-10-09', 'the-margin', 'Louisiana votes for governor (if nobody wins more than half, a runoff follows on November 20)', lambda ctx: ('upcoming' if ctx.today < D(2027, 10, 9) else 'done', 'in the governor forecast')),
     ('2027-10-15', 'monitor', 'Log in to healthchecks.io once: it deletes accounts with no log-in for a year', m_reminder('a yearly log-in keeps the outside alarm')),
-    ('2027-11-02', 'the-margin', 'Kentucky, Louisiana and Mississippi elect governors', lambda ctx: ('upcoming' if ctx.today < D(2027, 11, 2) else 'done', 'in the governor forecast')),
+    ('2027-11-02', 'the-margin', 'Kentucky and Mississippi elect governors', lambda ctx: ('upcoming' if ctx.today < D(2027, 11, 2) else 'done', 'in the governor forecast')),
     ('2027-11-07', 'tipping-point', "Tipping Point fixes the long-range model on October 2027's polls; it joins The Margin's national number", m_desart_freeze),
     ('2027-11-15', 'tipping-point', "Jay DeSart's own 2028 forecast (expected about a year before the election)", m_author('desart', D(2027, 9, 1), 'November 2027')),
     ('2027-12-21', 'the-margin', 'The 2027 governor results go into the model', m_results(2027)),

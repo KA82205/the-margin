@@ -100,7 +100,7 @@ def races(text, year):
 
 def nominees(r):
     """The race's two nominees, once the overview names one Democrat and one Republican among its candidates (in the
-    general election's list); None before."""
-    gen = [c for c in r['candidates'] if c['round'] == 'general']
+    general election's list or, once there is one, the runoff's); None before."""
+    gen = [c for c in r['candidates'] if c['round'] == 'runoff'] or [c for c in r['candidates'] if c['round'] == 'general']
     dm = [c['name'] for c in gen if c['party'] == 'D']; rp = [c['name'] for c in gen if c['party'] == 'R']
     return (dm[0], rp[0]) if len(dm) == 1 and len(rp) == 1 else None

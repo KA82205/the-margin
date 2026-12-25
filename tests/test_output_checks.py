@@ -25,7 +25,7 @@ def main():
     fails(OC.presidential, F, lambda y: y['states'][0].update(hi=y['states'][0]['mean'] - 3), 'outside its 80% interval')
     fails(OC.presidential, F, lambda y: y.update(p_dem=1.2), 'p_dem: a chance of 1.2')
     fails(OC.presidential, F, lambda y: y['states'].pop(), '55 states and districts')
-    fails(OC.presidential, F, lambda y: y.update(ev_dist=[2 * v for v in y['ev_dist']]), 'the electoral-vote distribution: adds up to 2')
+    fails(OC.presidential, F, lambda y: y.update(ev_dist=[2 * v for v in y['ev_dist']]), 'the electoral-vote distribution: adds up to ')   # 2 but for the rounding of the day's figures
     fails(OC.presidential, F, lambda y: y.update(ev_lo=y['ev_mean'] + 10, ev_hi=y['ev_mean'] + 20), 'electoral votes, mean')
     fails(OC.senate, S, lambda y: y['races'][0].update(margin=130.0), 'a margin of 130.0')
     fails(OC.senate, S, lambda y: y['summary'].update(dem_caucus_mean=104), 'a count of 104')

@@ -112,8 +112,35 @@ def main():
     check(WG.same_person('Mike Braun', 'Michael Braun') and WG.same_person('Kay Ivey', 'Kay E. Ivey') and not WG.same_person('Mike Braun', 'Mike Pence'), 'the same person, and not')
     # the states with no race: the winner of their last election
     pages = {WG.overview(2026): {'text': OLD.replace('2006', '2026')}, WG.overview(2028): {'text': NEW}}
-    hold, up = GL.holdovers(pages, [2028])
+    hold, up = GL.holdovers(pages, {2028: b})
     check(hold == {'AL': 'R', 'AK': 'R'} and up == {'DE', 'MT', 'IN'}, f'holdovers: {hold}, {up}')
+    # Louisiana's own calendar: October 9 and November 20 in 2027 (the Secretary of State's calendar; six weeks before the runoff is a
+    # week earlier when the runoff would fall on the weekend after Thanksgiving), and November's election day for everybody else
+    D = pd.Timestamp; day = lambda y, st: tuple(str(d.date()) if d is not None else None for d in GL.race_days(y, st))
+    check([day(2027, 'LA'), day(2031, 'LA'), day(2027, 'KY'), day(2028, 'LA'), day(2028, 'NC')] ==
+          [('2027-10-09', '2027-11-20'), ('2031-10-11', '2031-11-22'), ('2027-11-02', None), ('2028-11-07', None), ('2028-11-07', None)], 'the days the states vote')
+    three = lambda la: NEW.split('|-')[0] + ''.join(f'''|-
+! [[2027 {n} gubernatorial election|{n}]]
+| {{{{Shading PVI|R|10}}}}
+| {{{{sortname|Some|{n}}}}}
+| {{{{party shading/Republican}}}} | Republican
+| [[2023 {n} gubernatorial election|2023]]
+| Incumbent running
+| {{{{Plainlist|
+{c}
+}}}}
+''' for n, c in (('Kentucky', '* {{party stripe|Democratic Party (US)}}{{Aye}} \'\'\'[[Ann Blue]]\'\'\' (Democratic) 51.0%\n* {{party stripe|Republican Party (US)}}[[Al Red]] (Republican) 48.0%'), ('Louisiana', la))) + '|}'
+    first = '* {{party stripe|Republican Party (US)}}%s [[Jeff Red]] (Republican) %s%%\n* {{party stripe|Democratic Party (US)}}%s [[Bea Blue]] (Democratic) 30.0%%\n* {{party stripe|Republican Party (US)}}%s [[Cal Red]] (Republican) 21.0%%'
+    says = lambda la, today: (lambda R: {r['state']: (GL.pending(r, 2027, D(today)), (GL.next_day(2027, r['state'], D(today)) - D(today)).days) for r in R})(WG.races(three(la), 2027))
+    before, won = first % ('', '49.0', '', ''), first % ('{{Aye}}', '56.0', '', '')
+    to_two = '{{small|First round:}}\n' + first % ('{{mby}}', '49.0', '{{mby}}', '') + "\n* {{small|'''Runoff:'''}}\n* {{party stripe|Republican Party (US)}}[[Jeff Red]] (Republican)\n* {{party stripe|Democratic Party (US)}}[[Bea Blue]] (Democratic)"
+    same = '{{small|First round:}}\n' + first % ('{{mby}}', '41.0', '', '{{mby}}') + "\n* {{small|'''Runoff:'''}}\n* {{party stripe|Republican Party (US)}}[[Jeff Red]] (Republican)\n* {{party stripe|Republican Party (US)}}[[Cal Red]] (Republican)"
+    check(says(before, '2027-10-08') == {'KY': (True, 25), 'LA': (True, 1)} and says(before, '2027-10-09')['LA'] == (True, 0), f'up to the first round: {says(before, "2027-10-08")}')
+    check(says(before, '2027-10-10')['LA'] == (True, 41) and says(to_two, '2027-11-05') == {'KY': (False, -3), 'LA': (True, 15)}, f'then to the runoff: {says(to_two, "2027-11-05")}')
+    check(not says(won, '2027-10-10')['LA'][0] and not says(same, '2027-10-20')['LA'][0] and not says(to_two, '2027-11-21')['LA'][0], 'and out of the forecast once somebody has won, or only one party is left')
+    check(WG.nominees(WG.races(three(to_two), 2027)[1]) == ('Bea Blue', 'Jeff Red') and WG.nominees(WG.races(three(before), 2027)[1]) is None, 'the runoff\'s two are its nominees')
+    seat = lambda la, races: GL.holdovers({WG.overview(2027): {'text': three(la)}, WG.overview(2023): {'text': three(before).replace('2027', '2023')}}, races)
+    check(seat(won, {})[0] == {'KY': 'D', 'LA': 'R'} and seat(same, {})[0]['LA'] == 'R' and seat(to_two, {2027: [{'state': 'LA'}]}) == ({'KY': 'D'}, {'LA'}), f'who holds the seat then: {seat(won, {})}')
     # the checks that stop a run
     try:
         GL.validate(pd.DataFrame({'state': ['DE'], 'lean': [8.0]}), hold, up, {'blend': 52.0}); bad.append('five states passed the checks')

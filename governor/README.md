@@ -18,6 +18,10 @@ Democrat and 9 to a Republican. A year's level moves about 0.73 of a point for e
 race polls matter more than for any other office here: in the back-test of 2018-2024, they took the last day's races
 called from 84 to 88 of 94 and the typical miss from 11.4 points of margin to 7.6.
 
+Louisiana votes on its own calendar: every candidate on one ballot on a Saturday in October (October 9 in 2027) and, if
+nobody wins more than half, a runoff in November (November 20). Its race is counted down to the first round and then to
+the runoff, and stays in the forecast until somebody has won (`gov_live.race_days`).
+
 Who runs: a governor who has not said runs with a chance that depends on years in office. Of the 192 governors free to
 run in 2006-2024, 140 of the 167 in office under eight years were on the November ballot and 7 of the 25 in office eight
 years or more. The eight years is fitted (`gov_fit.run_chance`, where two shares fit who ran best), and scored on each year
