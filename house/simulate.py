@@ -122,10 +122,11 @@ def fit(T, years, cols):
     return b[:len(cols)], dict(zip(Y.columns, b[len(cols):])), float(np.std(a.dem2.values - X @ b))
 
 
-def run(cols, cook75=False, money=None, T0=None, tests=None, train=None, polls=False):
+def run(cols, cook75=False, money=None, T0=None, tests=None, train=None, polls=False, races=None):
     """Each test year (YEARS, unless given) forecast at each distance from the training years (the other YEARS, unless
     given), scored on the seats each party won and on each race's winner. With polls, each district with a polling
-    average at that distance is blended with it (poll_fit, fitted on the training years)."""
+    average at that distance is blended with it (poll_fit, fitted on the training years). races: a list to fill with every
+    race on the last day, its margin and chance as simulated and its result."""
     T0 = load(cook75) if T0 is None else T0; N = national(); nv = N.drop_duplicates('year').set_index('year').vote; out = []
     for d in DAYS:
         T = with_money(T0, d, money) if money else T0
@@ -153,6 +154,9 @@ def run(cols, cook75=False, money=None, T0=None, tests=None, train=None, polls=F
             draws = L[:, None] + base[m.values][None, :] + own[m.values][None, :] * rng.standard_normal((SIMS, int(m.sum())))
             seats = (draws > 50).sum(1) + fixed_d + rng.binomial(int(unknown.sum()), 0.5, SIMS)
             p = (draws > 50).mean(0); won = (te.winner[m] == 'D').values
+            if races is not None and d == 1:
+                races += [{'year': int(y), 'state': t.state, 'district': int(t.district), 'margin': round(2 * float(x) - 100, 3), 'p': round(float(q), 3),
+                           'result': None if pd.isna(t.dem2) else round(2 * float(t.dem2) - 100, 3), 'winner': t.winner} for t, x, q in zip(te[m.values].itertuples(), draws.mean(0), p)]
             out.append({'year': y, 'days': d, 'seats_mid': float(np.median(seats)), 'actual': real, 'low80': float(np.percentile(seats, 10)), 'high80': float(np.percentile(seats, 90)),
                         'p_majority': float((seats >= 218).mean()), 'called': int(((p > .5) == won).sum()), 'races': int(m.sum()), 'unknown': int(unknown.sum()),
                         'brier': float(np.mean((p - won) ** 2)), 'log_loss': float(-np.mean(np.log(np.clip(np.where(won, p, 1 - p), 1e-4, 1)))), 'level': level, 'shared': shared, 'sd': sd})

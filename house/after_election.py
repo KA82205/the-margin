@@ -285,8 +285,8 @@ def test(year, R):
     R = R.copy(); R['lean'] = R.pvi; R['lean_from'] = np.where(R.pvi.notna() & ~R.pvi_stale.astype(bool), 'published', None)
     R['usable'] = R.contested & R.lean.notna() & R.lean_from.notna()
     T2 = pd.concat([T, R], ignore_index=True, sort=False)
-    r = S.run(['lean', 'inc_d', 'inc_r'], T0=T2, tests=[year], train=earlier_years(year), polls=True)
-    return r
+    races = []; r = S.run(['lean', 'inc_d', 'inc_r'], T0=T2, tests=[year], train=earlier_years(year), polls=True, races=races)
+    return r, races
 
 
 def given_vote(year, R):
@@ -302,7 +302,7 @@ def given_vote(year, R):
     return {'vote': float(nv[year]), 'level': round(level, 3), 'seats': int((f[m.values] > 50).sum() + (R.winner[~R.contested] == 'D').sum())}
 
 
-def save_test(year, R, r):
+def save_test(year, R, r, races):
     """The test of a year read before all its shares were in, kept in data/house/backtest.json until the year joins
     the training table and the back-tests proper."""
     bp = os.path.join(D, 'backtest.json'); B = json.load(open(bp)) if os.path.exists(bp) else {}
@@ -312,6 +312,7 @@ def save_test(year, R, r):
         'dem_won': int((R.winner == 'D').sum()), 'rep_won': int((R.winner == 'R').sum()), 'given_vote': given_vote(year, R),
         'rows': r[['days', 'seats_mid', 'actual', 'low80', 'high80', 'p_majority', 'called', 'races', 'brier', 'level']].round(4).to_dict('records')}
     with open(bp, 'w') as f: json.dump(B, f, indent=1)
+    import fit; fit.save_races(races)
     print('saved the test of', year, 'to', bp)
 
 
@@ -356,9 +357,9 @@ def main(argv):
         new = table(year, R, pd.read_csv(os.path.join(D, 'training.csv')))
         print('winners:', new.winner.value_counts().to_dict(), '| shares for', int(new.dem2.notna().sum()), 'of', int(new.contested.sum()), 'contested | members on the ballot: D', int(new.inc_d.sum()), 'R', int(new.inc_r.sum()))
         year_polls(year, pages, R)
-        r = test(year, new)
+        r, races = test(year, new)
         print(r[['year', 'days', 'seats_mid', 'actual', 'low80', 'high80', 'p_majority', 'called', 'races', 'brier', 'level']].round(3).to_string(index=False))
-        if '--save' in a: save_test(year, new, r)
+        if '--save' in a: save_test(year, new, r, races)
         return r
     today = pd.Timestamp(os.environ.get('HOUSE_TODAY') or pd.Timestamp.now(tz='America/New_York').date())
     T = pd.read_csv(os.path.join(D, 'training.csv'))

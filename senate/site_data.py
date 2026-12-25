@@ -6,7 +6,8 @@ forecast is fitted on all five), at each distance from a year out to the last da
 (with_2026.py's simulation: the races drawn together, the seat total pulled toward the national seat model), and each
 race scored as it came out of that simulation, as the live forecast reports it.
 
-    python senate/site_data.py        writes data/senate/site_backtests.json, from the training table (table.py) alone
+    python senate/site_data.py        writes data/senate/site_backtests.json, and its last day race by race in
+                                      data/senate/backtest_races.csv, from the training table (table.py) alone
 """
 import json, os, sys
 import numpy as np
@@ -65,7 +66,7 @@ def scored(X5):
         for j, b in enumerate(bf.itertuples()):
             p = min(max(float((X[:, j] > 50).mean()), 0.0005), 0.9995)
             rows.append({'year': int(r.year), 'days': int(r.days), 'state': b.state, 'special': b.special, 'err': 2 * (float(X[:, j].mean()) - b.dem2),
-                         'p': p, 'won': int(b.dem2 > 50)})
+                         'p': p, 'won': int(b.dem2 > 50), 'margin': 2 * float(X[:, j].mean()) - 100, 'result': 2 * float(b.dem2) - 100})
     F = pd.DataFrame(rows); F['ll'] = -(F.won * np.log(F.p) + (1 - F.won) * np.log(1 - F.p))
     return F, sm
 
@@ -102,6 +103,7 @@ def main():
            'years': list(YEARS), 'days': sorted(int(d) for d in F.days.unique()), 'by_year': by_year, 'by_days': sorted(by_days, key=lambda r: -r['days']),
            'calibration': cal, 'calibration_races': int(len(F)), 'tested': TESTED}
     with open(os.path.join(ROOT, 'data', 'senate', 'site_backtests.json'), 'w') as f: json.dump(out, f, indent=1)
+    F[F.days == 1].sort_values(['year', 'state', 'special'])[['year', 'state', 'special', 'margin', 'p', 'result']].round(3).to_csv(os.path.join(ROOT, 'data', 'senate', 'backtest_races.csv'), index=False)      # the Forecast Report Card marks these one by one
     print(pd.DataFrame(by_days).to_string(index=False)); print(pd.DataFrame([r for r in by_year if r['days'] == 1]).drop(columns=['missed']).to_string(index=False)); print(cal)
 
 

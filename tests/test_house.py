@@ -1,10 +1,10 @@
 """The House forecast's readers and checks (house/): each district's row and candidates as the overview writes them, a
 runoff and an all-party first round, the states' map changes, the overview's seat count, what a member has said about
 running and the chance it leaves the others, a redraw whose leans are not yet updated, a redrawing state's leans given
-as TBD and a member moved into a district they now share, and the checks that stop a run.
+as TBD and a member moved into a district they now share, the back-test's list of races, and the checks that stop a run.
     python tests/test_house.py
 """
-import os, re, sys
+import json, os, re, sys
 import numpy as np
 import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, os.path.join(ROOT, 'house'))
@@ -275,6 +275,12 @@ def main():
     e = WE.set_index('district')
     check(e.pvi[6] == -11.0 and e.pvi[7] == 10.0 and e.pvi[8] == -15.0 and e.extra_sd[6] == model['redraw_move_sd'] and e.lean_note[7].endswith('in 2022'),
           f'the earlier year\'s lines: {e.pvi.tolist()}, {e.lean_note.tolist()}')
+
+    # the back-test's list of races adds up to its totals, year by year
+    B = json.load(open(os.path.join(ROOT, 'data', 'house', 'backtest.json'))); C = pd.read_csv(os.path.join(ROOT, 'data', 'house', 'backtest_districts.csv'))
+    for t in (x for x in B['rows'] if x['days'] == 1):
+        q = C[C.year == t['year']]
+        check((len(q), int(((q.p > 0.5) == (q.winner == 'D')).sum())) == (t['races'], t['called']), f'{t["year"]}: {len(q)} races listed, {t["races"]} in the totals')
 
     # the checks that stop a run
     try:

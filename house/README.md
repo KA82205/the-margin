@@ -83,7 +83,8 @@ year it was read), which widens the 2028 ranges.
 ## The live forecast (step 6)
 
 `house/fit.py` writes `data/house/model.json` (the weights, the gap, the errors at each distance, the members' rates, the
-redraw spreads) and `data/house/backtest.json`. `house/live.py`, run every hour after the Senate forecast by
+redraw spreads) and `data/house/backtest.json`, with every race of the last day in
+`data/house/backtest_districts.csv` (the Forecast Report Card marks those one by one). `house/live.py`, run every hour after the Senate forecast by
 `.github/workflows/house.yml`, reads Wikipedia's overview of the coming election and writes `data/house/<year>/` and
 `docs/api/house.json`, which the site's House tab reads. Its docstring lists every case it handles on its own: members who
 have not said whether they run, primaries, open and vacant seats, new maps and stale leans, and the link to the

@@ -582,7 +582,8 @@ side with no candidate by September, polls of the nominees (one paid for by a ca
 summary that must not be read, and a page too short to trust. `tests/test_wiki_2028.py` runs the reader of the seats table
 (`senate/wiki_2028.py`) on made-up cells: a candidate is named by what the cell shows before their party, never by a link inside a
 citation, and a leftover template, an agency, an outlet or a placeholder is not a candidate. `senate/site_data.py` makes the back-test figures the
-Back-tests tab shows (`data/senate/site_backtests.json`), each year forecast with that year left out, as the live
+Back-tests tab shows (`data/senate/site_backtests.json`, with every race of the last day in `data/senate/backtest_races.csv`, which the
+Forecast Report Card marks one by one), each year forecast with that year left out, as the live
 forecast reports races (after the pull toward the national seat model).
 
 The same job starts the daily money job (`senate-money.yml`, `senate/fec_live.py`) once its last run is a day old, and the

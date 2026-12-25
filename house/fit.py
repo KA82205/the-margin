@@ -1,4 +1,5 @@
-"""The live House forecast's fitted pieces, data/house/model.json, and the back-tests, data/house/backtest.json. Run when
+"""The live House forecast's fitted pieces, data/house/model.json, and the back-tests, data/house/backtest.json, with every race
+of their last day in data/house/backtest_districts.csv. Run when
 an election is added to the training table (after_election.py), and by hand after a change to the method.
 
     the district equation   each contested district's Democratic share = the year's level + weights on the district's
@@ -126,8 +127,9 @@ def member_run_chance():
 
 
 def backtest(T, years, keep):
-    """The back-test of the forecast as it is (district polls in), and of it without the polls, for the comparison."""
-    r = S.run(COLS, T0=T, tests=years, train=years, polls=True)
+    """The back-test of the forecast as it is (district polls in), and of it without the polls, for the comparison; and
+    the first one's races on the last day."""
+    races = []; r = S.run(COLS, T0=T, tests=years, train=years, polls=True, races=races)
     r0 = S.run(COLS, T0=T, tests=years, train=years, polls=False)
     s, s0 = S.summary(r), S.summary(r0)
     summ = lambda x: {str(int(d)): {k: round(float(v), 4) for k, v in row.items()} for d, row in x.iterrows()}
@@ -147,7 +149,15 @@ def backtest(T, years, keep):
                           f'{t["difference_se"]:.4f}). Below {rc["years"]} years in office, {rc["ran_below"]:,} of {rc["n_below"]:,} were on the ballot; from {rc["years"]}, {rc["ran_from"]:,} of {rc["n_from"]:,}',
                 'adopted': rc['adopted']}]
     return {'note': 'Each election forecast from the other elections at each distance from election day; seats are the Democrats\'.',
-            'years': years, 'rows': rows, 'summary': summ(s), 'summary_without_polls': summ(s0), 'tests': tests, 'tested': TESTED + [polls] + ran}
+            'years': years, 'rows': rows, 'summary': summ(s), 'summary_without_polls': summ(s0), 'tests': tests, 'tested': TESTED + [polls] + ran}, races
+
+
+def save_races(races):
+    """data/house/backtest_districts.csv: the back-tests race by race on the last day, which the Forecast Report Card marks one
+    by one. The years given replace their old lines; the others keep theirs."""
+    p = os.path.join(D, 'backtest_districts.csv'); new = pd.DataFrame(races)
+    if os.path.exists(p): old = pd.read_csv(p); new = pd.concat([old[~old.year.isin(new.year)], new], ignore_index=True)
+    new.sort_values(['year', 'state', 'district']).to_csv(p, index=False)
 
 
 def main():
@@ -155,8 +165,9 @@ def main():
     m = model(T, years)
     with open(os.path.join(D, 'model.json'), 'w') as f: json.dump(m, f, indent=1)
     bp = os.path.join(D, 'backtest.json'); old = json.load(open(bp)) if os.path.exists(bp) else {}
-    b = backtest(T, years, old.get('tests'))
+    b, races = backtest(T, years, old.get('tests'))
     with open(bp, 'w') as f: json.dump(b, f, indent=1)
+    save_races(races)
     print('fitted on', years, '| weights', m['coef'], '| district sd', m['district_sd'], '| gap', m['gap'], m['gap_sd'])
     print('shared sd by distance', {d: v['shared_sd'] for d, v in m['distances'].items()}, '| members', m['members'], '| redraw sd', m['redraw_sd'], m['redraw_districts'], '| redraw move', m['redraw_move_sd'], m['redraw_move_districts'])
     print('polls', m['polls'], '| toss-up gap', m['tossup_gap'])
