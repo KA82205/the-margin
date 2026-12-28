@@ -7,7 +7,7 @@
  "forecast": {
   "as_of": "2026-12-28",
   "file": "api/forecast.json",
-  "hash": "59d5cf3cbd98d08d",
+  "hash": "f6ef20386a33d575",
   "last_kept": "2026-12-26T2030Z.json",
   "kept": 38
  },
@@ -75,17 +75,16 @@
  },
  "archive": "archive/index.json",
  "history": "https://github.com/KA82205/the-margin/blob/main/data/history.csv",
- "made": "2026-12-28T12:44Z",
- "commit": "6b7460b6cb53",
- "markets_read": "2026-12-28T12:43Z",
+ "made": "2026-12-28T13:44Z",
+ "commit": "8068ffce1fb0",
+ "markets_read": "2026-12-28T13:42Z",
  "markets": {
   "counts": {
    "Polymarket": 52,
-   "Kalshi": 61
+   "Kalshi": 61,
+   "Manifold": 61
   },
-  "failed": {
-   "Manifold": "HTTPError: HTTP Error 503: Service Unavailable"
-  }
+  "failed": {}
  },
  "sources": {
   "state polls": "PollResults.org and VoteHub, CC BY 4.0; not affiliated with this site"

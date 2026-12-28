@@ -1,16 +1,15 @@
 {
-"read": "2026-12-28T12:43Z",
+"read": "2026-12-28T13:42Z",
 "counts": {
 "Polymarket": 52,
-"Kalshi": 61
+"Kalshi": 61,
+"Manifold": 61
 },
-"failed": {
-"Manifold": "HTTPError: HTTP Error 503: Service Unavailable"
-},
+"failed": {},
 "combined": {
 "winner:GA": {
-"p": 0.6549,
-"quality": 0.7661,
+"p": 0.6533,
+"quality": 0.8174,
 "real_money": true,
 "providers": [
 {
@@ -23,7 +22,7 @@
 "volume": 6651,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-georgia-winner",
 "id": "2028-presidential-election-georgia-winner"
 },
@@ -40,12 +39,26 @@
 "last_trade": "2026-12-23T16:58:44.895305Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-GA-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6441,
+"dem": 0.6414,
+"rep": 0.3544,
+"quality": 0.2051,
+"real_money": false,
+"volume": 7555,
+"traders": 16,
+"spread": null,
+"last_trade": "2026-12-27T02:13:49Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-georgia-in-the",
+"id": "t2nqpLENQl"
 }
 ]
 },
 "winner:AZ": {
-"p": 0.6512,
-"quality": 0.7564,
+"p": 0.6498,
+"quality": 0.7702,
 "real_money": true,
 "providers": [
 {
@@ -58,7 +71,7 @@
 "volume": 7262,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-arizona-winner",
 "id": "2028-presidential-election-arizona-winner"
 },
@@ -75,12 +88,26 @@
 "last_trade": "2026-12-23T16:58:10.895961Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-AZ-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6206,
+"dem": 0.6201,
+"rep": 0.3792,
+"quality": 0.0552,
+"real_money": false,
+"volume": 4792,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-11-21T03:31:57Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-arizona-in-the",
+"id": "UIhNLC5q5A"
 }
 ]
 },
 "winner:FL": {
-"p": 0.2177,
-"quality": 0.7546,
+"p": 0.2101,
+"quality": 0.7929,
 "real_money": true,
 "providers": [
 {
@@ -93,7 +120,7 @@
 "volume": 8149,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-florida-winner",
 "id": "2028-presidential-election-florida-winner"
 },
@@ -110,12 +137,26 @@
 "last_trade": "2026-12-23T17:03:09.895701Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-FL-28"
+},
+{
+"provider": "Manifold",
+"p": 0.1626,
+"dem": 0.1618,
+"rep": 0.8335,
+"quality": 0.153,
+"real_money": false,
+"volume": 2294,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-12-17T05:28:12Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-florida-in-the",
+"id": "EdcpOnUqPQ"
 }
 ]
 },
 "winner:AK": {
-"p": 0.2466,
-"quality": 0.8156,
+"p": 0.2416,
+"quality": 0.8572,
 "real_money": true,
 "providers": [
 {
@@ -128,7 +169,7 @@
 "volume": 13611,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-alaska-winner",
 "id": "2028-presidential-election-alaska-winner"
 },
@@ -145,12 +186,26 @@
 "last_trade": "2026-12-23T16:51:17.403764Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-AK-28"
+},
+{
+"provider": "Manifold",
+"p": 0.208,
+"dem": 0.1917,
+"rep": 0.73,
+"quality": 0.1667,
+"real_money": false,
+"volume": 253,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-12-27T19:53:25Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-dqIz6NEA8E",
+"id": "glczdn2q09"
 }
 ]
 },
 "winner:ID": {
-"p": 0.0786,
-"quality": 0.8589,
+"p": 0.0749,
+"quality": 0.8941,
 "real_money": true,
 "providers": [
 {
@@ -177,15 +232,29 @@
 "volume": 997,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-idaho-winner",
 "id": "2028-presidential-election-idaho-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0485,
+"dem": 0.0465,
+"rep": 0.9134,
+"quality": 0.1408,
+"real_money": false,
+"volume": 419,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:09:28Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-QSNUN5Nz6p",
+"id": "dpgdNLRRs5"
 }
 ]
 },
 "winner:HI": {
-"p": 0.9448,
-"quality": 0.5757,
+"p": 0.9451,
+"quality": 0.6081,
 "real_money": true,
 "providers": [
 {
@@ -198,7 +267,7 @@
 "volume": 1227,
 "traders": null,
 "spread": 0.030000000000000006,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-hawaii-winner",
 "id": "2028-presidential-election-hawaii-winner"
 },
@@ -215,12 +284,26 @@
 "last_trade": "2026-12-23T17:04:43.895315Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-HI-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9469,
+"dem": 0.9063,
+"rep": 0.0508,
+"quality": 0.1297,
+"real_money": false,
+"volume": 391,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:25Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-8d0O62S0Il",
+"id": "8uOl9NEgzQ"
 }
 ]
 },
 "winner:DE": {
-"p": 0.9291,
-"quality": 0.8766,
+"p": 0.9307,
+"quality": 0.9057,
 "real_money": true,
 "providers": [
 {
@@ -247,15 +330,29 @@
 "volume": 11242,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:40:31.164004Z",
 "url": "https://polymarket.com/event/2028-presidential-election-delaware-winner",
 "id": "2028-presidential-election-delaware-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.9469,
+"dem": 0.9063,
+"rep": 0.0508,
+"quality": 0.1165,
+"real_money": false,
+"volume": 385,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:09:37Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-Qhsud9ERh6",
+"id": "Ay0u92zyqg"
 }
 ]
 },
 "winner:CT": {
-"p": 0.9427,
-"quality": 0.7172,
+"p": 0.9431,
+"quality": 0.7463,
 "real_money": true,
 "providers": [
 {
@@ -282,15 +379,29 @@
 "volume": 2383,
 "traders": null,
 "spread": 0.031,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-connecticut-winner",
 "id": "2028-presidential-election-connecticut-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.9469,
+"dem": 0.9063,
+"rep": 0.0508,
+"quality": 0.1165,
+"real_money": false,
+"volume": 385,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:09:34Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-6Q9z6ygqEh",
+"id": "Z5ntQsN2LI"
 }
 ]
 },
 "winner:CO": {
-"p": 0.9097,
-"quality": 0.7803,
+"p": 0.9103,
+"quality": 0.7859,
 "real_money": true,
 "providers": [
 {
@@ -303,7 +414,7 @@
 "volume": 12294,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:40:15.889084Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-colorado-winner",
 "id": "2028-presidential-election-colorado-winner"
 },
@@ -320,12 +431,26 @@
 "last_trade": "2026-12-23T17:02:21.394946Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-CO-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9328,
+"dem": 0.9303,
+"rep": 0.067,
+"quality": 0.0224,
+"real_money": false,
+"volume": 6088,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-11-10T10:02:23Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-colorado-in-th",
+"id": "qRhlLzhIuA"
 }
 ]
 },
 "winner:CA": {
-"p": 0.9224,
-"quality": 0.9698,
+"p": 0.9223,
+"quality": 0.999,
 "real_money": true,
 "providers": [
 {
@@ -352,15 +477,29 @@
 "volume": 19804,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:40:15.889084Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-california-winner",
 "id": "2028-presidential-election-california-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.9203,
+"dem": 0.8495,
+"rep": 0.0735,
+"quality": 0.1165,
+"real_money": false,
+"volume": 327,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T19:51:08Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-t0N5Zp2UIt",
+"id": "dLCgElSShN"
 }
 ]
 },
 "winner:AR": {
-"p": 0.0914,
-"quality": 0.9821,
+"p": 0.0889,
+"quality": 1.0,
 "real_money": true,
 "providers": [
 {
@@ -379,23 +518,37 @@
 },
 {
 "provider": "Polymarket",
-"p": 0.1168,
+"p": 0.115,
 "dem": 0.115,
-"rep": 0.87,
+"rep": 0.885,
 "quality": 0.5825,
 "real_money": true,
 "volume": 3126,
 "traders": null,
-"spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.010000000000000009,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-arkansas-winner",
 "id": "2028-presidential-election-arkansas-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0678,
+"dem": 0.0638,
+"rep": 0.8774,
+"quality": 0.1165,
+"real_money": false,
+"volume": 357,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T19:50:59Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-p6tgE58hct",
+"id": "qRpSnZqnt8"
 }
 ]
 },
 "winner:AL": {
-"p": 0.0892,
-"quality": 0.8342,
+"p": 0.088,
+"quality": 0.8694,
 "real_money": true,
 "providers": [
 {
@@ -422,15 +575,29 @@
 "volume": 5911,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-alabama-winner",
 "id": "2028-presidential-election-alabama-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0781,
+"dem": 0.0768,
+"rep": 0.9061,
+"quality": 0.1408,
+"real_money": false,
+"volume": 300,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:03:46Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-sOUt2llZqC",
+"id": "pPONIpP0hC"
 }
 ]
 },
 "winner:MI": {
-"p": 0.7012,
-"quality": 0.757,
+"p": 0.6968,
+"quality": 0.7918,
 "real_money": true,
 "providers": [
 {
@@ -443,7 +610,7 @@
 "volume": 16798,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-michigan-winner",
 "id": "2028-presidential-election-michigan-winner"
 },
@@ -460,12 +627,26 @@
 "last_trade": "2026-12-23T17:08:44.401744Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-MI-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6666,
+"dem": 0.6657,
+"rep": 0.333,
+"quality": 0.1391,
+"real_money": false,
+"volume": 6089,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-20T21:29:27Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-michigan-in-th",
+"id": "RZ9ISZCPIl"
 }
 ]
 },
 "winner:MN": {
-"p": 0.8664,
-"quality": 0.7158,
+"p": 0.8589,
+"quality": 0.755,
 "real_money": true,
 "providers": [
 {
@@ -478,7 +659,7 @@
 "volume": 14415,
 "traders": null,
 "spread": 0.039999999999999994,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:38:12.592785Z",
 "url": "https://polymarket.com/event/2028-presidential-election-minnesota-winner",
 "id": "2028-presidential-election-minnesota-winner"
 },
@@ -495,12 +676,26 @@
 "last_trade": "2026-12-23T17:02:22.395463Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-MN-28"
+},
+{
+"provider": "Manifold",
+"p": 0.8015,
+"dem": 0.8004,
+"rep": 0.1983,
+"quality": 0.157,
+"real_money": false,
+"volume": 8840,
+"traders": 8,
+"spread": null,
+"last_trade": "2026-12-20T21:30:15Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-minnesota-in-t",
+"id": "tCz5c9ROSt"
 }
 ]
 },
 "winner:ME": {
-"p": 0.8567,
-"quality": 0.92,
+"p": 0.8571,
+"quality": 0.9357,
 "real_money": true,
 "providers": [
 {
@@ -527,15 +722,29 @@
 "volume": 13897,
 "traders": null,
 "spread": 0.04999999999999993,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-maine-winner",
 "id": "2028-presidential-election-maine-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.8663,
+"dem": 0.8656,
+"rep": 0.1336,
+"quality": 0.0629,
+"real_money": false,
+"volume": 8839,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-11-27T04:44:10Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-maine-in-the-2",
+"id": "ZIQps8NRhA"
 }
 ]
 },
 "winner:IA": {
-"p": 0.3636,
-"quality": 0.7921,
+"p": 0.359,
+"quality": 0.8245,
 "real_money": true,
 "providers": [
 {
@@ -548,7 +757,7 @@
 "volume": 13491,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-iowa-winner",
 "id": "2028-presidential-election-iowa-winner"
 },
@@ -565,12 +774,26 @@
 "last_trade": "2026-12-23T16:58:32.395635Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-IA-28"
+},
+{
+"provider": "Manifold",
+"p": 0.3214,
+"dem": 0.3031,
+"rep": 0.64,
+"quality": 0.1297,
+"real_money": false,
+"volume": 114,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T19:54:35Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-h2Q0L2E2UP",
+"id": "hgEgEL5SEu"
 }
 ]
 },
 "winner:MS": {
-"p": 0.186,
-"quality": 0.8248,
+"p": 0.1749,
+"quality": 0.8591,
 "real_money": true,
 "providers": [
 {
@@ -583,7 +806,7 @@
 "volume": 10648,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-mississippi-winner",
 "id": "2028-presidential-election-mississippi-winner"
 },
@@ -600,12 +823,26 @@
 "last_trade": "2026-12-23T16:43:38.395981Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-MS-28"
+},
+{
+"provider": "Manifold",
+"p": 0.0947,
+"dem": 0.0935,
+"rep": 0.8934,
+"quality": 0.1374,
+"real_money": false,
+"volume": 609,
+"traders": 8,
+"spread": null,
+"last_trade": "2026-12-14T08:17:59Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-0QpS8LUZdP",
+"id": "AOp2h6CAtq"
 }
 ]
 },
 "winner:MA": {
-"p": 0.9368,
-"quality": 0.8413,
+"p": 0.9383,
+"quality": 0.8765,
 "real_money": true,
 "providers": [
 {
@@ -632,50 +869,78 @@
 "volume": 1711,
 "traders": null,
 "spread": 0.039999999999999994,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-massachusetts-winner",
 "id": "2028-presidential-election-massachusetts-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.9496,
+"dem": 0.9041,
+"rep": 0.0479,
+"quality": 0.1408,
+"real_money": false,
+"volume": 227,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T01:19:58Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-LPnEIht8uP",
+"id": "yzUQLLu2p0"
 }
 ]
 },
 "winner:MD": {
-"p": 0.926,
-"quality": 0.8726,
+"p": 0.9276,
+"quality": 0.9018,
 "real_money": true,
 "providers": [
 {
 "provider": "Polymarket",
-"p": 0.9128,
-"dem": 0.905,
+"p": 0.9119,
+"dem": 0.895,
 "rep": 0.0865,
 "quality": 0.7186,
 "real_money": true,
 "volume": 20487,
 "traders": null,
 "spread": 0.010999999999999996,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-maryland-winner",
 "id": "2028-presidential-election-maryland-winner"
 },
 {
 "provider": "Kalshi",
-"p": 0.9392,
-"dem": 0.934,
+"p": 0.9391,
+"dem": 0.9325,
 "rep": 0.0605,
 "quality": 0.6161,
 "real_money": true,
 "volume": 4975,
 "traders": null,
-"spread": 0.0040000000000000036,
+"spread": 0.0010000000000000009,
 "last_trade": "2026-12-23T16:46:36.895147Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-MD-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9478,
+"dem": 0.9076,
+"rep": 0.05,
+"quality": 0.1165,
+"real_money": false,
+"volume": 189,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:03:17Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-9U6UOSPgp0",
+"id": "sIyzI9c6IO"
 }
 ]
 },
 "winner:LA": {
-"p": 0.1096,
-"quality": 0.7349,
+"p": 0.1028,
+"quality": 0.7641,
 "real_money": true,
 "providers": [
 {
@@ -702,15 +967,29 @@
 "volume": 3130,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-louisiana-winner",
 "id": "2028-presidential-election-louisiana-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0531,
+"dem": 0.0508,
+"rep": 0.9063,
+"quality": 0.1165,
+"real_money": false,
+"volume": 385,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:09:26Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-pZh9OpdcsO",
+"id": "PREgpUZdpp"
 }
 ]
 },
 "winner:KY": {
-"p": 0.0968,
-"quality": 0.7179,
+"p": 0.0915,
+"quality": 0.747,
 "real_money": true,
 "providers": [
 {
@@ -723,7 +1002,7 @@
 "volume": 2837,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-kentucky-winner",
 "id": "2028-presidential-election-kentucky-winner"
 },
@@ -740,14 +1019,42 @@
 "last_trade": "2026-12-23T16:54:48.395793Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-KY-28"
+},
+{
+"provider": "Manifold",
+"p": 0.0522,
+"dem": 0.05,
+"rep": 0.9076,
+"quality": 0.1165,
+"real_money": false,
+"volume": 387,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:03:23Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-t58NcIhShI",
+"id": "d2URcq8Nsz"
 }
 ]
 },
 "winner:KS": {
-"p": 0.2119,
-"quality": 0.5555,
+"p": 0.199,
+"quality": 0.6363,
 "real_money": true,
 "providers": [
+{
+"provider": "Polymarket",
+"p": 0.2121,
+"dem": 0.21,
+"rep": 0.78,
+"quality": 0.5024,
+"real_money": true,
+"volume": 2462,
+"traders": null,
+"spread": 0.04000000000000001,
+"last_trade": "2026-12-28T13:42:09.927719Z",
+"url": "https://polymarket.com/event/2028-presidential-election-kansas-winner",
+"id": "2028-presidential-election-kansas-winner"
+},
 {
 "provider": "Kalshi",
 "p": 0.203,
@@ -763,34 +1070,34 @@
 "id": "KXPRESSTATE-KS-28"
 },
 {
-"provider": "Polymarket",
-"p": 0.2211,
-"dem": 0.22,
-"rep": 0.775,
-"quality": 0.4396,
-"real_money": true,
-"volume": 2462,
-"traders": null,
-"spread": 0.06,
-"last_trade": "2026-12-28T12:42:12.943577Z",
-"url": "https://polymarket.com/event/2028-presidential-election-kansas-winner",
-"id": "2028-presidential-election-kansas-winner"
+"provider": "Manifold",
+"p": 0.1227,
+"dem": 0.1222,
+"rep": 0.8732,
+"quality": 0.09,
+"real_money": false,
+"volume": 2042,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-11-27T04:37:05Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-kansas-in-the",
+"id": "PS892Pgcdn"
 }
 ]
 },
 "winner:IN": {
-"p": 0.1888,
-"quality": 0.8845,
+"p": 0.183,
+"quality": 0.9194,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
-"p": 0.1795,
-"dem": 0.175,
+"p": 0.1919,
+"dem": 0.19,
 "rep": 0.8,
-"quality": 0.7751,
+"quality": 0.778,
 "real_money": true,
-"volume": 44740,
+"volume": 46532,
 "traders": null,
 "spread": 0.020000000000000018,
 "last_trade": "2026-12-23T16:50:01.894533Z",
@@ -799,23 +1106,37 @@
 },
 {
 "provider": "Polymarket",
-"p": 0.2062,
-"dem": 0.2,
+"p": 0.2183,
+"dem": 0.215,
 "rep": 0.77,
 "quality": 0.4376,
 "real_money": true,
 "volume": 2373,
 "traders": null,
 "spread": 0.06000000000000005,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-indiana-winner",
 "id": "2028-presidential-election-indiana-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0687,
+"dem": 0.0683,
+"rep": 0.926,
+"quality": 0.128,
+"real_money": false,
+"volume": 230,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-20T21:28:43Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-indiana-in-the",
+"id": "9QO5yAzyy6"
 }
 ]
 },
 "winner:IL": {
-"p": 0.9354,
-"quality": 0.9239,
+"p": 0.9365,
+"quality": 0.957,
 "real_money": true,
 "providers": [
 {
@@ -823,9 +1144,9 @@
 "p": 0.9363,
 "dem": 0.9335,
 "rep": 0.0635,
-"quality": 0.7655,
+"quality": 0.7662,
 "real_money": true,
-"volume": 39182,
+"volume": 39563,
 "traders": null,
 "spread": 0.0010000000000000009,
 "last_trade": "2026-12-23T16:48:29.394606Z",
@@ -842,15 +1163,29 @@
 "volume": 6330,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:38:12.592785Z",
 "url": "https://polymarket.com/event/2028-presidential-election-illinois-winner",
 "id": "2028-presidential-election-illinois-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.9469,
+"dem": 0.9063,
+"rep": 0.0508,
+"quality": 0.1297,
+"real_money": false,
+"volume": 289,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:35Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-cCUSU0hRLS",
+"id": "EuU28RzAqR"
 }
 ]
 },
 "winner:NC": {
-"p": 0.685,
-"quality": 0.8381,
+"p": 0.6777,
+"quality": 0.8859,
 "real_money": true,
 "providers": [
 {
@@ -863,7 +1198,7 @@
 "volume": 15345,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-north-carolina-winner",
 "id": "2028-presidential-election-north-carolina-winner"
 },
@@ -880,12 +1215,26 @@
 "last_trade": "2026-12-23T16:38:34.895563Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-NC-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6271,
+"dem": 0.624,
+"rep": 0.3711,
+"quality": 0.191,
+"real_money": false,
+"volume": 9236,
+"traders": 13,
+"spread": null,
+"last_trade": "2026-12-27T02:16:56Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-north-carolina",
+"id": "9zA8lRA6On"
 }
 ]
 },
 "winner:NV": {
-"p": 0.7046,
-"quality": 0.7656,
+"p": 0.6963,
+"quality": 0.8027,
 "real_money": true,
 "providers": [
 {
@@ -898,7 +1247,7 @@
 "volume": 5168,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-nevada-winner",
 "id": "2028-presidential-election-nevada-winner"
 },
@@ -915,12 +1264,26 @@
 "last_trade": "2026-12-23T16:46:53.903667Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-NV-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6237,
+"dem": 0.6204,
+"rep": 0.3744,
+"quality": 0.1486,
+"real_money": false,
+"volume": 4054,
+"traders": 7,
+"spread": null,
+"last_trade": "2026-12-20T21:30:00Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nevada-in-the",
+"id": "ECCcOUOnlO"
 }
 ]
 },
 "winner:OH": {
-"p": 0.3713,
-"quality": 0.8443,
+"p": 0.3649,
+"quality": 0.884,
 "real_money": true,
 "providers": [
 {
@@ -933,7 +1296,7 @@
 "volume": 17104,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-ohio-winner",
 "id": "2028-presidential-election-ohio-winner"
 },
@@ -950,12 +1313,26 @@
 "last_trade": "2026-12-23T16:55:15.895435Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-OH-28"
+},
+{
+"provider": "Manifold",
+"p": 0.3157,
+"dem": 0.3142,
+"rep": 0.6811,
+"quality": 0.159,
+"real_money": false,
+"volume": 2744,
+"traders": 8,
+"spread": null,
+"last_trade": "2026-12-22T01:30:45Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-ohio-in-the-20",
+"id": "ycd0pN8y8A"
 }
 ]
 },
 "winner:NM": {
-"p": 0.8838,
-"quality": 0.6716,
+"p": 0.8832,
+"quality": 0.7008,
 "real_money": true,
 "providers": [
 {
@@ -968,7 +1345,7 @@
 "volume": 9167,
 "traders": null,
 "spread": 0.04999999999999993,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-mexico-winner",
 "id": "2028-presidential-election-new-mexico-winner"
 },
@@ -985,12 +1362,26 @@
 "last_trade": "2026-12-23T16:59:41.894778Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-NM-28"
+},
+{
+"provider": "Manifold",
+"p": 0.8777,
+"dem": 0.8765,
+"rep": 0.1221,
+"quality": 0.1165,
+"real_money": false,
+"volume": 6952,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T18:37:59Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-new-mexico-in",
+"id": "U8zn9q8d2p"
 }
 ]
 },
 "winner:NH": {
-"p": 0.8486,
-"quality": 0.8157,
+"p": 0.8489,
+"quality": 0.8387,
 "real_money": true,
 "providers": [
 {
@@ -1003,7 +1394,7 @@
 "volume": 13610,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-hampshire-winner",
 "id": "2028-presidential-election-new-hampshire-winner"
 },
@@ -1020,12 +1411,26 @@
 "last_trade": "2026-12-23T16:49:47.395661Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-NH-28"
+},
+{
+"provider": "Manifold",
+"p": 0.8528,
+"dem": 0.806,
+"rep": 0.1391,
+"quality": 0.0918,
+"real_money": false,
+"volume": 137,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-06T01:55:18Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-I6nSNpCQhO",
+"id": "6Ilzq5Lctg"
 }
 ]
 },
 "winner:NJ": {
-"p": 0.9063,
-"quality": 0.8104,
+"p": 0.9024,
+"quality": 0.8428,
 "real_money": true,
 "providers": [
 {
@@ -1038,7 +1443,7 @@
 "volume": 20002,
 "traders": null,
 "spread": 0.023999999999999994,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-jersey-winner",
 "id": "2028-presidential-election-new-jersey-winner"
 },
@@ -1055,12 +1460,26 @@
 "last_trade": "2026-12-23T17:01:31.895662Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-NJ-28"
+},
+{
+"provider": "Manifold",
+"p": 0.8618,
+"dem": 0.8105,
+"rep": 0.13,
+"quality": 0.1297,
+"real_money": false,
+"volume": 141,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:13Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-Zg9ClUOQcL",
+"id": "Pds8QhlUuR"
 }
 ]
 },
 "winner:OK": {
-"p": 0.0526,
-"quality": 0.6997,
+"p": 0.0508,
+"quality": 0.7349,
 "real_money": true,
 "providers": [
 {
@@ -1073,7 +1492,7 @@
 "volume": 3005,
 "traders": null,
 "spread": 0.020999999999999998,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-oklahoma-winner",
 "id": "2028-presidential-election-oklahoma-winner"
 },
@@ -1090,12 +1509,26 @@
 "last_trade": "2026-12-23T16:56:42.90426Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-OK-28"
+},
+{
+"provider": "Manifold",
+"p": 0.0386,
+"dem": 0.0372,
+"rep": 0.9257,
+"quality": 0.1408,
+"real_money": false,
+"volume": 430,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T19:59:40Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-SAqZRyyRAn",
+"id": "zSStNCPRht"
 }
 ]
 },
 "winner:NE": {
-"p": 0.0977,
-"quality": 0.8113,
+"p": 0.0946,
+"quality": 0.8437,
 "real_money": true,
 "providers": [
 {
@@ -1122,28 +1555,42 @@
 "volume": 2028,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-nebraska-winner",
 "id": "2028-presidential-election-nebraska-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0689,
+"dem": 0.0668,
+"rep": 0.9032,
+"quality": 0.1297,
+"real_money": false,
+"volume": 398,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:37Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-nNNz5L9gq9",
+"id": "IglANsO0CS"
 }
 ]
 },
 "winner:MT": {
-"p": 0.1645,
-"quality": 0.6786,
+"p": 0.1588,
+"quality": 0.7138,
 "real_money": true,
 "providers": [
 {
 "provider": "Polymarket",
-"p": 0.1809,
+"p": 0.18,
 "dem": 0.18,
-"rep": 0.815,
+"rep": 0.82,
 "quality": 0.5821,
 "real_money": true,
 "volume": 3107,
 "traders": null,
 "spread": 0.01999999999999999,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-montana-winner",
 "id": "2028-presidential-election-montana-winner"
 },
@@ -1160,12 +1607,26 @@
 "last_trade": "2026-12-23T17:03:33.395516Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-MT-28"
+},
+{
+"provider": "Manifold",
+"p": 0.1266,
+"dem": 0.1208,
+"rep": 0.8333,
+"quality": 0.1408,
+"real_money": false,
+"volume": 245,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:09:19Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-nR9yuls0hC",
+"id": "sqCtn95u0z"
 }
 ]
 },
 "winner:NY": {
-"p": 0.9062,
-"quality": 0.9347,
+"p": 0.9091,
+"quality": 0.9598,
 "real_money": true,
 "providers": [
 {
@@ -1192,15 +1653,29 @@
 "volume": 1852,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-new-york-winner",
 "id": "2028-presidential-election-new-york-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.9412,
+"dem": 0.8926,
+"rep": 0.0558,
+"quality": 0.1003,
+"real_money": false,
+"volume": 162,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-12-27T20:03:47Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-PzZ8IEusyE",
+"id": "sNzuhCSgtR"
 }
 ]
 },
 "winner:ND": {
-"p": 0.0789,
-"quality": 0.8489,
+"p": 0.0754,
+"quality": 0.8813,
 "real_money": true,
 "providers": [
 {
@@ -1227,15 +1702,29 @@
 "volume": 2670,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-north-dakota-winner",
 "id": "2028-presidential-election-north-dakota-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0482,
+"dem": 0.0461,
+"rep": 0.9095,
+"quality": 0.1297,
+"real_money": false,
+"volume": 407,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:30Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-6CdPlCp5dR",
+"id": "8pnz80sS5g"
 }
 ]
 },
 "winner:MO": {
-"p": 0.1115,
-"quality": 0.8053,
+"p": 0.1143,
+"quality": 0.833,
 "real_money": true,
 "providers": [
 {
@@ -1262,15 +1751,29 @@
 "volume": 5862,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-missouri-winner",
 "id": "2028-presidential-election-missouri-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.152,
+"dem": 0.1434,
+"rep": 0.8005,
+"quality": 0.1108,
+"real_money": false,
+"volume": 660,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-18T23:05:44Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-Ol6Ln8uuPy",
+"id": "I0RhNQPtd6"
 }
 ]
 },
 "winner:PA": {
-"p": 0.6834,
-"quality": 0.7795,
+"p": 0.6783,
+"quality": 0.8211,
 "real_money": true,
 "providers": [
 {
@@ -1283,7 +1786,7 @@
 "volume": 12383,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-pennsylvania-winner",
 "id": "2028-presidential-election-pennsylvania-winner"
 },
@@ -1300,12 +1803,26 @@
 "last_trade": "2026-12-23T17:04:40.395562Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-PA-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6448,
+"dem": 0.6423,
+"rep": 0.3537,
+"quality": 0.1667,
+"real_money": false,
+"volume": 9111,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-12-27T02:17:01Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-pennsylvania-i",
+"id": "dtcNCqg09A"
 }
 ]
 },
 "winner:TX": {
-"p": 0.4563,
-"quality": 0.9498,
+"p": 0.4585,
+"quality": 1.0,
 "real_money": true,
 "providers": [
 {
@@ -1332,15 +1849,29 @@
 "volume": 17976,
 "traders": null,
 "spread": 0.019999999999999962,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-texas-winner",
 "id": "2028-presidential-election-texas-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.4723,
+"dem": 0.47,
+"rep": 0.5252,
+"quality": 0.2462,
+"real_money": false,
+"volume": 7727,
+"traders": 29,
+"spread": null,
+"last_trade": "2026-12-27T09:20:15Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-texas-in-the-2",
+"id": "Oy0uCNNg9I"
 }
 ]
 },
 "winner:VA": {
-"p": 0.8821,
-"quality": 0.8275,
+"p": 0.8799,
+"quality": 0.8599,
 "real_money": true,
 "providers": [
 {
@@ -1367,15 +1898,29 @@
 "volume": 8303,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-virginia-winner",
 "id": "2028-presidential-election-virginia-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.8563,
+"dem": 0.8549,
+"rep": 0.1434,
+"quality": 0.1297,
+"real_money": false,
+"volume": 5627,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-26T16:53:04Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-virginia-in-th",
+"id": "5PZ6nOAuL6"
 }
 ]
 },
 "winner:WA": {
-"p": 0.9237,
-"quality": 0.8441,
+"p": 0.9262,
+"quality": 0.8766,
 "real_money": true,
 "providers": [
 {
@@ -1388,7 +1933,7 @@
 "volume": 16250,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-washington-winner",
 "id": "2028-presidential-election-washington-winner"
 },
@@ -1405,25 +1950,39 @@
 "last_trade": "2026-12-23T16:49:44.902652Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-WA-28"
+},
+{
+"provider": "Manifold",
+"p": 0.947,
+"dem": 0.9063,
+"rep": 0.0508,
+"quality": 0.1297,
+"real_money": false,
+"volume": 411,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:03:25Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-L9gz0cc89p",
+"id": "c5R68SUuyR"
 }
 ]
 },
 "winner:VT": {
-"p": 0.9592,
-"quality": 0.729,
+"p": 0.9647,
+"quality": 0.7377,
 "real_money": true,
 "providers": [
 {
 "provider": "Polymarket",
-"p": 0.947,
+"p": 0.9494,
 "dem": 0.9295,
-"rep": 0.052,
-"quality": 0.5895,
+"rep": 0.0495,
+"quality": 0.5715,
 "real_money": true,
 "volume": 7617,
 "traders": null,
-"spread": 0.036000000000000004,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.04100000000000001,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-vermont-winner",
 "id": "2028-presidential-election-vermont-winner"
 },
@@ -1440,12 +1999,26 @@
 "last_trade": "2026-12-23T16:56:06.395867Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-VT-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9898,
+"dem": 0.9802,
+"rep": 0.0101,
+"quality": 0.1069,
+"real_money": false,
+"volume": 204,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-17T05:23:22Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-vermont-in-the",
+"id": "EUsAQ995yt"
 }
 ]
 },
 "winner:WV": {
-"p": 0.1193,
-"quality": 0.8661,
+"p": 0.1081,
+"quality": 0.9013,
 "real_money": true,
 "providers": [
 {
@@ -1464,23 +2037,37 @@
 },
 {
 "provider": "Polymarket",
-"p": 0.1224,
+"p": 0.1218,
 "dem": 0.12,
-"rep": 0.86,
+"rep": 0.865,
 "quality": 0.6098,
 "real_money": true,
 "volume": 4558,
 "traders": null,
-"spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.020000000000000004,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-west-virginia-winner",
 "id": "2028-presidential-election-west-virginia-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0417,
+"dem": 0.04,
+"rep": 0.92,
+"quality": 0.1408,
+"real_money": false,
+"volume": 419,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:00:36Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-lCtUA9gA8t",
+"id": "9U5IENILtZ"
 }
 ]
 },
 "winner:UT": {
-"p": 0.1909,
-"quality": 0.8922,
+"p": 0.1881,
+"quality": 0.9299,
 "real_money": true,
 "providers": [
 {
@@ -1507,15 +2094,29 @@
 "volume": 3913,
 "traders": null,
 "spread": 0.040000000000000036,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-utah-winner",
 "id": "2028-presidential-election-utah-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.1656,
+"dem": 0.16,
+"rep": 0.8061,
+"quality": 0.1505,
+"real_money": false,
+"volume": 291,
+"traders": 7,
+"spread": null,
+"last_trade": "2026-12-28T02:14:29Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-RcIC9h6Ayg",
+"id": "0099I2E2EL"
 }
 ]
 },
 "winner:TN": {
-"p": 0.0905,
-"quality": 0.7691,
+"p": 0.0845,
+"quality": 0.7988,
 "real_money": true,
 "providers": [
 {
@@ -1528,7 +2129,7 @@
 "volume": 5768,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-tennessee-winner",
 "id": "2028-presidential-election-tennessee-winner"
 },
@@ -1545,47 +2146,75 @@
 "last_trade": "2026-12-23T16:52:42.901602Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-TN-28"
+},
+{
+"provider": "Manifold",
+"p": 0.0418,
+"dem": 0.0415,
+"rep": 0.952,
+"quality": 0.1191,
+"real_money": false,
+"volume": 131,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-17T05:24:09Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-tennessee-in-t",
+"id": "qqs0tdElsy"
 }
 ]
 },
 "winner:SD": {
-"p": 0.0702,
-"quality": 0.9521,
+"p": 0.0691,
+"quality": 0.9674,
 "real_money": true,
 "providers": [
 {
 "provider": "Kalshi",
-"p": 0.0614,
+"p": 0.0615,
 "dem": 0.0605,
-"rep": 0.9255,
+"rep": 0.9225,
 "quality": 0.8149,
 "real_money": true,
 "volume": 77510,
 "traders": null,
-"spread": 0.007000000000000006,
+"spread": 0.0010000000000000009,
 "last_trade": "2026-12-23T16:40:09.402188Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-SD-28"
 },
 {
 "provider": "Polymarket",
-"p": 0.0854,
+"p": 0.0872,
 "dem": 0.085,
-"rep": 0.91,
-"quality": 0.5488,
+"rep": 0.89,
+"quality": 0.4802,
 "real_money": true,
 "volume": 5061,
 "traders": null,
-"spread": 0.040000000000000036,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.06000000000000005,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-south-dakota-winner",
 "id": "2028-presidential-election-south-dakota-winner"
+},
+{
+"provider": "Manifold",
+"p": 0.0596,
+"dem": 0.059,
+"rep": 0.9305,
+"quality": 0.1297,
+"real_money": false,
+"volume": 223,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T01:19:45Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-south-dakota-i",
+"id": "CN95Elns9t"
 }
 ]
 },
 "winner:RI": {
-"p": 0.9098,
-"quality": 0.9118,
+"p": 0.9136,
+"quality": 0.9442,
 "real_money": true,
 "providers": [
 {
@@ -1598,7 +2227,7 @@
 "volume": 25930,
 "traders": null,
 "spread": 0.016,
-"last_trade": "2026-12-28T12:38:11.924901Z",
+"last_trade": "2026-12-28T13:40:31.164004Z",
 "url": "https://polymarket.com/event/2028-presidential-election-rhode-island-winner",
 "id": "2028-presidential-election-rhode-island-winner"
 },
@@ -1615,12 +2244,26 @@
 "last_trade": "2026-12-23T16:37:48.394966Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-RI-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9468,
+"dem": 0.906,
+"rep": 0.0509,
+"quality": 0.1297,
+"real_money": false,
+"volume": 407,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:03:29Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-SuZEu9APAZ",
+"id": "ulRdlQIZg2"
 }
 ]
 },
 "winner:OR": {
-"p": 0.93,
-"quality": 0.6614,
+"p": 0.9325,
+"quality": 0.6938,
 "real_money": true,
 "providers": [
 {
@@ -1633,7 +2276,7 @@
 "volume": 3406,
 "traders": null,
 "spread": 0.030000000000000027,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-oregon-winner",
 "id": "2028-presidential-election-oregon-winner"
 },
@@ -1650,12 +2293,26 @@
 "last_trade": "2026-12-23T17:01:34.8954Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-OR-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9492,
+"dem": 0.91,
+"rep": 0.0487,
+"quality": 0.1297,
+"real_money": false,
+"volume": 391,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:38Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-c9tnhP0Udc",
+"id": "Zn9hNCQu02"
 }
 ]
 },
 "winner:SC": {
-"p": 0.1884,
-"quality": 0.7459,
+"p": 0.1836,
+"quality": 0.7634,
 "real_money": true,
 "providers": [
 {
@@ -1668,7 +2325,7 @@
 "volume": 7473,
 "traders": null,
 "spread": 0.019999999999999907,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-south-carolina-winner",
 "id": "2028-presidential-election-south-carolina-winner"
 },
@@ -1685,11 +2342,25 @@
 "last_trade": "2026-12-23T16:59:34.895431Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-SC-28"
+},
+{
+"provider": "Manifold",
+"p": 0.1229,
+"dem": 0.1224,
+"rep": 0.8731,
+"quality": 0.07,
+"real_money": false,
+"volume": 463,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-11-27T04:36:40Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-south-carolina",
+"id": "SlSAdIC22S"
 }
 ]
 },
 "winner:US": {
-"p": 0.6838,
+"p": 0.6826,
 "quality": 1.0,
 "real_money": true,
 "providers": [
@@ -1703,7 +2374,7 @@
 "volume": 3141193,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/which-party-wins-2028-us-presidential-election",
 "id": "which-party-wins-2028-us-presidential-election"
 },
@@ -1720,13 +2391,27 @@
 "last_trade": "2026-12-23T16:24:51.395968Z",
 "url": "https://kalshi.com/markets/kxpresparty",
 "id": "KXPRESPARTY-2028"
+},
+{
+"provider": "Manifold",
+"p": 0.6735,
+"dem": 0.6735,
+"rep": null,
+"quality": 0.2625,
+"real_money": false,
+"volume": 18324,
+"traders": 118,
+"spread": null,
+"last_trade": "2026-12-08T18:51:05Z",
+"url": "https://manifold.markets/AmmonLam/will-the-democratic-party-win-the-2-8e83c370dd8d",
+"id": "3hpDrur4CXnfLysxQdO3"
 }
 ],
 "election_betting_odds": 0.6949
 },
 "winner:WY": {
-"p": 0.0615,
-"quality": 0.5475,
+"p": 0.0584,
+"quality": 0.5852,
 "real_money": true,
 "providers": [
 {
@@ -1739,7 +2424,7 @@
 "volume": 532,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-wyoming-winner",
 "id": "2028-presidential-election-wyoming-winner"
 },
@@ -1756,12 +2441,26 @@
 "last_trade": "2026-12-23T17:06:00.89585Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-WY-28"
+},
+{
+"provider": "Manifold",
+"p": 0.0438,
+"dem": 0.042,
+"rep": 0.9168,
+"quality": 0.1505,
+"real_money": false,
+"volume": 326,
+"traders": 7,
+"spread": null,
+"last_trade": "2026-12-27T20:09:23Z",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-O2hNLptyqE",
+"id": "yQLnLqP5gu"
 }
 ]
 },
 "winner:WI": {
-"p": 0.6918,
-"quality": 0.7729,
+"p": 0.6873,
+"quality": 0.8053,
 "real_money": true,
 "providers": [
 {
@@ -1774,7 +2473,7 @@
 "volume": 6598,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "url": "https://polymarket.com/event/2028-presidential-election-wisconsin-winner",
 "id": "2028-presidential-election-wisconsin-winner"
 },
@@ -1791,12 +2490,26 @@
 "last_trade": "2026-12-23T16:56:01.395188Z",
 "url": "https://kalshi.com/markets/kxpresstate",
 "id": "KXPRESSTATE-WI-28"
+},
+{
+"provider": "Manifold",
+"p": 0.6452,
+"dem": 0.6446,
+"rep": 0.3545,
+"quality": 0.1297,
+"real_money": false,
+"volume": 4479,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T02:17:29Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-wisconsin-in-t",
+"id": "zUqALQ62dL"
 }
 ]
 },
 "winner:DC": {
-"p": 0.9693,
-"quality": 0.57,
+"p": 0.9733,
+"quality": 0.5991,
 "real_money": true,
 "providers": [
 {
@@ -1809,7 +2522,7 @@
 "volume": 2218,
 "traders": null,
 "spread": 0.03900000000000001,
-"last_trade": "2026-12-28T12:30:11.442412Z",
+"last_trade": "2026-12-28T13:38:12.592785Z",
 "url": "https://polymarket.com/event/2028-presidential-election-washington-dc-winner",
 "id": "2028-presidential-election-washington-dc-winner"
 },
@@ -1826,74 +2539,147 @@
 "last_trade": "2026-12-23T17:04:11.395682Z",
 "url": "https://kalshi.com/markets/kxpresdistrict",
 "id": "KXPRESDISTRICT-DC-28"
+},
+{
+"provider": "Manifold",
+"p": 0.9897,
+"dem": 0.98,
+"rep": 0.0102,
+"quality": 0.1165,
+"real_money": false,
+"volume": 104,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-23T17:01:25Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-the-district-o",
+"id": "LQzugAuNny"
 }
 ]
 },
 "winner:ME1": {
-"p": null,
-"quality": 0.0,
-"providers": [],
-"thin": [
+"p": 0.9899,
+"quality": 0.0078,
+"real_money": false,
+"providers": [
 {
-"provider": "Kalshi",
-"p": 0.9671,
-"id": "KXPRESDISTRICT-ME01-28"
+"provider": "Manifold",
+"p": 0.9899,
+"dem": 0.98,
+"rep": 0.01,
+"quality": 0.0078,
+"real_money": false,
+"volume": 2,
+"traders": 1,
+"spread": null,
+"last_trade": "2026-11-06T19:48:06Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-maines-1st-dis",
+"id": "98C5qnt2uh"
 }
 ]
 },
 "winner:ME2": {
-"p": null,
-"quality": 0.0,
-"providers": [],
-"thin": [
+"p": 0.1765,
+"quality": 0.115,
+"real_money": false,
+"providers": [
 {
-"provider": "Kalshi",
-"p": 0.2836,
-"id": "KXPRESDISTRICT-ME02-28"
+"provider": "Manifold",
+"p": 0.1765,
+"dem": 0.1754,
+"rep": 0.8185,
+"quality": 0.115,
+"real_money": false,
+"volume": 282,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-20T21:27:55Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-maines-2nd-dis",
+"id": "NIgP5tpLLg"
 }
 ]
 },
 "winner:NE1": {
-"p": null,
-"quality": 0.0,
-"providers": [],
-"thin": [
+"p": 0.063,
+"quality": 0.0078,
+"real_money": false,
+"providers": [
 {
-"provider": "Kalshi",
-"p": 0.1759,
-"id": "KXPRESDISTRICT-NE01-28"
+"provider": "Manifold",
+"p": 0.063,
+"dem": 0.0624,
+"rep": 0.9277,
+"quality": 0.0078,
+"real_money": false,
+"volume": 3,
+"traders": 1,
+"spread": null,
+"last_trade": "2026-11-06T20:16:25Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nebraskas-1st",
+"id": "NddRhpNytp"
 }
 ]
 },
 "winner:NE2": {
-"p": null,
-"quality": 0.0,
-"providers": [],
-"thin": [
+"p": 0.9086,
+"quality": 0.0991,
+"real_money": false,
+"providers": [
 {
-"provider": "Kalshi",
-"p": 0.8696,
-"id": "KXPRESDISTRICT-NE02-28"
+"provider": "Manifold",
+"p": 0.9086,
+"dem": 0.9084,
+"rep": 0.0914,
+"quality": 0.0991,
+"real_money": false,
+"volume": 18527,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-12-20T21:31:48Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nebraskas-2nd",
+"id": "IgdAISyOgZ"
 }
 ]
 },
 "winner:NE3": {
-"p": null,
-"quality": 0.0,
-"providers": [],
-"thin": [
+"p": 0.0106,
+"quality": 0.0078,
+"real_money": false,
+"providers": [
 {
-"provider": "Kalshi",
-"p": 0.04,
-"id": "KXPRESDISTRICT-NE03-28"
+"provider": "Manifold",
+"p": 0.0106,
+"dem": 0.0105,
+"rep": 0.9797,
+"quality": 0.0078,
+"real_money": false,
+"volume": 3,
+"traders": 1,
+"spread": null,
+"last_trade": "2026-11-06T20:16:25Z",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nebraskas-3rd",
+"id": "N99tAp9UCA"
 }
 ]
 },
 "popular:US": {
-"p": 0.8492,
-"quality": 0.2503,
+"p": 0.8746,
+"quality": 0.3178,
 "real_money": true,
 "providers": [
+{
+"provider": "Manifold",
+"p": 0.8958,
+"dem": 0.8958,
+"rep": 0.1042,
+"quality": 0.2552,
+"real_money": false,
+"volume": 47084,
+"traders": 33,
+"spread": null,
+"last_trade": "2026-12-23T07:11:55Z",
+"url": "https://manifold.markets/AmmonLam/which-party-will-win-the-popular-vo-CS00zSdhtC",
+"id": "9pyRSU5A6n"
+},
 {
 "provider": "Kalshi",
 "p": 0.8492,
@@ -1925,10 +2711,10 @@
 "p": 0.6586224233283057,
 "quality": 0.6372,
 "volume": 6651,
-"liquidity": 134893,
+"liquidity": 132474,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Georgia in the 2028 Presidenti",
 "answers": null
@@ -1946,10 +2732,10 @@
 "p": 0.6649214659685864,
 "quality": 0.6435,
 "volume": 7262,
-"liquidity": 119240,
+"liquidity": 119644,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Arizona in the 2028 Presidenti",
 "answers": null
@@ -1967,10 +2753,10 @@
 "p": 0.2193877551020408,
 "quality": 0.6519,
 "volume": 8149,
-"liquidity": 86706,
+"liquidity": 86393,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Florida in the 2028 Presidenti",
 "answers": null
@@ -1988,10 +2774,10 @@
 "p": 0.25257731958762886,
 "quality": 0.689,
 "volume": 13611,
-"liquidity": 101264,
+"liquidity": 101184,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Alaska in the 2028 Presidentia",
 "answers": null
@@ -2009,10 +2795,10 @@
 "p": 0.08585858585858586,
 "quality": 0.4999,
 "volume": 997,
-"liquidity": 93117,
+"liquidity": 95592,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Idaho in the 2028 Presidential",
 "answers": null
@@ -2030,10 +2816,10 @@
 "p": 0.9444444444444444,
 "quality": 0.4863,
 "volume": 1227,
-"liquidity": 97370,
+"liquidity": 96918,
 "traders": null,
 "spread": 0.030000000000000006,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Hawaii in the 2028 Presidentia",
 "answers": null
@@ -2051,10 +2837,10 @@
 "p": 0.9360613810741688,
 "quality": 0.6751,
 "volume": 11242,
-"liquidity": 104518,
+"liquidity": 101595,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:40:31.164004Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Delaware in the 2028 President",
 "answers": null
@@ -2072,10 +2858,10 @@
 "p": 0.953030303030303,
 "quality": 0.5285,
 "volume": 2383,
-"liquidity": 85048,
+"liquidity": 87088,
 "traders": null,
 "spread": 0.031,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Connecticut in the 2028 Presid",
 "answers": null
@@ -2093,10 +2879,10 @@
 "p": 0.9123711340206186,
 "quality": 0.6816,
 "volume": 12294,
-"liquidity": 103246,
+"liquidity": 102603,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:40:15.889084Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Colorado in the 2028 President",
 "answers": null
@@ -2114,10 +2900,10 @@
 "p": 0.9242424242424243,
 "quality": 0.7161,
 "volume": 19804,
-"liquidity": 140962,
+"liquidity": 140736,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:40:15.889084Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in California in the 2028 Preside",
 "answers": null
@@ -2131,14 +2917,14 @@
 "url": "https://polymarket.com/event/2028-presidential-election-arkansas-winner",
 "real_money": true,
 "dem": 0.11499999999999999,
-"rep": 0.87,
-"p": 0.11675126903553298,
+"rep": 0.885,
+"p": 0.11499999999999999,
 "quality": 0.5825,
 "volume": 3126,
-"liquidity": 74147,
+"liquidity": 76271,
 "traders": null,
-"spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.010000000000000009,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Arkansas in the 2028 President",
 "answers": null
@@ -2156,10 +2942,10 @@
 "p": 0.09137055837563451,
 "quality": 0.6286,
 "volume": 5911,
-"liquidity": 126645,
+"liquidity": 124515,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Alabama in the 2028 Presidenti",
 "answers": null
@@ -2177,10 +2963,10 @@
 "p": 0.702020202020202,
 "quality": 0.7042,
 "volume": 16798,
-"liquidity": 139524,
+"liquidity": 139476,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Michigan in the 2028 President",
 "answers": null
@@ -2198,10 +2984,10 @@
 "p": 0.8645833333333334,
 "quality": 0.6161,
 "volume": 14415,
-"liquidity": 92725,
+"liquidity": 91905,
 "traders": null,
 "spread": 0.039999999999999994,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:38:12.592785Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Minnesota in the 2028 Presiden",
 "answers": null
@@ -2219,10 +3005,10 @@
 "p": 0.8489583333333333,
 "quality": 0.5754,
 "volume": 13897,
-"liquidity": 96267,
+"liquidity": 96440,
 "traders": null,
 "spread": 0.04999999999999993,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Maine in the 2028 Presidential",
 "answers": null
@@ -2240,10 +3026,10 @@
 "p": 0.37373737373737376,
 "quality": 0.6883,
 "volume": 13491,
-"liquidity": 114508,
+"liquidity": 115623,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Iowa in the 2028 Presidential ",
 "answers": null
@@ -2261,10 +3047,10 @@
 "p": 0.2070707070707071,
 "quality": 0.6712,
 "volume": 10648,
-"liquidity": 105938,
+"liquidity": 106477,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Mississippi in the 2028 Presid",
 "answers": null
@@ -2282,10 +3068,10 @@
 "p": 0.9453993933265925,
 "quality": 0.479,
 "volume": 1711,
-"liquidity": 94835,
+"liquidity": 97525,
 "traders": null,
 "spread": 0.039999999999999994,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Massachusetts in the 2028 Pres",
 "answers": null
@@ -2298,15 +3084,15 @@
 "title": "2028 Presidential Election: Maryland Winner",
 "url": "https://polymarket.com/event/2028-presidential-election-maryland-winner",
 "real_money": true,
-"dem": 0.905,
+"dem": 0.895,
 "rep": 0.0865,
-"p": 0.9127584467977812,
+"p": 0.9118695873662761,
 "quality": 0.7186,
 "volume": 20487,
-"liquidity": 113128,
+"liquidity": 115867,
 "traders": null,
 "spread": 0.010999999999999996,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Maryland in the 2028 President",
 "answers": null
@@ -2324,10 +3110,10 @@
 "p": 0.11442786069651742,
 "quality": 0.5826,
 "volume": 3130,
-"liquidity": 87629,
+"liquidity": 84522,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Louisiana in the 2028 Presiden",
 "answers": null
@@ -2345,10 +3131,10 @@
 "p": 0.1044776119402985,
 "quality": 0.5755,
 "volume": 2837,
-"liquidity": 91126,
+"liquidity": 91719,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Kentucky in the 2028 President",
 "answers": null
@@ -2361,15 +3147,15 @@
 "title": "2028 Presidential Election: Kansas Winner",
 "url": "https://polymarket.com/event/2028-presidential-election-kansas-winner",
 "real_money": true,
-"dem": 0.22,
-"rep": 0.775,
-"p": 0.22110552763819097,
-"quality": 0.4396,
+"dem": 0.21000000000000002,
+"rep": 0.78,
+"p": 0.21212121212121215,
+"quality": 0.5024,
 "volume": 2462,
-"liquidity": 64173,
+"liquidity": 71708,
 "traders": null,
-"spread": 0.06,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.04000000000000001,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Kansas in the 2028 Presidentia",
 "answers": null
@@ -2382,15 +3168,15 @@
 "title": "2028 Presidential Election: Indiana Winner",
 "url": "https://polymarket.com/event/2028-presidential-election-indiana-winner",
 "real_money": true,
-"dem": 0.2,
+"dem": 0.215,
 "rep": 0.77,
-"p": 0.2061855670103093,
+"p": 0.2182741116751269,
 "quality": 0.4376,
 "volume": 2373,
-"liquidity": 75476,
+"liquidity": 77610,
 "traders": null,
 "spread": 0.06000000000000005,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Indiana in the 2028 Presidenti",
 "answers": null
@@ -2408,10 +3194,10 @@
 "p": 0.9343434343434344,
 "quality": 0.6336,
 "volume": 6330,
-"liquidity": 118292,
+"liquidity": 117570,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:38:12.592785Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Illinois in the 2028 President",
 "answers": null
@@ -2429,10 +3215,10 @@
 "p": 0.6954314720812182,
 "quality": 0.6977,
 "volume": 15345,
-"liquidity": 131427,
+"liquidity": 133562,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in North Carolina in the 2028 Pre",
 "answers": null
@@ -2450,10 +3236,10 @@
 "p": 0.7164179104477613,
 "quality": 0.6189,
 "volume": 5168,
-"liquidity": 111717,
+"liquidity": 115620,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Nevada in the 2028 Presidentia",
 "answers": null
@@ -2471,10 +3257,10 @@
 "p": 0.37628865979381443,
 "quality": 0.7055,
 "volume": 17104,
-"liquidity": 143641,
+"liquidity": 139592,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Ohio in the 2028 Presidential ",
 "answers": null
@@ -2492,10 +3278,10 @@
 "p": 0.8763440860215054,
 "quality": 0.5503,
 "volume": 9167,
-"liquidity": 108713,
+"liquidity": 106833,
 "traders": null,
 "spread": 0.04999999999999993,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in New Mexico in the 2028 Preside",
 "answers": null
@@ -2513,10 +3299,10 @@
 "p": 0.8527918781725888,
 "quality": 0.689,
 "volume": 13610,
-"liquidity": 84954,
+"liquidity": 84483,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in New Hampshire in the 2028 Pres",
 "answers": null
@@ -2534,10 +3320,10 @@
 "p": 0.9039256198347108,
 "quality": 0.7009,
 "volume": 20002,
-"liquidity": 109347,
+"liquidity": 113969,
 "traders": null,
 "spread": 0.023999999999999994,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in New Jersey in the 2028 Preside",
 "answers": null
@@ -2555,10 +3341,10 @@
 "p": 0.052204764318297014,
 "quality": 0.5764,
 "volume": 3005,
-"liquidity": 80029,
+"liquidity": 84013,
 "traders": null,
 "spread": 0.020999999999999998,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Oklahoma in the 2028 President",
 "answers": null
@@ -2576,10 +3362,10 @@
 "p": 0.10050251256281408,
 "quality": 0.5512,
 "volume": 2028,
-"liquidity": 83031,
+"liquidity": 83527,
 "traders": null,
 "spread": 0.020000000000000004,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Nebraska in the 2028 President",
 "answers": null
@@ -2593,14 +3379,14 @@
 "url": "https://polymarket.com/event/2028-presidential-election-montana-winner",
 "real_money": true,
 "dem": 0.18,
-"rep": 0.815,
-"p": 0.18090452261306533,
+"rep": 0.8200000000000001,
+"p": 0.18,
 "quality": 0.5821,
 "volume": 3107,
-"liquidity": 80830,
+"liquidity": 78131,
 "traders": null,
 "spread": 0.01999999999999999,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Montana in the 2028 Presidenti",
 "answers": null
@@ -2618,10 +3404,10 @@
 "p": 0.913265306122449,
 "quality": 0.5446,
 "volume": 1852,
-"liquidity": 103275,
+"liquidity": 106327,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in New York in the 2028 President",
 "answers": null
@@ -2639,10 +3425,10 @@
 "p": 0.07614213197969544,
 "quality": 0.5711,
 "volume": 2670,
-"liquidity": 84602,
+"liquidity": 84376,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in North Dakota in the 2028 Presi",
 "answers": null
@@ -2660,10 +3446,10 @@
 "p": 0.1173469387755102,
 "quality": 0.628,
 "volume": 5862,
-"liquidity": 80948,
+"liquidity": 82524,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Missouri in the 2028 President",
 "answers": null
@@ -2681,10 +3467,10 @@
 "p": 0.6822916666666667,
 "quality": 0.6821,
 "volume": 12383,
-"liquidity": 125807,
+"liquidity": 127810,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Pennsylvania in the 2028 Presi",
 "answers": null
@@ -2702,10 +3488,10 @@
 "p": 0.43601895734597157,
 "quality": 0.7091,
 "volume": 17976,
-"liquidity": 136833,
+"liquidity": 138270,
 "traders": null,
 "spread": 0.019999999999999962,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Texas in the 2028 Presidential",
 "answers": null
@@ -2723,10 +3509,10 @@
 "p": 0.8814432989690721,
 "quality": 0.6532,
 "volume": 8303,
-"liquidity": 110664,
+"liquidity": 116197,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Virginia in the 2028 President",
 "answers": null
@@ -2744,10 +3530,10 @@
 "p": 0.915,
 "quality": 0.7018,
 "volume": 16250,
-"liquidity": 107215,
+"liquidity": 106884,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Washington in the 2028 Preside",
 "answers": null
@@ -2761,14 +3547,14 @@
 "url": "https://polymarket.com/event/2028-presidential-election-vermont-winner",
 "real_money": true,
 "dem": 0.9295,
-"rep": 0.052000000000000005,
-"p": 0.9470198675496688,
-"quality": 0.5895,
+"rep": 0.0495,
+"p": 0.949438202247191,
+"quality": 0.5715,
 "volume": 7617,
-"liquidity": 96639,
+"liquidity": 99776,
 "traders": null,
-"spread": 0.036000000000000004,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.04100000000000001,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Vermont in the 2028 Presidenti",
 "answers": null
@@ -2782,14 +3568,14 @@
 "url": "https://polymarket.com/event/2028-presidential-election-west-virginia-winner",
 "real_money": true,
 "dem": 0.12,
-"rep": 0.86,
-"p": 0.12244897959183673,
+"rep": 0.865,
+"p": 0.12182741116751268,
 "quality": 0.6098,
 "volume": 4558,
-"liquidity": 84278,
+"liquidity": 84950,
 "traders": null,
-"spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.020000000000000004,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in West Virginia in the 2028 Pres",
 "answers": null
@@ -2807,10 +3593,10 @@
 "p": 0.22222222222222224,
 "quality": 0.5322,
 "volume": 3913,
-"liquidity": 99568,
+"liquidity": 91172,
 "traders": null,
 "spread": 0.040000000000000036,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Utah in the 2028 Presidential ",
 "answers": null
@@ -2828,10 +3614,10 @@
 "p": 0.10396039603960397,
 "quality": 0.6269,
 "volume": 5768,
-"liquidity": 83575,
+"liquidity": 83780,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Tennessee in the 2028 Presiden",
 "answers": null
@@ -2845,14 +3631,14 @@
 "url": "https://polymarket.com/event/2028-presidential-election-south-dakota-winner",
 "real_money": true,
 "dem": 0.08499999999999999,
-"rep": 0.91,
-"p": 0.08542713567839195,
-"quality": 0.5488,
+"rep": 0.89,
+"p": 0.08717948717948718,
+"quality": 0.4802,
 "volume": 5061,
-"liquidity": 85080,
+"liquidity": 73074,
 "traders": null,
-"spread": 0.040000000000000036,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"spread": 0.06000000000000005,
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in South Dakota in the 2028 Presi",
 "answers": null
@@ -2870,10 +3656,10 @@
 "p": 0.9068136272545091,
 "quality": 0.7356,
 "volume": 25930,
-"liquidity": 109215,
+"liquidity": 109386,
 "traders": null,
 "spread": 0.016,
-"last_trade": "2026-12-28T12:38:11.924901Z",
+"last_trade": "2026-12-28T13:40:31.164004Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Rhode Island in the 2028 Presi",
 "answers": null
@@ -2891,10 +3677,10 @@
 "p": 0.9329896907216495,
 "quality": 0.556,
 "volume": 3406,
-"liquidity": 92312,
+"liquidity": 93953,
 "traders": null,
 "spread": 0.030000000000000027,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Oregon in the 2028 Presidentia",
 "answers": null
@@ -2912,10 +3698,10 @@
 "p": 0.19402985074626863,
 "quality": 0.6456,
 "volume": 7473,
-"liquidity": 92290,
+"liquidity": 92091,
 "traders": null,
 "spread": 0.019999999999999907,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in South Carolina in the 2028 Pre",
 "answers": null
@@ -2933,10 +3719,10 @@
 "p": 0.665,
 "quality": 1.0,
 "volume": 3141193,
-"liquidity": 1613015,
+"liquidity": 1567423,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 United States presidential election will be held on Tuesday, November 7, 2028. This market will resolve to the political party whose candidate is elected the next President of the United States in the 2028 election. The resolution source for this market is the Associated Press, Fox News, an",
 "answers": null
@@ -2954,10 +3740,10 @@
 "p": 0.06565656565656566,
 "quality": 0.4545,
 "volume": 532,
-"liquidity": 82815,
+"liquidity": 85326,
 "traders": null,
 "spread": 0.010000000000000009,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Wyoming in the 2028 Presidenti",
 "answers": null
@@ -2975,10 +3761,10 @@
 "p": 0.7070707070707071,
 "quality": 0.6366,
 "volume": 6598,
-"liquidity": 105585,
+"liquidity": 106019,
 "traders": null,
 "spread": 0.020000000000000018,
-"last_trade": "2026-12-28T12:42:12.943577Z",
+"last_trade": "2026-12-28T13:42:09.927719Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Wisconsin in the 2028 Presiden",
 "answers": null
@@ -2996,10 +3782,10 @@
 "p": 0.9690355329949238,
 "quality": 0.4988,
 "volume": 2218,
-"liquidity": 119203,
+"liquidity": 119163,
 "traders": null,
 "spread": 0.03900000000000001,
-"last_trade": "2026-12-28T12:30:11.442412Z",
+"last_trade": "2026-12-28T13:38:12.592785Z",
 "closes": "2028-11-08T04:59:00Z",
 "rules": "The 2028 Presidential Election is expected to take place on November 7, 2028. This market will resolve according to the party of the candidate, or, in the case of an independent candidate, the named candidate, who wins the most valid statewide votes of any candidate in Washington DC in the 2028 Pres",
 "answers": null
@@ -3330,8 +4116,8 @@
 "dem": 0.9335,
 "rep": 0.0635,
 "p": 0.936308926780341,
-"quality": 0.7655,
-"volume": 39182,
+"quality": 0.7662,
+"volume": 39563,
 "liquidity": 2028,
 "traders": null,
 "spread": 0.0010000000000000009,
@@ -3348,12 +4134,12 @@
 "title": "Indiana presidential election winner?",
 "url": "https://kalshi.com/markets/kxpresstate",
 "real_money": true,
-"dem": 0.175,
+"dem": 0.19,
 "rep": 0.8,
-"p": 0.17948717948717946,
-"quality": 0.7751,
-"volume": 44740,
-"liquidity": 27276,
+"p": 0.19191919191919193,
+"quality": 0.778,
+"volume": 46532,
+"liquidity": 27202,
 "traders": null,
 "spread": 0.020000000000000018,
 "last_trade": "2026-12-23T16:50:01.894533Z",
@@ -3453,14 +4239,14 @@
 "title": "Maryland presidential election winner?",
 "url": "https://kalshi.com/markets/kxpresstate",
 "real_money": true,
-"dem": 0.934,
+"dem": 0.9325000000000001,
 "rep": 0.0605,
-"p": 0.939165409753645,
+"p": 0.9390735146022156,
 "quality": 0.6161,
 "volume": 4975,
 "liquidity": 4550,
 "traders": null,
-"spread": 0.0040000000000000036,
+"spread": 0.0010000000000000009,
 "last_trade": "2026-12-23T16:46:36.895147Z",
 "closes": "2029-11-07T15:00:00Z",
 "rules": "If the Democratic Party wins the most electoral votes in Maryland in the 2028 presidential election, then the market resolves to Yes.",
@@ -3895,13 +4681,13 @@
 "url": "https://kalshi.com/markets/kxpresstate",
 "real_money": true,
 "dem": 0.0605,
-"rep": 0.9255,
-"p": 0.06135902636916835,
+"rep": 0.9225000000000001,
+"p": 0.06154628687690742,
 "quality": 0.8149,
 "volume": 77510,
 "liquidity": 5485,
 "traders": null,
-"spread": 0.007000000000000006,
+"spread": 0.0010000000000000009,
 "last_trade": "2026-12-23T16:40:09.402188Z",
 "closes": "2029-11-07T15:00:00Z",
 "rules": "If the Democratic Party wins the most electoral votes in South Dakota in the 2028 presidential election, then the market resolves to Yes.",
@@ -4283,6 +5069,1386 @@
 "last_trade": "2026-12-23T17:04:37.394985Z",
 "closes": "2029-11-07T15:00:00Z",
 "rules": "If the Democratic Party wins the national popular vote in the 2028 presidential election, then the market resolves to Yes.",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "3hpDrur4CXnfLysxQdO3",
+"kind": "winner",
+"place": "US",
+"title": "Will the Democratic Party win the 2028 Presidential Election?",
+"url": "https://manifold.markets/AmmonLam/will-the-democratic-party-win-the-2-8e83c370dd8d",
+"real_money": false,
+"dem": 0.6734518596963749,
+"rep": null,
+"p": 0.6734518596963749,
+"quality": 0.2625,
+"volume": 18324,
+"liquidity": 1346,
+"traders": 118,
+"spread": null,
+"last_trade": "2026-12-08T18:51:05Z",
+"closes": "2029-02-22T06:59:00Z",
+"rules": "Resolves Yes if a Democrat is elected US president in 2028.\n\n[Attention] Resolves 50% if an independent candidate is elected US president in 2028\n\nResolves NA if the presidential election is not held in 2028.\n\nResolves according to the opinion of mainstream liberal news sources like NYT, WaPo, Atlan",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "U8zn9q8d2p",
+"kind": "winner",
+"place": "NM",
+"title": "Which party will win New Mexico in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-new-mexico-in",
+"real_money": false,
+"dem": 0.8764677974786494,
+"rep": 0.12213791360374819,
+"p": 0.877691553084188,
+"quality": 0.1165,
+"volume": 6952,
+"liquidity": 10000,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T18:37:59Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets New Mexico's electoral votes in the November 7, 2028 election, however New Mexico awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "8lsyuguU5I",
+"kind": "margin",
+"place": "US",
+"title": "Which state will have the smallest margin of victory in the 2028 Presidential Election?",
+"url": "https://manifold.markets/Jack1/which-state-will-have-the-smallest-NRRNyOzNlI",
+"real_money": false,
+"dem": null,
+"rep": null,
+"p": null,
+"quality": 0.0,
+"volume": 160,
+"liquidity": 1700,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-12-27T20:05:57Z",
+"closes": "2028-11-07T00:00:00Z",
+"rules": "Resolves YES to the state with the smallest percentage point margin of victory between the first and second place candidate in that states popular vote for the 2028 Presidential election. Resolves based on the final deciding round if the state uses ranked choice voting or some other system.",
+"answers": [
+[
+"Other",
+0.1402
+],
+[
+"Texas",
+0.0871
+],
+[
+"Wisconsin",
+0.0637
+],
+[
+"North Carolina",
+0.063
+],
+[
+"Iowa",
+0.0598
+],
+[
+"Ohio",
+0.0597
+],
+[
+"Alaska",
+0.0591
+],
+[
+"Pennsylvania",
+0.0572
+]
+]
+},
+{
+"provider": "Manifold",
+"id": "zSStNCPRht",
+"kind": "winner",
+"place": "OK",
+"title": "Which party will win the 2028 presidential election in Oklahoma?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-SAqZRyyRAn",
+"real_money": false,
+"dem": 0.03716964391093212,
+"rep": 0.9256607121781357,
+"p": 0.03860456172353346,
+"quality": 0.1408,
+"volume": 430,
+"liquidity": 100,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T19:59:40Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "9U5IENILtZ",
+"kind": "winner",
+"place": "WV",
+"title": "Which party will win the 2028 presidential election in West Virginia?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-lCtUA9gA8t",
+"real_money": false,
+"dem": 0.039999999999999945,
+"rep": 0.9200000000000002,
+"p": 0.04166666666666661,
+"quality": 0.1408,
+"volume": 419,
+"liquidity": 100,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:00:36Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "8pnz80sS5g",
+"kind": "winner",
+"place": "ND",
+"title": "Which party will win the 2028 presidential election in North Dakota?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-6CdPlCp5dR",
+"real_money": false,
+"dem": 0.04605960770837289,
+"rep": 0.909464543975348,
+"p": 0.04820349922836764,
+"quality": 0.1297,
+"volume": 407,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:30Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "sqCtn95u0z",
+"kind": "winner",
+"place": "MT",
+"title": "Which party will win the 2028 presidential election in Montana?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-nR9yuls0hC",
+"real_money": false,
+"dem": 0.12079250386984136,
+"rep": 0.8333148273933848,
+"p": 0.1266026367389019,
+"quality": 0.1408,
+"volume": 245,
+"liquidity": 100,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:09:19Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "yQLnLqP5gu",
+"kind": "winner",
+"place": "WY",
+"title": "Which party will win the 2028 presidential election in Wyoming?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-O2hNLptyqE",
+"real_money": false,
+"dem": 0.042041232393745916,
+"rep": 0.9168462634708887,
+"p": 0.04384375912195735,
+"quality": 0.1505,
+"volume": 326,
+"liquidity": 100,
+"traders": 7,
+"spread": null,
+"last_trade": "2026-12-27T20:09:23Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "qRpSnZqnt8",
+"kind": "winner",
+"place": "AR",
+"title": "Which party will win the 2028 presidential election in Arkansas?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-p6tgE58hct",
+"real_money": false,
+"dem": 0.0638375804641763,
+"rep": 0.8773696339776852,
+"p": 0.06782521370921722,
+"quality": 0.1165,
+"volume": 357,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T19:50:59Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "0099I2E2EL",
+"kind": "winner",
+"place": "UT",
+"title": "Which party will win the 2028 presidential election in Utah?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-RcIC9h6Ayg",
+"real_money": false,
+"dem": 0.16,
+"rep": 0.8060688797893799,
+"p": 0.16561966061351943,
+"quality": 0.1505,
+"volume": 291,
+"liquidity": 100,
+"traders": 7,
+"spread": null,
+"last_trade": "2026-12-28T02:14:29Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "dpgdNLRRs5",
+"kind": "winner",
+"place": "ID",
+"title": "Which party will win the 2028 presidential election in Idaho?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-QSNUN5Nz6p",
+"real_money": false,
+"dem": 0.04651089250106896,
+"rep": 0.91342030716121,
+"p": 0.048452318788505186,
+"quality": 0.1408,
+"volume": 419,
+"liquidity": 100,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:09:28Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "Ndg8IlQLPl",
+"kind": "nomination",
+"place": "D",
+"title": "Who will be the Democratic nominee, and will they win the 2028 presidential election?",
+"url": "https://manifold.markets/Zev/who-will-be-the-democratic-nominee-0yu0u5nSu5",
+"real_money": false,
+"dem": null,
+"rep": null,
+"p": null,
+"quality": 0.0,
+"volume": 424,
+"liquidity": 550,
+"traders": 11,
+"spread": null,
+"last_trade": "2026-12-27T20:09:33Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "This market resolves to the option that correctly identifies the 2028 Democratic presidential nominee and whether they win the 2028 U.S. presidential election.\n\nDemocratic Nominee: The individual who officially secures the Democratic Party's presidential nomination at the 2028 Democratic National Co",
+"answers": [
+[
+"Jon Ossoff is the Democratic nominee and WINS the presidency",
+0.1624
+],
+[
+"Someone else is the Democratic nominee and that person WINS the presidency",
+0.1159
+],
+[
+"Jon Ossoff is the Democratic nominee and DOES NOT WIN the presidency",
+0.0944
+],
+[
+"Someone else is the Democratic nominee and that person DOES NOT WIN the presidency",
+0.0774
+],
+[
+"Gavin Newsom is the Democratic nominee and WINS the presidency",
+0.0574
+],
+[
+"Gavin Newsom is the Democratic nominee and DOES NOT WIN the presidency",
+0.055
+],
+[
+"AOC is the Democratic nominee and WINS the presidency",
+0.0523
+],
+[
+"AOC is the Democratic nominee and DOES NOT WIN the presidency",
+0.0499
+]
+]
+},
+{
+"provider": "Manifold",
+"id": "dtcNCqg09A",
+"kind": "winner",
+"place": "PA",
+"title": "Which party will win Pennsylvania in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-pennsylvania-i",
+"real_money": false,
+"dem": 0.6422624073338588,
+"rep": 0.35372760817566995,
+"p": 0.6448482387700343,
+"quality": 0.1667,
+"volume": 9111,
+"liquidity": 10000,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-12-27T02:17:01Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Pennsylvania's electoral votes in the November 7, 2028 election, however Pennsylvania awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "CN95Elns9t",
+"kind": "winner",
+"place": "SD",
+"title": "Which party will win South Dakota in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-south-dakota-i",
+"real_money": false,
+"dem": 0.05896014057077818,
+"rep": 0.9304650655061084,
+"p": 0.05959029566727704,
+"quality": 0.1297,
+"volume": 223,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T01:19:45Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets South Dakota's electoral votes in the November 7, 2028 election, however South Dakota awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "8uOl9NEgzQ",
+"kind": "winner",
+"place": "HI",
+"title": "Which party will win the 2028 presidential election in Hawaii?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-8d0O62S0Il",
+"real_money": false,
+"dem": 0.9062708148964893,
+"rep": 0.05077489636659623,
+"p": 0.9469462160803325,
+"quality": 0.1297,
+"volume": 391,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:25Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "EuU28RzAqR",
+"kind": "winner",
+"place": "IL",
+"title": "Which party will win the 2028 presidential election in Illinois?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-cCUSU0hRLS",
+"real_money": false,
+"dem": 0.9062708148819036,
+"rep": 0.05077489641995311,
+"p": 0.9469462160267301,
+"quality": 0.1297,
+"volume": 289,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:35Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "c5R68SUuyR",
+"kind": "winner",
+"place": "WA",
+"title": "Which party will win the 2028 presidential election in Washington?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-L9gz0cc89p",
+"real_money": false,
+"dem": 0.906282396206521,
+"rep": 0.05076023503836679,
+"p": 0.946961364748883,
+"quality": 0.1297,
+"volume": 411,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:03:25Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "ulRdlQIZg2",
+"kind": "winner",
+"place": "RI",
+"title": "Which party will win the 2028 presidential election in Rhode Island?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-SuZEu9APAZ",
+"real_money": false,
+"dem": 0.9059834278980493,
+"rep": 0.05092803034053806,
+"p": 0.9467787433183393,
+"quality": 0.1297,
+"volume": 407,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:03:29Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "Ay0u92zyqg",
+"kind": "winner",
+"place": "DE",
+"title": "Which party will win the 2028 presidential election in Delaware?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-Qhsud9ERh6",
+"real_money": false,
+"dem": 0.9062708146660753,
+"rep": 0.05077489654113417,
+"p": 0.9469462158948634,
+"quality": 0.1165,
+"volume": 385,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:09:37Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "PREgpUZdpp",
+"kind": "winner",
+"place": "LA",
+"title": "Which party will win the 2028 presidential election in Louisiana?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-pZh9OpdcsO",
+"real_money": false,
+"dem": 0.05077489654113417,
+"rep": 0.9062708146660753,
+"p": 0.053053784105136566,
+"quality": 0.1165,
+"volume": 385,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:09:26Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "Z5ntQsN2LI",
+"kind": "winner",
+"place": "CT",
+"title": "Which party will win the 2028 presidential election in Connecticut?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-6Q9z6ygqEh",
+"real_money": false,
+"dem": 0.9062708146660753,
+"rep": 0.05077489654113417,
+"p": 0.9469462158948634,
+"quality": 0.1165,
+"volume": 385,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:09:34Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "zUqALQ62dL",
+"kind": "winner",
+"place": "WI",
+"title": "Which party will win Wisconsin in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-wisconsin-in-t",
+"real_money": false,
+"dem": 0.6446228429582368,
+"rep": 0.35446714854829137,
+"p": 0.645209989528781,
+"quality": 0.1297,
+"volume": 4479,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T02:17:29Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Wisconsin's electoral votes in the November 7, 2028 election, however Wisconsin awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it f",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "Zn9hNCQu02",
+"kind": "winner",
+"place": "OR",
+"title": "Which party will win the 2028 presidential election in Oregon?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-c9tnhP0Udc",
+"real_money": false,
+"dem": 0.91,
+"rep": 0.048677962427074874,
+"p": 0.949223864180796,
+"quality": 0.1297,
+"volume": 391,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:38Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "RZ9ISZCPIl",
+"kind": "winner",
+"place": "MI",
+"title": "Which party will win Michigan in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-michigan-in-th",
+"real_money": false,
+"dem": 0.6656879077549154,
+"rep": 0.3329629026664806,
+"p": 0.666587260339796,
+"quality": 0.1391,
+"volume": 6089,
+"liquidity": 10000,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-20T21:29:27Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Michigan's electoral votes in the November 7, 2028 election, however Michigan awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it fol",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "Pds8QhlUuR",
+"kind": "winner",
+"place": "NJ",
+"title": "Which party will win the 2028 presidential election in New Jersey?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-Zg9ClUOQcL",
+"real_money": false,
+"dem": 0.8104721136324528,
+"rep": 0.12999999999999998,
+"p": 0.8617715526961329,
+"quality": 0.1297,
+"volume": 141,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:13Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "d2URcq8Nsz",
+"kind": "winner",
+"place": "KY",
+"title": "Which party will win the 2028 presidential election in Kentucky?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-t58NcIhShI",
+"real_money": false,
+"dem": 0.05001530579774102,
+"rep": 0.9076102358965669,
+"p": 0.05222845843193565,
+"quality": 0.1165,
+"volume": 387,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:03:23Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "dLCgElSShN",
+"kind": "winner",
+"place": "CA",
+"title": "Which party will win the 2028 presidential election in California?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-t0N5Zp2UIt",
+"real_money": false,
+"dem": 0.8495305092960825,
+"rep": 0.07353823669565902,
+"p": 0.9203328711810627,
+"quality": 0.1165,
+"volume": 327,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T19:51:08Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "sIyzI9c6IO",
+"kind": "winner",
+"place": "MD",
+"title": "Which party will win the 2028 presidential election in Maryland?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-9U6UOSPgp0",
+"real_money": false,
+"dem": 0.9076102360227701,
+"rep": 0.05001530572696466,
+"p": 0.9477715416449954,
+"quality": 0.1165,
+"volume": 189,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-27T20:03:17Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "IglANsO0CS",
+"kind": "winner",
+"place": "NE",
+"title": "Which party will win the 2028 presidential election in Nebraska?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-nNNz5L9gq9",
+"real_money": false,
+"dem": 0.06684438745449886,
+"rep": 0.903155612545501,
+"p": 0.06891173964381327,
+"quality": 0.1297,
+"volume": 398,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T20:09:37Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever wins the statewide popular vote in Nebraska according to associated press.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "ycd0pN8y8A",
+"kind": "winner",
+"place": "OH",
+"title": "Which party will win Ohio in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-ohio-in-the-20",
+"real_money": false,
+"dem": 0.31424115019188503,
+"rep": 0.6811166342314524,
+"p": 0.3157067288863786,
+"quality": 0.159,
+"volume": 2744,
+"liquidity": 10000,
+"traders": 8,
+"spread": null,
+"last_trade": "2026-12-22T01:30:45Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Ohio's electoral votes in the November 7, 2028 election, however Ohio awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follows wha",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "qRhlLzhIuA",
+"kind": "winner",
+"place": "CO",
+"title": "Which party will win Colorado in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-colorado-in-th",
+"real_money": false,
+"dem": 0.9302975805984369,
+"rep": 0.06698961737412494,
+"p": 0.9328281587186603,
+"quality": 0.0224,
+"volume": 6088,
+"liquidity": 10000,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-11-10T10:02:23Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Colorado's electoral votes in the November 7, 2028 election, however Colorado awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it fol",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "yzUQLLu2p0",
+"kind": "winner",
+"place": "MA",
+"title": "Which party will win the 2028 presidential election in Massachusetts?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-LPnEIht8uP",
+"real_money": false,
+"dem": 0.9041028658074141,
+"rep": 0.04794856709629301,
+"p": 0.949636579034336,
+"quality": 0.1408,
+"volume": 227,
+"liquidity": 100,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T01:19:58Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "5PZ6nOAuL6",
+"kind": "winner",
+"place": "VA",
+"title": "Which party will win Virginia in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-virginia-in-th",
+"real_money": false,
+"dem": 0.854868820204352,
+"rep": 0.14344832751733996,
+"p": 0.8563098632085903,
+"quality": 0.1297,
+"volume": 5627,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-26T16:53:04Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Virginia's electoral votes in the November 7, 2028 election, however Virginia awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it fol",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "EUsAQ995yt",
+"kind": "winner",
+"place": "VT",
+"title": "Which party will win Vermont in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-vermont-in-the",
+"real_money": false,
+"dem": 0.9802199178554298,
+"rep": 0.010115504007821886,
+"p": 0.9897857798635635,
+"quality": 0.1069,
+"volume": 204,
+"liquidity": 10000,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-17T05:23:22Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Vermont's electoral votes in the November 7, 2028 election, however Vermont awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follo",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "glczdn2q09",
+"kind": "winner",
+"place": "AK",
+"title": "Which party will win the 2028 presidential election in Alaska?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-dqIz6NEA8E",
+"real_money": false,
+"dem": 0.1916754092733523,
+"rep": 0.7300000000000001,
+"p": 0.20796411333624376,
+"quality": 0.1667,
+"volume": 253,
+"liquidity": 100,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-12-27T19:53:25Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "ZIQps8NRhA",
+"kind": "winner",
+"place": "ME",
+"title": "Which party will win Maine in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-maine-in-the-2",
+"real_money": false,
+"dem": 0.8656205124417166,
+"rep": 0.13364669307611143,
+"p": 0.8662552995453757,
+"quality": 0.0629,
+"volume": 8839,
+"liquidity": 10000,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-11-27T04:44:10Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Maine's two statewide electoral votes in the November 7, 2028 election, however Maine awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "pPONIpP0hC",
+"kind": "winner",
+"place": "AL",
+"title": "Which party will win the 2028 presidential election in Alabama?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-sOUt2llZqC",
+"real_money": false,
+"dem": 0.0767519418943597,
+"rep": 0.9060767156608841,
+"p": 0.07809290185460994,
+"quality": 0.1408,
+"volume": 300,
+"liquidity": 100,
+"traders": 6,
+"spread": null,
+"last_trade": "2026-12-27T20:03:46Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "PS892Pgcdn",
+"kind": "winner",
+"place": "KS",
+"title": "Which party will win Kansas in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-kansas-in-the",
+"real_money": false,
+"dem": 0.1221720660785581,
+"rep": 0.8731777383687791,
+"p": 0.12274284430727699,
+"quality": 0.09,
+"volume": 2042,
+"liquidity": 10000,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-11-27T04:37:05Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Kansas's electoral votes in the November 7, 2028 election, however Kansas awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follows",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "sNzuhCSgtR",
+"kind": "winner",
+"place": "NY",
+"title": "Which party will win the 2028 presidential election in New York?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-PzZ8IEusyE",
+"real_money": false,
+"dem": 0.8925799673986091,
+"rep": 0.05576758911095754,
+"p": 0.9411949883477186,
+"quality": 0.1003,
+"volume": 162,
+"liquidity": 100,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-12-27T20:03:47Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "hgEgEL5SEu",
+"kind": "winner",
+"place": "IA",
+"title": "Which party will win the 2028 presidential election in Iowa?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-h2Q0L2E2UP",
+"real_money": false,
+"dem": 0.303132655927704,
+"rep": 0.64,
+"p": 0.32141041244036905,
+"quality": 0.1297,
+"volume": 114,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-27T19:54:35Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "t2nqpLENQl",
+"kind": "winner",
+"place": "GA",
+"title": "Which party will win Georgia in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-georgia-in-the",
+"real_money": false,
+"dem": 0.6413605270582903,
+"rep": 0.3544077656820778,
+"p": 0.6440861109297397,
+"quality": 0.2051,
+"volume": 7555,
+"liquidity": 10000,
+"traders": 16,
+"spread": null,
+"last_trade": "2026-12-27T02:13:49Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Georgia's electoral votes in the November 7, 2028 election, however Georgia awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follo",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "ECCcOUOnlO",
+"kind": "winner",
+"place": "NV",
+"title": "Which party will win Nevada in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nevada-in-the",
+"real_money": false,
+"dem": 0.6204210255258171,
+"rep": 0.3743939729086338,
+"p": 0.6236546759972247,
+"quality": 0.1486,
+"volume": 4054,
+"liquidity": 10000,
+"traders": 7,
+"spread": null,
+"last_trade": "2026-12-20T21:30:00Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Nevada's electoral votes in the November 7, 2028 election, however Nevada awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follows",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "EdcpOnUqPQ",
+"kind": "winner",
+"place": "FL",
+"title": "Which party will win Florida in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-florida-in-the",
+"real_money": false,
+"dem": 0.1618255072741684,
+"rep": 0.8334928888817441,
+"p": 0.16258667367062218,
+"quality": 0.153,
+"volume": 2294,
+"liquidity": 10000,
+"traders": 9,
+"spread": null,
+"last_trade": "2026-12-17T05:28:12Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Florida's electoral votes in the November 7, 2028 election, however Florida awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follo",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "NddRhpNytp",
+"kind": "winner",
+"place": "NE1",
+"title": "Which party will win Nebraska's 1st District (NE-1) in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nebraskas-1st",
+"real_money": false,
+"dem": 0.06235340902316247,
+"rep": 0.9277376069971964,
+"p": 0.0629774515819668,
+"quality": 0.0078,
+"volume": 3,
+"liquidity": 10000,
+"traders": 1,
+"spread": null,
+"last_trade": "2026-11-06T20:16:25Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets the electoral vote of Nebraska's 1st congressional district (NE-1) in the November 7, 2028 election. N/A if Nebraska no longer awards an electoral vote by district, or has no 1st district.\n\nOnly the party matters: a ticket on the Democratic ",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "9QO5yAzyy6",
+"kind": "winner",
+"place": "IN",
+"title": "Which party will win Indiana in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-indiana-in-the",
+"real_money": false,
+"dem": 0.06825906201096912,
+"rep": 0.9259605181763908,
+"p": 0.06865592206311784,
+"quality": 0.128,
+"volume": 230,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-20T21:28:43Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Indiana's electoral votes in the November 7, 2028 election, however Indiana awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follo",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "Oy0uCNNg9I",
+"kind": "winner",
+"place": "TX",
+"title": "Which party will win Texas in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-texas-in-the-2",
+"real_money": false,
+"dem": 0.4700000000000002,
+"rep": 0.5252103196731972,
+"p": 0.47226198393354346,
+"quality": 0.2462,
+"volume": 7727,
+"liquidity": 10000,
+"traders": 29,
+"spread": null,
+"last_trade": "2026-12-27T09:20:15Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Texas's electoral votes in the November 7, 2028 election, however Texas awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follows w",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "N99tAp9UCA",
+"kind": "winner",
+"place": "NE3",
+"title": "Which party will win Nebraska's 3rd District (NE-3) in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nebraskas-3rd",
+"real_money": false,
+"dem": 0.01051460373033413,
+"rep": 0.9796628313764633,
+"p": 0.010618908649640213,
+"quality": 0.0078,
+"volume": 3,
+"liquidity": 10000,
+"traders": 1,
+"spread": null,
+"last_trade": "2026-11-06T20:16:25Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets the electoral vote of Nebraska's 3rd congressional district (NE-3) in the November 7, 2028 election. N/A if Nebraska no longer awards an electoral vote by district, or has no 3rd district.\n\nOnly the party matters: a ticket on the Democratic ",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "qqs0tdElsy",
+"kind": "winner",
+"place": "TN",
+"title": "Which party will win Tennessee in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-tennessee-in-t",
+"real_money": false,
+"dem": 0.04147941260726605,
+"rep": 0.9520335805539907,
+"p": 0.04175024674340977,
+"quality": 0.1191,
+"volume": 131,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-17T05:24:09Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Tennessee's electoral votes in the November 7, 2028 election, however Tennessee awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it f",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "98C5qnt2uh",
+"kind": "winner",
+"place": "ME1",
+"title": "Which party will win Maine's 1st District (ME-1) in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-maines-1st-dis",
+"real_money": false,
+"dem": 0.98,
+"rep": 0.009999999999999969,
+"p": 0.98989898989899,
+"quality": 0.0078,
+"volume": 2,
+"liquidity": 10000,
+"traders": 1,
+"spread": null,
+"last_trade": "2026-11-06T19:48:06Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets the electoral vote of Maine's 1st congressional district (ME-1) in the November 7, 2028 election. N/A if Maine no longer awards an electoral vote by district, or has no 1st district.\n\nOnly the party matters: a ticket on the Democratic or Rep",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "LQzugAuNny",
+"kind": "winner",
+"place": "DC",
+"title": "Which party will win the District of Columbia in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-the-district-o",
+"real_money": false,
+"dem": 0.9800021565678371,
+"rep": 0.01022544728958628,
+"p": 0.9896736394241554,
+"quality": 0.1165,
+"volume": 104,
+"liquidity": 10000,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-23T17:01:25Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets the District of Columbia's electoral votes in the November 7, 2028 election, however the District of Columbia awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are re",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "I0RhNQPtd6",
+"kind": "winner",
+"place": "MO",
+"title": "Which party will win the 2028 presidential election in Missouri?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-Ol6Ln8uuPy",
+"real_money": false,
+"dem": 0.1434402722133576,
+"rep": 0.8004601336846837,
+"p": 0.15196547359981938,
+"quality": 0.1108,
+"volume": 660,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-18T23:05:44Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "6Ilzq5Lctg",
+"kind": "winner",
+"place": "NH",
+"title": "Which party will win the 2028 presidential election in New Hampshire?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-I6nSNpCQhO",
+"real_money": false,
+"dem": 0.8059876913078998,
+"rep": 0.1391350790510933,
+"p": 0.8527862374977544,
+"quality": 0.0918,
+"volume": 137,
+"liquidity": 100,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-12-06T01:55:18Z",
+"closes": "2028-11-07T23:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "tCz5c9ROSt",
+"kind": "winner",
+"place": "MN",
+"title": "Which party will win Minnesota in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-minnesota-in-t",
+"real_money": false,
+"dem": 0.8003609648124306,
+"rep": 0.19827492144940376,
+"p": 0.8014542395511134,
+"quality": 0.157,
+"volume": 8840,
+"liquidity": 10000,
+"traders": 8,
+"spread": null,
+"last_trade": "2026-12-20T21:30:15Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Minnesota's electoral votes in the November 7, 2028 election, however Minnesota awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it f",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "9pyRSU5A6n",
+"kind": "popular",
+"place": "US",
+"title": "Which party will win the popular vote in the 2028 Presidential election?",
+"url": "https://manifold.markets/AmmonLam/which-party-will-win-the-popular-vo-CS00zSdhtC",
+"real_money": false,
+"dem": 0.8957593175538634,
+"rep": 0.10424068244613666,
+"p": 0.8957593175538634,
+"quality": 0.2552,
+"volume": 47084,
+"liquidity": 10000,
+"traders": 33,
+"spread": null,
+"last_trade": "2026-12-23T07:11:55Z",
+"closes": "2028-10-31T22:59:00Z",
+"rules": "",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "9zA8lRA6On",
+"kind": "winner",
+"place": "NC",
+"title": "Which party will win North Carolina in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-north-carolina",
+"real_money": false,
+"dem": 0.6240100409308628,
+"rep": 0.37112928220363656,
+"p": 0.6270579670847997,
+"quality": 0.191,
+"volume": 9236,
+"liquidity": 10000,
+"traders": 13,
+"spread": null,
+"last_trade": "2026-12-27T02:16:56Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets North Carolina's electoral votes in the November 7, 2028 election, however North Carolina awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another sy",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "AOp2h6CAtq",
+"kind": "winner",
+"place": "MS",
+"title": "Which party will win the 2028 presidential election in Mississippi?",
+"url": "https://manifold.markets/Jack1/which-party-will-win-the-2028-presi-0QpS8LUZdP",
+"real_money": false,
+"dem": 0.09349251069811275,
+"rep": 0.8933784562940663,
+"p": 0.0947363067970908,
+"quality": 0.1374,
+"volume": 609,
+"liquidity": 100,
+"traders": 8,
+"spread": null,
+"last_trade": "2026-12-14T08:17:59Z",
+"closes": "2028-11-07T10:59:00Z",
+"rules": "Resolves yes to whoever the associated press declares the winner of this state in the 2028 us presidential election.\n\n2028 United States presidential election - Wikipedia \n\n[link preview]",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "SlSAdIC22S",
+"kind": "winner",
+"place": "SC",
+"title": "Which party will win South Carolina in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-south-carolina",
+"real_money": false,
+"dem": 0.12235773887372206,
+"rep": 0.8730873177701979,
+"p": 0.1229176216779291,
+"quality": 0.07,
+"volume": 463,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-11-27T04:36:40Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets South Carolina's electoral votes in the November 7, 2028 election, however South Carolina awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another sy",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "UIhNLC5q5A",
+"kind": "winner",
+"place": "AZ",
+"title": "Which party will win Arizona in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-arizona-in-the",
+"real_money": false,
+"dem": 0.6201021896845511,
+"rep": 0.3791552613504831,
+"p": 0.6205629880890526,
+"quality": 0.0552,
+"volume": 4792,
+"liquidity": 10000,
+"traders": 5,
+"spread": null,
+"last_trade": "2026-11-21T03:31:57Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets Arizona's electoral votes in the November 7, 2028 election, however Arizona awards them: by its own vote, by the national popular vote under an interstate compact, or any other way. If electoral votes are replaced by another system, it follo",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "NIgP5tpLLg",
+"kind": "winner",
+"place": "ME2",
+"title": "Which party will win Maine's 2nd District (ME-2) in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-maines-2nd-dis",
+"real_money": false,
+"dem": 0.17537438896100488,
+"rep": 0.8184672359058445,
+"p": 0.17646110262739376,
+"quality": 0.115,
+"volume": 282,
+"liquidity": 10000,
+"traders": 4,
+"spread": null,
+"last_trade": "2026-12-20T21:27:55Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets the electoral vote of Maine's 2nd congressional district (ME-2) in the November 7, 2028 election. N/A if Maine no longer awards an electoral vote by district, or has no 2nd district.\n\nOnly the party matters: a ticket on the Democratic or Rep",
+"answers": null
+},
+{
+"provider": "Manifold",
+"id": "OC5OttquC6",
+"kind": "electoral_votes",
+"place": "US",
+"title": "Open Answer: What will be the (absolute) Electoral College margin in the 2028 US Presidential Election?",
+"url": "https://manifold.markets/4fa/open-answer-what-will-be-the-absolu-QlLSuSU5lR",
+"real_money": false,
+"dem": null,
+"rep": null,
+"p": null,
+"quality": 0.0,
+"volume": 135,
+"liquidity": 100,
+"traders": 4,
+"spread": null,
+"last_trade": "2025-10-25T21:46:54Z",
+"closes": "2028-12-18T22:59:00Z",
+"rules": "Electoral College margin = the winning candidate's electoral votes minus the second place's electoral votes.\n\nAnswers will be resolved based on the actual Electoral College votes, not electors' pledges. Unfaithful electors may impact the outcome.\n\n",
+"answers": [
+[
+"180 or fewer (0-180)",
+0.8414
+],
+[
+"160 or fewer (0-160)",
+0.6876
+],
+[
+"140 or fewer (0-140)",
+0.6497
+],
+[
+"120 or fewer (0-120)",
+0.6062
+],
+[
+"100 or fewer (0-100)",
+0.4558
+],
+[
+"80 or fewer (0-80)",
+0.4098
+],
+[
+"60 or fewer (0-60)",
+0.3717
+],
+[
+"40 or fewer (0-40)",
+0.3378
+]
+]
+},
+{
+"provider": "Manifold",
+"id": "IgdAISyOgZ",
+"kind": "winner",
+"place": "NE2",
+"title": "Which party will win Nebraska's 2nd District (NE-2) in the 2028 presidential election?",
+"url": "https://manifold.markets/ManifoldPolitics/which-party-will-win-nebraskas-2nd",
+"real_money": false,
+"dem": 0.9083773337915106,
+"rep": 0.0913701813153921,
+"p": 0.9086067432679521,
+"quality": 0.0991,
+"volume": 18527,
+"liquidity": 10000,
+"traders": 3,
+"spread": null,
+"last_trade": "2026-12-20T21:31:48Z",
+"closes": "2028-11-08T12:00:00Z",
+"rules": "Resolves to the party of the presidential ticket that gets the electoral vote of Nebraska's 2nd congressional district (NE-2) in the November 7, 2028 election. N/A if Nebraska no longer awards an electoral vote by district, or has no 2nd district.\n\nOnly the party matters: a ticket on the Democratic ",
 "answers": null
 }
 ]
