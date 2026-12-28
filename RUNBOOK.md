@@ -337,7 +337,7 @@ A failed run means "somebody should look", not "the site is down". The page alwa
 | The PollyVote's 2028 forecast was not read (The Margin) | Its table was there but not in the shape of its 2024 one (two candidates, shares adding to 100, electoral votes adding to no more than 538), or the site did not answer. "No 2028 forecast yet" with a 404 is the ordinary state until it publishes one | Nothing the forecast uses; the last reading stays. If it has published 2028 somewhere else, or in a new layout, point `POLLYVOTE_URL` at it or teach `pollyvote` in `update.py` the layout (the tests hold its 2024 table) |
 | The special elections to the House were not read from Wikipedia (The Margin) | The list of special elections did not answer or changed shape (`specials.py`) | Nothing the forecast uses: the last reading stays on the Research tab and the next day's run tries again. A special's page whose results boxes cannot be read shows as left out, with its reason |
 | The polls of the 2028 nomination races were not read from Wikipedia (The Margin) | A page of the 2028 national polls did not answer, or its tables changed shape so that no poll could be read (`frontrunners.py`: a table needs a column of poll sources, one of dates and at least three candidates) | Nothing the forecast uses: the last reading stays on the Research tab and the next day's run tries again. If the tables changed, teach `polls` in `frontrunners.py` the new layout (the tests hold a cut of the real pages, `tests/fixtures/primary_polls_2028.json`) |
-| For the Research tab's issues and leaders study, a source was not read (The Margin) | The page of monthly Strength In Numbers/Verasight reports or Gallup's trend page did not answer or changed shape, or a report's dates or answers did not make sense (`issues.py`) | Nothing the forecast uses: the polls held stay, the study says when the last one was, and the next day's run tries again. If a report is laid out in a new way, teach `report` in `issues.py` (the tests hold each layout so far), or add its line to `data/issues/monthly.csv` by hand, with the report's id from its address |
+| Of the polls on the issues, a source was not read (The Margin) | The page of monthly Strength In Numbers/Verasight reports or Gallup's trend page did not answer or changed shape, or a report's dates or answers did not make sense (`issues.py`) | Until July 30, 2028, nothing the forecast uses. After it, the forecast goes on with the polls held: those of the last 90 days, or else the last one up to a year old. The next day's run tries again, and after a week without a good look the day's first run is marked failed. If a report is laid out in a new way, teach `report` in `issues.py` (the tests hold each layout so far), or add its line to `data/issues/monthly.csv` by hand, with the report's id from its address: the next hourly check uses it |
 | Graefe's Issues and Leaders forecast of 2028 was not read (The Margin) | Its table was there but not in the shape of its 2024 one, or the site did not answer. "There is no ... yet" with a 404 is the ordinary state until he publishes it, in 2024 in February | Nothing the forecast uses. If he has published it somewhere else, point `GRAEFE_URL` in `update.py` at it |
 | The repository changed while this run was working | Two runs overlapped. The later one's result was dropped | Nothing: the next run starts from the new state |
 | What was computed does not look right (The Margin) | The presidential forecast's own numbers failed a check before it was kept or published (`output_checks.py`): a chance outside 0 to 1, a state outside its 80% interval, electoral votes not adding to 538, a distribution that does not add up. The run is marked failed at once | The forecast in place is the last good one. The log names the numbers; it means a fault in the model or an input it accepted, not a source that stopped answering |
@@ -386,7 +386,7 @@ known; no other source publishes such polls in a form a program can read. So whe
 better or the stronger leader, add a line to `the-margin/data/issues/leaders.csv` (the last day of interviews, the
 pollster, the Democrat's percentage, the Republican's, the address it was published at) and commit it. The next day's run
 uses the polls of the last 90 days. Without any, the estimate goes on with the issues alone and says so. Nothing in The
-Margin's forecast depends on it.
+Margin's forecast depends on it: of Graefe's two questions the forecast reads only the one about the issues.
 
 ### Once, on November 1, 2028: Misery and Momentum's official call
 
@@ -412,13 +412,14 @@ nomination reader makes of the live pages for 2016, 2020, 2024 and 2028. Use the
 
 The published forecast is `model.SET` in `the-margin/model.py` with the approval allowance in `data/inputs.json`
 (`approval_drift`, 15): the version approved on November 25 and 26, 2026, with no weight for Fifty-Two Keys or prediction
-markets. It is not changed before the election except to fix a fault. `PREVIOUS`, `CANDIDATE`,
+markets, and, from December 28, 2026, with which party people trust on the issues over the last hundred days
+(`issues_weight`). It is not changed before the election except to fix a fault or on evidence written up in `STATUS.md`. `PREVIOUS`, `CANDIDATE`,
 `HYBRID` and `STRUCTURAL` beside it are run on every forecast and written to the data file and the archive, never to the
 page, so that they can be scored beside the official one afterwards.
 
-If a fault has to be fixed: change the code, add a line to `data/methods.json` saying what changed and why, run
+If it has to be changed: change the code, add a line to `data/methods.json` saying what changed and why, run
 `python backtest.py` (this rewrites `data/backtest.csv`, which `tests/test_model.py` guards), then `python checks.py`,
-`python status.py` and `python update.py --force`. The archive keeps every earlier forecast as it was, the page marks the
+`python interval_study.py --quick`, `python market_study.py`, `python status.py` and `python update.py --force`. The archive keeps every earlier forecast as it was, the page marks the
 day on its history chart, and the next check publishes a forecast whose reason reads "the method".
 
 The keys' rules in `misery-and-momentum` are locked (`locked_keys.csv`, `tests/test_model.py`). Tipping Point's two models follow their

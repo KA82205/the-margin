@@ -49,6 +49,10 @@ def test_fingerprint_changes_only_with_what_the_forecast_reads():
     assert moved(sp2=dict(SP, polls=[{'place': 'PA', 'dem2': 51.0}])) == ['state polls']
     assert moved(sp2=dict(SP, state_questions=[{'place': 'PA', 'usable': False}])) == ['state polls']        # a poll that is listed and not used still changes the page
     assert moved(day='2026-11-26') == ['day']
+    # which party people trust on the issues is news only while it counts: from the day after July 30, 2028
+    trust = lambda day, dem: U.fingerprint(day, nc, dict(inp, issues={'dem': dem}), SP)
+    for day in ('2026-12-28', '2028-07-30'): assert trust(day, 54.3) == trust(day, 51.0)
+    a, b = trust('2028-07-31', 54.3), trust('2028-07-31', 51.0); assert [k for k in a if a[k] != b[k]] == ['polls on the issues']
 
 
 def test_small_moves_in_the_odds_are_not_news():
@@ -323,7 +327,7 @@ def test_the_pollyvote_is_looked_for_once_a_day_and_never_touches_the_forecast()
         U.get = real; polls.main = real_polls; U.PV.clear(); U.LW.clear(); U.ECON.clear(); U.ECONOMY = lambda: []
 
 
-def test_the_polls_on_the_issues_and_graefes_forecast_are_read_once_a_day_and_never_touch_the_forecast():
+def test_the_polls_on_the_issues_and_graefes_forecast_are_read_once_a_day():
     import urllib.error
     held = {k: v for k, v in inputs().items() if k != 'graefe_2028'}; real = U.get; asked, looked = [], []
     import polls; real_polls = polls.main; polls.main = lambda argv: 0; clear = lambda: [x.clear() for x in (U.ISS, U.GRF, U.PV, U.LW, U.ECON)]
@@ -341,6 +345,8 @@ def test_the_polls_on_the_issues_and_graefes_forecast_are_read_once_a_day_and_ne
         _, inp, _, failed = U.read(held, '2028-06-15', True, False, economy=True); U.read(held, '2028-06-15', True, False, economy=True)
         assert asked == [1] and looked == [('2028-06-15', None)] and 'graefe_2028' not in inp and inp['read']['issues'] == '2028-06-15', 'one look a run'
         assert drop(inp) == drop(plain) and not any('issues' in f for f in failed), 'nothing the forecast reads changes'
+        assert 'issues' in inp and U.stale({'read': {'issues': '2028-06-01'}}, '2028-06-15') == [], 'kept with the inputs; an old look is not reported before the polls count'
+        assert U.stale({'read': {'issues': '2028-10-01'}}, '2028-10-09') == ['issues (last read 2028-10-01)'] and U.stale({'read': {'issues': '2028-10-03'}}, '2028-10-09') == []
         pages = [table]; clear(); U.ISSUES = lambda today, names=None: ([], ['Gallup (OSError: down)'])
         with contextlib.redirect_stdout(io.StringIO()) as said: _, inp, _, _ = U.read(held, '2028-06-16', True, False, economy=True)
         assert inp['graefe_2028']['names'] == ['Able', 'Carter'] and inp['graefe_2028']['share'] == [50.24, 49.76] and inp['graefe_2028']['updated'] == 'June 2, 2028, 05:51 PM EST' and inp['graefe_2028']['ev'] is None

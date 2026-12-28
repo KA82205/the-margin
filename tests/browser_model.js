@@ -25,6 +25,11 @@ for (const [p, r] of [[0.692275, 0.3023], [0.4975, 0.4975], [0.5, 0.49], [0.004,
     if (m.mk) fail('market research is still on the Model tab'); if (/market/i.test(m.calc)) fail('markets in the calculation section');
     if (/the national number|the other 97|what polls have been worth/i.test(m.calc)) fail('old phrasing');
     if (m.over > 0) fail('page wider than the screen at ' + vp.width);
+    // the issues: a part of its own, with the weight the forecast gives it, and on the slider's last day beside the polls and the models
+    const q = await p.evaluate(() => { const s = document.getElementById('slider'); s.value = s.max; s.dispatchEvent(new Event('input')); const c = [...document.querySelectorAll('#comp .comp')].pop(); return { part: c.textContent, bar: [...document.querySelectorAll('#wbar i')].map(e => e.textContent), intro: document.getElementById('nat-intro').textContent }; });
+    const end = F.funnel[F.funnel.length - 1], pct = v => Math.round(100 * v) + '%';
+    if (F.inputs.issues) { if (!/^Which party people trust on the issues/.test(q.part) || !/^Five parts/.test(q.intro) || !q.part.includes((100 - F.inputs.issues.trust).toFixed(1))) fail('the issues are not explained: ' + q.intro + q.part.slice(0, 200)); }
+    if (q.bar.length !== 3 || q.bar[0] !== 'Polls ' + pct(end.poll_share) || q.bar[1] !== 'Issues ' + pct(end.issues_share) || !/^Models \d+%$/.test(q.bar[2])) fail('the last day on the slider: ' + q.bar);
     const I = F.inputs, E = I.equation, sum = m.rows.slice(0, -1).reduce((a, r) => a + parseFloat(r[3]), 0);
     if (Math.abs(sum - 100 * 0 - I.national_start) > 0.01) fail('worked calculation ' + sum + ' against ' + I.national_start);
     if (Math.abs(E.party_in_office_share - (100 - I.approval_model)) > 1e-9) fail('the equation shown is not the one the forecast ran');

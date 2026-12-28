@@ -1,7 +1,7 @@
-"""Issues and leaders, for the Research tab's study of Andreas Graefe's model: which side would better handle the issues
-people care about, and which candidate is the stronger leader. Research only: the forecast does not read any of it.
+"""Issues and leaders, after Andreas Graefe's model: which side would better handle the issues people care about, and which
+candidate is the stronger leader.
 
-Two parts.
+Three parts. The forecast reads only the third, and only over the last hundred days; the first two are the Research tab's.
 
 1. The record (research.py's study 12). Graefe's own scores and forecasts (data/issues/scores.csv and published.csv,
    from his papers of 2016 and 2025), and Gallup's question since 1945, "Which political party do you think can do a
@@ -26,6 +26,11 @@ Two parts.
 
    The range is the spread of those elections' results around their average. It narrows only when both halves are
    measured, over the last 100 days, to what the model's own last forecasts have missed by.
+
+3. What the forecast reads (reading, and past for the back-test): the issues alone, from the same polls, through the same
+   equation with the leaders even, as if the vote were held that day. It takes a growing part of what the structural models
+   count for: nothing 100 days out, half on the last day (model.issues_share). The leaders are left out because they did
+   not help: who is seen as the stronger leader misses with the polls of the race, and the issues do not (issues_test.py).
 
 Polls of the two nominees as leaders (data/issues/leaders.csv) are read from the monthly poll if it asks, once the
 nominees are known, or added by hand (RUNBOOK.md).
@@ -218,6 +223,39 @@ def weight(days):
 def now(issues, leaders=EVEN):
     """The party in power's share if the vote were held now."""
     return EVE[0] + EVE[1] * issues + EVE[2] * leaders
+
+
+def reading(day, root=ROOT):
+    """What the forecast reads of the issues on a day (update.py keeps it with the day's inputs): dem, the Democratic share
+    of the two-party vote they point to if the vote were held that day, the leaders even; trust, the Democrats' share of
+    those who named either party; and the polls it is made from. None with no poll of the last year in hand."""
+    day = min(datetime.date.fromisoformat(str(day)[:10]), ELECTION); i, used = in_hand(polls_2028(root), day, PARTY)
+    if i is None: return None
+    held = now(i)
+    return {'dem': round(100 - held if PARTY == 'R' else held, 3), 'trust': round(100 - i if PARTY == 'R' else i, 3),
+            'polls': [{'last': str(p[0]), 'pollster': p[3], 'dem': p[1], 'rep': p[2]} for p in used]}
+
+
+_PAST = {}
+
+
+def past(year, days, others=False):
+    """The same for an election already held, so many days before it: the Democratic share the issues pointed to, from
+    Gallup's reading in hand that day and Graefe's equation fitted to his scores for the elections before. The leaders are
+    where they usually stand: even without a sitting president on the ballot, and otherwise the average of the sitting
+    presidents before. None with no reading in hand. others: fitted to every other election instead, later ones too, for
+    the elections before 1992, which have too few before them."""
+    import numpy as np, pandas as pd, fundamentals as F
+    if not _PAST:
+        t = F.table(); nat = pd.read_csv('data/results.csv').groupby('year').nat2.first(); party = {int(r.year): 'D' if r.deminc else 'R' for r in t.itertuples()}
+        share = {y: (float(nat[y]) if party[y] == 'D' else 100 - float(nat[y])) if y in nat.index else float(t.incvote[t.year == y].iloc[0]) for y in party}
+        _PAST.update(party=party, share=share, scores=pd.read_csv(os.path.join(ROOT, 'scores.csv')), polls=gallup())
+    party, scores = _PAST['party'][year], _PAST['scores']; x = before(year, days, party, _PAST['polls'])[0]
+    if x is None: return None
+    s = scores[scores.year != year] if others else scores[scores.year < year]
+    a, b, c = np.linalg.lstsq(np.column_stack([np.ones(len(s)), s.issues, s.leaders]), s.year.map(_PAST['share']), rcond=None)[0]
+    leaders = EVEN if year in OPEN else float(s.leaders[~s.year.isin(list(OPEN))].mean())
+    held = float(a + b * x + c * leaders); return held if party == 'D' else 100 - held
 
 
 def start(results='data/results.csv', older='data/abramowitz_data.csv'):

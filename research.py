@@ -372,13 +372,17 @@ is_base, is_half = ISU.start(); pub_rows = [r for r in is_rows if r['kind'] == '
 out['issues'] = {'years': is_rows, 'n': len(is_rows), 'miss': miss(is_rows), 'popular': sum(r['popular'] for r in is_rows), 'presidency': sum(r['presidency'] for r in is_rows),
                  'published': {'n': len(pub_rows), 'miss': miss(pub_rows), 'polls_miss': miss(pub_rows, 'polls_miss'), 'closer': sum(abs(r['miss']) < abs(r['polls_miss']) for r in pub_rows)},
                  'by_days': is_dist, 'explained': list(ISU.EXPLAINED), 'first': min(POWER), 'open': {'n': len(is_open), 'mean': round(is_base, 2), 'leaders': round(opened, 1), 'low': round(min(is_v[y] for y in is_open), 1), 'high': round(max(is_v[y] for y in is_open), 1)}}
-# and whether it would make the forecast better: a quarter of the national number given to the best guess in the back-test, and
-# to a plain 50-50 in its place (issues_test.py, which writes data/issues_test.json; tested, not adopted)
+# and whether it would make the forecast better (issues_test.py, which writes data/issues_test.json): first a quarter of the
+# national number given to the best guess at every distance, and to a plain 50-50 in its place (tested, not adopted); then the
+# issues alone, out of the structural models' part, with a share that grows over the last hundred days (adopted)
 is_t = json.load(open('data/issues_test.json')); is_avg = lambda v: round(float(np.mean(list(v.values()))), 3); is_m, is_l, is_r = is_t['main'], is_t['longer'], is_t['main']['runs']
 out['issues']['in_forecast'] = {'share': 25, 'n': len(is_m['by_year']), 'first': min(int(y) for y in is_m['by_year']), 'without': is_avg(is_m['national']['0%']), 'with': is_avg(is_m['national']['25%']), 'even': is_avg(is_m['even']['25%']), 'lean': is_avg(is_m['lean']),
                                 'called': [{d: x['called'] for d, x in is_r[k]['by_days'].items()} for k in ('as it is', 'best guess 25%')], 'p_winner': [is_r[k]['p_winner'] for k in ('as it is', 'best guess 25%')],
                                 'longer': {'n': is_l['n'], 'first': is_l['first'], 'without': is_l['average']['0%'], 'with': is_l['average']['25%'], 'closer': is_l['closer_elections_at_25'], 'further': is_l['further_elections_at_25']},
                                 'late': {'closer': is_m['late']['closer'], 'further': is_m['late']['further'], 'longer': {k: is_l['late'][k] for k in ('without', 'with', 'even', 'closer', 'further')}}}
+is_s = is_t['shift']; is_k = ('without', 'with', 'even', 'closer', 'further')
+out['issues']['shift'] = {'full': is_s['full'], 'start': is_s['start'], 'whole': is_s['whole'], 'called': [is_s['backtest'][k]['late']['called'] for k in ('without', 'with')],
+                          **{r: {'first': is_s[r]['first'], 'n': is_s[r]['n'], 'read': is_s[r]['with_a_reading'], 'picked': is_s[r]['picked'], **{w: {k: is_s[r][w][k] for k in is_k} for w in ('late', 'mid', 'all')}} for r in ('main', 'simple', 'longer')}}
 W_ = out['issues']; D_ = {x['days']: x for x in is_dist}
 # what the page says, checked
 assert W_['n'] == W_['popular'] == 9 and W_['presidency'] == 7 and [r['year'] for r in is_rows if not r['presidency']] == [2000, 2016] and 0.85 <= W_['miss'] < 0.95, 'the tile: 0.9 points; the winner of the vote nine times of nine, the presidency seven, all but 2000 and 2016'
@@ -393,6 +397,12 @@ assert f_['n'] == 5 and f_['with'] < f_['even'] < f_['without'] and (f_['without
 assert f_['called'][0] == f_['called'][1] and set(f_['called'][0].values()) == {4} and abs(f_['p_winner'][0] - f_['p_winner'][1]) < 0.01 and f_['lean'] > 0.3, 'no more winners called: four of five at every distance either way'
 assert f_['longer']['n'] == 13 and abs(f_['longer']['with'] - f_['longer']['without']) < 0.1 and f_['longer']['closer'] <= f_['longer']['further'], 'no difference over the longer record'
 assert (f_['late']['closer'], f_['late']['further']) == (5, 0) and f_['late']['longer']['with'] < f_['late']['longer']['without'] and abs(f_['late']['longer']['with'] - f_['late']['longer']['even']) < 0.05, 'the last two weeks: closer in all five, but over the longer record no more than a plain 50-50 gives'
+h_ = W_['shift']; h2 = {r: h_[r]['late'] for r in ('main', 'simple', 'longer')}
+assert (h2['main']['closer'], h2['main']['further'], h_['main']['n']) == (5, 0, 5) and (h2['simple']['closer'], h2['simple']['further'], h_['simple']['read']) == (7, 1, 8) and (h2['longer']['closer'], h2['longer']['further'], h_['longer']['read']) == (10, 2, 12), 'a growing share: closer in all five, 7 of 8 and 10 of 12'
+assert all(x['with'] < x['without'] - 0.2 for x in h2.values()) and h2['main']['even'] > h2['main']['without'] - 0.05 and all(abs(h2[r]['even'] - h2[r]['with']) < 0.07 for r in ('simple', 'longer')), 'the last two weeks: a gain in each record; a plain 50-50 gives next to none of it in the main one and about as much in the longer ones'
+assert all(h_[r]['all']['with'] < h_[r]['all']['even'] - 0.15 for r in h2), 'with all of the models\' part handed over, the issues beat a plain 50-50 in every record'
+assert all(v['late'] < is_s['main']['late']['without'] for v in is_s['main']['ways'].values()) and h_['main']['all']['with'] < h2['main']['with'] and h_['main']['all']['closer'] == 4, 'every way tried brought the last two weeks down; all of the part did best on average and was closer in four'
+assert h_['called'][0] == h_['called'][1] and round(h_['whole']['main']['with'], 2) >= round(h_['whole']['main']['without'], 2) and h_['whole']['simple']['with'] > h_['whole']['simple']['without'], 'no more winners called; with the leaders in, no gain'
 print('issues', {k: v for k, v in W_.items() if k not in ('years', 'by_days')}, [(r['year'], r['forecast'], r['result'], r['miss'], r['polls_miss']) for r in is_rows], [(x['days'], x['won'], x['n'], x['full'], x['none'], x['faded'], x['corr']) for x in is_dist])
 json.dump(out, open('data/research.json', 'w'), indent=1)
 print('stocks', {k: v for k, v in S_.items() if k != 'years'}, [(x['year'], x['change'], x['net'], x['kept']) for x in sx_rows])

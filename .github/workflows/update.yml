@@ -45,9 +45,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy pandas openpyxl
-      # Only the Research tab's issues and leaders study reads a PDF (issues.py). Without this it keeps the polls it has, and
-      # nothing else changes.
-      - run: pip install pypdf || echo "::warning::pypdf was not installed. New monthly polls for the Research tab's issues and leaders study wait for the next day."
+      # Only the polls on the issues are read from a PDF (issues.py): the forecast uses them over its last hundred days, the
+      # Research tab all along. Without this the polls held stay, and nothing else changes.
+      - run: pip install pypdf || echo "::warning::pypdf was not installed. New monthly polls on the issues wait for the next day."
 
       # The first test fails if the published forecast would come out differently from the one on record.
       - name: Tests

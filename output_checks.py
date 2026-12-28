@@ -84,6 +84,10 @@ def presidential(F):
     ns = F.get('national_from_states') or {}
     for k in ('mean', 'lo', 'hi'): c.share(f'the national vote from the states, {k}', ns.get(k))
     c.order('the national vote from the states', ns.get('lo'), ns.get('mean'), ns.get('hi'))
+    I = F.get('inputs') or {}; w, q, trust = I.get('poll_share'), I.get('issues_share'), (I.get('issues') or {}).get('dem')
+    if q is not None:                         # which party people trust on the issues: a part of the national number of its own, over the last hundred days
+        c.chance('the issues\' share of the national number', q); c.within('what the issues point to', trust, 30, 70, 'a share', none=not q)
+        if c.num(w) and c.num(q): c.need(-1e-9 <= w + q <= 1 + 1e-9, f'the polls and the issues together count for {w + q:.3f} of the national number')
     for k in ('ev_mean', 'ev_median', 'ev_lo', 'ev_hi'): c.within(k, F.get(k), 0, 538, 'a count of electoral votes')
     c.order('electoral votes, median', F.get('ev_lo'), F.get('ev_median'), F.get('ev_hi'))
     c.order('electoral votes, mean', F.get('ev_lo'), F.get('ev_mean'), F.get('ev_hi'))

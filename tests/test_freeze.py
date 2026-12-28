@@ -75,7 +75,7 @@ def test_an_authors_forecast_replaces_the_site_run_in_the_margin():
     assert m3['approval_and_economy'] == three['nowcast']['models']['enns']['demPopular'] and three['nowcast']['model_sources'] == {'enns': "authors' forecast", 'desart': "authors' forecast"}
     assert m3['june_approval'] is not None and m3['net_approval'] == m3['june_approval'] and m3['approval_open'] == 0.0
     # the national starting point is the existing mix: the two authors' figures and the approval equation, each one part
-    assert abs(m3['prior'] - F.mix([m3['approval_and_economy'], m3['approval_equation'], m3['long_range']], [1, 1, m3['long_range_weight']])) < 1e-9
+    assert abs(m3['models'] - F.mix([m3['approval_and_economy'], m3['approval_equation'], m3['long_range']], [1, 1, m3['long_range_weight']])) < 1e-9
     assert M.SET['sims'] == 40000 and abs(o3['p_dem'] + o3['p_rep'] + o3['p_tie'] - 1) < 1e-9 and o3['p_dem'] != three['nowcast']['summary']['pDemWin'], "its own simulated elections, not Tipping Point's chance"
 
 
@@ -110,8 +110,26 @@ def test_after_the_freeze_the_polls_still_move_the_forecast_and_the_models_do_no
 
     # 8. Election Day: it runs, and the polls count for more than they did in September
     o_e, i_e, m_e = run(nc8, '2028-11-07')
-    assert i_e['poll_share'] > i_b['poll_share'] > 0 and 0 < o_e['p_dem'] < 1 and m_e['prior'] == m_b['prior']
+    assert i_e['poll_share'] > i_b['poll_share'] > 0 and 0 < o_e['p_dem'] < 1 and m_e['models'] == m_b['models']
     assert (m_e['approval_and_economy'], m_e['long_range']) == (m_b['approval_and_economy'], m_b['long_range'])
+
+
+def test_the_issues_take_over_half_of_the_models_part_by_the_last_day():
+    nc = R.with_live(stage('6-a-state-poll-in-october')['nowcast'], stage('6-a-state-poll-in-october')['live']); D_ = {'dem': 54.0, 'trust': 59.0, 'polls': [{'last': '2028-10-01', 'pollster': 'A', 'dem': 47, 'rep': 40}]}
+    def at(day, issues): return R.official(dict(inputs(nc), issues=issues), nc, nc, NO_STATE_POLLS, RES, ERRS, T, day)
+    for day, share in (('2028-07-30', 0.0), ('2028-10-10', 0.5 * 72 / 99), ('2028-11-06', 0.5), ('2028-11-07', 0.5)):
+        o, i, m = at(day, D_); o0, i0, m0 = at(day, None)
+        assert abs(m['issues_share'] - share) < 1e-12 and m0['issues_share'] == 0 and i['poll_share'] == i0['poll_share'] and m['models'] == m0['prior'] == m0['models'], 'the polls keep their weight and the models their figure'
+        assert abs(o['national'] - (o0['national'] + (1 - i['poll_share']) * share * (54.0 - m['models']))) < 1e-9 and o['national_sd'] <= o0['national_sd'] + 1e-12
+    a, b = (U.fingerprint('2028-10-10', nc, dict(inputs(nc), issues=x), NO_STATE_POLLS) for x in (D_, dict(D_, dem=52.0))); assert [k for k in a if a[k] != b[k]] == ['polls on the issues']
+    # what moved the forecast: a new poll on the issues is credited to the issues, and the reason names it
+    new = dict(D_, dem=52.0, trust=55.0, polls=[{'last': '2028-10-09', 'pollster': 'B', 'dem': 44, 'rep': 41}]); keep = R.state_poll_file; R.state_poll_file = lambda: NO_STATE_POLLS
+    try: c = R.change(dict(inputs(nc), as_of='2028-10-11', issues=new), nc, RES, ERRS, T, 0.5, since=(dict(inputs(nc), as_of='2028-10-10', issues=D_), nc))
+    finally: R.state_poll_file = keep
+    d = {p['key']: p['d'] for p in c['parts']}; assert d['issues'] < -0.005 and d['polls'] == d['models'] == d['approval'] == 0
+    X = {'oi': dict(inputs(nc), issues=D_), 'ni': dict(inputs(nc), issues=new), 'onc': nc, 'nc': nc}
+    q = R.reasons('2028-10-10', '2028-10-11', X)['issues']; assert q['trust'] == [59.0, 55.0] and [p['pollster'] for p in q['added']] == ['B'] and [p['pollster'] for p in q['aged']] == ['A']
+    assert 'issues' not in R.reasons('2028-07-29', '2028-07-30', X), 'not before it counts'
 
 
 def test_an_authors_forecast_that_arrives_after_the_freeze_replaces_the_stand_in():

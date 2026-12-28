@@ -1,7 +1,8 @@
-"""Would Issues and Leaders make The Margin's forecast better? Research only. Writes data/issues_test.json; the forecast
-does not read it, and nothing here changes the method.
+"""Would Issues and Leaders make The Margin's forecast better? Writes data/issues_test.json. The forecast does not read it.
 
-The model is given a share of the national number, beside what the forecast already uses (the polls, the approval equation,
+Two questions, in the order they were asked.
+
+1. A steady share, at every distance from the election (December 23, 2026). Not adopted. The model is given a share of the national number, beside what the forecast already uses (the polls, the approval equation,
 the approval-and-economy model and, once it counts, the long-range model), and every forecast is scored against the result.
 The shares are tried (10, 20, 25, 33 and 50 percent), not fitted, and everything it is made from comes from before the day of
 the forecast. Three tests:
@@ -25,6 +26,21 @@ with a quarter of the number given to the best guess, against the forecast as it
 What the best guess is made of (counted over the last 300 days, readings of the last 90, its starting point) was chosen on a record
 that includes these elections, so what it gains here is if anything too much.
 
+2. A share that grows as the vote nears, out of what the approval equation and Tipping Point's models count for and never out
+of the polls' (December 28, 2026; `shift` in the file). Adopted: model.SET['issues_weight'], model.issues_share. What gets the
+share is not the best guess above but the issues as they stand on the day, as if the vote were held then, with the leaders at
+their usual score (issues.past). Three records:
+
+    main       The Margin's own national number, 2008 to 2024
+    simple     the polling average and the approval equation, mixed as the forecast mixes them, 1992 to 2024; like the first,
+               with nothing taken from the election being forecast or any later one
+    longer     the same back to 1976, with Graefe's equation fitted to all the other elections (there are too few before 1992)
+
+Nine ways of growing the share were tried (GROW: the share of the models' part on the last day, and how many days out it starts).
+The misses are averaged over the last two weeks (14, 7 and 1 days) and over 90, 60 and 30 days, election by election, beside the
+same with a plain 50-50 in the issues' place. `whole` is his whole model, the leaders measured, which can only be had for the
+last day. `picked` chooses among the nine for each election from the others alone, over the last 90 days.
+
     python issues_test.py
 """
 import json
@@ -35,6 +51,8 @@ DAYS = [250, 200, 150] + B.DAYS
 SHARES = (0.1, 0.2, 0.25, 1 / 3, 0.5)
 LATE = (14, 7, 1)
 RUN = (0.25, 0.5)                    # the shares put through the whole simulation; the national miss is worked out for all
+MID = (90, 60, 30)
+GROW = [(0.5, 30), (1.0, 30), (0.5, 60), (1.0, 60), (0.5, 100), (1.0, 100), (0.25, 300), (0.5, 300), (1.0, 300)]
 
 
 def remember(fn):
@@ -66,8 +84,34 @@ def late(rows):
             'by_year': {int(y): [round(float(x), 3) for x in v] for y, v in m.items()}}
 
 
+def grown(D, full, start, x='x'):
+    """Each forecast's miss with the issues given a share of the models' part that grows from nothing, `start` days out, to
+    `full` on the last day. D: year, days, w (the polls' weight), P (their average), A (the models), x (the issues), dem."""
+    s = (full * (start - D.days) / (start - 1)).clip(lower=0) * D[x].notna()
+    return D.w * D.P + (1 - D.w) * ((1 - s) * D.A + s * D[x].fillna(0)) - D.dem
+
+
+def shifted(D, full, start, days):
+    """The average over elections of the miss without the issues, with them, and with a plain 50-50 in their place."""
+    D = D.assign(even=D.x.where(D.x.isna(), 50.0)); g = D[D.days.isin(days)]
+    each = pd.DataFrame({k: grown(g, *a).abs() for k, a in (('a', (0, start)), ('b', (full, start)), ('c', (full, start, 'even')))}).groupby(g.year).mean()
+    return {'without': round(float(each.a.mean()), 3), 'with': round(float(each.b.mean()), 3), 'even': round(float(each.c.mean()), 3), 'closer': int((each.b < each.a - 1e-9).sum()), 'further': int((each.b > each.a + 1e-9).sum()),
+            'by_year': {int(y): [round(float(v), 3) for v in r] for y, r in zip(each.index, each.values)}}
+
+
+def shift(D, full, start):
+    """One record's answers: the way in use, handing over all of the models' part, every way tried, and the way each election
+    would have been given by the others."""
+    held = D[D.x.notna()]; way = lambda f, s: f'{f:.0%} from {s} days'
+    each = {way(f, s): grown(D, f, s).abs()[D.days <= 90].groupby(D.year).mean() for f, s in GROW}; E = pd.DataFrame(each); none = grown(D, 0, 100).abs()[D.days <= 90].groupby(D.year).mean()
+    picked = [float(E.loc[y, E.drop(index=y).mean().idxmin()]) for y in E.index]
+    return {'first': int(D.year.min()), 'n': int(D.year.nunique()), 'with_a_reading': int(held.year.nunique()), 'late': shifted(D, full, start, LATE), 'mid': shifted(D, full, start, MID),
+            'all': {k: v for k, v in shifted(D, 1.0, start, LATE).items() if k != 'by_year'}, 'ways': {way(f, s): {'late': shifted(D, f, s, LATE)['with'], 'mid': shifted(D, f, s, MID)['with']} for f, s in GROW},
+            'picked': {'without': round(float(none.mean()), 3), 'with': round(float(np.mean(picked)), 3)}}
+
+
 def main():
-    M.error_tables, T.curves = remember(M.error_tables), remember(T.curves)
+    M.error_tables, T.curves = remember(M.error_tables), remember(T.curves); full, start = M.SET['issues_weight']; M.SET['issues_weight'] = None      # the forecast as it was before the issues were in it
     t = F.table(); res = pd.read_csv('data/results.csv'); nat = res.groupby('year').nat2.first().to_dict(); polls = I.gallup()
     party = {int(r.year): 'D' if r.deminc else 'R' for r in t.itertuples()}
     V = {y: (nat[y] if party[y] == 'D' else 100 - nat[y]) if y in nat else float(t.incvote[t.year == y].iloc[0]) for y in party}      # the party in power's share
@@ -144,7 +188,19 @@ def main():
     E = N[(N.days == 1) & N.whole.notna()]
     out['longer']['whole_last_day'] = {'n': int(len(E)), **shares(E, 'whole'), 'polls_alone': round(float((E.polls - E.dem).abs().mean()), 3), 'whole_alone': round(float((E.whole - E.dem).abs().mean()), 3), 'closer_at_25': better(E, 'whole', 0.25),
                                        'by_year': {int(r.year): {'mix': round(r.mix - r.dem, 2), 'polls': round(r.polls - r.dem, 2), 'whole': round(r.whole - r.dem, 2)} for r in E.itertuples()}}
+
+    # ---------------------------------------------------------------- a share that grows as the vote nears
+    now_ = lambda D, others=False: [I.past(int(y), int(d), others) for y, d in zip(D.year, D.days)]
+    A = base[['year', 'days', 'poll_share', 'national_polls', 'fundamentals', 'national_actual']].copy(); A.columns = ['year', 'days', 'w', 'P', 'A', 'dem']; A['P'] = A.P.fillna(A.A); A['x'] = now_(A); A['x'] = A.x.astype(float)
+    Z = pd.DataFrame([{'year': int(r.cycle), 'days': int(r.days), 'w': float(M.curve(curve, int(r.days))), 'P': r.avg, 'A': prior[int(r.cycle)], 'dem': dem[int(r.cycle)]} for r in tl.itertuples()])
+    Y = Z[Z.year >= 1992].copy(); Y['x'] = pd.Series(now_(Y), index=Y.index, dtype=float); Z['x'] = pd.Series(now_(Z, True), index=Z.index, dtype=float)
+    last = lambda D: D[(D.days == 1) & D.year.isin(list(whole))].assign(x=lambda d: d.year.map(whole))
+    out['shift'] = {'full': full, 'start': start, 'main': shift(A, full, start), 'simple': shift(Y, full, start), 'longer': shift(Z, full, start),
+                    'whole': {k: {q: v for q, v in shifted(last(D), full, start, (1,)).items() if q in ('without', 'with')} for k, D in (('main', A), ('simple', Y))}}
+    M.SET['issues_weight'] = (full, start); O, N_ = pd.read_csv('data/backtest_recommended.csv'), B.run()      # the whole back-test, states and all, without the issues and with them
+    out['shift']['backtest'] = {k: {'late': score(R[R.days.isin(LATE)]), 'mid': score(R[R.days.isin(MID)])} for k, R in (('without', O), ('with', N_))}
     json.dump(out, open('data/issues_test.json', 'w'), indent=1)
+    H = out['shift']; print('A GROWING SHARE', full, start); [print('  ', k, H[k]['first'], H[k]['n'], {a: {b: c for b, c in H[k][a].items() if b != 'by_year'} for a in ('late', 'mid', 'all')}, H[k]['picked'], H[k]['ways']) for k in ('main', 'simple', 'longer')]; print('  ', H['whole'], H['backtest'])
     show = lambda d: ' '.join(f'{k}:{v}' for k, v in d.items())
     print('MAIN national miss by distance'); [print('  ', q, show(v)) for q, v in main_['national'].items()]
     print('MAIN by election, average of the ten distances'); [print('  ', y, show(v)) for y, v in main_['by_year'].items()]

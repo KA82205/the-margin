@@ -1,6 +1,6 @@
 # The three sites: the method as frozen, the evidence, and what runs by itself
 
-Written by `status.py` on the forecast of 2026-11-26. Every figure in a table is read from a data file; misses are in
+Written by `status.py` on the forecast of 2026-12-28. Every figure in a table is read from a data file; misses are in
 points of margin. `RUNBOOK.md` says how the sites are kept running. `REVIEW.md` holds the earlier research.
 
 ## 1. The official method
@@ -8,15 +8,18 @@ points of margin. `RUNBOOK.md` says how the sites are kept running. `REVIEW.md` 
 The Margin's forecast is made in this order. It gives no weight to Fifty-Two Keys or to prediction markets.
 
 1. **A national starting point, before polls.** The average of the approval equation (net approval in June of the election
-   year, growth, and time in office, fitted on 1948 to the election before), today D+4.1, and Tipping Point's
-   approval-and-economy model, today D+4.2. Tipping Point's long-range model joins from November 7, 2027, when the
-   polls it is built on exist. Together today: D+4.2.
+   year, growth, and time in office, fitted on 1948 to the election before), today D+3.7, and Tipping Point's
+   approval-and-economy model, today D+3.7. Tipping Point's long-range model joins from November 7, 2027, when the
+   polls it is built on exist. Together today: D+3.7.
 2. **An allowance for approval still moving: 15 points of net approval** at the midterm, shrinking with the square root of
    the time left, closing only when The Margin itself finds ten June 2028 days in the Nowcast's approval series. It counts
-   by the structural models' share of the national number, so it is not added to the part polls already carry. Today 100%
+   by the structural models' share of the national number, so it is not added to the part polls already carry. Today 94%
    of it is open.
-3. **National polls, by the calendar:** what the record says polls at this distance have been worth. Today 3%, on 28
-   polls (R+2.4). The national number is D+4.0.
+   **Over the last hundred days, which party people trust more on the issues.** From July 30, 2028 it takes a growing part
+   of what the models in step 1 count for: nothing at first, half on the last day. Today it points to D+8.7 and counts for
+   0% (section 2).
+3. **National polls, by the calendar:** what the record says polls at this distance have been worth. Today 3%, on 47
+   polls (D+4.6). The national number is D+3.7.
 4. **The states.** The national number plus where each state sits against the nation: half its lean in the last two elections,
    half where Tipping Point's two models place it. State polls move it by a share that grows with their number and the calendar.
 5. **Each state's own error,** sized from how far that state has landed from its starting point in the last five elections,
@@ -26,14 +29,14 @@ The Margin's forecast is made in this order. It gives no weight to Fifty-Two Key
    counted from the same simulated elections: who wins, the electoral votes, each state's 80% prediction interval, the
    national vote, and the chance of winning the vote and losing the Electoral College.
 
-| 2028, as of 2026-11-26 | |
+| 2028, as of 2026-12-28 | |
 |---|---|
-| Democrats win the Electoral College | 69.1% |
-| Republicans win | 30.3% |
+| Democrats win the Electoral College | 67.8% |
+| Republicans win | 31.6% |
 | A 269 to 269 tie, counted for neither | 0.6% |
-| National vote, from the simulated elections | D+3.9; 80% prediction interval D+11.7 to R+4.0 |
-| Democrats win the most votes | 75% |
-| Democratic electoral votes | 300; 80% prediction interval 222 to 389 |
+| National vote, from the simulated elections | D+3.6; 80% prediction interval D+11.4 to R+4.2 |
+| Democrats win the most votes | 74% |
+| Democratic electoral votes | 296; 80% prediction interval 221 to 384 |
 | The national number less the states added up | -0.03 points |
 
 **Where the change of November 25 came from** (`method_change.py`). The Democratic chance went from 60.9% to 69.7% that day.
@@ -63,14 +66,41 @@ The official method against the one before it, on 2008 to 2024 (`backtest.py`):
 
 |  | 120 days | 90 days | 60 days | 30 days | 14 days | 7 days | last day |
 |---|---|---|---|---|---|---|---|
-| National miss, official method | 1.06 | 1.24 | 1.14 | 1.98 | 2.32 | 1.88 | 1.74 |
+| National miss, official method | 1.06 | 1.09 | 1.04 | 1.90 | 1.64 | 1.17 | 1.04 |
 | National miss, method before | 2.04 | 2.14 | 1.83 | 2.47 | 2.17 | 1.90 | 1.72 |
-| State miss, official | 3.80 | 3.76 | 3.68 | 4.17 | 4.29 | 3.84 | 3.69 |
+| State miss, official | 3.80 | 3.73 | 3.54 | 4.08 | 4.16 | 3.73 | 3.61 |
 | State miss, before | 3.86 | 3.95 | 3.82 | 4.15 | 4.22 | 3.81 | 3.66 |
 | Favored the winner, official | 4 of 5 | 4 of 5 | 4 of 5 | 4 of 5 | 4 of 5 | 4 of 5 | 4 of 5 |
 | Favored the winner, before | 4 of 5 | 4 of 5 | 3 of 5 | 3 of 5 | 4 of 5 | 4 of 5 | 4 of 5 |
-| Log loss for the winner, official | 0.38 | 0.51 | 0.51 | 0.60 | 0.66 | 0.51 | 0.49 |
+| Log loss for the winner, official | 0.38 | 0.50 | 0.49 | 0.57 | 0.63 | 0.50 | 0.48 |
 | Log loss for the winner, before | 0.43 | 0.63 | 0.58 | 0.61 | 0.65 | 0.51 | 0.48 |
+
+**The change of December 28, 2026: the issues over the last hundred days** (`issues_test.py`). Andreas Graefe's Issues and
+Leaders model asks which party would better handle the problem people think is most important, and who is the stronger
+leader. Here the first question alone takes a part of what the approval equation and Tipping Point's models count for: none
+100 days out, then a straight line to half on the last day. The average miss on the two-party vote, in points of share, with
+nothing taken from the election being forecast or a later one except where said:
+
+|  | Without the issues | With them | Closer in | With a plain 50-50 in their place |
+|---|---|---|---|---|
+| The official back-test, 2008 to 2024, last two weeks | 0.99 | 0.64 | 5 of 5 | 0.96 |
+| The official back-test, 2008 to 2024, 30 to 90 days | 0.72 | 0.67 | 3 of 5 | 0.70 |
+| Polls and the approval equation only, 1992 to 2024, last two weeks | 0.96 | 0.73 | 7 of 8 | 0.73 |
+| Polls and the approval equation only, 1992 to 2024, 30 to 90 days | 0.91 | 0.82 | 7 of 8 | 0.76 |
+| The same, his equation fitted on all the other elections, 1976 to 2024, last two weeks | 1.43 | 1.19 | 10 of 12 | 1.24 |
+| The same, his equation fitted on all the other elections, 1976 to 2024, 30 to 90 days | 1.83 | 1.79 | 8 of 12 | 1.70 |
+
+Nine ways of growing the part were tried: a quarter, half or all of the models' side, starting 30, 60, 100 or 300 days out.
+Every one brought the last two weeks' miss down in the official back-test. The one taken was closer in every election there;
+handing over the whole side from 100 days had the smaller miss (0.47) but was closer in 4 of 5. Choosing among the nine for each
+election from the others alone takes the miss of the last 90 days from 0.86 to 0.63, 0.94 to 0.79 and 1.63 to 1.58. In the two longer records a
+plain 50-50 in the issues' place does about as well, so part of the gain there is only a pull toward the middle; in the
+official back-test it does next to nothing, and with the whole side handed over the issues beat a 50-50 in all three
+(0.47 against 1.07, 0.64 against 0.89, 1.12 against 1.32). Over the last two weeks the whole back-test called 792 of 840 states and districts
+(791 without) and favored the winner 12 times of 15 either way. His whole model, the leaders measured, can be had only for the last
+day, and adds nothing there: 0.87 points without it and 0.87 with it since 2008, 0.71 and 0.85 since 1992. The size of the national
+error is left as it was. In the back-test the only recent poll was Gallup's of September, about 50 days old on the last
+day; for 2028 there is one a month, from another pollster (Strength In Numbers/Verasight).
 
 Why Fifty-Two Keys is out (`keys_study.py`, ten distances from 250 days to the last day):
 
@@ -99,19 +129,19 @@ Odds, an average of the same exchanges, is shown on its own line and not counted
 25 points apart on one question are not averaged. Prices go into `docs/markets/` whenever they move; the record began on
 November 26, 2026 (UTC). A move in the markets alone refreshes the comparison and does not make a new official forecast.
 
-Read 2026-11-26T05:13Z: Polymarket 51, Kalshi 62, Manifold 61 markets; 56 of the 56 states and districts priced.
+Read 2026-12-28T16:16Z: Polymarket 52, Kalshi 61, Manifold 61 markets; 56 of the 56 states and districts priced.
 
-| Democrats win, 2026-11-26T05:13Z |  |  |
+| Democrats win, 2026-12-28T16:16Z |  |  |
 |---|---|---|
-| Official forecast | 69.1% | no markets |
-| Polymarket | 66.8% | $3,011,901 traded |
-| Kalshi | 67.2% | $934,227 traded |
-| Manifold | 67.5% | 118 traders, play money |
-| Markets together, by quality | 67.1% |  |
-| Market-informed run (experimental) | 68.5% | 49 prices; 87% of the simulated elections effectively kept |
+| Official forecast | 67.8% | no markets |
+| Polymarket | 66.5% | $3,141,582 traded |
+| Kalshi | 70.2% | $1,189,718 traded |
+| Manifold | 67.3% | 118 traders, play money |
+| Markets together, by quality | 68.3% |  |
+| Market-informed run (experimental) | 68.6% | 49 prices; 79% of the simulated elections effectively kept |
 | Market-informed, national markets only | 68.3% | 2 prices |
-| Market-informed, state markets only | 69.3% | 47 prices |
-| Market-informed, national and state markets, at half strength | 68.8% | 49 prices |
+| Market-informed, state markets only | 69.7% | 47 prices |
+| Market-informed, national and state markets, at half strength | 68.2% | 49 prices |
 
 **The experimental run** (`markets.informed`). It never moves a headline. It weights the official simulated elections so
 that each priced event's chance moves toward the market's by half the market's quality on the log-odds scale; a thin market
@@ -125,14 +155,14 @@ On the states Polymarket priced, at nine distances from 200 days to the last day
 
 | 2024, mean over nine distances | Log loss | Brier score | States called | Chance given to the winner | Better than the forecast at |
 |---|---|---|---|---|---|
-| The forecast alone | 0.101 | 0.027 | 46.6 | 64% |  |
+| The forecast alone | 0.100 | 0.026 | 47.1 | 65% |  |
 | Polymarket alone | 0.128 | 0.032 | 46.1 | 56% | 2 of 9 |
 | Manifold alone | 0.178 | 0.050 | 44.3 |  | 0 of 9 |
-| Half and half with Polymarket, state by state | 0.107 | 0.028 | 47.0 |  | 2 of 9 |
-| Weighted elections: national price only | 0.103 | 0.028 | 46.7 | 60% | 3 of 9 |
-| Weighted elections: state prices only | 0.105 | 0.028 | 47.0 | 60% | 3 of 9 |
-| Weighted elections: national and state prices | 0.105 | 0.028 | 47.0 | 60% | 3 of 9 |
-| Weighted elections: both, at half strength | 0.102 | 0.027 | 46.9 | 62% | 3 of 9 |
+| Half and half with Polymarket, state by state | 0.106 | 0.027 | 47.0 |  | 2 of 9 |
+| Weighted elections: national price only | 0.103 | 0.028 | 46.9 | 61% | 3 of 9 |
+| Weighted elections: state prices only | 0.104 | 0.027 | 47.0 | 61% | 3 of 9 |
+| Weighted elections: national and state prices | 0.104 | 0.027 | 47.0 | 60% | 3 of 9 |
+| Weighted elections: both, at half strength | 0.101 | 0.027 | 47.1 | 62% | 3 of 9 |
 
 The forecast scored better than the markets on the whole and the markets better in the last two weeks; every way of mixing
 them in landed between and was better than the forecast at 3 of 9 distances. That is one election, in which the states
@@ -142,7 +172,7 @@ final volume, not its volume on the day).
 
 **Recommendation: no weight.** The evidence does not show markets adding to the forecast, and could not show it either
 way. The official forecast stays statistical. The market-informed run is made beside it on every forecast and kept, so by
-November 2028 there is a record to judge on. The largest disagreement today is Texas: markets 40%, forecast 15%.
+November 2028 there is a record to judge on. The largest disagreement today is Texas: markets 46%, forecast 14%.
 
 ## 4. Prediction intervals
 
@@ -154,15 +184,15 @@ November 2028 there is a record to judge on. The largest disagreement today is T
 | 200 | 77% | 93% | 97% | 98% | 20.1 | 2.17 | 6% | 1% |
 | 150 | 76% | 92% | 97% | 99% | 19.9 | 2.14 | 6% | 2% |
 | 120 | 72% | 92% | 97% | 99% | 19.1 | 2.12 | 6% | 2% |
-| 90 | 70% | 92% | 96% | 98% | 19.1 | 2.14 | 6% | 1% |
-| 60 | 74% | 92% | 96% | 99% | 18.5 | 2.07 | 6% | 2% |
-| 30 | 62% | 88% | 94% | 97% | 16.6 | 2.14 | 10% | 2% |
-| 14 | 62% | 84% | 95% | 98% | 16.7 | 2.17 | 15% | 1% |
-| 7 | 62% | 89% | 96% | 98% | 16.1 | 1.99 | 10% | 0% |
-| last day | 62% | 90% | 96% | 98% | 15.4 | 1.92 | 9% | 1% |
+| 90 | 71% | 92% | 96% | 98% | 19.1 | 2.13 | 6% | 1% |
+| 60 | 75% | 93% | 96% | 99% | 18.5 | 2.04 | 5% | 2% |
+| 30 | 62% | 89% | 95% | 97% | 16.6 | 2.11 | 8% | 3% |
+| 14 | 62% | 87% | 96% | 98% | 16.7 | 2.12 | 13% | 0% |
+| 7 | 63% | 91% | 97% | 98% | 16.1 | 1.95 | 9% | 0% |
+| last day | 64% | 91% | 96% | 98% | 15.4 | 1.89 | 8% | 1% |
 
-The intervals hold more than they claim: the 80% interval held 90% of state results on the last day and more further out.
-The national vote fell inside its 80% interval every time and the electoral votes in 88% of cases. Misses fall on the
+The intervals hold more than they claim: the 80% interval held 91% of state results on the last day and more further out.
+The national vote fell inside its 80% interval every time and the electoral votes in 90% of cases. Misses fall on the
 Republican side far more often than the Democratic: the polls' miss of 2016, 2020 and 2024.
 
 **The parts, and whether any is counted twice.**
@@ -170,8 +200,8 @@ Republican side far more often than the Democratic: the polls' miss of 2016, 202
 | Part | Size, and what was checked |
 |---|---|
 | National error | The error a mix of polls and structural models has made at each distance since 1976. On the last day about 3.4 points of margin against a realized 2.0 over five elections; five values cannot tell 2.0 from 3.4 |
-| Approval still moving | 15 points of net approval, which is 4.5 points of margin today. Counted by the structural share, so it does not sit on top of the drift the polls' own error already holds. The record's structural error is measured with June approval known, so the allowance is not in it twice |
-| Two years out, checked independently | The approval equation run with the midterm's approval in place of June's missed by 11.07 points over 13 elections and 6.48 since 2000; approval moving accounts for 5.81 and 4.68. The forecast allows about 6.4 in all and 4.5 for approval: in line with the record since 2000, well under the longer one |
+| Approval still moving | 15 points of net approval, which is 4.3 points of margin today. Counted by the structural share, so it does not sit on top of the drift the polls' own error already holds. The record's structural error is measured with June approval known, so the allowance is not in it twice |
+| Two years out, checked independently | The approval equation run with the midterm's approval in place of June's missed by 11.07 points over 13 elections and 6.48 since 2000; approval moving accounts for 5.81 and 4.68. The forecast allows about 6.4 in all and 4.3 for approval: in line with the record since 2000, well under the longer one |
 | Economic and candidate uncertainty | Not separate terms. They are inside the record's error for the structural models; candidates enter through the spread between poll pairings, which lowers the polls' weight and adds no width |
 | State polls | Each state's poll error is measured against the national average, so the national miss is not in it twice |
 | Regional error | 40% of each state's own error is shared with its region; it changes how states move together, not how wide one state's interval is |
@@ -187,14 +217,14 @@ through the whole simulation, each using only earlier elections:
 
 | Way of sizing a state's error | Interval score | Better than the earlier sizing in | 50% held | 80% held | 95% held | Width of the 80% | 80% held, by election, last day | Narrowest and widest state |
 |---|---|---|---|---|---|---|---|---|
-| Until November 25, 2026: every election since 1980, one size for all states | 2.19 | 0 of 5 | 73% | 93% | 98% | 19.6 | 90%, 96%, 82%, 90%, 96% | 13.8 to 18.0 |
-| Last 5 elections, one size | 2.129 | 5 of 5 | 70% | 91% | 98% | 18.2 | 90%, 94%, 80%, 88%, 94% | 12.4 to 16.6 |
-| As published: last 5 elections, each state its own, pulled as if by 4 | 2.109 | 5 of 5 | 70% | 91% | 98% | 18.2 | 90%, 96%, 80%, 90%, 94% | 12.1 to 20.2 |
-| Last 5, pulled as if by 2 | 2.105 | 5 of 5 | 69% | 90% | 98% | 18.2 | 90%, 96%, 76%, 90%, 94% | 12.0 to 21.3 |
-| Last 5, pulled as if by 8 | 2.114 | 5 of 5 | 70% | 91% | 98% | 18.2 | 90%, 94%, 80%, 90%, 94% | 12.2 to 19.0 |
-| Last 3 elections, pulled as if by 4 | 2.104 | 5 of 5 | 69% | 90% | 98% | 17.8 | 90%, 94%, 78%, 88%, 94% | 11.6 to 19.2 |
-| Last 7 elections, pulled as if by 4 | 2.133 | 5 of 5 | 71% | 91% | 99% | 18.9 | 90%, 94%, 80%, 90%, 94% | 13.5 to 20.4 |
-| Every election since 1980, each state its own, pulled as if by 4 | 2.166 | 4 of 5 | 73% | 92% | 99% | 19.6 | 90%, 96%, 82%, 92%, 94% | 13.5 to 22.9 |
+| Until November 25, 2026: every election since 1980, one size for all states | 2.173 | 0 of 5 | 74% | 94% | 98% | 19.6 | 92%, 96%, 82%, 92%, 98% | 14.0 to 18.0 |
+| Last 5 elections, one size | 2.111 | 5 of 5 | 71% | 92% | 98% | 18.2 | 90%, 94%, 82%, 90%, 94% | 12.6 to 16.6 |
+| As published: last 5 elections, each state its own, pulled as if by 4 | 2.091 | 5 of 5 | 70% | 91% | 98% | 18.2 | 90%, 96%, 80%, 92%, 94% | 12.3 to 20.2 |
+| Last 5, pulled as if by 2 | 2.087 | 5 of 5 | 70% | 91% | 98% | 18.2 | 90%, 96%, 78%, 92%, 94% | 12.2 to 21.3 |
+| Last 5, pulled as if by 8 | 2.096 | 5 of 5 | 71% | 91% | 98% | 18.2 | 90%, 96%, 80%, 92%, 94% | 12.4 to 19.0 |
+| Last 3 elections, pulled as if by 4 | 2.086 | 5 of 5 | 70% | 91% | 98% | 17.8 | 88%, 94%, 80%, 88%, 96% | 11.8 to 19.2 |
+| Last 7 elections, pulled as if by 4 | 2.116 | 5 of 5 | 72% | 92% | 99% | 18.9 | 90%, 96%, 82%, 92%, 94% | 13.5 to 20.4 |
+| Every election since 1980, each state its own, pulled as if by 4 | 2.15 | 4 of 5 | 74% | 92% | 99% | 19.6 | 90%, 96%, 82%, 94%, 96% | 13.5 to 22.9 |
 
 Sizing each state on its own recent record, pulled toward the common size, scored better in all five elections and is
 adopted. Intervals are about 7% narrower on average, and no longer the same for every state.
@@ -204,13 +234,13 @@ on the fifth, brings average coverage to the nominal 80% and improves the score 
 
 | Left out | National error scaled by | State error scaled by | Interval score | As published | 80% held | As published | 95% held | As published |
 |---|---|---|---|---|---|---|---|---|
-| 2008 | 0.6 | 0.7 | 2.485 | 2.509 | 76% | 89% | 89% | 98% |
-| 2012 | 0.6 | 0.8 | 1.681 | 1.931 | 92% | 98% | 98% | 100% |
-| 2016 | 0.6 | 0.6 | 3.02 | 2.681 | 55% | 75% | 72% | 94% |
-| 2020 | 0.6 | 0.8 | 1.677 | 1.848 | 82% | 94% | 98% | 100% |
-| 2024 | 0.6 | 0.8 | 1.301 | 1.576 | 94% | 98% | 99% | 100% |
+| 2008 | 0.6 | 0.7 | 2.49 | 2.513 | 76% | 89% | 90% | 98% |
+| 2012 | 0.6 | 0.8 | 1.683 | 1.934 | 91% | 98% | 98% | 100% |
+| 2016 | 0.6 | 0.6 | 2.947 | 2.635 | 57% | 76% | 72% | 95% |
+| 2020 | 0.6 | 0.8 | 1.619 | 1.809 | 84% | 96% | 98% | 100% |
+| 2024 | 0.6 | 0.8 | 1.284 | 1.565 | 95% | 98% | 100% | 100% |
 
-and in the fifth, 2016, the 80% intervals would have held 55% and the 95% intervals 72%. Every held-out choice
+and in the fifth, 2016, the 80% intervals would have held 57% and the 95% intervals 72%. Every held-out choice
 also put the national scale at the lowest value on offer, which says the five national misses were small, not that the
 next one will be. Fifty states share an election's national miss, so this is five tests, and one of the five says the
 width was needed. The remaining over-coverage is left in. That is a judgment between two risks and is stated as one.
@@ -231,16 +261,16 @@ did not help. `state_trend_study.py` and `data/state_trend_study.json` hold the 
 | 2020 against the nation | R+10.2 | R+7.9 |
 | 2024 against the nation | R+12.4 | R+11.7 |
 | Lean used (three parts 2024, one part 2020) | R+11.8 | R+10.8 |
-| Approval-and-economy model, against its own national figure | R+11.6 | R+7.5 |
-| Long-range model, against its own national figure | R+12.3 | R+9.6 |
-| The two models together | R+11.9 | R+8.6 |
-| Presidential approval in the state | 34.8% | 36.0% |
-| State economy index | -0.21 | -0.26 |
-| Starting point against the nation: half lean, half the models | R+11.9 | R+9.7 |
-| National number | D+4.0 | D+4.0 |
+| Approval-and-economy model, against its own national figure | R+11.6 | R+8.2 |
+| Long-range model, against its own national figure | R+12.4 | R+9.8 |
+| The two models together | R+12.0 | R+8.9 |
+| Presidential approval in the state | 35.5% | 37.4% |
+| State economy index | -0.25 | -0.30 |
+| Starting point against the nation: half lean, half the models | R+11.9 | R+9.9 |
+| National number | D+3.7 | D+3.7 |
 | State polls for 2028 | none | none |
-| Forecast | R+7.9 | R+5.7 |
-| Democrats win it | 15 in 100 | 22 in 100 |
+| Forecast | R+8.2 | R+6.2 |
+| Democrats win it | 14 in 100 | 20 in 100 |
 | If the last election alone set the lean | R+12.4 | R+11.7 |
 | If a quarter of the 2020 to 2024 move were carried forward | R+12.9 | R+12.7 |
 
@@ -326,6 +356,7 @@ economy, the forecasters' outlook, seats in Congress and prediction markets are 
 ## 9. Frozen
 
 From November 26, 2026 the method is not changed before the election except to fix a fault, replace a source that has
-died, or act on evidence strong enough to be written up here first. A change is recorded in `data/methods.json` with what
+died, or act on evidence strong enough to be written up here first. One change of the last kind has been made: the issues over
+the last hundred days (December 28, 2026; section 2). A change is recorded in `data/methods.json` with what
 it changed. Data, polls and the calendar move the forecast; the code that turns them into a forecast does not. Congress is
 not forecast.

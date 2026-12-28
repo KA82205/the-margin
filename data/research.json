@@ -1496,7 +1496,7 @@
     },
     "site": {
      "called": 48,
-     "miss": 1.96
+     "miss": 1.98
     }
    },
    {
@@ -1520,7 +1520,7 @@
     },
     "site": {
      "called": 49,
-     "miss": 1.62
+     "miss": 1.61
     }
    },
    {
@@ -1546,7 +1546,7 @@
     },
     "site": {
      "called": 45,
-     "miss": 2.44
+     "miss": 2.38
     }
    },
    {
@@ -1570,7 +1570,7 @@
     },
     "site": {
      "called": 48,
-     "miss": 2.15
+     "miss": 2.06
     }
    },
    {
@@ -1590,8 +1590,8 @@
      "miss": 1.26
     },
     "site": {
-     "called": 47,
-     "miss": 1.11
+     "called": 48,
+     "miss": 1.07
     }
    }
   ],
@@ -1611,9 +1611,9 @@
    "miss": 2.01
   },
   "site": {
-   "called": 237,
+   "called": 238,
    "of": 250,
-   "miss": 1.86
+   "miss": 1.82
   }
  },
  "lichtman": {
@@ -6326,6 +6326,114 @@
      "even": 1.267,
      "closer": 8,
      "further": 4
+    }
+   }
+  },
+  "shift": {
+   "full": 0.5,
+   "start": 100,
+   "whole": {
+    "main": {
+     "without": 0.87,
+     "with": 0.87
+    },
+    "simple": {
+     "without": 0.71,
+     "with": 0.852
+    }
+   },
+   "called": [
+    12,
+    12
+   ],
+   "main": {
+    "first": 2008,
+    "n": 5,
+    "read": 5,
+    "picked": {
+     "without": 0.857,
+     "with": 0.631
+    },
+    "late": {
+     "without": 0.989,
+     "with": 0.641,
+     "even": 0.961,
+     "closer": 5,
+     "further": 0
+    },
+    "mid": {
+     "without": 0.725,
+     "with": 0.671,
+     "even": 0.703,
+     "closer": 3,
+     "further": 2
+    },
+    "all": {
+     "without": 0.989,
+     "with": 0.47,
+     "even": 1.073,
+     "closer": 4,
+     "further": 1
+    }
+   },
+   "simple": {
+    "first": 1992,
+    "n": 9,
+    "read": 8,
+    "picked": {
+     "without": 0.936,
+     "with": 0.79
+    },
+    "late": {
+     "without": 0.958,
+     "with": 0.733,
+     "even": 0.73,
+     "closer": 7,
+     "further": 1
+    },
+    "mid": {
+     "without": 0.914,
+     "with": 0.823,
+     "even": 0.764,
+     "closer": 7,
+     "further": 1
+    },
+    "all": {
+     "without": 0.958,
+     "with": 0.643,
+     "even": 0.886,
+     "closer": 7,
+     "further": 1
+    }
+   },
+   "longer": {
+    "first": 1976,
+    "n": 13,
+    "read": 12,
+    "picked": {
+     "without": 1.627,
+     "with": 1.585
+    },
+    "late": {
+     "without": 1.425,
+     "with": 1.185,
+     "even": 1.238,
+     "closer": 10,
+     "further": 2
+    },
+    "mid": {
+     "without": 1.829,
+     "with": 1.793,
+     "even": 1.697,
+     "closer": 8,
+     "further": 4
+    },
+    "all": {
+     "without": 1.425,
+     "with": 1.12,
+     "even": 1.318,
+     "closer": 9,
+     "further": 3
     }
    }
   }

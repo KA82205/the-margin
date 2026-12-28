@@ -6,6 +6,8 @@ has:
 
     polls                  as they stood on the day
     the national prior     the fundamentals forecast, made from earlier elections
+    the issues             which party people trusted more on them, from Gallup's reading in hand on the day, over the last
+                           hundred days (issues.past; model.issues_share)
     state-level models     the Tipping Point Nowcast's forecast of each state (data/state_models.csv)
     the error sizes        from elections before the one being forecast
 
@@ -17,13 +19,15 @@ show"):
     - the Fifty-Two Keys count for a year uses that year's final figures, most of them in hand by late summer, and today's
       revised economic data.
     - betting odds are not in the back-test: checkable election-eve odds for 2008-2024 have not been collected.
+    - the issues: Gallup asked once a year, in September, so until then the reading in hand was more than a year old, and on
+      the last day it was about 50 days old. For 2028 there is a new poll every month.
 
     python backtest.py                 the published forecast (writes data/backtest.csv, data/backtest_states.csv)
     python backtest.py candidate       the candidate under review (writes data/backtest_candidate.csv); also hybrid, structural
 """
 import json, sys
 import numpy as np, pandas as pd
-import model as M, fundamentals as F
+import model as M, fundamentals as F, issues as ISU
 
 DAYS = [120, 90, 60, 30, 14, 7, 1]
 YEARS = [2008, 2012, 2016, 2020, 2024]
@@ -84,12 +88,13 @@ def run(days=DAYS, ratings=False, settings=None, keep_states=False, version='pub
                      # the hybrid with the Fifty-Two Keys line taken out, counted at half, or fitted on the last ten elections only (keys_study.py)
                      'no_keys': F.mix([E, A, D], [1, 1, weight]), 'keys_half': F.mix([E, A, K, D], [1, 1, 0.5, weight]),
                      'keys_recent': F.mix([E, A, F.keys_line(t, y, 10), D], [1, 1, 1, weight])}[kind]
+            prior, _, carried, issues = M.with_issues(prior, 0.0, carried, ISU.past(y, d) if M.issues_share(d) else None, d)
             # the second figure is the prior's error. Under the 'timeline' rule the error of the whole mix comes from the record
             # and this is only what the prior's inputs may still drift by: nothing here, they are each year's final inputs.
             # Under the published rule it is the fundamentals forecast's own error, whichever prior is being tried.
             fund = (prior, 0.0 if M.SET['poll_weight'] == 'timeline' else fsd)
             out, info = M.forecast(y, asof, polls, res, tables, fund, ratings=rt.get(y) if d <= 7 else None, ev=ev, extra_prior=extra if with_state_models else None, timeline=tl, prior_poll_load=carried)
-            s = score(out, res, y); s.update(year=y, days=d, p_model=out['p_model'], **info); rows.append(s)
+            s = score(out, res, y); s.update(year=y, days=d, p_model=out['p_model'], **info, issues_share=round((1 - info['poll_share']) * issues, 4)); rows.append(s)
             if keep_states and d == 1:
                 r = res[res.year == y].set_index('state')
                 for q in out['states'].itertuples():

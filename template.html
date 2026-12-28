@@ -38,7 +38,7 @@ h3.step{font:500 20px/28px var(--serif);margin:40px 0 8px;padding-top:16px;borde
 .wt{display:flex;height:16px;gap:2px;margin:16px 0 8px}.wt i{display:block;border-radius:2px;min-width:3px}
 .wt-key{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;line-height:20px;color:var(--ink2)}
 .wt-key li{display:flex;align-items:center;gap:6px}.wt-key i,.comp h4 i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
-.w0{background:var(--ink)}.w1{background:var(--k3)}.w2{background:var(--k4)}.w3{background:var(--k5)}
+.w0{background:var(--ink)}.w1{background:var(--k3)}.w2{background:var(--k4)}.w3{background:var(--k5)}.w4{background:var(--k2)}
 .comp{border-top:1px solid var(--line);padding:20px 0}
 .comp-h{display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;align-items:start;margin-bottom:8px}
 .comp h4{font:500 17px/24px var(--sans);margin:0;display:flex;align-items:center;gap:8px}.comp .by{margin:2px 0 0 18px;font-size:13px;line-height:20px;color:var(--muted)}
@@ -182,7 +182,7 @@ details.more summary:focus-visible{outline:2px solid var(--line2);outline-offset
 #pv .pv-d{color:var(--d)}#pv .pv-r{color:var(--r)}
 .wbar{display:flex;height:28px;font-size:12px;font-weight:500;gap:2px;margin-bottom:16px}
 .wbar i{display:flex;align-items:center;padding-left:8px;font-style:normal;white-space:nowrap;overflow:hidden;border-radius:4px}
-.wbar .wp{background:var(--ink);color:var(--bg)}.wbar .wf{background:var(--raised);color:var(--ink)}
+.wbar .wp{background:var(--ink);color:var(--bg)}.wbar .wf{background:var(--raised);color:var(--ink)}.wbar .wi{background:var(--k2);color:#111827}
 table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
 th{font-weight:400;color:var(--muted);text-align:left;font-size:12px;line-height:16px;padding:0 12px 8px 0;border-bottom:1px solid var(--line2);vertical-align:bottom}
 td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -725,7 +725,7 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
 </section>
 
 <section class="tab" id="t-research" hidden>
-<div class="col lead"><h1>Research</h1><p class="stand">A notebook of questions about elections, looked at with data. These pieces stand apart from the forecast: each one asks something, shows the numbers, and says what they do and do not show.</p></div>
+<div class="col lead"><h1>Research</h1><p class="stand">A notebook of questions about elections, looked at with data. These pieces stand apart from the forecast unless one says otherwise: each asks something, shows the numbers, and says what they do and do not show.</p></div>
 <div class="col"><ul class="toc" id="toc"></ul></div>
 <article class="study" id="s-ratings" data-k="Expert ratings"><div class="col"><h2>How good are expert ratings?</h2><p id="p-rt1"></p></div>
 <figure class="mid"><b>What happened in states at each rating</b><div class="sub">Presidential elections, 2008 to 2024. Each bar splits the states at that rating by who won them.</div><div class="rtl" id="rt1"></div><div class="legend" id="rt1-lg"></div><figcaption>Cook Political Report's final ratings for 2008 to 2020 and Sabato's Crystal Ball for 2008 to 2024, averaged where both rated a state and rounded to the nearest rating.</figcaption></figure>
@@ -924,6 +924,7 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     const name = {approval: () => 'the president’s net approval' + (A.net ? ' ' + dir(A.net[0], A.net[1]) + (A.net[0] !== A.net[1] ? ' from ' + sgn(A.net[0]) + ' to ' + sgn(A.net[1]) : ' at ' + sgn(A.net[1])) : ''),
                   models: p => 'Tipping Point’s models, which the forecast averages in, moving toward the ' + (p.d > 0 ? 'Democrats' : 'Republicans'),
                   polls: () => 'the national polls', state_polls: () => 'the state polls',
+                  issues: p => 'which party people trust on the issues, moving toward the ' + (p.d > 0 ? 'Democrats' : 'Republicans'),
                   time: () => (gap === 1 ? 'one day' : word(gap) + ' days') + ' fewer until the election'};
     // The approval equation and Tipping Point's models read the same approval average. When approval is the only thing that
     // changed in what Tipping Point's models read, and both parts moved the same way, the two parts are one move seen
@@ -1011,6 +1012,11 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
         why.push(label[k] + ' went from ' + mg(v[0]) + ' to ' + mg(v[1]) + (cause[k].length ? ', on ' + list(cause[k]) : ', though nothing it reads changed, so the change is in how it is calculated'));
       });
     }
+    if (R.issues && has('issues')) {                                                       // the polls of which party would better handle the issues
+      const Q = R.issues, ip = q => q.pollster + ' (Democrats ' + q.dem + '%, Republicans ' + q.rep + '%, conducted to ' + md(q.end) + ')';
+      if (Q.added.length) why.push(count(Q.added.length, 'new poll') + ' on the issues came in: ' + some(Q.added, ip));
+      if (Q.aged.length) why.push(count(Q.aged.length, 'poll') + ' on the issues aged out of the 90-day average');
+    }
     if (has('time')) why.push('as the election gets closer, the forecast’s uncertainty narrows and the polls count for more');
     if (R.candidates && R.candidates.tickets_changed) why.push('the parties’ tickets changed');
     if (R.method) { why.push('the method changed'); R.method.forEach(t => why.push(t.split(/(?<=\.)\s/)[0].replace(/\.$/, ''))); }
@@ -1052,7 +1058,10 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     }
     const pub = [own('enns') ? 'approval-and-economy' : null, own('desart') && I.long_range_weight > 0 ? 'long-range' : null].filter(Boolean);
     const note = pub.length && !/disagree/.test(structural) ? ' The ' + pub.join(' and ') + ' figure' + (pub.length > 1 ? 's are' : ' is') + ' the authors\' own published forecast' + (pub.length > 1 ? 's' : '') + '.' : '';
-    return w >= 0.5 ? polls + ' ' + structural + note : structural + note + ' ' + polls;
+    // over the last hundred days, which party people trust on the issues (issues.py) counts too
+    const IS = I.issues, q = I.issues_share || 0, iv = IS && IS.dem != null ? m(IS.dem) : null;
+    const trust = iv == null || q < 0.01 ? '' : ' Polls on which party would better handle the issues ' + (Math.abs(iv) < 0.05 ? 'point to a tie' : 'point to the ' + party(iv) + ' (' + fmt(iv) + ')') + ' and count for ' + Math.round(100 * q) + '%.';
+    return (w >= 0.5 ? polls + ' ' + structural + note : structural + note + ' ' + polls) + trust;
   }
   $('p-intro').textContent = introText(F);
 
@@ -1257,11 +1266,11 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     const fn = F.funnel, d0 = fn[0].days, f1 = fn[fn.length - 1];
     const ratio = f1.half / fn[0].half, simHalf = F.national_lo != null ? F.national_hi - F.national_lo : null;      // share points from end to end = margin points either side
     $('p-narrow').innerHTML = 'Yes. Today the 80% prediction interval for the national margin runs ' + fn[0].half.toFixed(1) + ' points either side of the forecast. As 2028 approaches it tightens: the nominees are chosen and polled, the approval reading of June 2028 replaces today\'s, and polling averages get closer to the result as the vote nears. On the last day it is projected at about ' +
-      f1.half.toFixed(1) + ' points either side, ' + (ratio < 0.4 ? 'well under half' : ratio < 0.6 ? 'about half' : 'about two-thirds') + ' as wide. Polls go from ' + pc(fn[0].poll_share) + ' of the national vote estimate to about ' + pc(f1.poll_share) + '.';
+      f1.half.toFixed(1) + ' points either side, ' + (ratio < 0.4 ? 'well under half' : ratio < 0.6 ? 'about half' : 'about two-thirds') + ' as wide. Polls go from ' + pc(fn[0].poll_share) + ' of the national vote estimate to about ' + pc(f1.poll_share) + (f1.issues_share ? ', and which party people trust on the issues from ' + (fn[0].issues_share >= 0.005 ? pc(fn[0].issues_share) : 'nothing') + ' to about ' + pc(f1.issues_share) : '') + '.';
     $('fn-cap').innerHTML = 'The band is the 80% prediction interval of the national two-party vote margin. On the last day, ±' + f1.half.toFixed(1) + ' points of margin is ±' + (f1.half / 2).toFixed(2) + ' points of each party\'s share of the two-party vote: a point of share gained by one side is lost by the other, so the margin moves twice as far. ' +
       'Today\'s width is the simulation\'s own' + (simHalf != null ? ' (±' + simHalf.toFixed(1) + ' points of margin in the ' + ((F.inputs || {}).sims || 40000).toLocaleString('en-US') + ' simulated elections)' : '') + '. Later points are projected with the same error sizes and the same distribution the simulation draws from, sized on the elections since 1976. ' +
       'The projection is conditional on two things: that 2028 is polled about as heavily as past elections, and that the June 2028 approval reading is observed, which closes the allowance for approval still moving. If no June reading comes in, a month\'s worth of that allowance stays open and the interval stays wider. The range never closes: in a typical past election the last-day national estimate still missed by about a point and a half of margin, and in 1980 by almost ten.';
-    const at = d => { for (let i = 1; i < fn.length; i++) if (d >= fn[i].days) { const a = fn[i - 1], b = fn[i], t = (a.days - d) / (a.days - b.days); return {half: a.half + t * (b.half - a.half), w: a.poll_share + t * (b.poll_share - a.poll_share)}; } return {half: f1.half, w: f1.poll_share}; };
+    const at = d => { for (let i = 1; i < fn.length; i++) if (d >= fn[i].days) { const a = fn[i - 1], b = fn[i], t = (a.days - d) / (a.days - b.days); return {half: a.half + t * (b.half - a.half), w: a.poll_share + t * (b.poll_share - a.poll_share), q: (a.issues_share || 0) + t * ((b.issues_share || 0) - (a.issues_share || 0))}; } return {half: f1.half, w: f1.poll_share, q: f1.issues_share || 0}; };
     const W = 780, H = 220, L = 46, R = 12, T = 10, Bm = 26, mxh = Math.ceil(fn[0].half) + 1, X = d => L + (d0 - d) / d0 * (W - L - R), Y = v => T + (mxh - v) / (2 * mxh) * (H - T - Bm);
     const up = fn.map(f => X(f.days).toFixed(1) + ' ' + Y(f.half).toFixed(1)), dn = fn.slice().reverse().map(f => X(f.days).toFixed(1) + ' ' + Y(-f.half).toFixed(1));
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="The 80% prediction interval around the national margin narrows from ' + fn[0].half.toFixed(1) + ' points to ' + f1.half.toFixed(1) + ' by election day"><path d="M' + up.join('L') + 'L' + dn.join('L') + 'Z" fill="var(--band)"/>';
@@ -1272,8 +1281,8 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     $('slider').max = d0 - 1;
     const short = dt => (dt.getMonth() + 1) + '/' + dt.getDate() + '/' + String(dt.getFullYear()).slice(2);
     const set = () => { const gone = +$('slider').value, d = d0 - gone, a = at(d), dt = new Date(F.as_of + 'T12:00:00'); dt.setDate(dt.getDate() + gone);
-      $('mix').innerHTML = '<div><strong>' + (gone === 0 ? 'Current' : d + (d === 1 ? ' day out' : ' days out')) + '</strong><span>' + short(dt) + '</span></div><div><strong>\u00b1' + a.half.toFixed(1) + ' points</strong><span>80% range of the national margin (\u00b1' + (a.half / 2).toFixed(2) + ' of each party\'s share)</span></div><div><strong>' + pc(a.w) + ' polls</strong><span>weight of polls in the national vote estimate, the rest structural models</span></div>';
-      $('wbar').innerHTML = '<i class="wp" style="flex:' + a.w + '">Polls ' + pc(a.w) + '</i><i class="wf" style="flex:' + (1 - a.w) + '">Structural models ' + pc(1 - a.w) + '</i>';
+      $('mix').innerHTML = '<div><strong>' + (gone === 0 ? 'Current' : d + (d === 1 ? ' day out' : ' days out')) + '</strong><span>' + short(dt) + '</span></div><div><strong>\u00b1' + a.half.toFixed(1) + ' points</strong><span>80% range of the national margin (\u00b1' + (a.half / 2).toFixed(2) + ' of each party\'s share)</span></div><div><strong>' + pc(a.w) + ' polls</strong><span>weight of polls in the national vote estimate' + (a.q >= 0.005 ? '; the issues ' + pc(a.q) + ', the structural models ' + pc(1 - a.w - a.q) : ', the rest structural models') + '</span></div>';
+      $('wbar').innerHTML = '<i class="wp" style="flex:' + a.w + '">Polls ' + pc(a.w) + '</i>' + (a.q >= 0.005 ? '<i class="wi" style="flex:' + a.q + '">' + (a.q >= 0.09 ? 'Issues ' + pc(a.q) : '') + '</i>' : '') + '<i class="wf" style="flex:' + (1 - a.w - a.q) + '">' + (1 - a.w - a.q < 0.3 ? 'Models ' : 'Structural models ') + pc(1 - a.w - a.q) + '</i>';
       ['fmark'].forEach(id => { $(id).setAttribute('x1', X(d)); $(id).setAttribute('x2', X(d)); }); $('fdot1').setAttribute('cx', X(d)); $('fdot1').setAttribute('cy', Y(a.half)); $('fdot2').setAttribute('cx', X(d)); $('fdot2').setAttribute('cy', Y(-a.half)); };
     $('slider').addEventListener('input', set); set();
   })();
@@ -1289,7 +1298,9 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     const sims = (I.sims || 40000).toLocaleString('en-US');
     document.querySelectorAll('.js-sims').forEach(e => e.textContent = sims);
     const w = I.poll_share, wD = I.long_range != null ? (I.long_range_weight || 0) : 0, g = I.prior_moves_with_polls || 0;
-    const eS = (1 - w) / (2 + wD), eD = (1 - w) * wD / (2 + wD);
+    // the issues take their weight from the structural models' side only: nothing until I.issues_from, half of it on the last day
+    const IS = I.issues, q = I.issues_share || 0, M_ = 1 - w - q, eS = M_ / (2 + wD), eD = M_ * wD / (2 + wD);
+    const fnl = F.funnel || [], end = fnl[fnl.length - 1] || {}, begins = longDate(I.issues_from || '2028-07-30');
     const src = I.model_sources || {}, official = k => /author/.test(src[k] || '');
     const parts = [
       {key: 'polls', name: 'National polling average', color: 'w0', share: I.national_polls, weight: w,
@@ -1317,6 +1328,22 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
        measures: 'Each state\'s vote in the last election, national head-to-head polls, home states, and how many terms the president\'s party has held the White House.',
        why: 'It was built to forecast a year ahead, before the nominees are known, so it is the one academic model designed for the months when the polls are early.', more: ''}
     ];
+    if (IS && IS.dem != null) parts.push({key: 'issues', name: 'Which party people trust on the issues', by: 'The issues half of Andreas Graefe\'s Issues and Leaders model', color: 'w4', share: IS.dem, weight: q,
+       kind: 'Graefe\'s published equation, worked out here from the polls of the last 90 days', fixed: q > 0 ? 'Never fixed: new polls are looked for every day to Election Day' : 'Starts to count on ' + begins + ', and for more each day after that',
+       measures: 'Polls that ask which party would do a better job on the problem people think is most important. They never ask whom people will vote for.',
+       why: 'Two years out the answer says nothing about who will win. In the last weeks it says a lot, and it has tended to miss in the opposite direction from the polls of the race.',
+       more: issuesMore()});
+    // the issues: how the share grows, today's figure worked through, and what the test on past elections showed (issues_test.py)
+    function issuesMore() {
+      const T = ((DATA.research || {}).issues || {}).shift, P = IS.polls || [], one = v => v.toFixed(1), rep = 100 - IS.trust;
+      const last = P.length ? P[P.length - 1] : null, few = P.length === 1 ? 'one poll' : P.length + ' polls', rest = 1 - (end.poll_share || 0) - (end.issues_share || 0);
+      return '<p><b>How its weight grows.</b> It counts for nothing until ' + begins + ', a hundred days before the vote. From then on it takes a little more each day from the approval equation and Tipping Point\'s models, until it has half of their part on the last day. The polls\' weight is not touched. The last day then comes to about ' +
+          pc(end.poll_share || 0) + ' polls, ' + pc(end.issues_share || 0) + ' the issues and ' + pc(rest) + ' the approval equation and Tipping Point\'s models.</p>' +
+        '<p><b>With today\'s figures.</b> In ' + few + (P.length === 1 ? '' : ' of the last 90 days') + (last ? ', the latest to ' + longDate(last.last) : '') + ', ' + one(IS.trust) + '% of those who named a party said the Democrats would do better and ' + one(rep) + '% said the Republicans. Graefe\'s equation is 10.844 + 0.465 × the share for the party in power + 0.315 × its candidate\'s share as the stronger leader, which is held at an even 50. That gives the Republicans ' + sh(100 - IS.dem) + ' if the vote were today, so ' + sh(IS.dem) + ' for the Democrats, a margin of ' + m2(IS.dem) + '.' + (q > 0 ? '' : ' It moves nothing yet.') + '</p>' +
+        (T ? '<p><b>Does it help?</b> Yes, by a little, and mostly at the very end. The test reran the ' + T.main.n + ' elections since ' + T.main.first + ' with this growing weight. In the last two weeks the average miss on the two-party vote fell from ' + one(T.main.late.without) + ' points to ' + one(T.main.late.with) + ', closer in ' + (T.main.late.further ? T.main.late.closer + ' of ' + T.main.n : 'all ' + T.main.n) + '. In a simpler version of the forecast that reaches further back, it fell from ' + one(T.simple.late.without) + ' to ' + one(T.simple.late.with) + ' since ' + T.simple.first + ' and from ' + one(T.longer.late.without) + ' to ' + one(T.longer.late.with) + ' since ' + T.longer.first + '. One to three months out it makes little difference (' + T.main.mid.without.toFixed(2) + ' to ' + T.main.mid.with.toFixed(2) + '), and it called no more winners.</p>' +
+          '<p><b>Why not the leaders too?</b> Graefe\'s model also asks which candidate is the stronger leader. That can only be tested on the last day, and there it added nothing: ' + T.whole.main.without.toFixed(2) + ' points without his whole model and ' + T.whole.main.with.toFixed(2) + ' with it, and in the longer record ' + T.whole.simple.without.toFixed(2) + ' and ' + T.whole.simple.with.toFixed(2) + '. Who looks like the stronger leader has tended to miss along with the polls of the race. The issues have not.</p>' +
+          '<p><b>Its limits.</b> These are few elections, and some of the gain is likely luck. In the simpler version a plain 50–50 in the issues\' place did about as well, though in the forecast\'s own test it did next to nothing. In most of them the only poll on the issues was Gallup\'s from September, about 50 days old by the last day. For 2028 there is a new one every month, from a different pollster. The forecast\'s error is left as wide as it was.</p>' : '');
+    }
     // the approval equation, worked through with today's inputs
     if (E) {
       const inc = E.party_in_office_share, dem = 100 - inc;
@@ -1343,7 +1370,8 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     $('nat-bar').innerHTML = used.filter(p => p.weight > 0).map(p => '<i class="' + p.color + '" style="flex:' + p.weight + '"></i>').join('');
     $('nat-bar').setAttribute('aria-label', 'Weights in the national vote estimate: ' + used.map(p => p.name + ' ' + wt(p.weight)).join(', '));
     $('nat-key').innerHTML = used.map(p => '<li><i class="' + p.color + '"></i>' + p.name + ' <b>' + wt(p.weight) + '</b></li>').join('');
-    $('nat-intro').textContent = 'Four parts estimate the national vote. Each gives its own figure for the Democratic share of the two-party vote, and the estimate is their weighted average. Today the polls count for ' + wt(w) + ', the two approval models split the rest evenly, and the long-range model ' + (wD > 0 ? 'has joined them.' : 'waits for its polls.');
+    $('nat-intro').textContent = ({4: 'Four', 5: 'Five'}[used.length] || used.length) + ' parts estimate the national vote. Each gives its own figure for the Democratic share of the two-party vote, and the estimate is their weighted average. Today the polls count for ' + wt(w) + (q > 0 ? ' and which party people trust on the issues for ' + wt(q) : '') + ', the two approval models split the rest evenly, and the long-range model ' + (wD > 0 ? 'has joined them.' : 'waits for its polls.') +
+      (IS && IS.dem != null && !(q > 0) ? ' Which party people trust on the issues starts to count on ' + begins + '. Its weight then grows, and the two approval models\' and the long-range model\'s shrink, to the last day.' : q > 0 ? ' The issues\' weight grows to the last day, and the ' + (wD > 0 ? 'three' : 'two') + ' models\' shrinks.' : '');
     $('comp').innerHTML = used.map(p => '<div class="comp"><div class="comp-h"><div><h4><i class="' + p.color + '"></i>' + p.name + '</h4>' + (p.by ? '<p class="by">' + p.by + '</p>' : '') + '</div>' +
       '<dl><div><dt>Estimate</dt><dd class="' + cls(p.share) + '">' + mg(p.share) + '</dd></div><div><dt>Current weight in the national vote forecast</dt><dd>' + wt(p.weight) + '</dd></div></dl></div>' +
       '<p><b>What it measures.</b> ' + p.measures + '</p><p><b>Why it is included.</b> ' + p.why + '</p><p class="fine">' + p.kind + '. ' + p.fixed + '.</p>' +
@@ -1353,7 +1381,7 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     const sum = used.reduce((a, p) => a + p.share * p.weight, 0);
     $('nat-calc').innerHTML = '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Part</th><th class="n">Two-party share, D / R</th><th class="n">Weight</th><th class="n">D share × weight</th></tr></thead><tbody>' + rows +
       '<tr><td><b>National starting estimate</b></td><td class="n"></td><td class="n">100%</td><td class="n"><b>' + sh(sum, 3) + '</b></td></tr></tbody></table></div>' +
-      '<p>' + sh(sum, 3) + ' Democratic and ' + sh(100 - sum, 3) + ' Republican is ' + m2(sum) + '. The two approval models\' weights are equal by design: the structural part of the estimate is ' + (wD > 0 ? 'the average of three models' : 'the plain average of the two') + ' (' + sh(I.prior, 3) + '), and the polls move it ' + wt(w) + ' of the way toward their own figure.</p>' +
+      '<p>' + sh(sum, 3) + ' Democratic and ' + sh(100 - sum, 3) + ' Republican is ' + m2(sum) + '. The two approval models\' weights are equal by design: the structural part of the estimate is ' + (wD > 0 ? 'the average of three models' : 'the plain average of the two') + ' (' + sh(I.structural != null ? I.structural : I.prior, 3) + ')' + (q > 0 ? '. The issues move that ' + wt(q / (1 - w)) + ' of the way toward their own figure (' + sh(I.prior, 3) + ')' : '') + ', and the polls move it ' + wt(w) + ' of the way toward their own figure.' + (F.without_issues && q > 0 ? ' Without the issues the Democrats\' chance would be ' + pc(F.without_issues.p_dem / (F.without_issues.p_dem + F.without_issues.p_rep)) + ' today.' : '') + '</p>' +
       '<p>This is where the simulation starts, not its last word. Each simulated election moves the nation from here by a random national error, and states add their own. The national popular vote reported on the Forecast tab is the average over the simulated state results, ' + m2(F.national_from_states ? F.national_from_states.mean : F.national) + ' today, which can differ slightly from the starting estimate.</p>';
     // step 2: a state, worked through
     const st = ST[F.tipping_point], lw = I.lean_weights || [0.75, 0.25], sw = I.state_model_weight != null ? I.state_model_weight : 0.5;
@@ -1386,6 +1414,8 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     const QA = [
       ['How much do polls count against the structural models?', 'By the record of what a national polling average has been worth at each distance from an election, set against a forecast with no polls in it (after Erikson and Wlezien). On the curve the forecast uses, fitted to the elections since 1976, that is about ' + farP(250) + ' at 250 days, ' + farP(120) + ' at 120 days and ' + farP(1) + ' on the last day. Until both nominees are known the polls are of pairings that may never happen, and count for less again.',
         'Beyond 250 days there is no long record, only the early polls of three elections, so the curve there is carried on by its own shape and should be read as rough. Today the polls are ' + pc(I.poll_share) + ' of the national number.'],
+      ...(I.issues ? [['Why does trust on the issues count only near the end?', 'Because that is when it says anything. Two years out, the party people trusted more on the issues went on to win no more often than a coin flip. Just before the vote it has almost always won. So it counts for nothing until ' + longDate(I.issues_from) + ', then grows in a straight line to half of the approval equation\'s and Tipping Point\'s part on the last day.',
+        (() => { const T = ((DATA.research || {}).issues || {}).shift; return T ? 'Nine ways of growing the weight were tried: up to a quarter, half or all of that part, starting 30, 60, 100 or 300 days out. Every one brought down the miss of the last two weeks. Taking all of it did best on average since ' + T.main.first + ' (' + T.main.all.with.toFixed(2) + ' points, against ' + T.main.late.with.toFixed(2) + ' for half and ' + T.main.late.without.toFixed(2) + ' for none), but it was closer in ' + T.main.all.closer + ' of the ' + T.main.n + ' elections and half was closer in ' + (T.main.late.further ? T.main.late.closer : 'all ' + T.main.n) + '. Half was kept.' : ''; })()]] : []),
       ['Why is a state\'s starting point worth 1.5 polls?', 'A state\'s lean has landed about three and a half points from the result, and a single fresh state poll about four to five. So the starting point is worth a little more than one poll. Once a state has several recent polls they carry most of the weight.', ours + 'Tried ' + tried('prior_polls', v => 'worth ' + v + ' polls') + '.'],
       ['Why does a poll\'s weight halve every few days?', 'Opinion moves, so old polls say less. The half-life is a fifth of the days remaining, held between a week and a month: far out, a month-old poll is still useful; near the end, a week-old one is stale.', 'Tried ' + tried('half_life', v => 'a ' + (v[2] === 3 ? 'third' : 'eighth') + ' of the days remaining') + '. No change.'],
       ['Why are repeat polls from one pollster cut in half?', 'So a pollster that publishes every day cannot drown out everyone else. Each older poll from the same pollster counts half as much as the one after it.', 'Tried ' + tried('pollster_repeat', v => v === 1 ? 'no cut' : 'cut to a quarter') + '.'],
@@ -1402,11 +1432,12 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
   // ---- back-test
   const fin = B.final, right = fin.filter(r => r.called).length, demWon = r => r.ev_actual >= 270;
   const natm = mg;
+  const wrongD = fin.filter(r => r.national - r.national_actual > 0.05).length, words = ['none', 'one', 'two', 'three', 'four', 'five'];
   const inside = fin.filter(r => r.ev_actual >= r.ev_lo && r.ev_actual <= r.ev_hi).length, natMiss = fin.reduce((a, r) => a + Math.abs(2 * (r.national - r.national_actual)), 0) / fin.length;
   $('p-record').innerHTML = 'The model was run as it would have stood before each election from 2008 to 2024, using only polls that had finished and equations fitted on earlier elections. On the last day it favored the winner in ' + right + ' of ' + fin.length +
-    ' and missed 2016. The national margin was off by ' + natMiss.toFixed(1) + ' points on average, each time in the Democrats\' favor, as the polls were. The electoral-vote result fell inside its 80% prediction interval in ' + inside + ' of ' + fin.length + '.';
+    ' and missed 2016. The national margin was off by ' + natMiss.toFixed(1) + ' points on average, in the Democrats\' favor in ' + words[wrongD] + ' of the ' + words[fin.length] + (wrongD * 2 > fin.length ? ', as the polls were' : '') + '. The electoral-vote result fell inside its 80% prediction interval in ' + inside + ' of ' + fin.length + '.';
   (function () {
-    let cur = fin.length - 1; const NOTE = {2008: 'An easy year. The polls and the fundamentals agreed all the way through.', 2012: 'Right, but less sure than it should have been: the model kept more doubt than the state polls deserved.', 2016: 'The miss. State polls in the upper Midwest were off by several points and the model followed them.', 2020: 'Right on the winner, but the polls overstated the Democratic margin by a wide amount, and so did the model.', 2024: 'A coin flip that came up Republican. The model had the three decisive states within a point and on the wrong side.'};
+    let cur = fin.length - 1; const NOTE = {2008: 'An easy year. The polls and the fundamentals agreed all the way through.', 2012: 'Right, but less sure than it should have been: the model kept more doubt than the state polls deserved.', 2016: 'The miss. State polls in the upper Midwest were off by several points and the model followed them.', 2020: 'Right on the winner, but the polls overstated the Democratic margin by a wide amount, and so did the model.', 2024: 'A coin flip that came up Republican. The model had the three decisive states within about a point, and two of them on the wrong side.'};
     $('yseg').innerHTML = fin.map((r, i) => '<button data-i="' + i + '">' + r.year + '</button>').join('');
     const draw = () => { const r = fin[cur], P = B.paths[r.year], W = 780, H = 210, L = 44, R = 60, T = 12, Bm = 26, X = d => L + (120 - d) / 119 * (W - L - R), Y = v => T + (1 - v) * (H - T - Bm), who = demWon(r) ? 'Democrats' : 'Republicans';
       let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chance given to the eventual winner in ' + r.year + '">';
@@ -1793,13 +1824,12 @@ addEventListener("hashchange", function () { setTimeout(function () { if (window
     $('isd-t-cap').textContent = 'The last three columns are average misses of the two-party vote, in points, for the equation behind the best guess for 2028 below, on every election since ' + Q.first + ': with the polls given their full weight at once, with none, and with the weight they get at that distance.';
     // the estimate of 2028
     const S = DATA.issues_2028, G = DATA.graefe_2028, tail = 'None of this is part of the forecast.', Fc = Q.in_forecast;
-    // what the forecast's own back-test says of adding it (issues_test.py)
+    // what the forecast's own back-test says of adding it (issues_test.py): a steady share, which was not taken, and one that grows, which was
     if (Fc) {
-      $('p-is4').innerHTML = 'A little on paper, but not enough to use it. The test reran the ' + word(Fc.n) + ' elections since ' + Fc.first + ' with a quarter of The Margin’s national number coming from the best guess. The average miss on the two-party vote fell from ' + f1(Fc.without) + ' points to ' + f1(Fc.with) + '. ' +
-        'But the forecast called no more winners, ' + word(Object.values(Fc.called[0])[0]) + ' of ' + word(Fc.n) + ' either way, and most of the gain was not about the issues. Mixing in a plain 50–50 instead brings the miss to ' + f1(Fc.even) + ', because The Margin ran a little too Democratic in those years.';
-      const L = Fc.longer, same = f1(L.without) === f1(L.with);
-      $('p-is5').innerHTML = 'Going back to ' + L.first + ', in a simpler version of the forecast (the polls and the approval equation alone), it makes no difference: the national number misses by ' + (same ? f1(L.with) + ' points on average with it or without it' : f1(L.without) + ' points without it and ' + f1(L.with) + ' with it') + '. ' +
-        'It looks best in the last two weeks before an election, when it came closer in all ' + word(Fc.late.closer) + ' since ' + Fc.first + ', but going back to ' + L.first + ' a plain 50–50 helps just as much there too. So it stays out, and the two can be compared after 2028. ' + tail;
+      const L = Fc.longer, same = f1(L.without) === f1(L.with), H = Q.shift, far = r => r.late.closer + ' of ' + r.read + ' elections since ' + r.first;
+      $('p-is4').innerHTML = 'At a steady weight, not enough. The first test gave a quarter of The Margin’s national number to the best guess at every distance from the election. Over the ' + word(Fc.n) + ' elections since ' + Fc.first + ' the average miss on the two-party vote fell from ' + f1(Fc.without) + ' points to ' + f1(Fc.with) + ', but mixing in a plain 50–50 instead brought it to ' + f1(Fc.even) + ', and going back to ' + L.first + ' it made ' + (same ? 'no difference' : 'little difference') + '.';
+      $('p-is5').innerHTML = H ? 'At a weight that grows, yes, a little. It had looked best in the last two weeks, so a second test took the issues as they stand on the day and let their weight rise from nothing, a hundred days before the vote, to half of what the approval equation and Tipping Point’s models count for on the last day. The polls kept their weight. The average miss of the last two weeks fell from ' + f1(H.main.late.without) + ' points to ' + f1(H.main.late.with) + ', closer in ' + (H.main.late.further ? H.main.late.closer + ' of ' + H.main.n : 'all ' + word(H.main.n)) + ' elections since ' + H.main.first + '. In a simpler version of the forecast it was closer in ' + far(H.simple) + ' and ' + far(H.longer) + ', though there a plain 50–50 in its place did about as well. It called no more winners. ' +
+        'So since December 28, 2026, this is how the issues enter the forecast: they start to count on ' + day(((DATA.f || {}).inputs || {}).issues_from || '2028-07-30') + '. The leaders do not, because adding them gave no gain. The <a href="#model">Model tab</a> has the details. The best guess above is this page’s own and is not part of the forecast.' : tail;
     } else { $('p-is4').textContent = tail; $('p-is5').remove(); }
     const graefe = G && G.names && G.share ? 'Graefe’s own forecast of 2028' + (G.updated ? ', updated ' + esc(G.updated) : '') + ': ' + esc(G.names[0]) + ' ' + f1(G.share[0]) + '% and ' + esc(G.names[1]) + ' ' + f1(G.share[1]) + '% of the two-party vote (<a href="https://www.pollyvote.com" rel="noopener">pollyvote.com</a>). ' :
       S && S.date >= S.election ? '' : 'Graefe had not begun forecasting 2028 by December 2026; this page looks for his forecast each day and will show it here. ';

@@ -1,7 +1,7 @@
 """Issues and leaders (issues.py), the Research tab's study of Andreas Graefe's model and its daily estimate of 2028: the
 monthly reports and Gallup's table read as they are laid out, new polls added once and only when they make sense, the
-reading in hand, and an estimate that takes nothing from the polls until 300 days out and all of it on Election Day.
-Nothing here reads the web, and nothing here is read by the forecast.
+reading in hand, an estimate that takes nothing from the polls until 300 days out and all of it on Election Day, and what
+the forecast itself reads of the issues. Nothing here reads the web.
 
     python tests/test_issues.py
 """
@@ -143,6 +143,16 @@ def test_the_build_and_its_record():
     a, b = I.build('2028-11-07', d, None, None), I.build('2029-01-20', d, None, None)
     assert a == b and a['date'] == '2028-11-07' and a['days'] == 0, 'after Election Day it stays as it stood that day'
     assert I.build('2026-12-23', folder((), ()), None, None) is None, 'no polls, no estimate'
+
+
+def test_what_the_forecast_reads_of_the_issues():
+    d = folder([(uid(1), '2028-08-14', '2028-08-18', 1500, 44, 40, 16), (uid(2), '2028-09-14', '2028-09-18', 1500, 48, 40, 12), (uid(3), '2028-10-12', '2028-10-16', 1500, 42, 42, 16)], [('2028 Sep 1-17', '2028-09-17', 45, 43)], [('2028-10-01', 'a poll', 40, 60, 'x')])
+    r = I.reading('2028-10-20', d); shares = [100 * a / (a + b) for a, b in ((44, 40), (48, 40), (43, 45), (42, 42))]; trust = sum(shares) / 4
+    assert abs(r['trust'] - trust) < 1e-3 and abs(r['dem'] - (100 - (10.844 + 0.465 * (100 - trust) + 0.315 * 50))) < 1e-3, 'the average of the last 90 days through his equation, the leaders even whatever their polls say'
+    assert [p['last'] for p in r['polls']] == ['2028-08-18', '2028-09-17', '2028-09-18', '2028-10-16'] and r['polls'][1] == {'last': '2028-09-17', 'pollster': 'Gallup', 'dem': 43, 'rep': 45}
+    assert [p['last'] for p in I.reading('2028-09-17', d)['polls']] == ['2028-08-18', '2028-09-17'], 'none that had not ended'
+    assert I.reading('2028-11-07', d) == I.reading('2029-02-01', d) and I.reading('2026-12-01', d) is None, 'it stands still after Election Day; none without a poll'
+    assert I.reading('2026-12-23')['dem'] == I.build('2026-12-23', out=None, history=None)['now'], 'the same figure as the Research tab gives if the vote were held today'
 
 
 def test_the_study_on_the_page_is_the_record():

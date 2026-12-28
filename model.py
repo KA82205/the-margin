@@ -43,13 +43,16 @@ SET = dict(
                                      # The spread between pairings counts as extra error in the polls, and is never taken as less than this (points of share)
     long_range_before='out',         # 'three_models' only: the long-range model before the polls it is built on exist (long_range_weight below).
                                      # 'out': left out until they do. 'part': counted for part of its third. 'full': counted in full, as the Nowcast shows it
+    issues_weight=(0.5, 100),        # which party people trust more on the issues (issues.py), near the end only and out of the structural models' side
+                                     # only (issues_share below): nothing 100 days out, then a straight line to half of that side on the last day.
+                                     # In use from December 28, 2026 (issues_test.py). None: no such part, as in every version below
 )
 # the candidate: every setting that differs from the published forecast
 # The forecast as published until November 25, 2026: the approval equation and the Fifty-Two Keys line averaged, polls weighed
 # by their precision, state polls by their number, half of each state's starting point from the state models as they stand.
 # Kept so that the back-tests can still be run on it (backtest.py previous).
-PREVIOUS = dict(national_prior='fundamentals', poll_weight='precision', state_poll_weight='volume', state_model_mode='share', lean_error='all')
-CANDIDATE = dict(national_prior='three_models', poll_weight='timeline', state_poll_weight='horizon', state_model_mode='lean')
+PREVIOUS = dict(national_prior='fundamentals', poll_weight='precision', state_poll_weight='volume', state_model_mode='share', lean_error='all', issues_weight=None)
+CANDIDATE = dict(national_prior='three_models', poll_weight='timeline', state_poll_weight='horizon', state_model_mode='lean', issues_weight=None)
 # The hybrid: the candidate with the approval equation kept, as the published forecast keeps it. Its national prior is the
 # Nowcast's approval-and-economy model, the Fifty-Two Keys line and the approval equation, a third each; the long-range
 # model joins as a fourth, equal part once the polls it is built on exist (four_models). Nothing else differs from the
@@ -59,7 +62,9 @@ CANDIDATE = dict(national_prior='three_models', poll_weight='timeline', state_po
 HYBRID = dict(CANDIDATE, national_prior='four_models')
 # RECOMMENDED: the hybrid without the Fifty-Two Keys line (keys_study.py: every score was better without it, and better
 # still the less of it there was). Its prior is the approval-and-economy model and the approval equation, with the
-# long-range model as a third equal part once the polls it is built on exist. Under review until approved.
+# long-range model as a third equal part once the polls it is built on exist. Approved, and in use as it stands here from
+# November 25, 2026. Since December 28, 2026 the published forecast has the issues in it as well (SET['issues_weight']):
+# these are the published settings without them.
 RECOMMENDED = dict(CANDIDATE, national_prior='no_keys')
 STRUCTURAL = dict(CANDIDATE, national_prior='structural')
 # The long-range model inside the Tipping Point Nowcast reads national head-to-head polls: its forecast moves by this much
@@ -213,6 +218,26 @@ def long_range_weight(year, asof, timeline, polls=None, fixed=None, others=2):
     w = {'out': 0.0, 'full': 1.0}.get(SET['long_range_before'])
     if w is None: w = float(min(1.0, curve(timeline['national'], max((eday - asof).days, 1)) / curve(timeline['national'], (eday - day).days)))
     return w, LONG_RANGE_POLLS * w / (others + w)
+
+
+def issues_share(days_out):
+    """How much of the structural models' side of the national number goes to which party people trust more on the issues,
+    so many days before the election: nothing until SET['issues_weight'] begins, then a straight line to its full share on
+    the last day. The question says nothing about the result far from an election and a good deal in its last weeks, and
+    its misses have tended to run against the polls' (issues_test.py)."""
+    if not SET.get('issues_weight'): return 0.0
+    full, start = SET['issues_weight']
+    return float(full * np.clip((start - max(days_out, 1)) / (start - 1), 0, 1))
+
+
+def with_issues(prior, drift, load, issues, days_out):
+    """The national prior with the issues worked in: (prior, what it may still drift by, the load of polls in it, the share
+    of it that is the issues). issues: the Democratic share that question points to (issues.reading, issues.past), or None
+    with no poll of it in hand, when the structural models keep the whole of their side. The polls' weight is not touched,
+    and what approval or the long-range model's polls can still do counts only for the part they are in."""
+    s = issues_share(days_out) if issues is not None else 0.0
+    if not s: return prior, drift, load, 0.0
+    return (1 - s) * prior + s * issues, (1 - s) * drift, (1 - s) * load, s
 
 
 def lean(res, year, st):

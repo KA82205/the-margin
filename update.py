@@ -7,6 +7,9 @@ Each run reads four things:
     Fifty-Two Keys                the count of keys and the spread of that site's run ahead (keys.json)
     electionbettingodds.com       the party odds
     PollResults.org               polls of single states (polls.py)
+    issue polls                   which party people trust more on their top problem: the monthly Strength In Numbers/Verasight
+                                  poll and Gallup's yearly reading (issues.py), looked for on the first run of each day.
+                                  The forecast uses them over the last hundred days; the Research tab uses them all along
 and, on the first run of each day and on a run started by hand, one thing the forecast never reads:
     FRED and the Philadelphia Fed consumer prices, unemployment, real GDP per capita and the population, and the Survey
                                   of Professional Forecasters, for the Research tab's primaries and economy study (misery.py).
@@ -15,10 +18,8 @@ and, on the first run of each day and on a run started by hand, one thing the fo
     Wikipedia and the PollyVote   Lichtman's own ratings of 2028 (lichtman.py), and the PollyVote's 2028 forecast once it is
                                   published, for the Research tab's keys and combined-forecast studies. The same holds: a
                                   failure keeps what is held and never touches a forecast.
-    issue polls                   the monthly Strength In Numbers/Verasight poll and Gallup's yearly reading of which party
-                                  would better handle people's top problem (issues.py), and Andreas Graefe's own Issues and
-                                  Leaders forecast once it is published, for the Research tab's issues and leaders study.
-                                  The same holds.
+    Graefe's own forecast         Issues and Leaders for 2028, once he publishes it, for the Research tab's issues and
+                                  leaders study. The same holds.
 
 What it read is then compared with what the last forecast was made from (data/fingerprint.json). The forecast is run again
 when any of these is true, and otherwise the run ends with nothing saved:
@@ -50,10 +51,11 @@ KEYS_URLS = ('https://ka82205.github.io/misery-and-momentum/keys.json',   # Mise
              'https://ka82205.github.io/fifty-two-keys/keys.json')          # its address until the repository was renamed, December 9, 2026
 ET = zoneinfo.ZoneInfo('America/New_York')
 ODDS_STEP = 0.01                                    # the odds count as new once they stand this far from the price in use
-STALE = {'nowcast': 1, 'state_polls': 2, 'live': 2}   # days since the last good read at which the day's first run reports it. For 'live' the
+STALE = {'nowcast': 1, 'state_polls': 2, 'live': 2, 'issues': 7}   # days since the last good read at which the day's first run reports it. For 'live' the
                                                     # day is the one the feed itself carries: it is written daily, so an old date means it has stopped.
                                                     # The Nowcast is read every hour whether or not it has changed: once it is fixed for good it is
-                                                    # still read, and so it is never reported here for being old.
+                                                    # still read, and so it is never reported here for being old. The polls on the
+                                                    # issues are reported only once the forecast uses them (counting below).
 ARCHIVE = 'docs/archive'
 
 
@@ -168,6 +170,12 @@ def parse(text):
     return d
 
 
+def counting(day):
+    """Do the polls on the issues count in the forecast on this day? (model.issues_share)"""
+    import model as M
+    return M.issues_share((datetime.date.fromisoformat(M.ELECTION[2028]) - datetime.date.fromisoformat(str(day)[:10])).days) > 0
+
+
 # ------------------------------------------------------------------------------------------- has anything changed?
 def fingerprint(day, nc, inp, sp):
     """One short hash for each thing the forecast reads. Times of reading and of the other sites' own runs are left out:
@@ -180,6 +188,7 @@ def fingerprint(day, nc, inp, sp):
                                   sorted([s['abbr'], round(float(s['demShare']), 2)] for s in nc['states']), nc.get('tickets'), bool(f.get('frozen'))]),
             'approval': h([inp['net_approval']]),
             'state polls': h([sp.get('polls'), sp.get('state_questions'), sp.get('nominees')]),
+            **({'polls on the issues': h([(inp.get('issues') or {}).get('dem')])} if counting(day) else {}),
             'the method': h(dict({k: str(v) for k, v in __import__('model').SET.items()}, approval_allowance=str(inp.get('approval_drift'))))}
 
 
@@ -294,16 +303,16 @@ def read(inp, today, new_day, offline, economy=False):
             except Exception as e:                   # noqa: BLE001  the last reading stays
                 print(f'Graefe\'s Issues and Leaders forecast of 2028 was not read ({type(e).__name__}: {str(e)[:120]}); the last reading stays. The forecast does not use it.')
         if 'reading' in GRF: inp['graefe_2028'] = GRF['reading']
-        if economy and 'tried' not in ISS:           # research only (issues.py): new polls of which party would better handle the issues, once a day
+        if economy and 'tried' not in ISS:           # issues.py: new polls of which party would better handle the issues, once a day; the forecast uses them over its last hundred days
             ISS['tried'] = True
             try:
                 import issues as ISU
                 new, missed = (ISSUES or ISU.refresh)(today, run_2028.nominees(nc))
-                print('Polls on the issues for the Research tab:', '; '.join(new) or 'nothing new')
-                for f in missed: print(f'::warning::For the Research tab\'s issues and leaders study, {f} was not read; what is held stays, and the next day\'s run tries again. The forecast does not use it.')
+                print('Polls on the issues:', '; '.join(new) or 'nothing new')
+                for f in missed: print(f'::warning::Of the polls on the issues, {f} was not read; what is held stays, and the next day\'s run tries again. The forecast uses them only over its last hundred days.')
                 if not missed: ISS['read'] = today
             except Exception as e:                   # noqa: BLE001  the polls held stay
-                print(f'::warning::New polls on the issues were not looked for ({type(e).__name__}: {str(e)[:120]}); what is held stays. The forecast does not use them.')
+                print(f'::warning::New polls on the issues were not looked for ({type(e).__name__}: {str(e)[:120]}); what is held stays. The forecast uses them only over its last hundred days.')
         if economy and 'tried' not in SPD:           # research only (specials.py): the specials to the House held since the last November election, once a day
             SPD['tried'] = True
             try:
@@ -330,6 +339,10 @@ def read(inp, today, new_day, offline, economy=False):
         except Exception as e:                       # noqa: BLE001  keep the list in hand
             failed.append(f'the state polls ({type(e).__name__}: {e})')
     inp['net_approval'] = round(float(nc['approval']['approve']) - float(nc['approval']['disapprove']), 1)
+    try:                                             # which party people trust on the issues, worked out again from the polls held (issues.reading)
+        import issues as ISU; inp['issues'] = ISU.reading(today)
+    except Exception as e:                           # noqa: BLE001  keep the last reading
+        failed.append(f'the polls on the issues held ({type(e).__name__}: {str(e)[:120]})')
     if ECON.get('read'): seen['economy'] = ECON['read']
     if ISS.get('read'): seen['issues'] = ISS['read']
     if 'failed' in ECON: inp['economy_failed'] = ECON['failed']
@@ -344,8 +357,9 @@ def snapshot(J, made, why):
             'p_dem': round(J['p_dem'], 4), 'p_model': round(J['p_model'], 4), 'market': round(J['market'], 4), 'p_popular': round(J['p_popular'], 4),
             'national': round(J['national'], 3), 'national_sd': round(J['national_sd'], 3), 'ev_median': int(J['ev_median']), 'ev_lo': int(J['ev_lo']), 'ev_hi': int(J['ev_hi']),
             'tipping_point': J['tipping_point'],
-            'inputs': {k: (round(v, 3) if isinstance(v, float) else v) for k, v in J['inputs'].items() if k in ('national_polls', 'polls_n', 'poll_share', 'fundamentals', 'net_approval', 'keys', 'nowcast_national', 'nowcast_as_of')},
+            'inputs': {k: (round(v, 3) if isinstance(v, float) else v) for k, v in J['inputs'].items() if k in ('national_polls', 'polls_n', 'poll_share', 'fundamentals', 'net_approval', 'keys', 'nowcast_national', 'nowcast_as_of', 'issues_share')},
             'states': {s['state']: [s['mean'], s['p_dem']] for s in J['states']},
+            'without_issues': J.get('without_issues'),          # the same forecast without the issues, once they count
             'under_review': {k: (round(c[k], 4) if isinstance(c[k], float) else c[k]) for k in ('p_dem', 'national', 'ev_median') if k in c},
             # what it was made from and with: the other sites' versions, this model's settings, and the commit that ran it
             'upstream': J.get('upstream'), 'model': J.get('model'), 'commit': os.environ.get('GITHUB_SHA', '')[:12] or None}
@@ -441,6 +455,7 @@ def stale(inp, today):
     day = datetime.date.fromisoformat; out = []
     for k, limit in STALE.items():
         last = (inp.get('read') or {}).get(k)
+        if k == 'issues' and not counting(today): continue
         if last and (day(today) - day(last)).days >= limit:
             out.append(f'the live feed of national polls (last written {last})' if k == 'live' else f'{k.replace("_", " ")} (last read {last})')
     return out

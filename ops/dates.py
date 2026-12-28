@@ -171,6 +171,23 @@ def m_official(ctx):
     return 'watched', 'locked by the first update after noon Eastern'
 
 
+def m_issues(ctx):
+    """The polls on the issues count in The Margin's last hundred days (model.issues_share): is there a recent one, and are
+    they being read?"""
+    M_ = ctx.data.get('margin') or {}; I = (M_.get('forecast') or {}).get('inputs') or {}; polls = (I.get('issues') or {}).get('polls') or []
+    last = max((p.get('last') or '' for p in polls), default=None) or None; read = ((M_.get('inputs') or {}).get('read') or {}).get('issues')
+    if ctx.today <= D(2028, 7, 30): return 'upcoming', f'latest poll to {say_day(last)}' if last else 'no poll in hand'
+    if ctx.today > D(2028, 11, 7): return 'done', f"{100 * (I.get('issues_share') or 0):.0f}% of the national number at the end"
+    old, unread = ctx.days_old(last), ctx.days_old(read)
+    if last is None or old > 60 or unread is None or unread > 3:
+        ctx.add(Finding('the-margin/issue-polls', 'ACTION' if last is None or old > 90 else 'WATCH', 'the-margin', 'Presidential forecast',
+                        f'The polls on the issues: the latest is to {say_day(last) if last else "no day in the last year"}, last looked for with success {say_day(read)}', since=last,
+                        link=repo_url('the-margin', '/blob/main/data/issues/monthly.csv'), cause='The monthly Strength In Numbers/Verasight poll has not asked the question, or its page or Gallup\'s was not read.',
+                        working='The forecast averages the polls of the last 90 days, or else uses the last one up to a year old; with none, the approval equation and Tipping Point\'s models keep the whole of their part.',
+                        fix='RUNBOOK.md, "Of the polls on the issues, a source was not read": a poll can be added by hand in data/issues/monthly.csv.', you='A look, if it lasts.'))
+    return 'watched', f"{100 * (I.get('issues_share') or 0):.0f}% of the national number; latest poll to {say_day(last)}"
+
+
 def m_freeze(ctx):
     if ctx.data.get('tp_frozen'): return 'done', 'the academic forecast is fixed; the live feed keeps updating'
     if ctx.today < D(2028, 8, 6): return 'upcoming', ''
@@ -218,6 +235,7 @@ MILESTONES = [
     ('2028-06-01', 'all', "June 2028 approval: Tipping Point's official window; The Margin's approval allowance closes after ten June days", m_june),
     ('2028-06-15', 'all', 'Both parties\' nominees known (a majority of pledged delegates); both sites name them', m_nominees),
     ('2028-07-30', 'tipping-point', "Enns and colleagues' own 2028 forecast (about 100 days before the election)", m_author('enns', D(2028, 7, 1), 'late July 2028')),
+    ('2028-07-30', 'the-margin', "Which party people trust on the issues starts to count in The Margin's national number, and grows to Election Day", m_issues),
     ('2028-08-01', 'fifty-two-keys', "Misery and Momentum: the keys' count closes on the figures published by this day", m_close),
     ('2028-08-06', 'tipping-point', "Tipping Point posts its final forecast and fixes it; its live feed keeps supplying The Margin", m_freeze),
     ('2028-10-15', 'monitor', 'Log in to healthchecks.io once more (a year after the last)', m_reminder('a yearly log-in keeps the outside alarm')),

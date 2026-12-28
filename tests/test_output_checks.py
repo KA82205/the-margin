@@ -27,6 +27,9 @@ def main():
     fails(OC.presidential, F, lambda y: y['states'].pop(), '55 states and districts')
     fails(OC.presidential, F, lambda y: y.update(ev_dist=[2 * v for v in y['ev_dist']]), 'the electoral-vote distribution: adds up to ')   # 2 but for the rounding of the day's figures
     fails(OC.presidential, F, lambda y: y.update(ev_lo=y['ev_mean'] + 10, ev_hi=y['ev_mean'] + 20), 'electoral votes, mean')
+    fails(OC.presidential, F, lambda y: y['inputs'].update(issues_share=0.2, issues={'dem': 81.0}), 'what the issues point to: a share of 81.0')
+    fails(OC.presidential, F, lambda y: y['inputs'].update(issues_share=0.2, issues=None), 'what the issues point to: a share of None')
+    fails(OC.presidential, F, lambda y: y['inputs'].update(poll_share=0.9, issues_share=0.2, issues={'dem': 51.0}), 'together count for 1.100')
     fails(OC.senate, S, lambda y: y['races'][0].update(margin=130.0), 'a margin of 130.0')
     fails(OC.senate, S, lambda y: y['summary'].update(dem_caucus_mean=104), 'a count of 104')
     # a race the ballot has decided (two candidates of one party) has no margin, and passes

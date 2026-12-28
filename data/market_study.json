@@ -185,13 +185,13 @@
   "90": {
    "states": 48,
    "polymarket_national_democratic": 0.485,
-   "forecast_national_democratic": 0.341,
+   "forecast_national_democratic": 0.331,
    "ways": {
     "the forecast alone": {
-     "brier": 0.0251,
-     "log_loss": 0.1007,
+     "brier": 0.0247,
+     "log_loss": 0.0999,
      "called": 48,
-     "winner_of_the_electoral_college": 0.659
+     "winner_of_the_electoral_college": 0.669
     },
     "Polymarket alone": {
      "brier": 0.0361,
@@ -206,51 +206,51 @@
      "winner_of_the_electoral_college": null
     },
     "half and half with Polymarket, state by state": {
-     "brier": 0.0295,
-     "log_loss": 0.1132,
+     "brier": 0.0292,
+     "log_loss": 0.1125,
      "called": 47,
      "winner_of_the_electoral_college": null
     },
     "weighted elections: national price only": {
-     "brier": 0.0283,
-     "log_loss": 0.1074,
+     "brier": 0.028,
+     "log_loss": 0.1068,
      "called": 47,
-     "winner_of_the_electoral_college": 0.589,
-     "elections_effectively_kept": 0.982
+     "winner_of_the_electoral_college": 0.594,
+     "elections_effectively_kept": 0.979
     },
     "weighted elections: state prices only": {
-     "brier": 0.0294,
-     "log_loss": 0.1104,
+     "brier": 0.0291,
+     "log_loss": 0.1097,
      "called": 47,
-     "winner_of_the_electoral_college": 0.596,
-     "elections_effectively_kept": 0.915
-    },
-    "weighted elections: national and state prices": {
-     "brier": 0.0294,
-     "log_loss": 0.1105,
-     "called": 47,
-     "winner_of_the_electoral_college": 0.585,
+     "winner_of_the_electoral_college": 0.601,
      "elections_effectively_kept": 0.913
     },
-    "weighted elections: both, at half strength": {
-     "brier": 0.0271,
-     "log_loss": 0.1049,
+    "weighted elections: national and state prices": {
+     "brier": 0.0291,
+     "log_loss": 0.1098,
      "called": 47,
-     "winner_of_the_electoral_college": 0.62,
-     "elections_effectively_kept": 0.978
+     "winner_of_the_electoral_college": 0.59,
+     "elections_effectively_kept": 0.911
+    },
+    "weighted elections: both, at half strength": {
+     "brier": 0.0267,
+     "log_loss": 0.1041,
+     "called": 47,
+     "winner_of_the_electoral_college": 0.627,
+     "elections_effectively_kept": 0.977
     }
    }
   },
   "60": {
    "states": 48,
    "polymarket_national_democratic": 0.472,
-   "forecast_national_democratic": 0.463,
+   "forecast_national_democratic": 0.432,
    "ways": {
     "the forecast alone": {
-     "brier": 0.0337,
-     "log_loss": 0.1158,
-     "called": 45,
-     "winner_of_the_electoral_college": 0.537
+     "brier": 0.0316,
+     "log_loss": 0.1122,
+     "called": 46,
+     "winner_of_the_electoral_college": 0.568
     },
     "Polymarket alone": {
      "brier": 0.0344,
@@ -265,51 +265,51 @@
      "winner_of_the_electoral_college": null
     },
     "half and half with Polymarket, state by state": {
-     "brier": 0.0336,
-     "log_loss": 0.1184,
+     "brier": 0.0325,
+     "log_loss": 0.1163,
      "called": 46,
      "winner_of_the_electoral_college": null
     },
     "weighted elections: national price only": {
-     "brier": 0.034,
-     "log_loss": 0.1164,
-     "called": 45,
-     "winner_of_the_electoral_college": 0.526,
-     "elections_effectively_kept": 1.0
+     "brier": 0.0327,
+     "log_loss": 0.1143,
+     "called": 46,
+     "winner_of_the_electoral_college": 0.543,
+     "elections_effectively_kept": 0.999
     },
     "weighted elections: state prices only": {
-     "brier": 0.0337,
-     "log_loss": 0.1167,
+     "brier": 0.0326,
+     "log_loss": 0.1146,
      "called": 46,
-     "winner_of_the_electoral_college": 0.523,
-     "elections_effectively_kept": 0.933
+     "winner_of_the_electoral_college": 0.54,
+     "elections_effectively_kept": 0.927
     },
     "weighted elections: national and state prices": {
-     "brier": 0.0337,
-     "log_loss": 0.1167,
+     "brier": 0.0326,
+     "log_loss": 0.1146,
      "called": 46,
-     "winner_of_the_electoral_college": 0.525,
-     "elections_effectively_kept": 0.933
+     "winner_of_the_electoral_college": 0.541,
+     "elections_effectively_kept": 0.927
     },
     "weighted elections: both, at half strength": {
-     "brier": 0.0336,
-     "log_loss": 0.1159,
+     "brier": 0.032,
+     "log_loss": 0.113,
      "called": 46,
-     "winner_of_the_electoral_college": 0.527,
-     "elections_effectively_kept": 0.983
+     "winner_of_the_electoral_college": 0.551,
+     "elections_effectively_kept": 0.98
     }
    }
   },
   "30": {
    "states": 48,
    "polymarket_national_democratic": 0.499,
-   "forecast_national_democratic": 0.468,
+   "forecast_national_democratic": 0.445,
    "ways": {
     "the forecast alone": {
-     "brier": 0.0329,
-     "log_loss": 0.1112,
-     "called": 44,
-     "winner_of_the_electoral_college": 0.532
+     "brier": 0.0314,
+     "log_loss": 0.1086,
+     "called": 46,
+     "winner_of_the_electoral_college": 0.555
     },
     "Polymarket alone": {
      "brier": 0.0331,
@@ -324,51 +324,51 @@
      "winner_of_the_electoral_college": null
     },
     "half and half with Polymarket, state by state": {
-     "brier": 0.0327,
-     "log_loss": 0.1133,
+     "brier": 0.0318,
+     "log_loss": 0.1117,
      "called": 45,
      "winner_of_the_electoral_college": null
     },
     "weighted elections: national price only": {
-     "brier": 0.0338,
-     "log_loss": 0.113,
+     "brier": 0.0328,
+     "log_loss": 0.1115,
      "called": 44,
-     "winner_of_the_electoral_college": 0.512,
-     "elections_effectively_kept": 0.999
+     "winner_of_the_electoral_college": 0.524,
+     "elections_effectively_kept": 0.997
     },
     "weighted elections: state prices only": {
-     "brier": 0.0328,
-     "log_loss": 0.1118,
+     "brier": 0.032,
+     "log_loss": 0.1102,
      "called": 45,
-     "winner_of_the_electoral_college": 0.521,
-     "elections_effectively_kept": 0.948
+     "winner_of_the_electoral_college": 0.534,
+     "elections_effectively_kept": 0.94
     },
     "weighted elections: national and state prices": {
-     "brier": 0.0328,
-     "log_loss": 0.1119,
+     "brier": 0.032,
+     "log_loss": 0.1103,
      "called": 45,
-     "winner_of_the_electoral_college": 0.513,
-     "elections_effectively_kept": 0.948
+     "winner_of_the_electoral_college": 0.524,
+     "elections_effectively_kept": 0.94
     },
     "weighted elections: both, at half strength": {
-     "brier": 0.0328,
-     "log_loss": 0.1113,
-     "called": 44,
-     "winner_of_the_electoral_college": 0.519,
-     "elections_effectively_kept": 0.988
+     "brier": 0.0316,
+     "log_loss": 0.1091,
+     "called": 46,
+     "winner_of_the_electoral_college": 0.537,
+     "elections_effectively_kept": 0.985
     }
    }
   },
   "14": {
    "states": 48,
    "polymarket_national_democratic": 0.351,
-   "forecast_national_democratic": 0.429,
+   "forecast_national_democratic": 0.413,
    "ways": {
     "the forecast alone": {
-     "brier": 0.0288,
-     "log_loss": 0.103,
+     "brier": 0.0281,
+     "log_loss": 0.1022,
      "called": 47,
-     "winner_of_the_electoral_college": 0.571
+     "winner_of_the_electoral_college": 0.587
     },
     "Polymarket alone": {
      "brier": 0.0234,
@@ -383,51 +383,51 @@
      "winner_of_the_electoral_college": null
     },
     "half and half with Polymarket, state by state": {
-     "brier": 0.0255,
-     "log_loss": 0.098,
+     "brier": 0.0252,
+     "log_loss": 0.0976,
      "called": 48,
      "winner_of_the_electoral_college": null
     },
     "weighted elections: national price only": {
-     "brier": 0.027,
-     "log_loss": 0.0991,
-     "called": 47,
-     "winner_of_the_electoral_college": 0.6,
-     "elections_effectively_kept": 0.994
+     "brier": 0.0268,
+     "log_loss": 0.0993,
+     "called": 48,
+     "winner_of_the_electoral_college": 0.609,
+     "elections_effectively_kept": 0.997
     },
     "weighted elections: state prices only": {
-     "brier": 0.0257,
-     "log_loss": 0.097,
+     "brier": 0.0254,
+     "log_loss": 0.0967,
      "called": 48,
-     "winner_of_the_electoral_college": 0.593,
-     "elections_effectively_kept": 0.913
+     "winner_of_the_electoral_college": 0.603,
+     "elections_effectively_kept": 0.909
     },
     "weighted elections: national and state prices": {
-     "brier": 0.0257,
-     "log_loss": 0.0969,
+     "brier": 0.0254,
+     "log_loss": 0.0966,
      "called": 48,
-     "winner_of_the_electoral_college": 0.601,
-     "elections_effectively_kept": 0.911
+     "winner_of_the_electoral_college": 0.609,
+     "elections_effectively_kept": 0.908
     },
     "weighted elections: both, at half strength": {
-     "brier": 0.0271,
-     "log_loss": 0.0996,
+     "brier": 0.0266,
+     "log_loss": 0.0991,
      "called": 48,
-     "winner_of_the_electoral_college": 0.583,
-     "elections_effectively_kept": 0.977
+     "winner_of_the_electoral_college": 0.595,
+     "elections_effectively_kept": 0.976
     }
    }
   },
   "7": {
    "states": 48,
    "polymarket_national_democratic": 0.342,
-   "forecast_national_democratic": 0.441,
+   "forecast_national_democratic": 0.43,
    "ways": {
     "the forecast alone": {
-     "brier": 0.03,
-     "log_loss": 0.1044,
-     "called": 46,
-     "winner_of_the_electoral_college": 0.559
+     "brier": 0.0294,
+     "log_loss": 0.1035,
+     "called": 47,
+     "winner_of_the_electoral_college": 0.57
     },
     "Polymarket alone": {
      "brier": 0.0208,
@@ -442,37 +442,37 @@
      "winner_of_the_electoral_college": null
     },
     "half and half with Polymarket, state by state": {
-     "brier": 0.0248,
-     "log_loss": 0.096,
+     "brier": 0.0246,
+     "log_loss": 0.0956,
      "called": 47,
      "winner_of_the_electoral_college": null
     },
     "weighted elections: national price only": {
-     "brier": 0.0276,
-     "log_loss": 0.0993,
-     "called": 47,
-     "winner_of_the_electoral_college": 0.598,
-     "elections_effectively_kept": 0.991
-    },
-    "weighted elections: state prices only": {
-     "brier": 0.025,
-     "log_loss": 0.095,
-     "called": 47,
-     "winner_of_the_electoral_college": 0.609,
-     "elections_effectively_kept": 0.957
-    },
-    "weighted elections: national and state prices": {
-     "brier": 0.025,
-     "log_loss": 0.095,
+     "brier": 0.0273,
+     "log_loss": 0.0991,
      "called": 47,
      "winner_of_the_electoral_college": 0.604,
-     "elections_effectively_kept": 0.957
+     "elections_effectively_kept": 0.993
+    },
+    "weighted elections: state prices only": {
+     "brier": 0.0248,
+     "log_loss": 0.0947,
+     "called": 47,
+     "winner_of_the_electoral_college": 0.616,
+     "elections_effectively_kept": 0.959
+    },
+    "weighted elections: national and state prices": {
+     "brier": 0.0248,
+     "log_loss": 0.0947,
+     "called": 47,
+     "winner_of_the_electoral_college": 0.61,
+     "elections_effectively_kept": 0.959
     },
     "weighted elections: both, at half strength": {
-     "brier": 0.0274,
-     "log_loss": 0.0994,
+     "brier": 0.027,
+     "log_loss": 0.0989,
      "called": 47,
-     "winner_of_the_electoral_college": 0.578,
+     "winner_of_the_electoral_college": 0.587,
      "elections_effectively_kept": 0.99
     }
    }
@@ -480,13 +480,13 @@
   "1": {
    "states": 48,
    "polymarket_national_democratic": 0.436,
-   "forecast_national_democratic": 0.48,
+   "forecast_national_democratic": 0.472,
    "ways": {
     "the forecast alone": {
-     "brier": 0.0336,
-     "log_loss": 0.1096,
-     "called": 45,
-     "winner_of_the_electoral_college": 0.52
+     "brier": 0.0333,
+     "log_loss": 0.1091,
+     "called": 46,
+     "winner_of_the_electoral_college": 0.528
     },
     "Polymarket alone": {
      "brier": 0.0321,
@@ -501,37 +501,37 @@
      "winner_of_the_electoral_college": null
     },
     "half and half with Polymarket, state by state": {
-     "brier": 0.0323,
-     "log_loss": 0.1101,
+     "brier": 0.0321,
+     "log_loss": 0.1098,
      "called": 46,
      "winner_of_the_electoral_college": null
     },
     "weighted elections: national price only": {
-     "brier": 0.0325,
+     "brier": 0.0324,
      "log_loss": 0.1073,
      "called": 46,
-     "winner_of_the_electoral_college": 0.533,
-     "elections_effectively_kept": 0.998
+     "winner_of_the_electoral_college": 0.537,
+     "elections_effectively_kept": 0.999
     },
     "weighted elections: state prices only": {
-     "brier": 0.0323,
-     "log_loss": 0.1084,
+     "brier": 0.0321,
+     "log_loss": 0.1081,
      "called": 46,
-     "winner_of_the_electoral_college": 0.524,
-     "elections_effectively_kept": 0.917
+     "winner_of_the_electoral_college": 0.529,
+     "elections_effectively_kept": 0.915
     },
     "weighted elections: national and state prices": {
-     "brier": 0.0323,
-     "log_loss": 0.1083,
+     "brier": 0.0321,
+     "log_loss": 0.1081,
      "called": 46,
-     "winner_of_the_electoral_college": 0.532,
-     "elections_effectively_kept": 0.916
+     "winner_of_the_electoral_college": 0.537,
+     "elections_effectively_kept": 0.914
     },
     "weighted elections: both, at half strength": {
-     "brier": 0.0329,
-     "log_loss": 0.1086,
+     "brier": 0.0326,
+     "log_loss": 0.1083,
      "called": 46,
-     "winner_of_the_electoral_college": 0.522,
+     "winner_of_the_electoral_college": 0.529,
      "elections_effectively_kept": 0.98
     }
    }
@@ -540,10 +540,10 @@
  "what": "chances for 2024 only; one election",
  "mean_over_days": {
   "the forecast alone": {
-   "brier": 0.0269,
-   "log_loss": 0.1006,
-   "called": 46.5556,
-   "winner_of_the_electoral_college": 0.638,
+   "brier": 0.0262,
+   "log_loss": 0.0995,
+   "called": 47.1111,
+   "winner_of_the_electoral_college": 0.649,
    "better_log_loss_than_the_forecast_at": 0,
    "of": 9
   },
@@ -564,42 +564,42 @@
    "of": 9
   },
   "half and half with Polymarket, state by state": {
-   "brier": 0.0277,
-   "log_loss": 0.1069,
+   "brier": 0.0274,
+   "log_loss": 0.1063,
    "called": 47.0,
    "winner_of_the_electoral_college": null,
    "better_log_loss_than_the_forecast_at": 2,
    "of": 9
   },
   "weighted elections: national price only": {
-   "brier": 0.0278,
-   "log_loss": 0.1033,
-   "called": 46.6667,
-   "winner_of_the_electoral_college": 0.6,
+   "brier": 0.0275,
+   "log_loss": 0.1029,
+   "called": 46.8889,
+   "winner_of_the_electoral_college": 0.606,
    "better_log_loss_than_the_forecast_at": 3,
    "of": 9
   },
   "weighted elections: state prices only": {
-   "brier": 0.0277,
-   "log_loss": 0.1046,
+   "brier": 0.0274,
+   "log_loss": 0.104,
    "called": 47.0,
-   "winner_of_the_electoral_college": 0.605,
+   "winner_of_the_electoral_college": 0.611,
    "better_log_loss_than_the_forecast_at": 3,
    "of": 9
   },
   "weighted elections: national and state prices": {
-   "brier": 0.0278,
-   "log_loss": 0.1047,
+   "brier": 0.0274,
+   "log_loss": 0.1041,
    "called": 47.0,
-   "winner_of_the_electoral_college": 0.598,
+   "winner_of_the_electoral_college": 0.604,
    "better_log_loss_than_the_forecast_at": 3,
    "of": 9
   },
   "weighted elections: both, at half strength": {
-   "brier": 0.027,
-   "log_loss": 0.1019,
-   "called": 46.8889,
-   "winner_of_the_electoral_college": 0.617,
+   "brier": 0.0266,
+   "log_loss": 0.1011,
+   "called": 47.1111,
+   "winner_of_the_electoral_college": 0.625,
    "better_log_loss_than_the_forecast_at": 3,
    "of": 9
   }

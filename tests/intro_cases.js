@@ -22,6 +22,8 @@ const cases = [
   ['official, models disagree', day({approval_and_economy: 48.0, long_range: 51.0, long_range_weight: 1, model_sources: {enns: "authors' forecast", desart: "authors' forecast"}}), [/published approval-and-economy forecast of Enns/, /DeSart's published long-range forecast/]],
   ['nominees known, polls dominant', day({poll_share: 0.6, national_polls: 49.0}, {nominees_known: true}), [/^National polls of the two nominees/, /carry most of the national vote estimate \(60%\)/], [/possible matchups/, /not yet known/]],
   ['June approval observed', day({june_approval: -8.0, net_approval: -9.5}), [/June 2028 net approval of −8\.0/]],
+  ['the last weeks, the issues in', day({poll_share: 0.6, national_polls: 51.0, issues: {dem: 54.35, trust: 59}, issues_share: 0.194}, {nominees_known: true}), [/Polls on which party would better handle the issues point to the Democrats \(D\+8\.7\) and count for 19%\.$/]],
+  ['the issues before they count', day({issues: {dem: 54.35, trust: 59}, issues_share: 0}), [], [/better handle the issues/]],
   ['polls midway', day({poll_share: 0.24}, {nominees_known: true}), [/count for 24% of the national vote estimate/]],
 ];
 let bad = 0;
@@ -30,7 +32,7 @@ for (const [name, F, must, mustNot = []] of cases) {
   must.forEach(r => { if (!r.test(t)) { bad++; console.error('FAIL ' + name + ': missing ' + r + '\n  ' + t); } });
   mustNot.forEach(r => { if (r.test(t)) { bad++; console.error('FAIL ' + name + ': should not say ' + r + '\n  ' + t); } });
   if (/market/i.test(t) || /undefined|NaN/.test(t)) { bad++; console.error('FAIL ' + name + ': ' + t); }
-  const sentences = t.split(/\.\s/).length; if (sentences > 3) { bad++; console.error('FAIL ' + name + ': too long'); }
+  const sentences = t.split(/\.\s/).length; if (sentences > (F.inputs.issues_share > 0 ? 4 : 3)) { bad++; console.error('FAIL ' + name + ': too long'); }
   if (process.argv.includes('-v')) console.log('[' + name + '] ' + t);
 }
 if (bad) process.exit(1);

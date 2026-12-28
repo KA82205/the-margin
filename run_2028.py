@@ -252,7 +252,9 @@ def official(now, ncp, ncm, sp, res, errs, t, date, with_turnout=True, keep=Fals
 
     National number: the Nowcast's approval-and-economy model and the approval equation, half each; the long-range model
     joins as a third equal part once the polls it is built on exist, and the polls it shares with the average are then
-    counted once. The national polling average gets the weight the record gives polls at this distance.
+    counted once. Over the last hundred days which party people trust more on the issues (now['issues'], read by issues.py)
+    takes a growing part of what these models count for: half of it on the last day (model.with_issues). The national
+    polling average gets the weight the record gives polls at this distance.
     States: the national number, each state's lean, and where the Nowcast's state models place the state against their own
     national figure. State polls count under a ceiling that falls with the distance from the election."""
     import timeline as T
@@ -265,11 +267,12 @@ def official(now, ncp, ncm, sp, res, errs, t, date, with_turnout=True, keep=Fals
     weight, load = M.long_range_weight(2028, date, tl, polls, fixed, others=2) if D is not None else (0.0, 0.0)
     S = F.mix([E, A, D], [1, 1, weight]); open_ = approval_open(d_out, june is not None)
     drift = float(np.sqrt(open_) * (dE + dA) / (2 + weight))                       # approval moves both parts together, so the two are added
+    models = S; S, drift, load, share = M.with_issues(S, drift, load, (now.get('issues') or {}).get('dem'), d_out)
     extra = {s['abbr'].replace('-', ''): s['demShare'] for s in ncm['states']}; extra['US'] = float(ncm['summary']['demPopular'])
     allp = pd.concat([polls[polls.state == 'US'], state_poll_table(sp)], ignore_index=True)
     out, info = M.forecast(2028, date, allp, res, M.error_tables(2028, res, errs), (S, drift), market=now['market_dem'], extra_prior=extra, ev=M.ev_table(2024, res), timeline=tl,
                            pairing_spread=pairing_spread(ncp), prior_poll_load=load, turnout=turnout() if with_turnout else None, keep=keep)
-    return out, info, {'prior': S, 'drift': drift, 'approval_equation': A, 'approval_and_economy': E, 'long_range': D, 'long_range_weight': weight, 'prior_moves_with_polls': load, 'approval_open': open_,
+    return out, info, {'prior': S, 'models': models, 'issues_share': share, 'drift': drift, 'approval_equation': A, 'approval_and_economy': E, 'long_range': D, 'long_range_weight': weight, 'prior_moves_with_polls': load, 'approval_open': open_,
                        'june_approval': june, 'net_approval': net, 'timeline': tl, 'dE': dE, 'dA': dA}
 
 
@@ -297,7 +300,7 @@ def chance(now, ncp, ncm, sp, date, res, errs, t):
     simulated errors (the seed is fixed), so two calls differ only by what was changed between them."""
     return official(now, ncp, ncm, sp, res, errs, t, date, with_turnout=False)[0]['p_model']
 
-PARTS = [('polls', 'National polls'), ('state_polls', 'State polls'), ('approval', 'Presidential approval'), ('models', "Tipping Point's models"), ('time', 'Time until the election')]
+PARTS = [('polls', 'National polls'), ('state_polls', 'State polls'), ('approval', 'Presidential approval'), ('models', "Tipping Point's models"), ('issues', 'Trust on the issues'), ('time', 'Time until the election')]
 
 def change(NOW, nc, res, errs, t, today_p, since=None):
     """What moved the simulations' chance since an earlier day's inputs (by default the previous day's: data/prev_inputs.json,
@@ -317,13 +320,15 @@ def change(NOW, nc, res, errs, t, today_p, since=None):
     except FileNotFoundError: sp_old = sp_new
     sig = lambda x: sorted([p.get('pollster'), p.get('date'), p.get('d'), p.get('r'), round(float(p['share']), 2)] for p in x['h2h']['polls'])
     mod = lambda x: [[round(float(v['demPopular']), 3) for v in x['models'].values() if isinstance(v, dict) and v.get('demPopular') is not None], [round(s['demShare'], 3) for s in x['states']]]
-    moved = {'polls': sig(onc) != sig(nc), 'state_polls': sp_old.get('polls') != sp_new.get('polls'), 'approval': old['net_approval'] != NOW['net_approval'], 'models': mod(onc) != mod(nc), 'time': True}
+    moved = {'polls': sig(onc) != sig(nc), 'state_polls': sp_old.get('polls') != sp_new.get('polls'), 'approval': old['net_approval'] != NOW['net_approval'], 'models': mod(onc) != mod(nc), 'time': True,
+             'issues': M.issues_share((pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(NOW['as_of'])).days) > 0 and (old.get('issues') or {}).get('dem') != (NOW.get('issues') or {}).get('dem')}
     live = [k for k, _ in PARTS if moved[k]]; memo = {}
     def value(on):
         key = frozenset(on)
         if key not in memo:
             now = dict(old)
             if 'approval' in on: now['net_approval'] = NOW['net_approval']
+            if 'issues' in on: now['issues'] = NOW.get('issues')
             memo[key] = chance(now, nc if 'polls' in on else onc, nc if 'models' in on else onc, sp_new if 'state_polls' in on else sp_old, NOW['as_of'] if 'time' in on else old['as_of'], res, errs, t)
         return memo[key]
     n = len(live); d = {k: 0.0 for k, _ in PARTS}
@@ -414,6 +419,8 @@ def reasons(since, date, X=None):
         authors         the authors' published forecasts put in place of Tipping Point's own runs of their models
         desart_final    the long-range forecast fixed from the polls of the autumn before the election
         models          the two models' estimates of the national vote, and their average
+        issues          which party people trust more on the issues, once it counts: the figure, and the polls of it that
+                        came in or aged out of the last 90 days
         method          the site's own method changes logged since the day before
         days            the days left until the election"""
     X = X or reason_inputs()
@@ -482,6 +489,10 @@ def reasons(since, date, X=None):
     ests['combined'] = [round(float((onc.get('summary') or {}).get('demPopular') or 0), 3) or None, round(float((nc.get('summary') or {}).get('demPopular') or 0), 3) or None]
     ests['sources'] = ((nc.get('live') or {}).get('academic') or {}).get('sources') or nc.get('model_sources') or {}
     if any(v[0] != v[1] for k, v in ests.items() if k != 'sources'): R['models'] = ests
+    if M.issues_share((pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(date)).days) > 0:
+        oq, nq = oi.get('issues') or {}, ni.get('issues') or {}
+        new, _, gone = _moved(oq.get('polls'), nq.get('polls'), lambda q: (q.get('pollster'), q.get('last'), q.get('dem'), q.get('rep')), lambda q: {'pollster': q.get('pollster'), 'end': q.get('last'), 'dem': q.get('dem'), 'rep': q.get('rep')})
+        if new or gone: R['issues'] = {'trust': [oq.get('trust'), nq.get('trust')], 'dem': [oq.get('dem'), nq.get('dem')], 'added': new, 'aged': gone}
     notes = [m['what'] for m in X.get('methods') or [] if since < m['date'] <= date]
     if notes: R['method'] = notes
     R['days'] = [(pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(since)).days, (pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(date)).days]
@@ -499,9 +510,12 @@ def main():
     # comes from the record at each distance; what approval may still move by runs down as June 2028 approaches
     d0 = (pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(TODAY)).days; funnel = []
     for d in [d0, 600, 500, 400, 300, 200, 150, 100, 60, 30, 14, 7, 1]:
-        left = approval_open(d, d <= DRIFT_TO) if d < d0 else open_
-        sn = float(np.sqrt(M.at(tl['mix_error'], d) ** 2 + left * ((1 - float(M.curve(tl['national'], d))) * (meta['dE'] + meta['dA']) / (2 + (1.0 if d < 365 else meta['long_range_weight']))) ** 2))
-        funnel.append({'days': d, 'half': round(2 * Q80 * sn, 2), 'poll_share': round(float(info['poll_share']) if d == d0 else float(M.curve(tl['national'], d)), 3)})
+        left = approval_open(d, d <= DRIFT_TO) if d < d0 else open_; q = meta['issues_share'] if d == d0 else M.issues_share(d)
+        sn = float(np.sqrt(M.at(tl['mix_error'], d) ** 2 + left * ((1 - float(M.curve(tl['national'], d))) * (1 - q) * (meta['dE'] + meta['dA']) / (2 + (1.0 if d < 365 else meta['long_range_weight']))) ** 2))
+        share_ = float(info['poll_share']) if d == d0 else float(M.curve(tl['national'], d))
+        funnel.append({'days': d, 'half': round(2 * Q80 * sn, 2), 'poll_share': round(share_, 3), 'issues_share': round((1 - share_) * q, 3)})
+    # once the issues count, the same forecast without them, so that the two can be scored after the election
+    bare = official(dict(NOW, issues=None), nc, nc, sp, res, errs, t, TODAY)[0] if meta['issues_share'] else None
     lo = lambda q: np.log(q / (1 - q))
     msens = [{'weight': w, 'p': round(float(1 / (1 + np.exp(-((1 - w) * lo(out['p_model']) + w * lo(NOW['market_dem']))))), 3)} for w in (0, 0.25, 0.5, 0.7, 1.0)]
     # the national vote of each simulated election, added up from that election's own states by the votes each cast in 2024:
@@ -524,6 +538,9 @@ def main():
                     'equation': F.equation(t, 2028, meta['net_approval'], 1), 'june_approval': meta['june_approval'], 'allowance_today': meta['drift'], 'approval_allowance': NOW['approval_drift'],
                     'lean_weights': list(M.SET['lean']), 'state_model_weight': M.SET['state_model_weight'], 'prior_polls': M.SET['prior_polls'], 'sims': M.SET['sims'], 'incumbent_party': 'R',
                     'model_sources': nc.get('model_sources') or ((nc.get('live') or {}).get('academic') or {}).get('sources') or {}, 'academic_fixed': bool(((nc.get('live') or {}).get('academic') or {}).get('fixed')),
+                    # which party people trust on the issues (issues.py): today's reading, its share of the national estimate, and when it starts to count
+                    'structural': meta['models'], 'issues': NOW.get('issues'), 'issues_share': (1 - float(info['poll_share'])) * meta['issues_share'],
+                    'issues_full': (M.SET['issues_weight'] or (0, 0))[0], 'issues_from': str((pd.Timestamp(M.ELECTION[2028]) - pd.Timedelta(days=(M.SET['issues_weight'] or (0, 0))[1])).date()),
                     'long_range_fixed_on': f"{2027}{M.LONG_RANGE_FIXED}", 'region_share': M.SET['region_share'], 'long_range_polls': M.LONG_RANGE_POLLS},
          'national_lo': out['national_lo'], 'national_hi': out['national_hi'],
          'states': [{'state': q['state'], 'ev': int(q['ev']), 'mean': round(float(q['mean']), 2), 'sd': round(float(np.sqrt(q['sd'] ** 2 + out['national_sd'] ** 2)), 2), 'lo': round(float(q['lo']), 2), 'hi': round(float(q['hi']), 2), 'p_dem': round(float(q['p_dem']), 4), 'tip': round(float(q['tip']), 4), 'prior': round(float(q['prior']), 2), 'lean': round(float(M.lean(res, 2028, q['state'])), 3), 'r2024': round(float(r.dem2[(2024, q['state'])]), 2), 'r2020': round(float(r.dem2[(2020, q['state'])]), 2), 'nowcast': round(float(extra[q['state']]), 3)} for _, q in S.iterrows()],
@@ -543,6 +560,7 @@ def main():
                         'state_ceiling': round(float(M.curve(tl['state'], max((pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(TODAY)).days, 1)) / M.curve(tl['state'], 1)), 3), 'prior_polls': M.SET['prior_polls']},
          'state_poll_sources': {'found': sp.get('found', {}), 'answered': {k: bool(v.get('answered')) for k, v in sp.get('sources', {}).items()}, 'fetched': sp.get('fetched')},
          'candidate': cand,
+         'without_issues': None if bare is None else {'p_dem': bare['p_dem'], 'p_rep': bare['p_rep'], 'national': bare['national'], 'ev_median': bare['ev_median']},
          'funnel': funnel, 'markets': MARKETS, 'equation_error': tl['prior_error'],
          'settings': {k: v for k, v in M.SET.items()},
          # what this forecast was made from (update.py records the other sites' versions) and with

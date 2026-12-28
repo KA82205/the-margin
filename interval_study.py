@@ -22,7 +22,7 @@ This script scores the intervals the method would have given for 2008 to 2024 at
 """
 import json, sys
 import numpy as np, pandas as pd
-import model as M, fundamentals as F, backtest as B
+import model as M, fundamentals as F, backtest as B, issues as ISU
 
 DAYS = [250, 200, 150, 120, 90, 60, 30, 14, 7, 1]
 SIMS = 12000
@@ -42,7 +42,8 @@ def capture(settings=None):
             for d in DAYS:
                 asof = pd.Timestamp(M.ELECTION[y]) - pd.Timedelta(days=d)
                 weight, carried = M.long_range_weight(y, asof, tl, polls, others=2)
-                M.forecast(y, asof, polls, res, tables, (F.mix([E, A, D], [1, 1, weight]), 0.0), ev=ev, extra_prior=extra, timeline=tl, prior_poll_load=carried)
+                prior, drift, carried, _ = M.with_issues(F.mix([E, A, D], [1, 1, weight]), 0.0, carried, ISU.past(y, d) if M.issues_share(d) else None, d)
+                M.forecast(y, asof, polls, res, tables, (prior, drift), ev=ev, extra_prior=extra, timeline=tl, prior_poll_load=carried)
                 out[(y, d)] = kept['last']
     finally:
         M.simulate = real; M.SET.clear(); M.SET.update(keep)

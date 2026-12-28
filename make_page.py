@@ -24,6 +24,8 @@ def main():
     inside = [bool(r.ev_lo <= r.ev_actual <= r.ev_hi) for r in last.itertuples()]
     assert inside == [True, True, False, True, True], 'the page says the electoral-vote result fell inside the range in every year but 2016'
     r24 = last[last.year == 2024].iloc[0]; assert r24.ev_median < 270 < r24.ev, 'the page explains 2024: the middle run was a Republican win, the average a narrow Democratic one'
+    m24 = pd.read_csv('data/backtest_states.csv').query("year == 2024 and state in ['PA', 'MI', 'WI']"); m24 = 2 * (m24['mean'] - 50)
+    assert m24.abs().max() < 1.25 and (m24 > 0).sum() == 2, 'the page says the three decisive states of 2024 were within about a point, two of them on the wrong side'
     st = pd.read_csv('data/backtest_states.csv'); st['miss'] = (st.p_dem > 0.5) != (st.actual > 50)
     for r in back['final']: r['missed'] = [ABBR.get(s, s) for s in st[(st.year == r['year']) & st.miss].state]
     ck = json.load(open('data/checks.json'))
@@ -88,8 +90,9 @@ def main():
     fr28 = held_in.get('frontrunners_2028')                     # who leads the national polls of the 2028 nomination races, as shown (update.py, frontrunners.py; Research tab)
     data['frontrunners_2028'] = {k: fr28.get(k) for k in ('read', 'shown')} if fr28 else None
     data['graefe_2028'] = held_in.get('graefe_2028')            # Andreas Graefe's own Issues and Leaders forecast of 2028 once it is published (update.py; Research tab)
-    # the Research tab's estimate of 2028 from issues and leaders (issues.py), worked out again each time the page is made from the
-    # polls in data/issues/, as the study below is: the forecast does not read it. If it fails, the last one written stays.
+    # the Research tab's estimate of 2028 from issues and leaders (issues.build), worked out again each time the page is made from the
+    # polls in data/issues/, as the study below is. The forecast does not read this estimate: from the same polls it reads issues.reading,
+    # kept with the inputs, over its last hundred days. If the estimate fails, the last one written stays.
     try:
         import issues; data['issues_2028'] = issues.build(today=f['as_of'])
         if data['issues_2028']: data['issues_2028']['read'] = (held_in.get('read') or {}).get('issues')      # the last day every source of new polls answered

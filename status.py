@@ -26,6 +26,28 @@ def backtests():
                         row('Favored the winner, official', A, won), row('Favored the winner, before', B, won), row('Log loss for the winner, official', A, ll), row('Log loss for the winner, before', B, ll)])
 
 
+def issues_table():
+    """The issues' growing part of the national number, on the three records of issues_test.py."""
+    H = json.load(open('data/issues_test.json'))['shift']; name = {'main': 'The official back-test', 'simple': 'Polls and the approval equation only', 'longer': 'The same, his equation fitted on all the other elections'}
+    row = lambda k, r, w, label: [f"{name[k]}, {r['first']} to 2024, {label}", f"{r[w]['without']:.2f}", f"{r[w]['with']:.2f}", f"{r[w]['closer']} of {r['with_a_reading']}", f"{r[w]['even']:.2f}"]
+    return table(['', 'Without the issues', 'With them', 'Closer in', 'With a plain 50-50 in their place'], [row(k, H[k], w, label) for k in name for w, label in (('late', 'last two weeks'), ('mid', '30 to 90 days'))])
+
+
+def issues_words():
+    H = json.load(open('data/issues_test.json'))['shift']; W, B = H['whole'], H['backtest']; P = {k: H[k]['picked'] for k in ('main', 'simple', 'longer')}
+    return f"""Nine ways of growing the part were tried: a quarter, half or all of the models' side, starting 30, 60, 100 or 300 days out.
+Every one brought the last two weeks' miss down in the official back-test. The one taken was closer in every election there;
+handing over the whole side from 100 days had the smaller miss ({H['main']['all']['with']:.2f}) but was closer in {H['main']['all']['closer']} of {H['main']['n']}. Choosing among the nine for each
+election from the others alone takes the miss of the last 90 days from {P['main']['without']:.2f} to {P['main']['with']:.2f}, {P['simple']['without']:.2f} to {P['simple']['with']:.2f} and {P['longer']['without']:.2f} to {P['longer']['with']:.2f}. In the two longer records a
+plain 50-50 in the issues' place does about as well, so part of the gain there is only a pull toward the middle; in the
+official back-test it does next to nothing, and with the whole side handed over the issues beat a 50-50 in all three
+({H['main']['all']['with']:.2f} against {H['main']['all']['even']:.2f}, {H['simple']['all']['with']:.2f} against {H['simple']['all']['even']:.2f}, {H['longer']['all']['with']:.2f} against {H['longer']['all']['even']:.2f}). Over the last two weeks the whole back-test called {B['with']['late']['states']} of {B['with']['late']['of']} states and districts
+({B['without']['late']['states']} without) and favored the winner {B['with']['late']['called']} times of {B['with']['late']['n']} either way. His whole model, the leaders measured, can be had only for the last
+day, and adds nothing there: {W['main']['without']:.2f} points without it and {W['main']['with']:.2f} with it since 2008, {W['simple']['without']:.2f} and {W['simple']['with']:.2f} since 1992. The size of the national
+error is left as it was. In the back-test the only recent poll was Gallup's of September, about 50 days old on the last
+day; for 2028 there is one a month, from another pollster (Strength In Numbers/Verasight)."""
+
+
 def texas_florida():
     t = open('data/nowcast.js').read(); nc = json.loads(t[t.index('{'):t.rindex('}') + 1]); us = nc['models']; T = json.load(open('data/state_trend_study.json'))['texas_florida']
     rows = {}
@@ -132,6 +154,9 @@ The Margin's forecast is made in this order. It gives no weight to Fifty-Two Key
    the time left, closing only when The Margin itself finds ten June 2028 days in the Nowcast's approval series. It counts
    by the structural models' share of the national number, so it is not added to the part polls already carry. Today {100 * FC['approval_open']:.0f}%
    of it is open.
+   **Over the last hundred days, which party people trust more on the issues.** From July 30, 2028 it takes a growing part
+   of what the models in step 1 count for: nothing at first, half on the last day. Today it points to {mgn((I.get('issues') or {}).get('dem') or 50)} and counts for
+   {100 * (I.get('issues_share') or 0):.0f}% (section 2).
 3. **National polls, by the calendar:** what the record says polls at this distance have been worth. Today {100 * I['poll_share']:.0f}%, on {I['polls_n']}
    polls ({mgn(I['national_polls'])}). The national number is {mgn(FC['national'])}.
 4. **The states.** The national number plus where each state sits against the nation: half its lean in the last two elections,
@@ -179,6 +204,16 @@ that day (62% to 60%); that was a change to what was shown and is not split here
 The official method against the one before it, on 2008 to 2024 (`backtest.py`):
 
 {backtests()}
+
+**The change of December 28, 2026: the issues over the last hundred days** (`issues_test.py`). Andreas Graefe's Issues and
+Leaders model asks which party would better handle the problem people think is most important, and who is the stronger
+leader. Here the first question alone takes a part of what the approval equation and Tipping Point's models count for: none
+100 days out, then a straight line to half on the last day. The average miss on the two-party vote, in points of share, with
+nothing taken from the election being forecast or a later one except where said:
+
+{issues_table()}
+
+{issues_words()}
 
 Why Fifty-Two Keys is out (`keys_study.py`, ten distances from 250 days to the last day):
 
@@ -364,7 +399,8 @@ economy, the forecasters' outlook, seats in Congress and prediction markets are 
 ## 9. Frozen
 
 From November 26, 2026 the method is not changed before the election except to fix a fault, replace a source that has
-died, or act on evidence strong enough to be written up here first. A change is recorded in `data/methods.json` with what
+died, or act on evidence strong enough to be written up here first. One change of the last kind has been made: the issues over
+the last hundred days (December 28, 2026; section 2). A change is recorded in `data/methods.json` with what
 it changed. Data, polls and the calendar move the forecast; the code that turns them into a forecast does not. Congress is
 not forecast.
 """

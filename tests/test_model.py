@@ -14,7 +14,7 @@ import backtest as B, fundamentals as F, model as M, timeline as T          # no
 def test_the_published_forecast_is_the_one_on_record():
     """The last-day forecasts of 2008 to 2024, run now, are the ones in data/backtest.csv to the last digit. A change to
     the code that moves the published forecast fails here, whatever else it was meant to do."""
-    assert (M.SET['national_prior'], M.SET['poll_weight'], M.SET['state_poll_weight'], M.SET['state_model_mode'], M.SET['state_model_weight'], M.SET['prior_polls']) == ('no_keys', 'timeline', 'horizon', 'lean', 0.5, 1.5)
+    assert (M.SET['national_prior'], M.SET['poll_weight'], M.SET['state_poll_weight'], M.SET['state_model_mode'], M.SET['state_model_weight'], M.SET['prior_polls'], M.SET['issues_weight']) == ('no_keys', 'timeline', 'horizon', 'lean', 0.5, 1.5, (0.5, 100))
     now = B.run(days=[1]).set_index('year'); rec = pd.read_csv('data/backtest.csv'); rec = rec[rec.days == 1].set_index('year')
     for col in ('p_dem', 'national', 'ev_median', 'ev_lo', 'ev_hi', 'state_mae', 'states_called', 'cover80'):
         assert np.allclose(now[col].astype(float), rec[col].astype(float), rtol=0, atol=1e-9), (col, now[col].tolist(), rec[col].tolist())
@@ -113,8 +113,8 @@ def test_the_versions_under_review_are_what_they_say_and_leave_the_published_one
     """The hybrid is the candidate with the approval equation kept; the structural one has no long-range model at any date.
     Neither changes a published setting, and the approval allowance keeps its published rule until a decision is made."""
     import fundamentals as F
-    assert {k: M.SET[k] for k in M.RECOMMENDED} == M.RECOMMENDED and M.SET['drift_rule'] == 'calendar' and M.SET['market_weight'] == 0      # the approved method: the hybrid with no Fifty-Two Keys in it
-    assert M.PREVIOUS == dict(national_prior='fundamentals', poll_weight='precision', state_poll_weight='volume', state_model_mode='share', lean_error='all')
+    assert {k: M.SET[k] for k in M.RECOMMENDED} == dict(M.RECOMMENDED, issues_weight=(0.5, 100)) and M.RECOMMENDED['issues_weight'] is None and M.SET['drift_rule'] == 'calendar' and M.SET['market_weight'] == 0      # the approved method: the hybrid with no Fifty-Two Keys in it
+    assert M.PREVIOUS == dict(national_prior='fundamentals', poll_weight='precision', state_poll_weight='volume', state_model_mode='share', lean_error='all', issues_weight=None)
     assert (M.SET['lean_error'], M.SET['lean_window'], M.SET['lean_shrink']) == ('recent', 5, 4) and M.STUDY == {'national': 1.0, 'state': 1.0}      # each state's error from the last five elections; nothing scaled
     assert {k: v for k, v in M.HYBRID.items() if k != 'national_prior'} == {k: v for k, v in M.CANDIDATE.items() if k != 'national_prior'} and M.HYBRID['national_prior'] == 'four_models'
     assert F.four_models(52.0, 49.0, 53.0, 51.0, 0.0) == 52.0 and F.four_models(52.0, 49.0, 53.0, 51.0, 1.0) == 51.25 and F.four_models(52.0, None, 53.0, 51.0) == 52.0
@@ -128,6 +128,29 @@ def test_the_versions_under_review_are_what_they_say_and_leave_the_published_one
     w3, l3 = M.long_range_weight(2028, '2028-06-01', tl, None, fixed=True); w4, l4 = M.long_range_weight(2028, '2028-06-01', tl, None, fixed=True, others=3)
     assert (w3, w4) == (1.0, 1.0) and l3 == l4 == 0.0                                   # no polls in hand: nothing shared
     assert M.long_range_weight(2028, '2026-11-25', tl, None, fixed=False, others=3) == (0.0, 0.0)      # before its polls exist it is left out
+
+
+def test_the_issues_take_a_growing_part_of_the_models_and_nothing_from_the_polls():
+    """Which party people trust on the issues counts for nothing until a hundred days before the vote, then a straight line
+    to half of what the structural models count for on the last day. The polls' weight is the same with it and without it,
+    and with no poll of the question in hand the models keep everything."""
+    import issues as I
+    share = M.issues_share
+    assert [share(d) for d in (680, 300, 101, 100)] == [0, 0, 0, 0] and share(99) > 0 and share(1) == share(0) == 0.5 and abs(share(50.5) - 0.25) < 1e-12
+    assert all(share(d) > share(d + 1) for d in range(1, 100)) and abs((share(10) - share(11)) - (share(90) - share(91))) < 1e-12, 'the same step every day'
+    assert M.with_issues(51.8, 2.2, 0.1, 54.3, 680) == (51.8, 2.2, 0.1, 0.0) == M.with_issues(51.8, 2.2, 0.1, None, 1), 'nothing far out, and nothing without a poll'
+    p, drift, load, s = M.with_issues(52.0, 2.0, 0.1, 54.0, 1); assert (p, drift, load, s) == (53.0, 1.0, 0.05, 0.5)
+    old = dict(M.SET); M.SET.update(M.RECOMMENDED)
+    try: assert share(1) == 0 and M.with_issues(52.0, 0.0, 0.0, 54.0, 1)[0] == 52.0
+    finally: M.SET.clear(); M.SET.update(old)
+    # the back-test: at 120 days the forecast is the one it was before the issues came in; on the last day only the models' side has moved
+    A = pd.read_csv('data/backtest.csv').set_index(['year', 'days']); Z = pd.read_csv('data/backtest_recommended.csv').set_index(['year', 'days'])
+    for y in B.YEARS:
+        assert abs(A.national[(y, 120)] - Z.national[(y, 120)]) < 1e-9 and A.issues_share[(y, 120)] == 0
+        w = A.poll_share[(y, 1)]; assert abs(w - Z.poll_share[(y, 1)]) < 1e-12 and abs(A.issues_share[(y, 1)] - (1 - w) / 2) < 1e-4
+        assert abs(A.national[(y, 1)] - (Z.national[(y, 1)] + (1 - w) / 2 * (I.past(y, 1) - Z.fundamentals[(y, 1)]))) < 1e-9
+    # nothing from later elections: the equation behind 2008's figure is fitted on the elections before it, and only Gallup's readings to that day are in hand
+    assert round(I.past(2008, 1), 2) == 52.47 and round(I.past(2024, 1), 2) == 48.29 and I.past(2000, 1) is None and I.past(2008, 60) != I.past(2008, 30)
 
 
 def test_the_approval_allowance_by_the_calendar_and_the_vote_the_keys_point_to():

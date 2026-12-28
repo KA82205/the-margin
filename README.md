@@ -2,7 +2,8 @@
 
 A forecast of the 2028 presidential election: polling averages, structural models of the national vote and state leans,
 run through a simulation of the Electoral College. It is back-tested on 2008 to 2024. The method was fixed on November 25,
-2026 and is not changed before the election except to fix a fault (`STATUS.md`). The logo is a plus-or-minus sign:
+2026 and is changed before the election only to fix a fault or on evidence written up first (`STATUS.md`); the one change of
+that kind so far is of December 28, 2026 ("Changes of method" below). The logo is a plus-or-minus sign:
 `docs/logo.svg`.
 
 ## Where it stands (November 26, 2026, the day the method was fixed)
@@ -40,9 +41,10 @@ end there. A run
    electionbettingodds.com are read too, for display only. On the day's first run, and on a run started by hand, so are
    FRED's consumer prices, unemployment, real GDP per capita and population, and the Philadelphia Fed's Survey of
    Professional Forecasters, for the Research tab's primaries and economy study only (`misery.py`, below), and new polls
-   of which party would better handle the issues, for its issues and leaders study only (`issues.py`);
+   of which party would better handle the issues (`issues.py`), which the forecast uses over its last hundred days;
 2. compares what it read with what the last forecast was made from (`data/fingerprint.json`: one short hash for the
-   national polls, the Nowcast's forecasts, approval, the state polls, the method's settings and the day). The time a
+   national polls, the Nowcast's forecasts, approval, the state polls, the method's settings, the day and, once they count,
+   the polls on the issues). The time a
    source was read, and the time another site made its file, are not in the fingerprint;
 3. stops if nothing differs: no new forecast is made, and nothing is saved unless something shown beside it moved or a
    source was read again (below);
@@ -148,7 +150,7 @@ python tools/make_frontrunners.py <folder>/primary_polls   # the record of natio
 python frontrunners.py          # who leads the national polls of the 2028 nomination races, as Wikipedia has them today (update.py reads them once a day)
 python tools/make_issues.py <folder>/issues   # the polls behind the issues and leaders study (data/issues/gallup.csv, monthly.csv), from what tools/fetch_issues_leaders.py saved
 python issues.py                # its estimate of 2028 from the polls in hand (update.py looks for new ones once a day and make_page.py makes it again); reading a new report needs pip install pypdf
-python issues_test.py           # that estimate, and Graefe's model, as a share of the national number in the back-test (tested, not adopted; writes data/issues_test.json; three minutes)
+python issues_test.py           # Graefe's model in the national number of the back-test: a steady share (not adopted) and the issues' growing share (adopted); writes data/issues_test.json; five minutes, after python backtest.py recommended
 python misery.py                # FRED's figures and the forecasters' survey for the primaries and economy study, read, checked and kept in data/economy/
 python misery.py --offline      # the study's record (data/misery.json) from the figures in hand; make_page.py does this too
 python state_model_check.py     # the state models' share of a state's starting point
@@ -185,6 +187,13 @@ fitted to the five elections the method is tested on.
    elections) and Tipping Point's approval-and-economy model. Tipping Point's long-range model joins as a third equal
    part once the polls it is built on exist (November 7, 2027), phased in so that its polls are not counted twice.
    Fifty-Two Keys is not a part.
+   Over the last hundred days, from July 30, 2028, **which party people trust more on the issues** takes a growing part of
+   what these models count for: nothing at first, then a straight line to half of it on the last day (`model.issues_share`).
+   It is the issues half of Andreas Graefe's Issues and Leaders model, his equation for the day before an election with the
+   leaders held even, on the average of the last 90 days' polls (`issues.reading`). The polls of the race keep their weight,
+   so the last day comes to about 61% polls, 19% the issues and 19% the three models. With no poll of the question in hand the
+   models keep everything. While it counts, the same forecast without it is kept beside it (`without_issues` in
+   `data/forecast_2028.json` and in the archive), to be scored after the election.
 3. **National number.** Polls and the starting point are mixed by the calendar: polls count for what the polling average
    has been worth at each distance from an election (`timeline.py`: about 3% two years out, 11% at 250 days, 24% at 120,
    61% on the last day), and less again while the nominees are not known.
@@ -209,9 +218,10 @@ fitted to the five elections the method is tested on.
    they cannot disagree with the states or the electoral count.
 8. **Left out, after testing:** Fifty-Two Keys (`keys_study.py`: every measure was best without it), prediction markets
    (`market_study.py`: one election of state markets exists to test on, and on it they did not add), expert ratings
-   (`checks.py`), trends in state leans and midterm results (`state_trend_study.py`), and Issues and Leaders
-   (`issues_test.py`: closer on the national vote since 2008, mostly by pulling it toward 50-50, with no more winners
-   called, and no closer over 1976 to 2024).
+   (`checks.py`), trends in state leans and midterm results (`state_trend_study.py`), and Issues and Leaders as a steady
+   part of the national number or with its leaders half (`issues_test.py`: at a steady quarter it was closer since 2008, mostly by
+   pulling toward 50-50, and no closer over 1976 to 2024; the leaders half added nothing on the last day, the only one it
+   can be tested on).
 
 ### Prediction markets
 
@@ -226,7 +236,7 @@ in the markets alone refreshes the comparison without making a new official fore
 ### The other versions
 
 `model.PREVIOUS` is the method published until November 25, 2026. `CANDIDATE`, `HYBRID` and `STRUCTURAL` are versions that
-were tested against it. All are run beside the official forecast every time and written to `data/forecast_2028.json`
+were tested against it. `RECOMMENDED` is today's method without the issues. All are run beside the official forecast every time and written to `data/forecast_2028.json`
 (`candidate`) and `data/history.csv`, never to the page, so that they can be scored against the result in 2028.
 
 `STATUS.md` (written by `status.py`) is the standing report: the method, the evidence, the state-level and approval
@@ -271,25 +281,35 @@ for the page, which marks each change on the history chart.
   Names of people who cannot run are matched without middle initials ("Donald J. Trump"), keeping suffixes ("Donald Trump
   Jr." is someone else). On every saved poll and four nomination scenarios no decision changed. The history chart's curves
   are a monotone cubic through each day's recorded value, drawn for reading only.
+- **December 28, 2026.** Which party people trust more on the issues enters the national number over the last hundred days, from
+  July 30, 2028, out of the approval equation's and Tipping Point's part and never out of the polls': nothing at first, half of
+  that part on the last day. Tested on past elections (`issues_test.py`, `shift` in `data/issues_test.json`), the first two
+  records below with nothing taken from later ones. In the last two weeks the average miss on the two-party vote fell from 0.99 to 0.64 points in the
+  main back-test (closer in 5 of 5 elections), from 0.96 to 0.73 since 1992 in a simpler version (7 of 8) and from 1.43 to 1.19
+  since 1976 (10 of 12). In the longer records a plain 50-50 in its place gained about as much (0.73 and 1.24), so part of the
+  gain there is only a pull toward the middle; in the main one it gained almost nothing (0.96), and with the whole of that part
+  handed over the issues beat a 50-50 in all three (0.47 against 1.07, 0.64 against 0.89, 1.12 against 1.32). No more winners are called. Of nine schedules tried, every one helped in the last two weeks;
+  the one taken was closer in every election of the main back-test, not the one with the smallest miss. Graefe's leaders half is
+  left out: it added nothing. The forecast of the day did not move. The size of the national error is unchanged.
 
 ## Back-test, 2008-2024
 
 Run as of 120, 90, 60, 30, 14, 7 and 1 days before each election, with only the polls that had finished, through the
-same code as the live forecast and with every part the live forecast has: the polls, the fundamentals prior, the
+same code as the live forecast and with every part the live forecast has: the polls, the fundamentals prior, the issues, the
 state-level models and the error sizes, each from before the day.
 
 | Election | Favored on the last day | Won | National margin: forecast, result, off by | Democratic electoral votes: forecast, range, result |
 |---|---|---|---|---|
-| 2008 | Democrats, 96% | Democrats | D+8.2, D+7.5, 0.7 | 352, 293 to 404, 365 |
-| 2012 | Democrats, 76% | Democrats | D+2.6, D+3.8, 1.3 | 299, 245 to 348, 332 |
-| 2016 | Democrats, 75% | Republicans (missed) | D+3.6, D+2.3, 1.3 | 302, 242 to 357, 232 (outside) |
-| 2020 | Democrats, 92% | Democrats | D+7.8, D+4.5, 3.2 | 336, 273 to 395, 306 |
-| 2024 | Republicans, 52% | Republicans | D+0.7, R+1.5, 2.2 | 268, 225 to 322, 226 |
+| 2008 | Democrats, 96% | Democrats | D+7.5, D+7.5, 0.1 | 350, 292 to 401, 365 |
+| 2012 | Democrats, 78% | Democrats | D+3.3, D+3.8, 0.5 | 301, 247 to 350, 332 |
+| 2016 | Democrats, 74% | Republicans (missed) | D+2.9, D+2.3, 0.6 | 301, 241 to 357, 232 (outside) |
+| 2020 | Democrats, 92% | Democrats | D+6.9, D+4.5, 2.4 | 335, 273 to 395, 306 |
+| 2024 | Republicans, 53% | Republicans | D+0.1, R+1.5, 1.6 | 267, 224 to 320, 226 |
 
-- Last day: favored the winner in 4 of 5; typical state miss 1.8 points of share (3.7 of margin); 264 of 280 states and
-  districts called; 90% of state results inside 80% prediction intervals, so the intervals are a little wide
+- Last day: favored the winner in 4 of 5; typical state miss 1.8 points of share (3.6 of margin); 265 of 280 states and
+  districts called; 91% of state results inside 80% prediction intervals, so the intervals are a little wide
   (`STATUS.md`, section 4, says why they are left so).
-- The national margin was off by 1.7 points on average, most times in the Democrats' favor, as the polls were.
+- The national margin was off by 1.0 points on average, in the Democrats' favor in three of the five, as the polls were.
 - The electoral-vote forecast is the middle simulation with its 80% prediction interval. The result was inside the interval
   in 4 of the 5 years.
 - This table is the official method. `python backtest.py previous` runs the method published until November 25, 2026 the same
@@ -299,14 +319,14 @@ state-level models and the error sizes, each from before the day.
 
 - **Expert ratings.** Cook Political Report's final ratings (2008-2020) and Sabato's Crystal Ball (2008-2024) were added to
   the last-day forecasts, each rating pointing to a share three points a step from a toss-up. At 15% the model called 263
-  of 280 states and districts against 264 without them; the typical miss in close states went from 1.36 to 1.43 points.
-  Heavier weights were worse (at 100%: 263 called, 2.26). In the closest states the raters mostly say toss-up. So ratings
+  of 280 states and districts against 265 without them; the typical miss in close states went from 1.38 to 1.45 points.
+  Heavier weights were no better (at 100%: 262 called, 2.26). In the closest states the raters mostly say toss-up. So ratings
   are not used for the presidency. The date of the Sabato ratings is not given in the file they come from.
 - **Every other setting, changed one at a time** (the weight of a state's starting point, the half-life, the cut for repeat
-  polls, the lean, the regional share, the tails): the typical state miss on the last day stayed between 1.81 and 1.89
-  points and the count of calls between 264 and 267 of 280. Nothing here was tuned.
-- **Are the chances honest?** Last-day state forecasts grouped by the chance given to the favorite: said 55%, won 40% (15
-  forecasts); said 67%, won 86% (21); said 83%, won 89% (35); said 96%, won 100% (62); said 99.8%, won 100% (147). The
+  polls, the lean, the regional share, the tails): the typical state miss on the last day stayed between 1.78 and 1.88
+  points and the count of calls between 264 and 266 of 280. Nothing here was tuned.
+- **Are the chances honest?** Last-day state forecasts grouped by the chance given to the favorite: said 54%, won 38% (13
+  forecasts); said 66%, won 85% (20); said 82%, won 91% (34); said 96%, won 98% (63); said 99.8%, won 100% (150). The
   model is a little less sure than it needs to be, except in the closest group, which is small.
 
 - **The state-level models' share of a state's starting point** (`state_model_check.py`). For 2028 half of each
