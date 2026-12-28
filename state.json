@@ -1,6 +1,19 @@
 {
  "runs": {
   "the-margin": {
+   "52317769375": {
+    "id": 52317769375,
+    "started": "2026-12-28T14:42:03Z",
+    "ended": "2026-12-28T14:44:29Z",
+    "kind": "clock",
+    "conclusion": "success",
+    "result": "nothing new",
+    "step": null,
+    "notes": [],
+    "deprecated": false,
+    "deploy": null,
+    "url": "https://github.com/KA82205/the-margin/actions/runs/52317769375"
+   },
    "52307234684": {
     "id": 52307234684,
     "started": "2026-12-28T13:42:04Z",
@@ -507,22 +520,31 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/the-margin/actions/runs/52070365210"
-   },
-   "52069040086": {
-    "id": 52069040086,
-    "started": "2026-12-27T06:29:28Z",
-    "ended": "2026-12-27T06:31:52Z",
-    "kind": "schedule",
+   }
+  },
+  "tipping-point": {
+   "52312395746": {
+    "id": 52312395746,
+    "started": "2026-12-28T14:12:03Z",
+    "ended": "2026-12-28T14:14:01Z",
+    "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/the-margin/actions/runs/52069040086"
-   }
-  },
-  "tipping-point": {
+    "deploy": "skipped",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/52312395746",
+    "sources": {
+     "VoteHub approval polls": "ok",
+     "PollResults approval polls": "ok",
+     "PollResults 2028 polls": "ok",
+     "FRED state indexes": "ok",
+     "Philadelphia Fed state indexes": "ok",
+     "Wikipedia (nominees)": "ok",
+     "Crossref (authors' publications)": "not read"
+    }
+   },
    "52302158838": {
     "id": 52302158838,
     "started": "2026-12-28T13:12:03Z",
@@ -1380,31 +1402,22 @@
      "Wikipedia (nominees)": "ok",
      "Crossref (authors' publications)": "ok"
     }
-   },
-   "52048981409": {
-    "id": 52048981409,
-    "started": "2026-12-27T03:12:03Z",
-    "ended": "2026-12-27T03:14:17Z",
+   }
+  },
+  "fifty-two-keys": {
+   "52314219250": {
+    "id": 52314219250,
+    "started": "2026-12-28T14:22:04Z",
+    "ended": "2026-12-28T14:24:47Z",
     "kind": "clock",
     "conclusion": "success",
     "result": "nothing new",
     "step": null,
     "notes": [],
     "deprecated": false,
-    "deploy": "skipped",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/52048981409",
-    "sources": {
-     "VoteHub approval polls": "ok",
-     "PollResults approval polls": "ok",
-     "PollResults 2028 polls": "ok",
-     "FRED state indexes": "not read",
-     "Philadelphia Fed state indexes": "not read",
-     "Wikipedia (nominees)": "ok",
-     "Crossref (authors' publications)": "ok"
-    }
-   }
-  },
-  "fifty-two-keys": {
+    "deploy": null,
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52314219250"
+   },
    "52303852269": {
     "id": 52303852269,
     "started": "2026-12-28T13:22:03Z",
@@ -1911,43 +1924,30 @@
     "deprecated": false,
     "deploy": null,
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52056177201"
-   },
-   "52050038810": {
-    "id": 52050038810,
-    "started": "2026-12-27T03:22:03Z",
-    "ended": "2026-12-27T03:24:10Z",
-    "kind": "clock",
-    "conclusion": "success",
-    "result": "nothing new",
-    "step": null,
-    "notes": [],
-    "deprecated": false,
-    "deploy": null,
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52050038810"
    }
   }
  },
  "seen": {
   "tp_sources": {
    "VoteHub approval polls": {
-    "ok": "2026-12-28T13:12:03Z",
+    "ok": "2026-12-28T14:12:03Z",
     "fail": "2026-12-20T01:12:03Z",
     "why": "HTTP Error 410: Gone"
    },
    "PollResults approval polls": {
-    "ok": "2026-12-28T13:12:03Z"
+    "ok": "2026-12-28T14:12:03Z"
    },
    "PollResults 2028 polls": {
-    "ok": "2026-12-28T13:12:03Z"
+    "ok": "2026-12-28T14:12:03Z"
    },
    "FRED state indexes": {
-    "ok": "2026-12-28T13:12:03Z"
+    "ok": "2026-12-28T14:12:03Z"
    },
    "Philadelphia Fed state indexes": {
-    "ok": "2026-12-28T13:12:03Z"
+    "ok": "2026-12-28T14:12:03Z"
    },
    "Wikipedia (nominees)": {
-    "ok": "2026-12-28T13:12:03Z",
+    "ok": "2026-12-28T14:12:03Z",
     "fail": "2026-12-26T05:12:03Z",
     "why": "HTTP Error 429: Too Many Requests"
    },
@@ -1968,16 +1968,12 @@
    "days": 60
   },
   "votehub": {
-   "at": "2026-12-28T07:44:35Z",
+   "at": "2026-12-28T14:44:43Z",
    "fetched": "2026-12-28",
    "newest": "2026-12-14",
    "n": 1301
   },
   "margin_p_hist": [
-   [
-    "2026-12-26T13:44:34Z",
-    0.6782
-   ],
    [
     "2026-12-26T15:44:46Z",
     0.6782
@@ -2068,6 +2064,10 @@
    ],
    [
     "2026-12-28T13:44:33Z",
+    0.677775
+   ],
+   [
+    "2026-12-28T14:44:43Z",
     0.677775
    ]
   ],
@@ -2283,25 +2283,10 @@
     "site": "all",
     "component": "Approval polls (VoteHub)",
     "summary": "VoteHub's newest approval poll ended Dec 14, 2026 (14 days ago), though the feed was read Dec 28, 2026",
-    "last_seen": "2026-12-28T13:44:33Z",
+    "last_seen": "2026-12-28T14:44:43Z",
     "absent": 0,
     "link": "https://polling.votehub.com/polls?poll_type=approval&subject=Donald%20Trump",
     "since": "2026-12-25T05:31:33Z"
-   },
-   "the-margin/markets/Manifold": {
-    "first_seen": "2026-12-28T13:44:33Z",
-    "issue": null,
-    "reopen": false,
-    "notified": null,
-    "acknowledged": false,
-    "severity": "WATCH",
-    "site": "the-margin",
-    "component": "Prediction markets (comparison only)",
-    "summary": "Manifold was not read (HTTPError: HTTP Error 503: Service Unavailable)",
-    "last_seen": "2026-12-28T13:44:33Z",
-    "absent": 0,
-    "link": "https://ka82205.github.io/the-margin/api/manifest.json",
-    "since": "2026-12-28T13:44:33Z"
    }
   },
   "recovered": [
@@ -2556,10 +2541,22 @@
     "recovered": "2026-12-27T06:32:26Z",
     "issue": null,
     "notified": false
+   },
+   {
+    "key": "the-margin/markets/Manifold",
+    "severity": "WATCH",
+    "site": "the-margin",
+    "component": "Prediction markets (comparison only)",
+    "summary": "Manifold was not read (HTTPError: HTTP Error 503: Service Unavailable)",
+    "since": "2026-12-28T13:44:33Z",
+    "first_seen": "2026-12-28T13:44:33Z",
+    "recovered": "2026-12-28T14:44:43Z",
+    "issue": null,
+    "notified": false
    }
   ]
  },
- "checked_at": "2026-12-28T13:44:33Z",
- "saved_at": "2026-12-28T13:44:33Z",
- "saved_digest": "f19d38341e485073"
+ "checked_at": "2026-12-28T14:44:43Z",
+ "saved_at": "2026-12-28T14:44:43Z",
+ "saved_digest": "8f4154a87f599fa6"
 }
