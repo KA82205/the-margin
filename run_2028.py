@@ -509,7 +509,7 @@ def main():
     # how the range should narrow: the same rule at other distances from the election. The error of the mix of polls and prior
     # comes from the record at each distance; what approval may still move by runs down as June 2028 approaches
     d0 = (pd.Timestamp(M.ELECTION[2028]) - pd.Timestamp(TODAY)).days; funnel = []
-    for d in [d0, 600, 500, 400, 300, 200, 150, 100, 60, 30, 14, 7, 1]:
+    for d in [d0, *(x for x in (600, 500, 400, 300, 250, 200, 150, 120, 100, 60, 30, 14, 7, 1) if x < d0 or x == 1)]:
         left = approval_open(d, d <= DRIFT_TO) if d < d0 else open_; q = meta['issues_share'] if d == d0 else M.issues_share(d)
         sn = float(np.sqrt(M.at(tl['mix_error'], d) ** 2 + left * ((1 - float(M.curve(tl['national'], d))) * (1 - q) * (meta['dE'] + meta['dA']) / (2 + (1.0 if d < 365 else meta['long_range_weight']))) ** 2))
         share_ = float(info['poll_share']) if d == d0 else float(M.curve(tl['national'], d))
