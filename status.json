@@ -1,15 +1,17 @@
 {
  "schema": 1,
- "checked_at": "2026-12-29T21:37:25Z",
- "checked": "Dec 29, 2026, 4:37 PM ET",
+ "checked_at": "2026-12-29T21:38:15Z",
+ "checked": "Dec 29, 2026, 4:38 PM ET",
  "health": "WATCH",
  "monitor": {
-  "run": "https://github.com/KA82205/the-margin/actions/runs/52619110048",
-  "api_calls": 73,
-  "api_left": 4924,
+  "run": "https://github.com/KA82205/the-margin/actions/runs/52619253379",
+  "api_calls": 57,
+  "api_left": 4966,
   "errors": [],
   "deadman": false,
-  "done": [],
+  "done": [
+   "monitor/tests: cleared, issue closed"
+  ],
   "notes": [],
   "deprecated_actions": []
  },
@@ -38,9 +40,9 @@
      "site": "the-margin",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-29T21:37:25Z",
-     "deployed": "2026-12-29T21:37:27Z",
-     "state": "in_progress",
+     "last_check": "2026-12-29T21:38:15Z",
+     "deployed": "2026-12-29T21:37:37Z",
+     "state": "success",
      "behind": false,
      "link": "https://github.com/KA82205/the-margin/deployments",
      "next_note": "with each update that saves something new"
@@ -175,7 +177,7 @@
      "site": "tipping-point",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-29T21:37:25Z",
+     "last_check": "2026-12-29T21:38:15Z",
      "deployed": "2026-12-29T17:14:06Z",
      "state": "success",
      "behind": false,
@@ -230,7 +232,7 @@
      "site": "fifty-two-keys",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-29T21:37:25Z",
+     "last_check": "2026-12-29T21:38:15Z",
      "deployed": "2026-12-29T17:10:04Z",
      "state": "success",
      "behind": false,
@@ -278,6 +280,18 @@
   }
  ],
  "recovered": [
+  {
+   "key": "monitor/tests",
+   "severity": "ACTION",
+   "site": "monitor",
+   "component": "The monitor",
+   "summary": "The monitor's own tests failed",
+   "since": "2026-12-28T19:32:34Z",
+   "first_seen": "2026-12-28T19:32:34Z",
+   "recovered": "2026-12-29T21:38:15Z",
+   "issue": 5,
+   "notified": true
+  },
   {
    "key": "all/votehub-old",
    "severity": "WATCH",

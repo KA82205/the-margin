@@ -2065,6 +2065,10 @@
    [
     "2026-12-29T21:37:25Z",
     0.678075
+   ],
+   [
+    "2026-12-29T21:38:15Z",
+    0.678075
    ]
   ],
   "margin_p": 0.678075,
@@ -2281,27 +2285,10 @@
     "site": "the-margin",
     "component": "Method",
     "summary": "The model's settings changed (26 hours ago)",
-    "last_seen": "2026-12-29T21:37:25Z",
+    "last_seen": "2026-12-29T21:38:15Z",
     "absent": 0,
     "link": "https://github.com/KA82205/the-margin/blob/main/data/methods.json",
     "since": "2026-12-28T19:32:34Z"
-   },
-   "monitor/tests": {
-    "first_seen": "2026-12-28T19:32:34Z",
-    "issue": 5,
-    "reopen": false,
-    "notified": "ACTION",
-    "acknowledged": false,
-    "severity": "ACTION",
-    "site": "monitor",
-    "component": "The monitor",
-    "summary": "The monitor's own tests failed",
-    "last_seen": "2026-12-29T19:44:41Z",
-    "absent": 1,
-    "link": "https://github.com/KA82205/the-margin/actions/workflows/monitor.yml",
-    "since": "2026-12-28T19:32:34Z",
-    "notified_at": "2026-12-29T19:44:41Z",
-    "digest": "111813436734"
    }
   },
   "recovered": [
@@ -2580,10 +2567,22 @@
     "recovered": "2026-12-28T21:44:40Z",
     "issue": null,
     "notified": false
+   },
+   {
+    "key": "monitor/tests",
+    "severity": "ACTION",
+    "site": "monitor",
+    "component": "The monitor",
+    "summary": "The monitor's own tests failed",
+    "since": "2026-12-28T19:32:34Z",
+    "first_seen": "2026-12-28T19:32:34Z",
+    "recovered": "2026-12-29T21:38:15Z",
+    "issue": 5,
+    "notified": true
    }
   ]
  },
- "checked_at": "2026-12-29T21:37:25Z",
- "saved_at": "2026-12-29T21:37:25Z",
- "saved_digest": "0f91799ee4ee4df9"
+ "checked_at": "2026-12-29T21:38:15Z",
+ "saved_at": "2026-12-29T21:38:15Z",
+ "saved_digest": "82567ba054315840"
 }
