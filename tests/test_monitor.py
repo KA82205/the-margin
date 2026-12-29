@@ -16,6 +16,8 @@ of it, and that it notifies once, at the right time, and says when it clears:
     a token is refused                     a sister site's message to The Margin answered 401; the FEC key missing
     a milestone arrives                    the long-range model's freeze, D01, the authors' forecast
     Tipping Point freezes on purpose       not a failure; its live feed still has to keep up, and The Margin with it
+    the polls on the issues run out        in The Margin's last hundred days, when its forecast reads them: none recent, none at
+                                           all, or not read for days; nothing before they count or after the election
     an archived forecast is rewritten      reported until restored
     an issue closed by hand                counted as seen, notified again only if it gets worse
 
@@ -73,15 +75,16 @@ class World:
         self.pages[url] = json.dumps(obj)
 
     def fresh(self, now):
-        """Every date that should move with the day set to the day of `now` (Eastern)."""
+        """Every date that should move with the day set to the day of `now` (Eastern). The polls on the issues, which The
+        Margin's files have held since December 28, 2026, after these were saved, are put in as they stand there."""
         today = now.astimezone(ET).date(); d = str(today); stamp = z(now - dt.timedelta(minutes=30))
         man = self.get(G + 'the-margin/api/manifest.json'); man['forecast']['as_of'] = d; man['made'] = stamp[:16] + 'Z'
         self.put(G + 'the-margin/api/manifest.json', man); self.put(R + 'the-margin/main/docs/api/manifest.json', man)
         for f in ('forecast', 'senate', 'house', 'governor'):
             x = self.get(G + f'the-margin/api/{f}.json'); x['as_of'] = d; self.put(G + f'the-margin/api/{f}.json', x)
         inp = self.get(R + 'the-margin/main/data/inputs.json'); inp['as_of'] = d
-        inp['read'] = {k: (stamp[:16] + 'Z' if k == 'markets' else d) for k in inp['read']}; inp['lichtman_wiki']['read'] = d
-        self.put(R + 'the-margin/main/data/inputs.json', inp)
+        inp['read'] = {k: (stamp[:16] + 'Z' if k == 'markets' else d) for k in [*inp['read'], 'issues']}; inp['lichtman_wiki']['read'] = d
+        self.put(R + 'the-margin/main/data/inputs.json', inp); self.issue_polls(now, 45, 20)
         for job in ('senate-forecast', 'house-forecast', 'governor-forecast', 'senate-money', 'senate-after', 'house-after', 'governor-after'):
             u = G + f'the-margin/api/health/{job}.json'; h = self.get(u); grace = 1 if job.endswith('forecast') else 2 if job == 'senate-money' else 8
             h.update(last_run=d, last_success=d, overdue_after=str(today + dt.timedelta(days=grace)), ok=True, error=None, failing_since=None); self.put(u, h)
@@ -100,6 +103,15 @@ class World:
         self.put_js(G + 'tipping-point/nowcast.js', N, 'NOWCAST')
         w = self.get(G + 'tipping-point/watch.json'); w['looked'] = d; self.put(G + 'tipping-point/watch.json', w)
         self.commits = {r: z(now - dt.timedelta(hours=2)) for r in CLOCK}
+
+    def issue_polls(self, now, *ago, read=0):
+        """The polls on the issues that The Margin's forecast holds, by how many days ago each ended (none given: no poll of
+        the last year in hand), and how many days ago they were last looked for with success."""
+        on = lambda n: str(now.astimezone(ET).date() - dt.timedelta(days=n))
+        x = self.get(G + 'the-margin/api/forecast.json')
+        x['inputs']['issues'] = {'dem': 54.348, 'trust': 59.016, 'polls': [{'last': on(n), 'pollster': 'Strength In Numbers/Verasight', 'dem': 49, 'rep': 34} for n in ago]} if ago else None
+        self.put(G + 'the-margin/api/forecast.json', x)
+        inp = self.get(R + 'the-margin/main/data/inputs.json'); inp['read']['issues'] = on(read); self.put(R + 'the-margin/main/data/inputs.json', inp)
 
     # --------------------------------------------------------------------------------------------- runs, hour by hour
     def hourly(self, repo, hours=30):
@@ -467,6 +479,19 @@ def main():
     check(inc.get('tipping-point/live-date', {}).get('severity') == 'ACTION' and 'the-margin/read/live' not in inc,
           f'its live feed stops after the freeze: ACTION, reported once, at Tipping Point ({[k for k in inc]})')
 
+    # the polls on the issues, read by The Margin's forecast from July 31, 2028: one must be recent and they must be being read
+    def issue_polls(day, *ago, read=0):
+        w = World(t(f'{day}T15:00:00Z')); w.issue_polls(w.now, *ago, read=read); ctx, st, inc = go(w, {}, issues=False)
+        return inc.get('the-margin/issue-polls', {}).get('severity'), next(m['state'] for m in ctx.milestones if 'trust on the issues' in m['what'])
+    for ago, read, want, why in (((45, 20), 0, None, 'recent polls, read today: nothing'), ((60,), 3, None, 'one 60 days old, read three days ago: nothing yet'),
+                                 ((61,), 0, 'WATCH', 'none for 61 days: WATCH'), ((91,), 0, 'ACTION', 'none for 91 days: ACTION'), ((), 0, 'ACTION', 'none in the last year: ACTION'),
+                                 ((45, 20), 4, 'WATCH', 'recent polls, not read for four days: WATCH')):
+        got = issue_polls('2028-08-10', *ago, read=read)
+        check(got == (want, 'watched'), f'polls on the issues in the last hundred days, {why} ({got})')
+    for day, state_ in (('2026-12-29', 'upcoming'), ('2028-07-30', 'upcoming'), ('2028-11-08', 'done')):
+        got = issue_polls(day, read=30)
+        check(got == (None, state_), f'no poll on the issues on {day}, when the forecast does not read them: nothing ({got})')
+
     # an archived forecast rewritten: reported until restored
     w = World(T0); state = {}
     go(w, state)
@@ -560,7 +585,7 @@ def main():
     r = subprocess.run([sys.executable, 'ops/monitor.py', '--state', d, '--gate', 'workflow_run'], capture_output=True, text=True, cwd=ROOT)
     check(r.returncode == 0 and 'too soon' in r.stdout, f'a second run within 40 minutes of the last, after a presidential check: too soon ({r.stdout[-120:]})')
 
-    print('FAIL: ' + '\n  '.join(bad) if bad else 'OK: the monitor (clock, runs, sources, files, jobs, deployments, tokens, milestones, the freeze, archives, notifications)')
+    print('FAIL: ' + '\n  '.join(bad) if bad else 'OK: the monitor (clock, runs, sources, files, jobs, deployments, tokens, milestones, the freeze, the polls on the issues, archives, notifications)')
     sys.exit(1 if bad else 0)
 
 
