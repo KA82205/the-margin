@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "checked_at": "2026-12-31T01:44:41Z",
- "checked": "Dec 30, 2026, 8:44 PM ET",
+ "checked_at": "2026-12-31T03:45:30Z",
+ "checked": "Dec 30, 2026, 10:45 PM ET",
  "health": "WATCH",
  "monitor": {
-  "run": "https://github.com/KA82205/the-margin/actions/runs/52880922312",
+  "run": "https://github.com/KA82205/the-margin/actions/runs/52896146095",
   "api_calls": 87,
-  "api_left": 4973,
+  "api_left": 4959,
   "errors": [],
   "deadman": false,
   "done": [],
@@ -23,13 +23,13 @@
      "site": "the-margin",
      "name": "Hourly check",
      "health": "OK",
-     "last_check": "2026-12-31T01:42:03Z",
-     "last_retrieval": "2026-12-31T01:42:03Z",
+     "last_check": "2026-12-31T03:42:03Z",
+     "last_retrieval": "2026-12-31T03:42:03Z",
      "last_forecast": "2026-12-30T19:25:01Z",
-     "next": "2026-12-31T02:42:00Z",
+     "next": "2026-12-31T04:42:00Z",
      "next_note": "the outside clock, at minute 42 of each hour",
-     "last_run": "2026-12-31T01:42:03Z",
-     "last_clock": "2026-12-31T01:42:03Z",
+     "last_run": "2026-12-31T03:42:03Z",
+     "last_clock": "2026-12-31T03:42:03Z",
      "last_schedule": "2026-12-30T23:58:54Z",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/update.yml",
      "latest": "nothing new"
@@ -38,8 +38,8 @@
      "site": "the-margin",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-31T01:44:41Z",
-     "deployed": "2026-12-30T19:32:03Z",
+     "last_check": "2026-12-31T03:45:30Z",
+     "deployed": "2026-12-31T02:29:36Z",
      "state": "success",
      "behind": false,
      "link": "https://github.com/KA82205/the-margin/deployments",
@@ -54,13 +54,13 @@
      "link": "https://github.com/KA82205/the-margin/actions/workflows/update.yml",
      "next_note": "each hourly check that finds something new, and the first of each day",
      "value": "Democrats 67.8%",
-     "last_check": "2026-12-31T01:42:03Z"
+     "last_check": "2026-12-31T03:42:03Z"
     },
     {
      "site": "the-margin",
      "name": "Senate forecast",
      "health": "OK",
-     "last_check": "2026-12-31T01:44:31Z",
+     "last_check": "2026-12-31T03:45:18Z",
      "last_retrieval": "2026-12-30",
      "health_file": "https://ka82205.github.io/the-margin/api/health/senate-forecast.json",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/senate.yml",
@@ -72,7 +72,7 @@
      "site": "the-margin",
      "name": "House forecast",
      "health": "OK",
-     "last_check": "2026-12-31T00:45:06Z",
+     "last_check": "2026-12-31T02:45:53Z",
      "last_retrieval": "2026-12-30",
      "health_file": "https://ka82205.github.io/the-margin/api/health/house-forecast.json",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/house.yml",
@@ -84,7 +84,7 @@
      "site": "the-margin",
      "name": "Governor forecast",
      "health": "OK",
-     "last_check": "2026-12-31T00:45:06Z",
+     "last_check": "2026-12-31T02:45:52Z",
      "last_retrieval": "2026-12-30",
      "health_file": "https://ka82205.github.io/the-margin/api/health/governor-forecast.json",
      "link": "https://github.com/KA82205/the-margin/actions/workflows/governor.yml",
@@ -147,7 +147,7 @@
      "last_forecast": "2026-12-29T22:26Z",
      "count": 39,
      "link": "https://github.com/KA82205/the-margin/tree/main/docs/archive",
-     "last_check": "2026-12-31T01:42:03Z"
+     "last_check": "2026-12-31T03:42:03Z"
     }
    ]
   },
@@ -160,14 +160,14 @@
      "site": "tipping-point",
      "name": "Hourly check",
      "health": "OK",
-     "last_check": "2026-12-31T01:12:03Z",
-     "last_retrieval": "2026-12-31T01:12:03Z",
-     "last_forecast": "2026-12-30T05:12:03Z",
-     "next": "2026-12-31T02:12:00Z",
+     "last_check": "2026-12-31T03:12:03Z",
+     "last_retrieval": "2026-12-31T03:12:03Z",
+     "last_forecast": "2026-12-31T02:21:02Z",
+     "next": "2026-12-31T04:12:00Z",
      "next_note": "the outside clock, at minute 12 of each hour",
-     "last_run": "2026-12-31T01:12:03Z",
-     "last_clock": "2026-12-31T01:12:03Z",
-     "last_schedule": "2026-12-30T21:22:42Z",
+     "last_run": "2026-12-31T03:12:03Z",
+     "last_clock": "2026-12-31T03:12:03Z",
+     "last_schedule": "2026-12-31T02:41:11Z",
      "link": "https://github.com/KA82205/tipping-point/actions/workflows/update.yml",
      "latest": "nothing new"
     },
@@ -175,8 +175,8 @@
      "site": "tipping-point",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-31T01:44:41Z",
-     "deployed": "2026-12-30T05:14:59Z",
+     "last_check": "2026-12-31T03:45:30Z",
+     "deployed": "2026-12-31T02:23:51Z",
      "state": "success",
      "behind": false,
      "link": "https://github.com/KA82205/tipping-point/deployments",
@@ -190,19 +190,19 @@
      "as_of": "2026-12-30",
      "link": "https://ka82205.github.io/tipping-point/live.js",
      "next_note": "each hourly check that finds something new, and the first of each day, through Election Day",
-     "last_check": "2026-12-31T01:12:03Z"
+     "last_check": "2026-12-31T03:12:03Z"
     },
     {
      "site": "tipping-point",
      "name": "Nowcast (the two academic models)",
      "health": "OK",
-     "last_forecast": "2026-12-30T05:14:19Z",
+     "last_forecast": "2026-12-31T02:23:10Z",
      "as_of": "2026-12-30",
      "link": "https://ka82205.github.io/tipping-point/nowcast.js",
      "next_note": "each hourly check that finds something new, and the first of each day",
      "value": "Democrats 61.6%",
      "frozen": false,
-     "last_check": "2026-12-31T01:12:03Z"
+     "last_check": "2026-12-31T03:12:03Z"
     }
    ]
   },
@@ -215,13 +215,13 @@
      "site": "fifty-two-keys",
      "name": "Hourly check",
      "health": "OK",
-     "last_check": "2026-12-31T01:22:03Z",
-     "last_retrieval": "2026-12-31T01:22:03Z",
+     "last_check": "2026-12-31T03:22:03Z",
+     "last_retrieval": "2026-12-31T03:22:03Z",
      "last_forecast": "2026-12-30T19:22:03Z",
-     "next": "2026-12-31T02:22:00Z",
+     "next": "2026-12-31T04:22:00Z",
      "next_note": "the outside clock, at minute 22 of each hour",
-     "last_run": "2026-12-31T01:22:03Z",
-     "last_clock": "2026-12-31T01:22:03Z",
+     "last_run": "2026-12-31T03:22:03Z",
+     "last_clock": "2026-12-31T03:22:03Z",
      "last_schedule": "2026-12-31T00:58:37Z",
      "link": "https://github.com/KA82205/misery-and-momentum/actions/workflows/update.yml",
      "latest": "nothing new"
@@ -230,7 +230,7 @@
      "site": "fifty-two-keys",
      "name": "Deployment",
      "health": "OK",
-     "last_check": "2026-12-31T01:44:41Z",
+     "last_check": "2026-12-31T03:45:30Z",
      "deployed": "2026-12-30T19:25:31Z",
      "state": "success",
      "behind": false,
@@ -245,7 +245,7 @@
      "link": "https://github.com/KA82205/misery-and-momentum/actions/workflows/update.yml",
      "next_note": "each hourly check that finds something new, and the first of each day",
      "value": "The call: the Democrats, provisional; the keys: not read",
-     "last_check": "2026-12-31T01:22:03Z"
+     "last_check": "2026-12-31T03:22:03Z"
     }
    ]
   }
@@ -581,7 +581,7 @@
    "site": "tipping-point",
    "name": "VoteHub approval polls",
    "health": "OK",
-   "last_read": "2026-12-31T01:12:03Z",
+   "last_read": "2026-12-31T03:12:03Z",
    "latest": null,
    "rule": "read every hourly check",
    "note": null
@@ -590,7 +590,7 @@
    "site": "tipping-point",
    "name": "PollResults approval polls",
    "health": "OK",
-   "last_read": "2026-12-31T01:12:03Z",
+   "last_read": "2026-12-31T03:12:03Z",
    "latest": null,
    "rule": "read every hourly check",
    "note": null
@@ -599,7 +599,7 @@
    "site": "tipping-point",
    "name": "Philadelphia Fed state indexes",
    "health": "OK",
-   "last_read": "2026-12-31T01:12:03Z",
+   "last_read": "2026-12-31T02:21:02Z",
    "latest": null,
    "rule": "read every hourly check",
    "note": null
@@ -608,7 +608,7 @@
    "site": "tipping-point",
    "name": "Wikipedia (nominees)",
    "health": "OK",
-   "last_read": "2026-12-31T01:12:03Z",
+   "last_read": "2026-12-31T03:12:03Z",
    "latest": null,
    "rule": "read every hourly check",
    "note": null
@@ -617,7 +617,7 @@
    "site": "tipping-point",
    "name": "2028 head-to-head polls (PollResults.org)",
    "health": "OK",
-   "last_read": "2026-12-31T01:12:03Z",
+   "last_read": "2026-12-31T03:12:03Z",
    "latest": "2026-12-21",
    "rule": "newest poll within 75 days"
   },
@@ -625,7 +625,7 @@
    "site": "tipping-point",
    "name": "State economic indexes (FRED, or the Philadelphia Fed's own file)",
    "health": "OK",
-   "last_read": "2026-12-31T01:12:03Z",
+   "last_read": "2026-12-31T02:21:02Z",
    "latest": "2026-11",
    "rule": "released monthly, about five weeks after the month; at most three months behind",
    "note": "FRED"
@@ -642,7 +642,7 @@
    "site": "tipping-point",
    "name": "Authors' publications (Crossref)",
    "health": "OK",
-   "last_read": "2026-12-30",
+   "last_read": "2026-12-31",
    "latest": "0 found",
    "rule": "looked for once a day"
   },
@@ -892,6 +892,34 @@
  "runs": {
   "the-margin": [
    {
+    "started": "2026-12-31T03:42:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/the-margin/actions/runs/52895754301",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:42:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/the-margin/actions/runs/52888253348",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:29:10Z",
+    "by": "a person",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/the-margin/actions/runs/52886613068",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:23:51Z",
+    "by": "a sister site",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/the-margin/actions/runs/52885943418",
+    "note": null
+   },
+   {
     "started": "2026-12-31T01:42:03Z",
     "by": "the outside clock",
     "result": "nothing new",
@@ -932,37 +960,37 @@
     "result": "nothing new",
     "url": "https://github.com/KA82205/the-margin/actions/runs/52845811675",
     "note": null
-   },
-   {
-    "started": "2026-12-30T20:42:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/the-margin/actions/runs/52836013446",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T19:42:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/the-margin/actions/runs/52825914107",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T19:25:01Z",
-    "by": "a sister site",
-    "result": "saved",
-    "url": "https://github.com/KA82205/the-margin/actions/runs/52823007001",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T18:42:04Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/the-margin/actions/runs/52815589058",
-    "note": null
    }
   ],
   "tipping-point": [
+   {
+    "started": "2026-12-31T03:12:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/52892014797",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:41:11Z",
+    "by": "GitHub's schedule",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/52888148679",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:21:02Z",
+    "by": "a push",
+    "result": "saved",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/52885579702",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:12:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/tipping-point/actions/runs/52884421522",
+    "note": null
+   },
    {
     "started": "2026-12-31T01:12:03Z",
     "by": "the outside clock",
@@ -1004,37 +1032,23 @@
     "result": "nothing new",
     "url": "https://github.com/KA82205/tipping-point/actions/runs/52840914327",
     "note": null
-   },
-   {
-    "started": "2026-12-30T20:12:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/52830963219",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T19:12:05Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/52820777333",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T18:12:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/52810300991",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T17:12:03Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/tipping-point/actions/runs/52799686936",
-    "note": null
    }
   ],
   "fifty-two-keys": [
+   {
+    "started": "2026-12-31T03:22:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52893276727",
+    "note": null
+   },
+   {
+    "started": "2026-12-31T02:22:03Z",
+    "by": "the outside clock",
+    "result": "nothing new",
+    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52885712210",
+    "note": null
+   },
    {
     "started": "2026-12-31T01:22:03Z",
     "by": "the outside clock",
@@ -1089,20 +1103,6 @@
     "by": "GitHub's schedule",
     "result": "nothing new",
     "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52822899396",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T19:22:03Z",
-    "by": "the outside clock",
-    "result": "saved",
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52822495187",
-    "note": null
-   },
-   {
-    "started": "2026-12-30T18:22:04Z",
-    "by": "the outside clock",
-    "result": "nothing new",
-    "url": "https://github.com/KA82205/misery-and-momentum/actions/runs/52812067706",
     "note": null
    }
   ]
