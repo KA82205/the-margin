@@ -433,8 +433,8 @@ authors' published methods and are not adjusted.
                       (the Senate, each on its own: python tests/test_senate_live.py, test_wiki_2028.py,
                       test_after_election.py, test_fec_live.py, test_senate_health.py; the House: python tests/test_house.py; the governors:
                       python tests/test_governor.py; the checks every forecast makes of its own numbers before it is
-                      published: python tests/test_output_checks.py; the presidential page's "What changed": python
-                      tests/test_changes.py and node tests/changed_cases.js; the primaries and economy study: python
+                      published: python tests/test_output_checks.py; the record of what moved the chance, data/changes.json: python
+                      tests/test_changes.py; the primaries and economy study: python
                       tests/test_misery.py and node tests/misery_cases.js; the Research tab's PollyVote and stock market
                       studies, after python research.py and python make_page.py: node tests/browser_pollyvote.js and
                       node tests/browser_stocks.js; the special elections study: python tests/test_specials.py and, after

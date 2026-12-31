@@ -9,8 +9,8 @@ const standText = new Function(src.slice(a, b) + '; return standText;')();
 const F0 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'forecast_2026-12-06.json')));
 const day = o => Object.assign({}, F0, o);
 const cases = [
-  ['December 6, 2026, at 70%', day({days_out: 712, p_tie: 0.0054}), 70, 30, [/^Two years out and with no nominees yet, the Democratic candidate has a 70% chance of winning and the Republican a 30% chance\./, /0\.5% of simulated elections/, /lean, not a call\.$/]],
-  ['a year and a half', day({days_out: 520}), 58, 42, [/^A year and a half out and with no nominees yet/, /lean, not a call/]],
+  ['December 6, 2026, at 70%', day({days_out: 712, p_tie: 0.0054}), 70, 30, [/^Two years out and with no nominees yet, the Democratic candidate has a 70% chance of winning and the Republican a 30% chance\./, /0\.5% of simulated elections\.$/]],
+  ['a year and a half', day({days_out: 520}), 58, 42, [/^A year and a half out and with no nominees yet/, /of simulated elections\.$/]],
   ['toss-up', day({days_out: 400}), 52, 48, [/^About a year out/, /close to even\.$/]],
   ['Republicans favored', day({days_out: 200}), 22, 78, [/^7 months out/, /The Democrats still win about one simulated election in five\.$/]],
   ['nominees known', day({days_out: 70, nominees_known: true, nominees: ['Gretchen Whitmer', 'JD Vance']}), 81, 19, [/^2 months out, Gretchen Whitmer has an 81% chance of winning and JD Vance a 19% chance\./, /JD Vance still wins about one simulated election in five\.$/], [/no nominees/, /Democratic candidate/]],

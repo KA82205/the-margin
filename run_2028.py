@@ -356,8 +356,8 @@ def record_change(J, h):
     """data/changes.json: an entry for each day the chance the page shows (a whole percent) differs from the day before's,
     with what moved it (change() above): the parts, what is left over, and any difference between the day before's
     published chance and the same inputs run through today's code (a change to the method). Nothing is written on a day
-    the shown chance holds, and a day whose chance comes back to the day before's loses its entry. The page's "What
-    changed" shows the latest entry."""
+    the shown chance holds, and a day whose chance comes back to the day before's loses its entry. Kept as
+    a record: the page does not show it."""
     L = json.load(open(CHANGES)) if os.path.exists(CHANGES) else []
     L = [e for e in L if e['date'] != J['as_of']]
     prev = h[h.date < J['as_of']] if 'date' in h else h
@@ -405,8 +405,8 @@ def reason_inputs():
 def reasons(since, date, X=None):
     """What changed in each input between the day before's run and today's, read from the files the two runs used
     (data/prev_inputs.json and data/inputs.json, data/prev_nowcast.js and data/nowcast.js, data/prev_state_polls.json and
-    data/state_polls.json) and from the method log (data/methods.json). Only what changed is kept, so the page's "What
-    changed" can say why each part of the split moved without a word written in advance about any day:
+    data/state_polls.json) and from the method log (data/methods.json). Only what changed is kept, so the
+    record says why each part of the split moved without a word written in advance about any day:
         approval        the net approval, and the polls that came into the average, replaced a pollster's older one,
                         aged out of its window or left it; the window, and whether it pools every poll (the official
                         window) or is June's alone

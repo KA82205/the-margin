@@ -1,4 +1,4 @@
-"""The "What changed" record (run_2028.record_change and run_2028.reasons): a day is written only when the chance the
+"""The record of what moved the chance (run_2028.record_change and run_2028.reasons): a day is written only when the chance the
 page shows, a whole percent, differs from the day before's; with the forecast's own split of what moved it and what
 changed in each input (approval and its polls and window, state approval, the economy, the polls of the race, the
 candidates, the vice president, the authors' forecasts, the models, the site's own method); a day whose chance comes back
