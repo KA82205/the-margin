@@ -5,6 +5,12 @@ keep the fixed forecasts as its structural inputs, take an author's own forecast
 its own simulated elections. The fixtures in tests/fixtures/freeze/ are what Tipping Point's own code writes on each of
 these days (its pipeline/tests/test_freeze.py, run with --export): the Nowcast file and the live feed, cut down to the
 parts read here. Nothing in this file says what will happen in 2028; it shows what the code does on those days.
+
+These tests run before every forecast, so nothing in them is read from the files the last run left: a figure that moves
+with the news must never be able to fail them and so hold the forecast back. The day's other inputs are a copy of
+data/inputs.json as it stood on December 30, 2026.
+
+    python tests/test_freeze.py
 """
 import copy, json, os, sys
 import pandas as pd
@@ -15,13 +21,14 @@ import run_2028 as R, update as U, model as M, fundamentals as F, polls as P    
 
 FX = os.path.join(HERE, 'fixtures', 'freeze')
 stage = lambda name: json.load(open(os.path.join(FX, name + '.json')))
+INPUTS = json.load(open(os.path.join(HERE, 'fixtures', 'inputs_2026-12-30.json')))
 RES = pd.read_csv('data/results.csv'); ERRS = pd.read_csv('data/average_errors.csv'); T = F.table()
 NO_STATE_POLLS = {'polls': [], 'state_questions': [], 'nominees': None}
 
 
 def inputs(nc):
     """The day's inputs as update.py would write them from what it read."""
-    return dict(R.inputs(), net_approval=round(float(nc['approval']['approve']) - float(nc['approval']['disapprove']), 1))
+    return dict(copy.deepcopy(INPUTS), net_approval=round(float(nc['approval']['approve']) - float(nc['approval']['disapprove']), 1))
 
 
 def run(nc, day, sp=NO_STATE_POLLS):
@@ -124,9 +131,13 @@ def test_the_issues_take_over_half_of_the_models_part_by_the_last_day():
     a, b = (U.fingerprint('2028-10-10', nc, dict(inputs(nc), issues=x), NO_STATE_POLLS) for x in (D_, dict(D_, dem=52.0))); assert [k for k in a if a[k] != b[k]] == ['polls on the issues']
     # what moved the forecast: a new poll on the issues is credited to the issues, and the reason names it
     new = dict(D_, dem=52.0, trust=55.0, polls=[{'last': '2028-10-09', 'pollster': 'B', 'dem': 44, 'rep': 41}]); keep = R.state_poll_file; R.state_poll_file = lambda: NO_STATE_POLLS
+    def no_day_before(path, *a, **k):                                                # the state polls of the day before are a file the last run left
+        if str(path).endswith('prev_state_polls.json'): raise FileNotFoundError(path)
+        return open(path, *a, **k)
+    R.open = no_day_before
     try: c = R.change(dict(inputs(nc), as_of='2028-10-11', issues=new), nc, RES, ERRS, T, 0.5, since=(dict(inputs(nc), as_of='2028-10-10', issues=D_), nc))
-    finally: R.state_poll_file = keep
-    d = {p['key']: p['d'] for p in c['parts']}; assert d['issues'] < -0.005 and d['polls'] == d['models'] == d['approval'] == 0
+    finally: R.state_poll_file = keep; del R.open
+    d = {p['key']: p['d'] for p in c['parts']}; assert d['issues'] < -0.005 and d['polls'] == d['state_polls'] == d['models'] == d['approval'] == 0
     X = {'oi': dict(inputs(nc), issues=D_), 'ni': dict(inputs(nc), issues=new), 'onc': nc, 'nc': nc}
     q = R.reasons('2028-10-10', '2028-10-11', X)['issues']; assert q['trust'] == [59.0, 55.0] and [p['pollster'] for p in q['added']] == ['B'] and [p['pollster'] for p in q['aged']] == ['A']
     assert 'issues' not in R.reasons('2028-07-29', '2028-07-30', X), 'not before it counts'
@@ -159,3 +170,9 @@ def test_a_forecast_fixed_on_purpose_is_not_a_stale_source_and_a_feed_that_stops
     nc = R.with_live(stage('5-a-national-poll-in-september')['nowcast'], stage('5-a-national-poll-in-september')['live'])
     both = pd.concat([R.poll_table(nc), empty], ignore_index=True)
     assert len(empty) == 0 and str(both.end.dtype).startswith('datetime64')
+
+
+if __name__ == '__main__':
+    for name, fn in sorted(globals().items()):
+        if name.startswith('test_') and callable(fn):
+            fn(); print('ok', name)
