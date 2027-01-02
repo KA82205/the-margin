@@ -1,8 +1,8 @@
 {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "year": 2028,
  "election": "2028-11-07",
- "days_out": 676,
+ "days_out": 675,
  "distance_used": 365,
  "president": "Donald Trump",
  "president_party": "R",
@@ -34,18 +34,18 @@
   "shift_to_seat_model": 0.524
  },
  "presidential_forecast": {
-  "as_of": "2027-01-01",
-  "p_dem": 0.679,
-  "published_p_model": 0.6789
+  "as_of": "2027-01-02",
+  "p_dem": 0.6791,
+  "published_p_model": 0.679
  },
  "simulation": {
   "sims": 40000,
-  "shared_sd": 2.7343,
+  "shared_sd": 2.7334,
   "sd_total": {
-   "polls": 3.2468,
-   "no_polls": 3.7911
+   "polls": 3.2461,
+   "no_polls": 3.7904
   },
-  "shared_sd_beside_president": 2.1885,
+  "shared_sd_beside_president": 2.1879,
   "pres_link": 0.5
  },
  "summary": {
@@ -55,10 +55,10 @@
   "high80": 62,
   "p_dem_control": 0.9925,
   "p_50_50": 0.0047,
-  "p_dem_president": 0.679,
+  "p_dem_president": 0.6791,
   "p_dem_control_if_dem_president": 0.9985,
   "p_dem_control_if_rep_president": 0.9795,
-  "p_dem_both": 0.6779,
+  "p_dem_both": 0.678,
   "p_rep_both": 0.0065
  },
  "caucus_distribution": {
@@ -71,24 +71,24 @@
   "48": 0.001,
   "49": 0.00172,
   "50": 0.00468,
-  "51": 0.01052,
-  "52": 0.01777,
-  "53": 0.03213,
-  "54": 0.05378,
-  "55": 0.08095,
-  "56": 0.1138,
-  "57": 0.13745,
-  "58": 0.13717,
-  "59": 0.1228,
-  "60": 0.09617,
-  "61": 0.06955,
-  "62": 0.0438,
+  "51": 0.0105,
+  "52": 0.01773,
+  "53": 0.03222,
+  "54": 0.05373,
+  "55": 0.08085,
+  "56": 0.11388,
+  "57": 0.13755,
+  "58": 0.13723,
+  "59": 0.12273,
+  "60": 0.09613,
+  "61": 0.06957,
+  "62": 0.04385,
   "63": 0.0299,
-  "64": 0.01733,
+  "64": 0.0173,
   "65": 0.01158,
-  "66": 0.00658,
-  "67": 0.00385,
-  "68": 0.0023,
+  "66": 0.00655,
+  "67": 0.00387,
+  "68": 0.00228,
   "69": 0.0012,
   "70": 0.00082,
   "71": 0.0007,
@@ -129,8 +129,8 @@
    "track": 0.0,
    "page": "2028 United States Senate special election in Tennessee",
    "pres_link": 0.5,
-   "sd_own": 2.1223,
-   "sd_total": 3.7911,
+   "sd_own": 2.1217,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -147,8 +147,8 @@
    "fixed": null,
    "declared": [],
    "margin": -21.53,
-   "low80": -31.6,
-   "high80": -11.4,
+   "low80": -31.59,
+   "high80": -11.41,
    "p_dem": 0.0049,
    "p_dem_if_dem_president": 0.0065,
    "p_dem_if_rep_president": 0.0014,
@@ -159,8 +159,8 @@
    "track": -7.0972,
    "page": "2028 United States Senate election in Alabama",
    "pres_link": 0.5,
-   "sd_own": 2.3248,
-   "sd_total": 3.7911,
+   "sd_own": 2.3242,
+   "sd_total": 3.7904,
    "run_gap_margin": -6.2
   },
   {
@@ -179,9 +179,9 @@
    "margin": -2.59,
    "low80": -12.05,
    "high80": 6.85,
-   "p_dem": 0.3635,
-   "p_dem_if_dem_president": 0.4384,
-   "p_dem_if_rep_president": 0.2053,
+   "p_dem": 0.3636,
+   "p_dem_if_dem_president": 0.4382,
+   "p_dem_if_rep_president": 0.2056,
    "fundamentals_margin": -3.64,
    "polls_margin": null,
    "polls": 0,
@@ -189,8 +189,8 @@
    "track": 6.5683,
    "page": "2028 United States Senate election in Alaska",
    "pres_link": 0.5,
-   "sd_own": 2.2395,
-   "sd_total": 3.7911,
+   "sd_own": 2.2389,
+   "sd_total": 3.7904,
    "run_gap_margin": 0.02
   },
   {
@@ -224,8 +224,8 @@
    "track": -1.8384,
    "page": "2028 United States Senate election in Arizona",
    "pres_link": 0.5,
-   "sd_own": 2.2307,
-   "sd_total": 3.7911,
+   "sd_own": 2.2301,
+   "sd_total": 3.7904,
    "run_gap_margin": 2.89
   },
   {
@@ -243,7 +243,7 @@
    "declared": [],
    "margin": -19.09,
    "low80": -28.61,
-   "high80": -9.51,
+   "high80": -9.52,
    "p_dem": 0.0067,
    "p_dem_if_dem_president": 0.0092,
    "p_dem_if_rep_president": 0.0016,
@@ -254,8 +254,8 @@
    "track": 1.9848,
    "page": "2028 United States Senate election in Arkansas",
    "pres_link": 0.5,
-   "sd_own": 1.6188,
-   "sd_total": 3.7911,
+   "sd_own": 1.618,
+   "sd_total": 3.7904,
    "run_gap_margin": -2.07
   },
   {
@@ -284,8 +284,8 @@
    "track": 2.1847,
    "page": "2028 United States Senate election in California",
    "pres_link": 0.5,
-   "sd_own": 2.1732,
-   "sd_total": 3.7911,
+   "sd_own": 2.1726,
+   "sd_total": 3.7904,
    "run_gap_margin": 4.72
   },
   {
@@ -303,10 +303,10 @@
    "declared": [],
    "margin": 19.21,
    "low80": 9.74,
-   "high80": 28.77,
+   "high80": 28.76,
    "p_dem": 0.993,
    "p_dem_if_dem_president": 0.997,
-   "p_dem_if_rep_president": 0.9845,
+   "p_dem_if_rep_president": 0.9846,
    "fundamentals_margin": 18.19,
    "polls_margin": null,
    "polls": 0,
@@ -314,8 +314,8 @@
    "track": -5.3666,
    "page": "2028 United States Senate election in Colorado",
    "pres_link": 0.5,
-   "sd_own": 2.3028,
-   "sd_total": 3.7911,
+   "sd_own": 2.3022,
+   "sd_total": 3.7904,
    "run_gap_margin": 1.28
   },
   {
@@ -338,7 +338,7 @@
    ],
    "margin": 25.55,
    "low80": 16.05,
-   "high80": 35.01,
+   "high80": 35.0,
    "p_dem": 0.9988,
    "p_dem_if_dem_president": 0.9992,
    "p_dem_if_rep_president": 0.9977,
@@ -349,8 +349,8 @@
    "track": 0.4,
    "page": "2028 United States Senate election in Connecticut",
    "pres_link": 0.5,
-   "sd_own": 2.4136,
-   "sd_total": 3.7911,
+   "sd_own": 2.4131,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -367,10 +367,10 @@
    "fixed": null,
    "declared": [],
    "margin": -4.29,
-   "low80": -14.13,
+   "low80": -14.12,
    "high80": 5.45,
    "p_dem": 0.2832,
-   "p_dem_if_dem_president": 0.3487,
+   "p_dem_if_dem_president": 0.3486,
    "p_dem_if_rep_president": 0.1448,
    "fundamentals_margin": -5.28,
    "polls_margin": null,
@@ -379,8 +379,8 @@
    "track": -3.0205,
    "page": "2028 United States Senate election in Florida",
    "pres_link": 0.5,
-   "sd_own": 2.3721,
-   "sd_total": 3.7911,
+   "sd_own": 2.3716,
+   "sd_total": 3.7904,
    "run_gap_margin": -4.34
   },
   {
@@ -399,9 +399,9 @@
    "margin": 9.56,
    "low80": -0.15,
    "high80": 19.17,
-   "p_dem": 0.896,
-   "p_dem_if_dem_president": 0.9396,
-   "p_dem_if_rep_president": 0.8038,
+   "p_dem": 0.8961,
+   "p_dem_if_dem_president": 0.9395,
+   "p_dem_if_rep_president": 0.8041,
    "fundamentals_margin": 8.55,
    "polls_margin": null,
    "polls": 0,
@@ -409,8 +409,8 @@
    "track": -0.5958,
    "page": "2028 United States Senate election in Georgia",
    "pres_link": 0.5,
-   "sd_own": 2.3565,
-   "sd_total": 3.7911,
+   "sd_own": 2.356,
+   "sd_total": 3.7904,
    "run_gap_margin": 3.45
   },
   {
@@ -438,9 +438,9 @@
    "lean": 12.588,
    "track": 6.6541,
    "page": "2028 United States Senate election in Hawaii",
-   "pres_link": 0.4801,
+   "pres_link": 0.48,
    "sd_own": 1.0,
-   "sd_total": 3.7911,
+   "sd_total": 3.7904,
    "run_gap_margin": 6.75
   },
   {
@@ -474,8 +474,8 @@
    "track": 0.2778,
    "page": "2028 United States Senate election in Idaho",
    "pres_link": 0.5,
-   "sd_own": 2.3926,
-   "sd_total": 3.7911,
+   "sd_own": 2.3921,
+   "sd_total": 3.7904,
    "run_gap_margin": -2.84
   },
   {
@@ -504,8 +504,8 @@
    "track": 1.9038,
    "page": "2028 United States Senate election in Illinois",
    "pres_link": 0.5,
-   "sd_own": 2.3758,
-   "sd_total": 3.7911,
+   "sd_own": 2.3752,
+   "sd_total": 3.7904,
    "run_gap_margin": 4.59
   },
   {
@@ -539,8 +539,8 @@
    "track": -3.931,
    "page": "2028 United States Senate election in Indiana",
    "pres_link": 0.5,
-   "sd_own": 2.0134,
-   "sd_total": 3.7911,
+   "sd_own": 2.0128,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -560,7 +560,7 @@
    "low80": -13.83,
    "high80": 5.44,
    "p_dem": 0.2851,
-   "p_dem_if_dem_president": 0.3479,
+   "p_dem_if_dem_president": 0.3478,
    "p_dem_if_rep_president": 0.1523,
    "fundamentals_margin": -5.23,
    "polls_margin": null,
@@ -569,8 +569,8 @@
    "track": 0.4171,
    "page": "2028 United States Senate election in Iowa",
    "pres_link": 0.5,
-   "sd_own": 2.0994,
-   "sd_total": 3.7911,
+   "sd_own": 2.0988,
+   "sd_total": 3.7904,
    "run_gap_margin": -2.78
   },
   {
@@ -589,9 +589,9 @@
    "margin": -7.18,
    "low80": -16.75,
    "high80": 2.48,
-   "p_dem": 0.1664,
+   "p_dem": 0.1663,
    "p_dem_if_dem_president": 0.2104,
-   "p_dem_if_rep_president": 0.0732,
+   "p_dem_if_rep_president": 0.0731,
    "fundamentals_margin": -8.2,
    "polls_margin": null,
    "polls": 0,
@@ -599,8 +599,8 @@
    "track": 1.2159,
    "page": "2028 United States Senate election in Kansas",
    "pres_link": 0.5,
-   "sd_own": 2.3356,
-   "sd_total": 3.7911,
+   "sd_own": 2.335,
+   "sd_total": 3.7904,
    "run_gap_margin": -2.42
   },
   {
@@ -629,8 +629,8 @@
    "track": 6.0276,
    "page": "2028 United States Senate election in Kentucky",
    "pres_link": 0.5,
-   "sd_own": 2.2701,
-   "sd_total": 3.7911,
+   "sd_own": 2.2695,
+   "sd_total": 3.7904,
    "run_gap_margin": -0.23
   },
   {
@@ -653,7 +653,7 @@
    ],
    "margin": -15.71,
    "low80": -25.28,
-   "high80": -6.26,
+   "high80": -6.27,
    "p_dem": 0.0194,
    "p_dem_if_dem_president": 0.0261,
    "p_dem_if_rep_president": 0.0054,
@@ -664,8 +664,8 @@
    "track": -8.0,
    "page": "2028 United States Senate election in Louisiana",
    "pres_link": 0.5,
-   "sd_own": 2.0836,
-   "sd_total": 3.7911,
+   "sd_own": 2.0829,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -682,7 +682,7 @@
    "fixed": null,
    "declared": [],
    "margin": 37.13,
-   "low80": 27.33,
+   "low80": 27.34,
    "high80": 46.75,
    "p_dem": 0.9999,
    "p_dem_if_dem_president": 0.9999,
@@ -694,8 +694,8 @@
    "track": 1.0239,
    "page": "2028 United States Senate election in Maryland",
    "pres_link": 0.5,
-   "sd_own": 2.3326,
-   "sd_total": 3.7911,
+   "sd_own": 2.3321,
+   "sd_total": 3.7904,
    "run_gap_margin": 4.19
   },
   {
@@ -716,7 +716,7 @@
    "high80": 0.39,
    "p_dem": 0.1092,
    "p_dem_if_dem_president": 0.1404,
-   "p_dem_if_rep_president": 0.0431,
+   "p_dem_if_rep_president": 0.0432,
    "fundamentals_margin": -10.36,
    "polls_margin": null,
    "polls": 0,
@@ -724,8 +724,8 @@
    "track": -0.4384,
    "page": "2028 United States Senate election in Missouri",
    "pres_link": 0.5,
-   "sd_own": 2.2056,
-   "sd_total": 3.7911,
+   "sd_own": 2.2051,
+   "sd_total": 3.7904,
    "run_gap_margin": -3.17
   },
   {
@@ -741,12 +741,12 @@
    "rep": null,
    "fixed": null,
    "declared": [],
-   "margin": 8.25,
+   "margin": 8.26,
    "low80": -1.39,
-   "high80": 17.69,
+   "high80": 17.68,
    "p_dem": 0.8653,
-   "p_dem_if_dem_president": 0.916,
-   "p_dem_if_rep_president": 0.7579,
+   "p_dem_if_dem_president": 0.9161,
+   "p_dem_if_rep_president": 0.7578,
    "fundamentals_margin": 7.24,
    "polls_margin": null,
    "polls": 0,
@@ -754,8 +754,8 @@
    "track": -3.85,
    "page": "2028 United States Senate election in Nevada",
    "pres_link": 0.5,
-   "sd_own": 2.3648,
-   "sd_total": 3.7911,
+   "sd_own": 2.3642,
+   "sd_total": 3.7904,
    "run_gap_margin": 1.97
   },
   {
@@ -775,8 +775,8 @@
    "low80": 4.88,
    "high80": 24.38,
    "p_dem": 0.9708,
-   "p_dem_if_dem_president": 0.9849,
-   "p_dem_if_rep_president": 0.9408,
+   "p_dem_if_dem_president": 0.985,
+   "p_dem_if_rep_president": 0.9407,
    "fundamentals_margin": 13.62,
    "polls_margin": null,
    "polls": 0,
@@ -784,8 +784,8 @@
    "track": 0.5116,
    "page": "2028 United States Senate election in New Hampshire",
    "pres_link": 0.5,
-   "sd_own": 2.3896,
-   "sd_total": 3.7911,
+   "sd_own": 2.389,
+   "sd_total": 3.7904,
    "run_gap_margin": 3.96
   },
   {
@@ -808,7 +808,7 @@
    ],
    "margin": 21.06,
    "low80": 11.57,
-   "high80": 30.6,
+   "high80": 30.59,
    "p_dem": 0.9959,
    "p_dem_if_dem_president": 0.9982,
    "p_dem_if_rep_president": 0.9912,
@@ -819,8 +819,8 @@
    "track": 0.0,
    "page": "2028 United States Senate election in New York",
    "pres_link": 0.5,
-   "sd_own": 2.2852,
-   "sd_total": 3.7911,
+   "sd_own": 2.2846,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -845,8 +845,8 @@
    "low80": -6.61,
    "high80": 12.35,
    "p_dem": 0.6566,
-   "p_dem_if_dem_president": 0.7455,
-   "p_dem_if_rep_president": 0.4686,
+   "p_dem_if_dem_president": 0.7453,
+   "p_dem_if_rep_president": 0.4688,
    "fundamentals_margin": 1.9,
    "polls_margin": null,
    "polls": 0,
@@ -854,8 +854,8 @@
    "track": 0.106,
    "page": "2028 United States Senate election in North Carolina",
    "pres_link": 0.5,
-   "sd_own": 2.3935,
-   "sd_total": 3.7911,
+   "sd_own": 2.393,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -884,8 +884,8 @@
    "track": -6.2519,
    "page": "2028 United States Senate election in North Dakota",
    "pres_link": 0.5,
-   "sd_own": 1.4717,
-   "sd_total": 3.7911,
+   "sd_own": 1.48,
+   "sd_total": 3.7904,
    "run_gap_margin": -5.81
   },
   {
@@ -907,7 +907,7 @@
     }
    ],
    "margin": 0.11,
-   "low80": -9.41,
+   "low80": -9.4,
    "high80": 9.68,
    "p_dem": 0.5039,
    "p_dem_if_dem_president": 0.5903,
@@ -919,8 +919,8 @@
    "track": -8.207,
    "page": "2028 United States Senate election in Ohio",
    "pres_link": 0.5,
-   "sd_own": 2.2641,
-   "sd_total": 3.7911,
+   "sd_own": 2.2635,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -937,7 +937,7 @@
    "fixed": null,
    "declared": [],
    "margin": -23.2,
-   "low80": -32.86,
+   "low80": -32.85,
    "high80": -13.6,
    "p_dem": 0.0025,
    "p_dem_if_dem_president": 0.0033,
@@ -949,8 +949,8 @@
    "track": 0.0606,
    "page": "2028 United States Senate election in Oklahoma",
    "pres_link": 0.5,
-   "sd_own": 2.172,
-   "sd_total": 3.7911,
+   "sd_own": 2.1714,
+   "sd_total": 3.7904,
    "run_gap_margin": -2.94
   },
   {
@@ -984,8 +984,8 @@
    "track": -0.633,
    "page": "2028 United States Senate election in Oregon",
    "pres_link": 0.5,
-   "sd_own": 2.3717,
-   "sd_total": 3.7911,
+   "sd_own": 2.3711,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -1011,9 +1011,9 @@
     }
    ],
    "margin": 11.28,
-   "low80": 1.36,
+   "low80": 1.37,
    "high80": 21.08,
-   "p_dem": 0.9264,
+   "p_dem": 0.9265,
    "p_dem_if_dem_president": 0.9585,
    "p_dem_if_rep_president": 0.8587,
    "fundamentals_margin": 10.23,
@@ -1023,8 +1023,8 @@
    "track": 2.7159,
    "page": "2028 United States Senate election in Pennsylvania",
    "pres_link": 0.5,
-   "sd_own": 2.3856,
-   "sd_total": 3.7911,
+   "sd_own": 2.385,
+   "sd_total": 3.7904,
    "run_gap_margin": 4.96
   },
   {
@@ -1049,8 +1049,8 @@
    "low80": -18.29,
    "high80": 0.8,
    "p_dem": 0.1202,
-   "p_dem_if_dem_president": 0.1556,
-   "p_dem_if_rep_president": 0.0452,
+   "p_dem_if_dem_president": 0.1557,
+   "p_dem_if_rep_president": 0.0451,
    "fundamentals_margin": -9.75,
    "polls_margin": null,
    "polls": 0,
@@ -1058,8 +1058,8 @@
    "track": -0.2,
    "page": "2028 United States Senate election in South Carolina",
    "pres_link": 0.5,
-   "sd_own": 2.43,
-   "sd_total": 3.7911,
+   "sd_own": 2.4294,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -1093,8 +1093,8 @@
    "track": -5.823,
    "page": "2028 United States Senate election in South Dakota",
    "pres_link": 0.5,
-   "sd_own": 2.0714,
-   "sd_total": 3.7911,
+   "sd_own": 2.0708,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -1114,7 +1114,7 @@
    "low80": -20.23,
    "high80": -1.24,
    "p_dem": 0.0744,
-   "p_dem_if_dem_president": 0.0988,
+   "p_dem_if_dem_president": 0.0987,
    "p_dem_if_rep_president": 0.023,
    "fundamentals_margin": -11.83,
    "polls_margin": null,
@@ -1124,7 +1124,7 @@
    "page": "2028 United States Senate election in Utah",
    "pres_link": 0.4781,
    "sd_own": 1.0,
-   "sd_total": 3.7911,
+   "sd_total": 3.7904,
    "run_gap_margin": -0.69
   },
   {
@@ -1158,8 +1158,8 @@
    "track": 11.333,
    "page": "2028 United States Senate election in Vermont",
    "pres_link": 0.5,
-   "sd_own": 2.2323,
-   "sd_total": 3.7911,
+   "sd_own": 2.2317,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -1181,7 +1181,7 @@
     }
    ],
    "margin": 25.61,
-   "low80": 16.13,
+   "low80": 16.14,
    "high80": 35.08,
    "p_dem": 0.999,
    "p_dem_if_dem_president": 0.9995,
@@ -1193,8 +1193,8 @@
    "track": -6.544,
    "page": "2028 United States Senate election in Washington",
    "pres_link": 0.5,
-   "sd_own": 2.377,
-   "sd_total": 3.7911,
+   "sd_own": 2.3765,
+   "sd_total": 3.7904,
    "run_gap_margin": null
   },
   {
@@ -1214,8 +1214,8 @@
    "low80": -3.55,
    "high80": 15.54,
    "p_dem": 0.7903,
-   "p_dem_if_dem_president": 0.8592,
-   "p_dem_if_rep_president": 0.6444,
+   "p_dem_if_dem_president": 0.8593,
+   "p_dem_if_rep_president": 0.6445,
    "fundamentals_margin": 4.96,
    "polls_margin": null,
    "polls": 0,
@@ -1223,8 +1223,8 @@
    "track": 1.5433,
    "page": "2028 United States Senate election in Wisconsin",
    "pres_link": 0.5,
-   "sd_own": 2.2895,
-   "sd_total": 3.7911,
+   "sd_own": 2.289,
+   "sd_total": 3.7904,
    "run_gap_margin": -2.27
   }
  ],
